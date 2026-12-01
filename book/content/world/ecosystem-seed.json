@@ -6,7 +6,7 @@
   "summary": {
     "books": 2,
     "chapters": 26,
-    "totalWords": 30425,
+    "totalWords": 32663,
     "cast": 17,
     "playableCarriers": 6,
     "wonders": 98,
@@ -5286,10 +5286,10 @@
       "book": 2,
       "title": "The Second Place",
       "inWhich": "Boof wears the chosen title for one supper, and the figure dries plates behind the curtain beside the unnamed washer-up",
-      "epigraph": "If the pie is never smaller, why do the hands at the sink still tire?",
+      "epigraph": "A pie may stay whole all evening. A plate never washes itself.",
       "mood": "boon",
       "period": "winter",
-      "wordCount": 777,
+      "wordCount": 3015,
       "href": "/book/chapter/16/",
       "pieScene": "table",
       "pieDoor": "/pie/?scene=table&chapter=16",
@@ -5322,6 +5322,14 @@
         },
         {
           "index": 3,
+          "title": "The Tray Run",
+          "type": "section",
+          "spw": "~<tray_passage>@steward",
+          "air": "Cheers go out on clean plates, and wet stacks come back through the swinging wool.",
+          "status": "set"
+        },
+        {
+          "index": 4,
           "title": "Behind the Curtain",
           "type": "section",
           "spw": "&[scullery_steam]@washer",
@@ -5329,11 +5337,27 @@
           "status": "set"
         },
         {
-          "index": 4,
+          "index": 5,
+          "title": "Broken Crusts by the Tub",
+          "type": "section",
+          "spw": "&(broken_crusts)@washer",
+          "air": "The hall thins out, the porter arrives with flour on his cuffs, and someone sets a chipped plate in a second place.",
+          "status": "set"
+        },
+        {
+          "index": 6,
           "title": null,
           "type": "custom-reflection",
           "spw": "?{endless_stack}@the_land",
-          "air": "Arithmetic makes a pie endless. Arithmetic has never once dried a stoneware dish.",
+          "air": "A ribbon leaves a dog’s collar for a dry peg, and the kitchen remembers what the front forgot.",
+          "status": "set"
+        },
+        {
+          "index": 7,
+          "title": "The Back Lane",
+          "type": "section",
+          "spw": "!<back_lane>@boof",
+          "air": "A clerk finds the ribbon on a peg, the floating title settles on the wrong shoulder for one quiet beat, and the trail stays warm.",
           "status": "set"
         }
       ],

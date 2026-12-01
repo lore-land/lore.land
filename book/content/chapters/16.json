@@ -2,7 +2,7 @@
   "chapterNumber": 16,
   "title": "The Second Place",
   "logline": "Boof wears the city's chosen title for one supper at Mr. BoonWAP's long table, while behind the baize curtain the unnamed figure dries plates beside the washer-up nobody has asked the name of.",
-  "epigraph": "If the pie is never smaller, why do the hands at the sink still tire?",
+  "epigraph": "A pie may stay whole all evening. A plate never washes itself.",
   "inWhich": "Boof wears the chosen title for one supper, and the figure dries plates behind the curtain beside the unnamed washer-up",
   "description": "Chapter 16 of Lore.Land: The Second Place. At Mr. BoonWAP's long trestle table, Boof endures a brass place marker and a city convinced the destined one is a dog. Behind the baize curtain, cold spring water meets hot plates in stacks taller than the meal, and the figure in plain lines stands drying saucers beside the washer-up nobody has thought to introduce.",
   "mood": "boon",
@@ -39,6 +39,11 @@
       "label": "Chamber 15 · Pupil, Parcel, or Door",
       "href": "/book/chapter/15/",
       "kicker": "Prev"
+    },
+    {
+      "label": "The Cast · The Washer-Up",
+      "href": "/characters/#char-washer",
+      "kicker": "Cast"
     },
     {
       "label": "Civic magic",
@@ -96,7 +101,9 @@
         "sink",
         "stack",
         "towel",
-        "apron"
+        "apron",
+        "porter",
+        "clerk"
       ]
     },
     {
@@ -134,7 +141,7 @@
         "scent": "warm boonberry crust, hot linen, brass polish, roast marrow from under the benches, cold steam drifting from behind a heavy curtain",
         "edges": [
           "a dark working dog seated politely at the second place wearing a folded silk ribbon she did not ask for",
-          "Mr. BoonWAP beaming from the head of the table, cutting slices with wooden pie-dividers while remaining completely whole",
+          "Mr. BoonWAP beaming from the head of the table, cutting slices with brass pie-dividers while remaining completely whole",
           "a thick green baize curtain at the far end of the hall billowing gently with wet kitchen steam",
           "plates disappearing behind the curtain faster than anyone counts"
         ],
@@ -143,7 +150,11 @@
       "content": [
         {
           "type": "paragraph",
-          "text": "Mr. BoonWAP’s long trestle table took half the width of the plaza and smelled of hot crust, starched coarse linen, and {{table-scent}}. Before Boof’s chin stood a brass place marker polished until it threw back a curved, solemn version of her own nose. Someone had tied the city’s chosen ribbon round her throat in a double bow.",
+          "text": "By four o’clock the whole plaza knew the destined one had four paws and smelled faintly of wet fence-post."
+        },
+        {
+          "type": "paragraph",
+          "text": "Mr. BoonWAP’s long trestle took half the width of the square. It smelled of hot crust, starched coarse linen, and {{table-scent}}. Before Boof’s chin stood a brass place marker polished until it threw back a curved, solemn version of her own nose. Someone had tied the city’s chosen ribbon round her throat in a double bow.",
           "slots": {
             "table-scent": {
               "clock": "hour",
@@ -158,16 +169,65 @@
         },
         {
           "type": "paragraph",
-          "text": "The crowd along the benches clapped whenever she blinked. A baker in a clean apron leaned over to tell a glazier that only the destined one could look at an endless pie without drooling. Boof was not refraining out of destiny. She had already checked under the bench and smelled cold marrow near the cobbles, which was a far more practical supper for a working dog."
+          "text": "She had sat on the high oak stool because a feast steward asked her twice and looked as though he might cry if she refused. The stool had a cushion tied to it with red twine. Boof sat square on the cushion, kept her tail tucked where nobody could step on it, and looked straight ahead."
         },
         {
           "type": "paragraph",
-          "text": "At the head of the linen, BoonWAP walked brass pie-dividers round his own rim and lifted out six generous wedges in a row. Each wedge steamed on a stoneware plate. BoonWAP remained precisely as wide as he had been at noon. “It is only arithmetic,” he told a delighted clerk, who was busy wrapping a spare wedge in waxed paper for her walk home.",
+          "text": "The crowd along the benches clapped whenever she blinked."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Observe the stillness,” said a baker in a spotless apron, leaning over the trestle toward a glazier. “Only the destined one could sit two feet from a warm pie and never once drool.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“She’s listening to the arithmetic,” the glazier said, nodding with great respect. “Dogs hear higher numbers than we do.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof was not refraining out of destiny, and she did not care what number the pie was humming. She had already checked under the bench on her way in. Two yards down, near the wet cobbles, sat a cold marrow bone dropped from somebody’s soup pot. It smelled honest and finished. A pie that kept talking about itself smelled like work."
+        },
+        {
+          "type": "paragraph",
+          "text": "At the head of the cloth, Mr. BoonWAP beamed down the benches. His crust sat high and golden, vented in neat curls, steaming teal and amber into the winter air. He walked a pair of brass pie-dividers round his own rim and lifted out six generous wedges in a row. Each wedge landed on a clean stoneware plate.",
           "lean": "boon"
         },
         {
           "type": "paragraph",
-          "text": "Boof listened to the applause, and then she listened past it. Behind the heavy baize curtain at the far end of the trestle, crockery rattled in cold water without stopping. Every cheer at the front of the hall answered with a wet clink at the back."
+          "text": "Mr. BoonWAP remained precisely as wide as he had been at noon."
+        },
+        {
+          "type": "paragraph",
+          "text": "“It is only arithmetic!” he called cheerfully to a clerk near his elbow, who was already folding a spare wedge into waxed paper for her walk home. “Giving is not subtraction when the filling is true. Have another, friend! Take one for your neighbour! Take one for the neighbour who does not like you yet!”",
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Thank you, sir,” the clerk murmured, tucking the parcel into her coat pocket. “Do we log the extra wedges under bounty or under surplus?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Under Tuesday!” Mr. BoonWAP cried, though it was Friday, and cut six more slices before anyone could correct him. The benches cheered. A brass fiddler near the lantern pole struck up a brisk tune in three-quarter time, then stopped halfway through to reach for a plate of his own."
+        },
+        {
+          "type": "paragraph",
+          "text": "The feast steward hurried past Boof’s stool with a brass seating chart clutched against his ribs. He adjusted the silk bow beneath her chin by half an inch and whispered, “Hold steady, good girl. The toast to the Second Place comes right after the seventh round. Try to look historical.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof flicked one ear."
+        },
+        {
+          "type": "paragraph",
+          "text": "She listened to the cheers, and she listened to the fiddler, and then she listened past both of them. At the far brickward end of the hall hung a heavy green baize curtain. Every time a toast went up at the head of the table, the baize swung inward. Behind it, crockery rattled in cold water without stopping."
+        },
+        {
+          "type": "paragraph",
+          "text": "Cheer at the front. Wet clink at the back. Cheer. Clink. A low splash of cold spring water against slate, then the steady scrape of stoneware stacking higher."
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof tilted her head toward the curtain. Her nose caught lye soap, wet brick, and berry syrup rinsed thin—and under all three, a dry, unshaded smell like clean paper cut straight across the grain."
         }
       ]
     },
@@ -197,17 +257,93 @@
       "content": [
         {
           "type": "paragraph",
-          "text": "Boof gave the city one full course of good manners. She kept her paws off the cloth. She let three elders shake her front foot and call her the keeper of the table. She did not growl when a musician struck a celebratory chord two inches from her left ear.",
+          "text": "Boof gave the city one full course of good manners.",
           "lean": "bone"
         },
         {
           "type": "paragraph",
-          "text": "The ribbon sat round her neck the way a borrowed coat sits on a peg: warm enough, and belonging to the room rather than the wearer. When the seventh round of wedges went down the benches, Boof stepped quietly off her stool, ducked beneath the coarse linen, and trotted straight toward the smell of soap, wet brick, and cold spring water."
+          "text": "She kept her paws off the cloth. She did not snap when an alderman reached down to pat her head with jam on his thumb. She let three elders shake her right front foot and call her the keeper of the table, the guardian of the furrow, and the steadiness of Bonk City."
         },
         {
           "type": "paragraph",
-          "text": "Nobody at the front noticed her leave. BoonWAP had begun a speech about generosity and geometry, and the brass place marker was already gleaming nicely enough to hold the second place on its own.",
+          "text": "She did not even growl when the fiddler leaned in and struck a celebratory chord two inches from her left ear. She merely closed both eyes until the string stopped ringing, then opened them again."
+        },
+        {
+          "type": "paragraph",
+          "text": "The chosen ribbon sat round her neck the way a borrowed coat sits on a peg. It was warm enough. It had nice stitching. It belonged to the room, not to the dog wearing it."
+        },
+        {
+          "type": "paragraph",
+          "text": "“And now!” Mr. BoonWAP’s voice rolled down the trestle like a barrel down cobbles. “A seventh round for the musicians, and an eighth for anyone who stood in the rain yesterday! Why keep count when the tin has no bottom?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Nobody at the front looked toward the baize curtain when he said it. Twenty hands passed twenty empty plates toward the far end of the linen, sticky with dark teal juice and crumbs. A boy with a wooden tray—no, a thin lad from the guild halls old enough to carry his own boots—gathered twelve at a sweep and hoisted them onto one shoulder."
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof watched the tray sway. She watched the brass place marker catch the lantern light. It gleamed bright enough to hold the Second Place all by itself."
+        },
+        {
+          "type": "paragraph",
+          "text": "When the seventh round of wedges started down the benches, Boof stepped quietly off her cushion, dropped cleanly to the flagstones, and ducked under the hanging hem of the coarse linen.",
           "lean": "bane"
+        },
+        {
+          "type": "paragraph",
+          "text": "Down under the table it was a different town altogether. Boots tapped and shifted. Napkins drifted down like tired moths. Nobody above the cloth noticed her leave; Mr. BoonWAP had begun a warm speech about generosity and circles, and two elders were already applauding the polished brass in front of her empty stool."
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "The Tray Run",
+      "room": {
+        "spw": "~<tray_passage>@steward",
+        "air": "Cheers go out on clean plates, and wet stacks come back through the swinging wool."
+      },
+      "data-motif": "plates",
+      "climate": {
+        "tempo": "sunset",
+        "tint": "bronze",
+        "hook": "tray-passage"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Between the trestle and the brick wall ran a narrow passage nobody put on the seating chart. Two tray-runners worked it in a tight loop, shoulders turned sideways to clear the stack of spare benches."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Coming back!” called the first runner, nudging the green baize curtain aside with his hip. Twelve sticky stoneware plates rattled on his board. “Mind the corner! Mind the dog!”"
+        },
+        {
+          "type": "paragraph",
+          "text": "He stopped halfway through the curtain and blinked down at Boof’s silk bow. “Wait. Aren’t you supposed to be getting toasted out there?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof stepped neatly around his wet heel and kept her nose aimed at the cold steam."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Fair enough,” the runner muttered, shifting the weight onto his other arm. “Tell her we’ve got another sixteen coming off the hearthward benches as soon as the fiddler finishes his chorus. And tell her the steward says not to let the stack show past the curtain.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "A second runner pushed out from behind the baize carrying a fresh tower of dry saucers. Her sleeves were damp to the cuff. “She already knows,” she said, barely slowing. “She can hear the speeches through three layers of wool. Every time BoonWAP says arithmetic, she fills the rinse tub again.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Does she want another towel?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“She wants two more arms,” the second runner said, disappearing into the lantern light. “Or else somebody who doesn’t drop them.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "The green wool swung shut behind her, then lifted a hand’s breadth in the draft. Boof slipped underneath before it settled."
         }
       ]
     },
@@ -255,16 +391,152 @@
         },
         {
           "type": "paragraph",
-          "text": "A woman with her sleeves rolled above her elbows stood at the tub. Her knuckles were red from the cold spring, and her apron was dark to the waist. Nobody in the plaza had spoken her name all afternoon; whenever a toast went up for the bounty of the table, another tray slid under the baize."
+          "text": "A single tallow lamp hung on a crooked hook above the sink. Its light shone dark teal across the rinse water, where stray boonberry syrup swirled before the soap took it."
         },
         {
           "type": "paragraph",
-          "text": "Beside her, standing ninety degrees to the tub, was the figure in plain lines. One circle, one rectangle, four lines, two dots — always ink, never blurred by the damp. The black bowler hung an inch above his head, untouched by the rafters. Each time she lifted a plate from the stack out of the rinse, he took it in both ink hands, wiped it briskly with a flour-sack towel, and set it down without a clink.",
+          "text": "A woman with her sleeves rolled above her elbows stood at the tub. Her knuckles were red from the cold spring, and her canvas apron was dark to the waist. She worked with a quiet, unhurried rhythm—scrape, dip, rub, rinse, lift—never rushing and never stopping. Nobody in the plaza had spoken her name all afternoon. Whenever a toast went up for the bounty of the table, another tray slid under the baize beside her elbow."
+        },
+        {
+          "type": "paragraph",
+          "text": "Beside her, standing ninety degrees to the tub, was the figure in plain lines.",
           "lean": "bone"
         },
         {
           "type": "paragraph",
-          "text": "His right arm was a hair shorter than his left, from lighting an ant’s torch in the frozen furrow two days before. It turned out to be just the right reach for folding a towel corner cleanly round a saucer’s rim."
+          "text": "One circle, one rectangle, four lines, two dots. Always ink. The damp in the brick vault made the wall sweat and curled the corners of the laundry tally nailed by the spout, yet not a single stroke of him blurred. Above his round head, the black bowler hat hung an inch clear of him, untouched by the steam and untouched by the low timber rafters."
+        },
+        {
+          "type": "paragraph",
+          "text": "Each time the washer-up lifted a plate from the stack out of the rinse, he took it in both ink hands. He folded a coarse flour-sack towel across the rim, turned the dish once with brisk precision, and set it onto the dry tower without a clink."
+        },
+        {
+          "type": "paragraph",
+          "text": "His right arm was a hair shorter than his left. Two days earlier, on a Thursday nobody in Bonk City remembered living through, he had relit an ant’s dead torch from the tip of that line in the frozen furrow. In the scullery, the missing inch turned out to be the exact reach for tucking a towel corner cleanly around a saucer’s lip."
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof walked to the dry flagstone beside the washer-up’s left boot and sat down. She set her nose gently against the hem of the damp apron, just once, to announce she was there."
+        },
+        {
+          "type": "paragraph",
+          "text": "The washer-up glanced down without breaking her rhythm. She saw the shaggy dark head, the broad chest, and the double silk bow of Bonk City’s chosen ribbon hanging slightly crooked beneath Boof’s chin."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Well,” she said, wiping a streak of suds off her forearm with her shoulder. “The guest of honour has found the drain.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Behind the curtain, a great roar of applause rose from the plaza. Someone clinked a fork against a pitcher. Mr. BoonWAP’s muffled voice came through the wool: “—and let no citizen ever count the slices!”"
+        },
+        {
+          "type": "paragraph",
+          "text": "The washer-up lifted another sticky dish from the tray and slipped it into the cold spring water. “Four hundred and twelve,” she said quietly. “Not counting saucers.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "She nodded toward the figure beside her, who was setting a gleaming stoneware plate cleanly onto the ninth dry tower. “He showed up around the fourth round,” she told Boof. “Didn’t knock. Didn’t ask who was in charge. Picked up the dry cloth off the peg and stood sideways to the sink.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "She let out a breath that was neither complaint nor praise. “He doesn’t drop them. And he doesn’t give a speech about how glad I ought to be that the crust never runs out.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "The figure finished wiping a saucer. He paused for half a beat, his two dot eyes turned neither toward the curtain nor toward the tub, and held the clean towel out slightly toward a dry hook on the wall. Without a word, the washer-up handed him a fresh cloth from the shelf and took the wet one to wring over the slate."
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof watched the exchange. Two people who did not need a seating chart to know where the next plate went."
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "Broken Crusts by the Tub",
+      "room": {
+        "spw": "&(broken_crusts)@washer",
+        "air": "The hall thins out, the porter arrives with flour on his cuffs, and someone sets a chipped plate in a second place."
+      },
+      "data-motif": "feast",
+      "climate": {
+        "tempo": "night",
+        "tint": "hearth",
+        "hook": "broken-crusts"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "By dusk the cheers in the plaza began to thin into scrape of benches and lantern-lit goodbyes. The trays stopped coming in twelves. They came in threes, then in twos, then one lonely saucer with a fork resting sideways across a half-eaten berry."
+        },
+        {
+          "type": "paragraph",
+          "text": "The green baize parted with a heavy sigh, and the porter from the parcel gate stepped inside. His broad shoulders still wore faint white dust from the three spoiled sacks he had signed for in his own name that morning. In one hand he carried a tin kettle; in the other, a waxed-paper bundle tied loosely with hemp."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Still standing?” the porter asked, setting the kettle on the brick hob beside the flue. Nobody in the plaza had asked her name all afternoon, and the porter was too practical to begin a shift with introductions."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Kneecaps are negotiating,” she said, pulling the iron plug half an inch so the slate tub began to drain with a low, contented growl. “What’s in the paper? If it’s another whole pie I’ll throw it at the bell-tower.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Broken crusts from the bakehouse edge,” the porter said, untying the twine. “Salted. No speeches attached. And half a heel of {{scullery-cheese}} from the gatehouse.”",
+          "slots": {
+            "scullery-cheese": {
+              "clock": "day",
+              "variants": [
+                "hard yellow cheese",
+                "smoked goat curd",
+                "sharp cellar cheddar",
+                "caraway loaf"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "He noticed the figure standing beside the dry towers, folding his flour-sack towel into a neat square. The porter touched the brim of his own wool cap—a quiet, unhurried nod between two people who had already met in a storm under a low lintel."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Found dry work, then,” the porter murmured. “Good. The clerks are still arguing over whether you owe them a parcel fee or a tuition fee. Mx. BoneWAP pinned all three slips side by side so nobody can erase one to tidy up the others.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "The figure did not answer. He hung the folded towel on the brass nail, picked up two chipped stoneware plates from the cull shelf—the ones stewards never let out into the hall—and set them on an upturned flour barrel beside the tub."
+        },
+        {
+          "type": "paragraph",
+          "text": "One plate for the washer-up. One plate for the porter. Then he paused, looked down at Boof, and set a third cracked saucer flat on the flagstones with a crust edge and a bit of rind."
+        },
+        {
+          "type": "paragraph",
+          "text": "For himself he set nothing. He stood ninety degrees to the upturned barrel, hat steady beneath the beams, watching the kettle begin to hum."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Sit down,” the porter said, pulling an empty crate close to the barrel. “You’ve got red wrists.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "She dried her hands slowly on the one clean corner of her apron and sank onto the crate with a groan that turned halfway into a laugh. “Four hundred and forty-eight plates,” she said, breaking off a warm edge of crust. “The pie didn’t shrink an inch. My shoulders shrank two.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Mr. BoonWAP means well,” the porter said fairly, pouring hot water into two tin mugs. “He’s just never had to carry wet stoneware up two steps.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Oh, I like him well enough,” she said, blowing across her mug. “I just wish arithmetic had hands. Keep the morning, not the week, the old shepherds say—and a scullery keeps the evening after everyone else walks home.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof crunched her crust cleanly on the flagstones. No brass place marker stood beside her nose. No crowd clapped when she chewed. The broken crust was salted and warm, and nobody called her historical for eating it.",
+          "lean": "boon"
         }
       ]
     },
@@ -272,7 +544,7 @@
       "type": "custom-reflection",
       "room": {
         "spw": "?{endless_stack}@the_land",
-        "air": "Arithmetic makes a pie endless. Arithmetic has never once dried a stoneware dish."
+        "air": "A ribbon leaves a dog’s collar for a dry peg, and the kitchen remembers what the front forgot."
       },
       "data-motif": "plates",
       "climate": {
@@ -283,12 +555,16 @@
       "content": [
         {
           "type": "paragraph",
-          "text": "The washer-up glanced down at Boof, wiped a streak of suds off her forearm, and let out a breath that was neither complaint nor praise. “He doesn’t drop them,” she said, nodding toward the figure. “And he doesn’t give a speech about how glad I ought to be that the crust never runs out.”"
+          "text": "When the last crumbs were gone and the slate tub stood rinsed to clean grey stone, Boof lowered her head and worked one paw gently under the silk bow at her throat."
         },
         {
           "type": "paragraph",
-          "text": "If the pie is never smaller, the room asked without a single word spoken aloud, why do the shoulders behind the curtain still ache before dusk? Because endlessness belongs to the recipe, and cold water belongs to the hands. Keep the morning, not the week, Boof had heard in the night school copybook — and a scullery keeps the evening after everyone else goes home.",
-          "lean": "bone"
+          "text": "The double knot gave without tearing. She shook the chosen ribbon free over her ears, picked it up cleanly by one silk end, and carried it across the flagstones to the row of dry wooden pegs beside the spare aprons."
+        },
+        {
+          "type": "paragraph",
+          "text": "Standing on her hind legs for half a second, she hooked the loop neatly over the middle peg, right beside the washer-up’s dry wool shawl.",
+          "lean": "boon"
         },
         {
           "type": "bracework",
@@ -298,8 +574,84 @@
         },
         {
           "type": "paragraph",
-          "text": "Boof lowered her head and shook the double bow loose over her ears. She picked the chosen ribbon up gently by one silk end, set it on a dry wooden peg beside the spare aprons, and sat down on the flagstone until the last tray stopped sliding under the baize.",
-          "lean": "boon"
+          "text": "The washer-up stared at the silk ribbon swinging slowly on her peg. “Well,” she said softly. “That’s the quietest resignation I’ve ever seen.”",
+          "lean": "bone"
+        },
+        {
+          "type": "paragraph",
+          "text": "“She’s got fences to walk,” the porter said, rinsing the tin mugs under the last trickle from the iron spout. “A working dog knows when a title is heavier than the job.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Outside the scullery door, the plaza lanterns were beginning to gutter down to ember-gold. The nine towers of clean plates stood dry and steady along the brick wall, catching the dim tallow gleam like nine pale chimneys waiting for the next meal."
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "The Back Lane",
+      "room": {
+        "spw": "!<back_lane>@boof",
+        "air": "A clerk finds the ribbon on a peg, the floating title settles on the wrong shoulder for one quiet beat, and the trail stays warm."
+      },
+      "data-motif": "hat",
+      "data-trope": "floating-title",
+      "climate": {
+        "tempo": "night",
+        "tint": "teal",
+        "hook": "back-lane"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Ten minutes later the baize curtain flew back with a startled swoosh, and a breathless feast clerk hurried in clutching a clipboard and a half-filled DAMAGE slip."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Excuse me!” the clerk panted, adjusting his round spectacles in the dim tallow light. “The Second Place is vacant! The aldermen are ready for the closing photograph, and the destined dog has—has absconded!”"
+        },
+        {
+          "type": "paragraph",
+          "text": "He stopped dead when his eyes landed on the silk ribbon hanging calmly on the apron peg beside the washer-up’s shawl. He looked at the peg. He looked at the nine spotless towers of stoneware. He looked at the woman putting on her dry wool shawl."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Wait,” the clerk whispered, consulting his clipboard with mounting, nervous certainty. “The prophecy says the chosen one attends the table without taking from it. And you have—you have washed four hundred—”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Four hundred and forty-eight,” the washer-up said, picking up her shawl. “Don’t you dare pin that silk on me, young man. I’m going home to soak my feet.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Yet the clerk had already lifted the ribbon off the peg and draped it gently across her sleeve as if laying a seal on an urgent parcel. “For the ledger only!” he pleaded. “Just until Council Hill opens tomorrow! A chosen title cannot simply sit on a peg overnight, madam—it gets damp!”"
+        },
+        {
+          "type": "paragraph",
+          "text": "The porter hid a cough behind his wool cap. The washer-up rolled her eyes, tucked the ribbon into her apron pocket so it would not trail in the wet cobbles, and said, “Fine. One evening. And tomorrow I’m charging Bonk City for hot water.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "While the clerk scribbled furiously on his clipboard, the back latch clicked open on {{lane-air}}.",
+          "slots": {
+            "lane-air": {
+              "clock": "minute",
+              "variants": [
+                "cold winter air",
+                "crisp frost mist",
+                "damp lantern breeze",
+                "quiet evening wind"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "The figure in plain lines stepped out into the alley behind the hall, turning cleanly at a right angle to the plaza lights. His bowler hat rose smoothly over the lintel without touching stone. A heartbeat behind him, Boof trotted across the threshold, nose low to the wet granite."
+        },
+        {
+          "type": "paragraph",
+          "text": "Up toward Council Hill, the iron weathercocks were already groaning in the evening wind, swinging toward tomorrow’s ledgers. Ahead of Boof’s paws, two crisp ink footsteps left no mud on the cobbles and pointed straight up the hill path, the trail still warm."
         }
       ]
     }
@@ -310,13 +662,13 @@
         "description": "Boof wears Bonk City's chosen ribbon for one honest supper course at Mr. BoonWAP's second place, then leaves it neatly on a dry peg in the scullery."
       },
       {
-        "description": "Behind the baize curtain of the plaza feast, cold spring water feeds a deep slate tub where an unnamed washer-up cleans plates taller than the meal."
+        "description": "Behind the baize curtain of the plaza feast, cold spring water feeds a deep slate tub where the washer-up cleans 448 stoneware plates while cheers rise out front."
       },
       {
         "description": "The figure in plain lines dries stoneware saucers beside the washer-up; his shorter right arm folds a flour-sack towel cleanly round every rim."
       },
       {
-        "description": "Infinite arithmetic keeps a pie from shrinking, yet it does not wash a single dish."
+        "description": "After the hall empties, the porter brings salted broken crusts from the bakehouse, the figure sets chipped plates on an upturned barrel, and a flustered clerk hands the floating title to the washer-up for one night."
       }
     ]
   },

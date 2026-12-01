@@ -14,21 +14,23 @@
 
 $[chapter/16/made_of]{
   spell: ^chapter[16]{
-    .rooms[ .{brass_marker}@boonwap @{second_place}@boof &[scullery_steam]@washer ?{endless_stack}@the_land ]
+    .rooms[ .{brass_marker}@boonwap @{second_place}@boof ~<tray_passage>@steward
+      &[scullery_steam]@washer &(broken_crusts)@washer ?{endless_stack}@the_land
+      !<back_lane>@boof ]
     @told_by[narrator boof reflection]
-    $flour $ink $brass
+    $flour $oak $brass
     *wonders{ .brass_place_marker *baize_curtain }
     &met[washer]
     =palette[scullery_steam]
-    ~berries{ $boneberry[burnt_ends] }
+    ~berries{ boonberry $boneberry[burnt_ends] }
   }
-  rooms: "Four rooms: three { } rooms and a [ ] window; one kept by Mr. BoonWAP, the rest by Boof, washer and the land."
+  rooms: "Seven rooms: three { } rooms, two < > passages, a [ ] window and a ( ) gathering; two kept by Boof, the rest by washer, Mr. BoonWAP, steward and the land."
   told_by: "Told by the narrator, Boof and the record."
-  made_of: "Made most of flour, then ink and line, then brass and bronze."
+  made_of: "Made most of flour, then oak and frame, then brass and bronze."
   wonders: "First met here: the brass place marker and the green baize curtain."
   met: "Met here for the first time: the washer-up."
   palette: "Its palette is scullery steam, earned a layer at a time: coarse linen, warm brass markers, and wet stoneware behind a baize curtain."
-  berries: "A boneberry in this chapter tastes of burnt ends."
+  berries: "Here boonberries foresee; a boneberry in this chapter tastes of burnt ends."
 }
 
 &[chapter/16/routes]{
@@ -40,8 +42,8 @@ $[chapter/16/made_of]{
 ^[chapter/16/spine]{
   =prev{ ~".spw/chapters/15.spw#chapter_15" }
   =next{ ~".spw/chapters/17.spw#chapter_17" }
-  weave: "{} [] <> {} <>"
-  reading: "the telling opens; the plate catches the light; Boof pads in on a thread of scent; the telling gathers; the reflection reads back by candlelight"
+  weave: "{} [] <> {} {} {} <> {}"
+  reading: "the telling opens; the plate catches the light; Boof pads in on a thread of scent; the telling gathers; the telling gathers; the telling gathers; the reflection reads back by candlelight; the telling settles"
 }
 
 ^[chapter/16/sections][
@@ -51,7 +53,7 @@ $[chapter/16/made_of]{
     title: "The Brass Place Marker"
     room: .{brass_marker}@boonwap
     air: "Coarse linen, polished brass, and a pie that loses nothing while the crowd applauds the dog."
-    excerpt: "Mr. BoonWAP’s long trestle table took half the width of the plaza and smelled of hot crust, starched coarse linen, and {{table-scent}}. Before Boof’s chin stood a brass place marker polished until it threw back a curv..."
+    excerpt: "By four o’clock the whole plaza knew the destined one had four paws and smelled faintly of wet fence-post. Mr. BoonWAP’s long trestle took half the width of the square. It smelled of hot crust, starched coarse linen, ..."
     route: ^[chapter/16/s01]{open}
   }
   s02: [
@@ -65,26 +67,53 @@ $[chapter/16/made_of]{
     type: "custom-boof"
     room: @{second_place}@boof
     air: "She wears the title for one honest course, then follows the cold water under the baize."
-    excerpt: "Boof gave the city one full course of good manners. She kept her paws off the cloth. She let three elders shake her front foot and call her the keeper of the table. She did not growl when a musician struck a celebrato..."
+    excerpt: "Boof gave the city one full course of good manners. She kept her paws off the cloth. She did not snap when an alderman reached down to pat her head with jam on his thumb. She let three elders shake her right front foo..."
     route: ^[chapter/16/s03]{open}
   >
   s04: {
     handle: "section/04"
     type: "section"
+    title: "The Tray Run"
+    room: ~<tray_passage>@steward
+    air: "Cheers go out on clean plates, and wet stacks come back through the swinging wool."
+    excerpt: "Between the trestle and the brick wall ran a narrow passage nobody put on the seating chart. Two tray-runners worked it in a tight loop, shoulders turned sideways to clear the stack of spare benches. “Coming back!” ca..."
+    route: ^[chapter/16/s04]{open}
+  }
+  s05: {
+    handle: "section/05"
+    type: "section"
     title: "Behind the Curtain"
     room: &[scullery_steam]@washer
     air: "Cold spring water, red knuckles, and a plate from the stack handed cleanly to two ink lines."
     excerpt: "The scullery was half the height of the hall and twice as damp. Cold spring water ran from an iron spout into a deep slate tub, sending up ribbons of {{steam-kind}} whenever a hot stoneware dish went under. Along the ..."
-    route: ^[chapter/16/s04]{open}
+    route: ^[chapter/16/s05]{open}
   }
-  s05: <
-    handle: "custom-reflection/05"
+  s06: {
+    handle: "section/06"
+    type: "section"
+    title: "Broken Crusts by the Tub"
+    room: &(broken_crusts)@washer
+    air: "The hall thins out, the porter arrives with flour on his cuffs, and someone sets a chipped plate in a second place."
+    excerpt: "By dusk the cheers in the plaza began to thin into scrape of benches and lantern-lit goodbyes. The trays stopped coming in twelves. They came in threes, then in twos, then one lonely saucer with a fork resting sideway..."
+    route: ^[chapter/16/s06]{open}
+  }
+  s07: <
+    handle: "custom-reflection/07"
     type: "custom-reflection"
     room: ?{endless_stack}@the_land
-    air: "Arithmetic makes a pie endless. Arithmetic has never once dried a stoneware dish."
-    excerpt: "The washer-up glanced down at Boof, wiped a streak of suds off her forearm, and let out a breath that was neither complaint nor praise. “He doesn’t drop them,” she said, nodding toward the figure. “And he doesn’t give..."
-    route: ^[chapter/16/s05]{open}
+    air: "A ribbon leaves a dog’s collar for a dry peg, and the kitchen remembers what the front forgot."
+    excerpt: "When the last crumbs were gone and the slate tub stood rinsed to clean grey stone, Boof lowered her head and worked one paw gently under the silk bow at her throat. The double knot gave without tearing. She shook the ..."
+    route: ^[chapter/16/s07]{open}
   >
+  s08: {
+    handle: "section/08"
+    type: "section"
+    title: "The Back Lane"
+    room: !<back_lane>@boof
+    air: "A clerk finds the ribbon on a peg, the floating title settles on the wrong shoulder for one quiet beat, and the trail stays warm."
+    excerpt: "Ten minutes later the baize curtain flew back with a startled swoosh, and a breathless feast clerk hurried in clutching a clipboard and a half-filled DAMAGE slip. “Excuse me!” the clerk panted, adjusting his round spe..."
+    route: ^[chapter/16/s08]{open}
+  }
 ]
 
 &[chapter/16/cast]{
@@ -94,13 +123,13 @@ $[chapter/16/made_of]{
   >
   reflection: <
     register: "the book reading itself back by candlelight, tallying its own spells"
-    .enters: "custom-reflection/05"
+    .enters: "custom-reflection/07"
   >
 }
 
 %[chapter/16/measures]{
-  %sections: 5
-  %prose: 2
+  %sections: 8
+  %prose: 5
   %plates: 1
   %voices: 2
 }
@@ -108,9 +137,9 @@ $[chapter/16/made_of]{
 #[chapter/16/lore]{
   notes: [
     "Boof wears Bonk City's chosen ribbon for one honest supper course at Mr. BoonWAP's second place, then leaves it neatly on a dry peg in the scullery."
-    "Behind the baize curtain of the plaza feast, cold spring water feeds a deep slate tub where an unnamed washer-up cleans plates taller than the meal."
+    "Behind the baize curtain of the plaza feast, cold spring water feeds a deep slate tub where the washer-up cleans 448 stoneware plates while cheers rise out front."
     "The figure in plain lines dries stoneware saucers beside the washer-up; his shorter right arm folds a flour-sack towel cleanly round every rim."
-    "Infinite arithmetic keeps a pie from shrinking, yet it does not wash a single dish."
+    "After the hall empties, the porter brings salted broken crusts from the bakehouse, the figure sets chipped plates on an upturned barrel, and a flustered clerk hands the floating title to ..."
   ]
 }
 

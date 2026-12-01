@@ -97,7 +97,7 @@
     title: "The Second Place"
     &file: ~".spw/chapters/16.spw"
     &ecology: ~".spw/ecologies/16/ecology.spw"
-    sections: 5
+    sections: 8
   }
   c17: {
     title: "Ledger of Unasked Questions"

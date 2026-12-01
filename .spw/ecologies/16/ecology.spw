@@ -18,7 +18,7 @@
   mood: "boon"
   period: "winter"
   logline: "Boof wears the city's chosen title for one supper at Mr. BoonWAP's long table, while behind the baize curtain the unnamed figure dries plates beside the washer-up nobody has asked the name of."
-  epigraph: "If the pie is never smaller, why do the hands at the sink still tire?"
+  epigraph: "A pie may stay whole all evening. A plate never washes itself."
 }
 
 ^"grammar"{
@@ -30,9 +30,9 @@
   represents: "What holds regardless of opinion"
   next_construct: "? (probe)"
   observed_open_room: ".{brass_marker}@boonwap"
-  observed_close_room: "?{endless_stack}@the_land"
-  sigils_present: ". @ & ?"
-  sigils_absent: "~ # ! * ^ = % $"
+  observed_close_room: "!<back_lane>@boof"
+  sigils_present: ". @ ~ & ? !"
+  sigils_absent: "# * ^ = % $"
 }
 
 ^"biome"{
@@ -52,46 +52,49 @@
 }
 
 ^"stations"[
-  s01: { title: "The Brass Place Marker" .spw: ".{brass_marker}@boonwap" container: "room" $material: "brass" =lean: "boon" %words: 234 %sentences: 15 %paragraphs: 4 }
-  s02: { title: "The second place" .spw: "@{second_place}@boof" container: "room" $material: "oak" =lean: "boon" %words: 145 %sentences: 8 %paragraphs: 3 }
-  s03: { title: "Behind the Curtain" .spw: "&[scullery_steam]@washer" container: "window" $material: "ink" =lean: "bone" %words: 228 %sentences: 12 %paragraphs: 4 }
-  s04: { title: "The endless stack" .spw: "?{endless_stack}@the_land" container: "room" $material: "flour" =lean: "boon" %words: 168 %sentences: 8 %paragraphs: 3 }
+  s01: { title: "The Brass Place Marker" .spw: ".{brass_marker}@boonwap" container: "room" $material: "brass" =lean: "boon" %words: 626 %sentences: 54 %paragraphs: 17 }
+  s02: { title: "The second place" .spw: "@{second_place}@boof" container: "room" $material: "oak" =lean: "boon" %words: 347 %sentences: 27 %paragraphs: 9 }
+  s03: { title: "The Tray Run" .spw: "~<tray_passage>@steward" container: "passage" $material: "glass" =lean: "boon" %words: 247 %sentences: 23 %paragraphs: 9 }
+  s04: { title: "Behind the Curtain" .spw: "&[scullery_steam]@washer" container: "window" $material: "ink" =lean: "bone" %words: 668 %sentences: 46 %paragraphs: 16 }
+  s05: { title: "Broken Crusts by the Tub" .spw: "&(broken_crusts)@washer" container: "gathering" $material: "flour" =lean: "boon" %words: 563 %sentences: 45 %paragraphs: 15 }
+  s06: { title: "The endless stack" .spw: "?{endless_stack}@the_land" container: "room" $material: "oak" =lean: "bone" %words: 194 %sentences: 11 %paragraphs: 6 }
+  s07: { title: "The Back Lane" .spw: "!<back_lane>@boof" container: "passage" $material: "oak" =lean: "bone" %words: 370 %sentences: 27 %paragraphs: 10 }
 ]
 
 %"scale"{
-  %words: 775
-  %sentences: 43
-  %paragraphs: 14
-  %rooms: 4
-  %pages: 2.8
-  %reading_minutes: 3.4
-  %words_per_sentence: 18
-  %sentences_per_paragraph: 3.1
-  %paragraphs_per_minute: 4.2
+  %words: 3015
+  %sentences: 233
+  %paragraphs: 82
+  %rooms: 7
+  %pages: 11
+  %reading_minutes: 13.1
+  %words_per_sentence: 12.9
+  %sentences_per_paragraph: 2.8
+  %paragraphs_per_minute: 6.3
 }
 
 ~"flow"{
-  room_words: "234 145 228 168"
-  room_shape: "█▅█▆"
-  %sentence_spread: 8.1
+  room_words: "626 347 247 668 563 194 370"
+  room_shape: "█▅▄█▇▃▅"
+  %sentence_spread: 7.9
   %longest_sentence: 37
-  %spoken_share: 0.03
+  %spoken_share: 0.19
   lane_pace: "3 5 6 4 3"
-  %leg_cobbles: 200
-  %chars_per_cobble: 20.9
-  caption_load: "24 20 18 21 22"
-  %caption_strain: 0.02
+  %leg_cobbles: 480
+  %chars_per_cobble: 34.9
+  caption_load: "35 33 38 35 34"
+  %caption_strain: 0.7
 }
 
 ^"dimensions"{
-  lean: "boon 3, bone 1"
-  material: "brass 1, flour 1, ink 1, oak 1"
-  container: "room 3, window 1"
-  cast: "boof 1, boon 1"
+  lean: "boon 4, bone 3"
+  material: "oak 3, brass 1, flour 1, glass 1, ink 1"
+  container: "room 3, passage 2, gathering 1, window 1"
+  cast: "boof 2, boon 1"
   tropes: "floating-title beyond-the-frame"
   wonders_echoed: "pie-dividers keep-the-morning waxed-slice stacked-plate"
   %title_on_page: 1
-  %biome_on_page: 0.6
+  %biome_on_page: 0.68
 }
 
 ^"assets"{
@@ -106,7 +109,7 @@
 }
 
 %"gut_health"{
-  flora: { rooms: 4 sections: 5 wonders: 2 creatures: 0 lore_lines: 4 }
+  flora: { rooms: 7 sections: 8 wonders: 2 creatures: 0 lore_lines: 4 }
   wonder_ids: ["brass-place-marker", "baize-curtain"]
   permeability: "live page + /pie/ voyage leg + ?/ doors"
 }

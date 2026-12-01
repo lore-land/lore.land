@@ -21,7 +21,7 @@
 
 %"books"{
   b1: { %words: 19276 %pages: 70.1 %minutes: 83.8 %title_words: 3.8 shape: "█▇▆▇▆▇▆▆▅▆▆▇▇" lean: "boon 31, bone 18, bane 11" material: "glass 10, ink 10, brass 9, flour 9, oak 9, steam 8, berry 7" container: "passage 28, room 20, gathering 10, window 9" }
-  b2: { %words: 11664 %pages: 42.4 %minutes: 50.7 %title_words: 4.6 shape: "█▇▃▂▂▂▂▂▂▂▂▂▃" lean: "boon 30, bone 14, bane 13" material: "ink 12, flour 11, glass 8, steam 8, brass 7, oak 6, frost 3, berry 2" container: "room 25, window 16, gathering 9, passage 8" }
+  b2: { %words: 13904 %pages: 50.6 %minutes: 60.5 %title_words: 4.6 shape: "█▇█▂▂▂▂▂▂▂▂▂▃" lean: "boon 31, bone 16, bane 13" material: "ink 12, flour 11, glass 9, oak 8, steam 8, brass 7, frost 3, berry 2" container: "room 25, window 16, gathering 10, passage 10" }
 }
 
 &"chapters"[
@@ -40,7 +40,7 @@
   c13: { title: "The Shell-Shaped Door" ring: 13 construct: "^" %words: 1602 %sentences: 127 %paragraphs: 38 %rooms: 5 %pages: 5.8 %minutes: 7 %words_per_sentence: 12.6 %sentences_per_paragraph: 3.3 shape: "█▂▂▄▃" %spoken: 0 lane_pace: "6 1 2 3 4" %leg_cobbles: 374 %caption_strain: 0.07 lean: "bone 3, boon 2" material: "ink 3, glass 1, steam 1" sigils_absent: "? * & @ ^ = % $" tropes: "floating-title plain-lines warm-question missing-day beyond-the-frame" %title_on_page: 1 &ecology: ~"../ecologies/13/ecology.spw" }
   c14: { title: "The Thursday Nobody Kept" ring: 1 construct: "~" %words: 2826 %sentences: 209 %paragraphs: 66 %rooms: 8 %pages: 10.3 %minutes: 12.3 %words_per_sentence: 13.5 %sentences_per_paragraph: 3.2 shape: "▃▄▂▄▃█▅▂" %spoken: 0.01 lane_pace: "2 4 4 3 6" %leg_cobbles: 480 %caption_strain: 0.06 lean: "boon 7, bane 1" material: "steam 3, frost 2, ink 2, berry 1" sigils_absent: "~ # ^ % $" tropes: "floating-title plain-lines missing-day torch-arm" %title_on_page: 1 &ecology: ~"../ecologies/14/ecology.spw" }
   c15: { title: "Pupil, Parcel, or Door" ring: 2 construct: "#" %words: 2570 %sentences: 172 %paragraphs: 55 %rooms: 6 %pages: 9.3 %minutes: 11.2 %words_per_sentence: 14.9 %sentences_per_paragraph: 3.1 shape: "▄▇▄█▅▆" %spoken: 0.06 lane_pace: "4 7 4 4 5" %leg_cobbles: 480 %caption_strain: 0.44 lean: "bane 4, bone 1, boon 1" material: "flour 2, glass 2, ink 1, oak 1" sigils_absent: "~ . ? ! * % $" tropes: "exactly-one floating-title plain-lines records" %title_on_page: 1 &ecology: ~"../ecologies/15/ecology.spw" }
-  c16: { title: "The Second Place" ring: 3 construct: "." %words: 775 %sentences: 43 %paragraphs: 14 %rooms: 4 %pages: 2.8 %minutes: 3.4 %words_per_sentence: 18 %sentences_per_paragraph: 3.1 shape: "█▅█▆" %spoken: 0.03 lane_pace: "3 5 6 4 3" %leg_cobbles: 200 %caption_strain: 0.02 lean: "boon 3, bone 1" material: "brass 1, flour 1, ink 1, oak 1" sigils_absent: "~ # ! * ^ = % $" tropes: "floating-title beyond-the-frame" %title_on_page: 1 &ecology: ~"../ecologies/16/ecology.spw" }
+  c16: { title: "The Second Place" ring: 3 construct: "." %words: 3015 %sentences: 233 %paragraphs: 82 %rooms: 7 %pages: 11 %minutes: 13.1 %words_per_sentence: 12.9 %sentences_per_paragraph: 2.8 shape: "█▅▄█▇▃▅" %spoken: 0.19 lane_pace: "3 5 6 4 3" %leg_cobbles: 480 %caption_strain: 0.7 lean: "boon 4, bone 3" material: "oak 3, brass 1, flour 1, glass 1, ink 1" sigils_absent: "# * ^ = % $" tropes: "floating-title beyond-the-frame" %title_on_page: 1 &ecology: ~"../ecologies/16/ecology.spw" }
   c17: { title: "Ledger of Unasked Questions" ring: 4 construct: "?" %words: 549 %sentences: 29 %paragraphs: 11 %rooms: 4 %pages: 2 %minutes: 2.4 %words_per_sentence: 18.9 %sentences_per_paragraph: 2.6 shape: "█▇▇▅" %spoken: 0.04 lane_pace: "3 4 6 5 4" %leg_cobbles: 200 %caption_strain: 0 lean: "bane 2, bone 1, boon 1" material: "berry 1, brass 1, flour 1, ink 1" sigils_absent: "~ # ! * @ ^ = % $" tropes: "" %title_on_page: 0.33 &ecology: ~"../ecologies/17/ecology.spw" }
   c18: { title: "Flour in the Bell-Tower" ring: 5 construct: "!" %words: 557 %sentences: 30 %paragraphs: 11 %rooms: 4 %pages: 2 %minutes: 2.4 %words_per_sentence: 18.6 %sentences_per_paragraph: 2.7 shape: "███▆" %spoken: 0.02 lane_pace: "4 7 8 3 2" %leg_cobbles: 200 %caption_strain: 0 lean: "boon 2, bane 1, bone 1" material: "brass 1, flour 1, frost 1, oak 1" sigils_absent: "~ # ? * & ^ = % $" tropes: "" %title_on_page: 1 &ecology: ~"../ecologies/18/ecology.spw" }
   c19: { title: "The Snails Who Ate the Prices" ring: 6 construct: "*" %words: 518 %sentences: 24 %paragraphs: 11 %rooms: 4 %pages: 1.9 %minutes: 2.3 %words_per_sentence: 21.6 %sentences_per_paragraph: 2.2 shape: "█▇▇▆" %spoken: 0 lane_pace: "4 5 6 4 3" %leg_cobbles: 200 %caption_strain: 0 lean: "bone 2, bane 1, boon 1" material: "glass 4" sigils_absent: "~ # ? ! & ^ = % $" tropes: "" %title_on_page: 1 &ecology: ~"../ecologies/19/ecology.spw" }
@@ -56,7 +56,7 @@
 &"octave_twins"[
   t01_14: { construct: "~" a: "Dawn in Boon.land" b: "The Thursday Nobody Kept" %weight_ratio: 1.49 shared_material: "steam berry ink" shared_cast: "boof" }
   t02_15: { construct: "#" a: "The Egg a Breath Behind" b: "Pupil, Parcel, or Door" %weight_ratio: 1.55 shared_material: "flour" shared_cast: "boof" }
-  t03_16: { construct: "." a: "The Salt-Whale Roads" b: "The Second Place" %weight_ratio: 0.52 shared_material: "flour brass" shared_cast: "boof" }
+  t03_16: { construct: "." a: "The Salt-Whale Roads" b: "The Second Place" %weight_ratio: 2.03 shared_material: "flour brass glass" shared_cast: "boof" }
   t04_17: { construct: "?" a: "The Largest Key Ever Cut" b: "Ledger of Unasked Questions" %weight_ratio: 0.35 shared_material: "flour ink" shared_cast: "boof" }
   t05_18: { construct: "!" a: "Still Paying the Note" b: "Flour in the Bell-Tower" %weight_ratio: 0.45 shared_material: "brass" shared_cast: "boof" }
   t06_19: { construct: "*" a: "Lanterns of Bonk City" b: "The Snails Who Ate the Prices" %weight_ratio: 0.32 shared_material: "glass" shared_cast: "boof" }
@@ -74,8 +74,10 @@
   c14_cap: "the leg is held at 480 cobbles, so its captions run at 30.1 characters a cobble against 22"
   c15_lane: "long paragraphs are captioned where the leg is taut (caption strain 0.44); ease ~pace there, or let the paragraph be read off the road"
   c15_cap: "the leg is held at 480 cobbles, so its captions run at 27.9 characters a cobble against 22"
+  c16_lane: "long paragraphs are captioned where the leg is taut (caption strain 0.7); ease ~pace there, or let the paragraph be read off the road"
+  c16_cap: "the leg is held at 480 cobbles, so its captions run at 34.9 characters a cobble against 22"
   c17_title: "Ledger of Unasked Questions — under half its words are in the prose (0.33)"
-  twins_weight: "11 of 13 octave twins differ in weight by more than half: 16 at 0.52 of 3, 17 at 0.35 of 4, 18 at 0.45 of 5, 19 at 0.32 of 6, 20 at 0.41 of 7, 21 at 0.36 of 8, 22 at 0.47 of 9, 23 at 0.38 of 10, 24 at 0.38 of 11, 25 at 0.35 of 12, 26 at 0.42 of 13"
+  twins_weight: "11 of 13 octave twins differ in weight by more than half: 16 at 2.03 of 3, 17 at 0.35 of 4, 18 at 0.45 of 5, 19 at 0.32 of 6, 20 at 0.41 of 7, 21 at 0.36 of 8, 22 at 0.47 of 9, 23 at 0.38 of 10, 24 at 0.38 of 11, 25 at 0.35 of 12, 26 at 0.42 of 13"
 ]
 
 ^"prints"{
