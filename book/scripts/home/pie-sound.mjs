@@ -22,7 +22,7 @@ import {
 } from './pie/audio/jazz.mjs';
 import {
   TEXTURES, boardStepPlan, trickPlan, powerStoryPlan, obstacleStoryPlan,
-  wonderSyntaxPlan, easterEggPlan, themeFlourishPlan, composePhraseVariation,
+  wonderSyntaxPlan, easterEggPlan, themeFlourishPlan, characterArcPlan, composePhraseVariation,
   registerWonderSyntax, registerThemeFlourish
 } from './pie/audio/story-plans.mjs';
 import {
@@ -40,7 +40,7 @@ export {
   JAZZ_STYLES, JAZZ_LEANS, registerJazzStyle, registerJazzLean, jazzStyleFor,
   inflectGesture, compVoicingPlan, walkingBassPlan, densityDuckFactor, jazzPhrasePlan, beatPocketPlan,
   TEXTURES, boardStepPlan, trickPlan, powerStoryPlan, obstacleStoryPlan,
-  wonderSyntaxPlan, easterEggPlan, themeFlourishPlan, composePhraseVariation,
+  wonderSyntaxPlan, easterEggPlan, themeFlourishPlan, characterArcPlan, composePhraseVariation,
   registerWonderSyntax, registerThemeFlourish,
   roomPlan, SCORED_SHELVES, shelfColorParams, stingPlan, STING_GAP, admitSting,
   TROPE_STAGES, tropeShape, motifPlan, cadencePlan, ambiencePlan, placePlan, materialPlan,
@@ -1721,8 +1721,8 @@ export function playTone(kind, param = 1, pan = 0, depth = 0) {
         else if (info.kind === 'frill_catch') hiss(1200, 480, 0.09, 0.024, 1.4);
         renderNotes(plan.notes, info.inTime ? answer : 0, JAZZ_LEANS[sound.carrier] ? sound.carrier : info.kind);
         if (sound.carrier && (info.chain >= 3 || info.clears >= 2)) {
-          const flourish = themeFlourishPlan(sound.carrier, info.kind);
-          if (flourish?.notes?.length) renderNotes(flourish.notes, answer + sixteenth() * 2, JAZZ_LEANS[sound.carrier] || 'poised_69');
+          const flourish = characterArcPlan(sound.carrier, sound.chapter, { event: info.kind });
+          if (flourish?.notes?.length) renderNotes(flourish.notes, answer + sixteenth() * 2, flourish.lean || JAZZ_LEANS[sound.carrier] || 'poised_69');
         }
         break;
       }
@@ -1761,8 +1761,9 @@ export function playTone(kind, param = 1, pan = 0, depth = 0) {
       }
       case 'theme_flourish': {
         const who = typeof param === 'string' ? param : (param?.who || sound.carrier || 'boof');
-        const plan = soften(themeFlourishPlan(who, param?.event || 'trick'), musical.ear);
-        if (plan?.notes?.length) renderNotes(plan.notes, answer, JAZZ_LEANS[who] || 'poised_69');
+        const ch = typeof param === 'object' && param?.chapter ? param.chapter : sound.chapter;
+        const plan = soften(characterArcPlan(who, ch, { event: param?.event || 'trick' }), musical.ear);
+        if (plan?.notes?.length) renderNotes(plan.notes, answer, plan.lean || JAZZ_LEANS[who] || 'poised_69');
         break;
       }
       case 'voice': {

@@ -88,7 +88,7 @@
   material: "glass 4"
   container: "room 2, window 2"
   cast: "boof 1"
-  tropes: ""
+  tropes: "plain-lines forgiving-glass"
   wonders_echoed: "pane-snails dent-lanterns glass-over-never-scrape struck-price-tag"
   %title_on_page: 1
   %biome_on_page: 0.63

@@ -30,9 +30,9 @@
   represents: "State transition and consequence"
   next_construct: "* (value)"
   observed_open_room: "![belfry_stair]@porter"
-  observed_close_room: ".{settled_loft}@boof"
-  sigils_present: "! @ ."
-  sigils_absent: "~ # ? * & ^ = % $"
+  observed_close_room: "~<kiln_alley_steps>@porter"
+  sigils_present: "! @ . ~"
+  sigils_absent: "# ? * & ^ = % $"
 }
 
 ^"biome"{
@@ -52,46 +52,47 @@
 }
 
 ^"stations"[
-  s01: { title: "The Steep Timber Stair" .spw: "![belfry_stair]@porter" container: "window" $material: "flour" =lean: "bone" %words: 147 %sentences: 7 %paragraphs: 3 }
-  s02: { title: "The flour cloud" .spw: "!{flour_cloud}@the_land" container: "room" $material: "oak" =lean: "boon" %words: 149 %sentences: 10 %paragraphs: 3 }
-  s03: { title: "The silent rope" .spw: "@[silent_rope]@mime" container: "window" $material: "brass" =lean: "bane" %words: 153 %sentences: 8 %paragraphs: 3 }
-  s04: { title: "The settled loft" .spw: ".{settled_loft}@boof" container: "room" $material: "frost" =lean: "boon" %words: 108 %sentences: 5 %paragraphs: 2 }
+  s01: { title: "The Steep Timber Stair" .spw: "![belfry_stair]@porter" container: "window" $material: "oak" =lean: "bone" %words: 283 %sentences: 17 %paragraphs: 7 }
+  s02: { title: "The flour cloud" .spw: "!{flour_cloud}@the_land" container: "room" $material: "flour" =lean: "bone" %words: 293 %sentences: 19 %paragraphs: 8 }
+  s03: { title: "The silent rope" .spw: "@[silent_rope]@mime" container: "window" $material: "brass" =lean: "bane" %words: 300 %sentences: 16 %paragraphs: 7 }
+  s04: { title: "The settled loft" .spw: ".{settled_loft}@boof" container: "room" $material: "brass" =lean: "boon" %words: 232 %sentences: 17 %paragraphs: 6 }
+  s05: { title: "The kiln alley steps" .spw: "~<kiln_alley_steps>@porter" container: "passage" $material: "glass" =lean: "bane" %words: 101 %sentences: 5 %paragraphs: 2 }
 ]
 
 %"scale"{
-  %words: 557
-  %sentences: 30
-  %paragraphs: 11
-  %rooms: 4
-  %pages: 2
-  %reading_minutes: 2.4
-  %words_per_sentence: 18.6
-  %sentences_per_paragraph: 2.7
-  %paragraphs_per_minute: 4.5
+  %words: 1209
+  %sentences: 74
+  %paragraphs: 30
+  %rooms: 5
+  %pages: 4.4
+  %reading_minutes: 5.3
+  %words_per_sentence: 16.3
+  %sentences_per_paragraph: 2.5
+  %paragraphs_per_minute: 5.7
 }
 
 ~"flow"{
-  room_words: "147 149 153 108"
-  room_shape: "███▆"
-  %sentence_spread: 9.7
-  %longest_sentence: 42
-  %spoken_share: 0.02
+  room_words: "283 293 300 232 101"
+  room_shape: "███▆▃"
+  %sentence_spread: 8.4
+  %longest_sentence: 40
+  %spoken_share: 0.12
   lane_pace: "4 7 8 3 2"
-  %leg_cobbles: 200
-  %chars_per_cobble: 16
-  caption_load: "16 19 13 16 17"
-  %caption_strain: 0
+  %leg_cobbles: 319
+  %chars_per_cobble: 22
+  caption_load: "23 23 22 19 23"
+  %caption_strain: 0.41
 }
 
 ^"dimensions"{
-  lean: "boon 2, bane 1, bone 1"
-  material: "brass 1, flour 1, frost 1, oak 1"
-  container: "room 2, window 2"
+  lean: "bane 2, bone 2, boon 1"
+  material: "brass 2, flour 1, glass 1, oak 1"
+  container: "room 2, window 2, passage 1"
   cast: "boof 1"
-  tropes: ""
+  tropes: "silent-protest plain-lines"
   wonders_echoed: "rehearsal-moths chimney-swifts load-bells listen-before-you-mend"
   %title_on_page: 1
-  %biome_on_page: 0.55
+  %biome_on_page: 0.61
 }
 
 ^"assets"{
@@ -106,7 +107,7 @@
 }
 
 %"gut_health"{
-  flora: { rooms: 4 sections: 5 wonders: 1 creatures: 0 lore_lines: 4 }
+  flora: { rooms: 5 sections: 6 wonders: 1 creatures: 0 lore_lines: 4 }
   wonder_ids: ["belfry-louvres"]
   permeability: "live page + /pie/ voyage leg + ?/ doors"
 }

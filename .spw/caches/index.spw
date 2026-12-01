@@ -25,5 +25,6 @@
   phrase_plan: ~".spw/caches/phrase-plan.spw#lore_land_phrase_plan"
   chapter_substrate: ~".spw/caches/chapter-substrate.spw#lore_land_chapter_substrate"
   novel_pacing: ~".spw/caches/novel-pacing.spw#lore_land_novel_pacing"
+  ecosystem_pacing_direction: ~".spw/caches/ecosystem-pacing-direction.spw#lore_land_ecosystem_pacing_direction"
   dregg_release_snapshot: ~".spw/audits/dregg-release-cache-2026-09-26.spw#dregg_release_cache_2026_09_26"
 }

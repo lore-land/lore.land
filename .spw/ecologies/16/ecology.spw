@@ -91,7 +91,7 @@
   material: "oak 3, brass 1, flour 1, glass 1, ink 1"
   container: "room 3, passage 2, gathering 1, window 1"
   cast: "boof 2, boon 1"
-  tropes: "floating-title beyond-the-frame"
+  tropes: "floating-title never-smaller plain-lines beyond-the-frame right-angle-companion torch-arm"
   wonders_echoed: "pie-dividers keep-the-morning waxed-slice stacked-plate"
   %title_on_page: 1
   %biome_on_page: 0.68

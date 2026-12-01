@@ -88,7 +88,7 @@
   material: "ink 2, brass 1, oak 1"
   container: "gathering 4"
   cast: "boof 1"
-  tropes: ""
+  tropes: "exactly-one plain-lines slow-gift torch-arm"
   wonders_echoed: "load-beetles pie-dividers chalk-is-cheaper-than-oak remainder-moths"
   %title_on_page: 1
   %biome_on_page: 0.55

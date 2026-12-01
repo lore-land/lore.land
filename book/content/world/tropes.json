@@ -35,7 +35,9 @@
           "says": "Bonk City hunts the destined one before the Feast of the Uneven Slice, some to stop the spill and some to crown it; by one o'clock on the day of the parcel gate it decides the destined one is the dog.",
           "chambers": [
             6,
-            15
+            15,
+            23,
+            26
           ]
         },
         "lanes": {
@@ -65,6 +67,24 @@
       },
       "rhymes": [
         "floating-title"
+      ],
+      "track": [
+        {
+          "in": "story",
+          "beat": "Ch. 06: Bonk City whispers that someone is destined to spill exactly one pie."
+        },
+        {
+          "in": "lanes",
+          "beat": "Every carry ends in one spill and a silent-film card: EXACTLY ONE."
+        },
+        {
+          "in": "story",
+          "beat": "Ch. 23: Night school measures three widths plus one stubborn sliver."
+        },
+        {
+          "in": "story",
+          "beat": "Ch. 26: One heel catches a Thursday slip and one uneven slice spills cleanly so the ring turns."
+        }
       ]
     },
     {
@@ -99,7 +119,8 @@
             "carrier-porter",
             "carrier-clerk",
             "carrier-genie",
-            "carrier-clown"
+            "carrier-clown",
+            "carrier-washer"
           ]
         },
         "visual": {
@@ -123,6 +144,24 @@
       "rhymes": [
         "exactly-one",
         "plain-lines"
+      ],
+      "track": [
+        {
+          "in": "story",
+          "beat": "Ch. 14–15: A hat rests on nothing; by one o clock Bonk City crowns the dog."
+        },
+        {
+          "in": "lanes",
+          "beat": "At each chapter cut, the hat may move on to the porter, clerk, Genie, clown, or washer-up."
+        },
+        {
+          "in": "story",
+          "beat": "Ch. 16: Boof leaves the silk ribbon on an apron peg and a breathless clerk drapes it on the washer-up."
+        },
+        {
+          "in": "story",
+          "beat": "Ch. 26: At the Great Table nobody needs a brass place marker; the hat neither lands nor leaves."
+        }
       ]
     },
     {
@@ -143,7 +182,10 @@
           "says": "Mr. BoonWAP serves himself in slices at the plaza table and is never smaller; he misses what the room is telling him, the server's wrist and the washing-up.",
           "chambers": [
             6,
-            12
+            12,
+            16,
+            25,
+            26
           ]
         },
         "lanes": {
@@ -184,6 +226,24 @@
       "rhymes": [
         "beyond-the-frame",
         "wap"
+      ],
+      "track": [
+        {
+          "in": "story",
+          "beat": "Ch. 06: Mr. BoonWAP cuts six wedges and stays as wide as he was at noon."
+        },
+        {
+          "in": "lanes",
+          "beat": "Thrown slices never shrink the pie on the plate, yet the aura of flour and berries can still run thin."
+        },
+        {
+          "in": "story",
+          "beat": "Ch. 16: Four hundred and forty-eight stoneware plates pile up behind the baize curtain."
+        },
+        {
+          "in": "story",
+          "beat": "Ch. 26: Mr. BoonWAP carries the steaming stoneware tray himself while the washer-up sits in honour."
+        }
       ]
     },
     {
@@ -203,7 +263,9 @@
         "story": {
           "says": "In the margins of the plaza: clowns going home all evening with pie on their faces, delighted, though nobody at the table saw where the pie came from.",
           "chambers": [
-            6
+            6,
+            25,
+            26
           ]
         },
         "lanes": {
@@ -273,7 +335,10 @@
         "story": {
           "says": "In the margins of the bloom garden: a placard pasted to the wall with nothing written on it, agreed with silently by passers-by, and a pie drawn on it and crossed out.",
           "chambers": [
-            11
+            11,
+            18,
+            20,
+            25
           ]
         },
         "lanes": {
@@ -344,7 +409,9 @@
           "says": "Mr. BaneWAP announces to a bloom garden that had not asked: a wish the size of an empire, spent all at once, and not one clause about giving it back; foiled, he says one thing more than he means.",
           "chambers": [
             11,
-            12
+            12,
+            20,
+            26
           ]
         },
         "lanes": {
@@ -382,6 +449,20 @@
       ],
       "rhymes": [
         "silent-protest"
+      ],
+      "track": [
+        {
+          "in": "story",
+          "beat": "Ch. 11: Every scheme of Mr. BaneWAP carries a clause he wrote himself and never reads."
+        },
+        {
+          "in": "lanes",
+          "beat": "While he meddles, a visible off switch rides the way through; step on it or throw at it to foil him."
+        },
+        {
+          "in": "story",
+          "beat": "Ch. 20: Re-sweetened on the canal wall, he learns the difference between a pinch and a bowl."
+        }
       ]
     },
     {
@@ -401,7 +482,10 @@
           "says": "On the hill they say a baneberry tells you what will go wrong, and that it goes wrong because you were told; Mr. BaneWAP was made of them, and says a thing that will go wrong often enough.",
           "chambers": [
             4,
-            11
+            11,
+            20,
+            25,
+            26
           ]
         },
         "lanes": {
@@ -431,7 +515,21 @@
       "rhymes": [
         "glimpse"
       ],
-      "wound_in": "2026_11_09.E"
+      "wound_in": "2026_11_09.E",
+      "track": [
+        {
+          "in": "story",
+          "beat": "Ch. 04 & 11: Baneberries foretell trouble that arrives precisely because it was announced."
+        },
+        {
+          "in": "lanes",
+          "beat": "Let a baneberry past and its lane posts in violet; sweeten it with a slice and it foretells boonberries instead."
+        },
+        {
+          "in": "story",
+          "beat": "Ch. 20 & 25: One honest pinch of baneberry sets bitter orchard jam without spoiling supper."
+        }
+      ]
     },
     {
       "id": "glimpse",
@@ -452,7 +550,9 @@
           "chambers": [
             1,
             2,
-            6
+            6,
+            21,
+            25
           ]
         },
         "lanes": {
@@ -482,7 +582,21 @@
       "rhymes": [
         "said-so"
       ],
-      "wound_in": "2026_11_09.E"
+      "wound_in": "2026_11_09.E",
+      "track": [
+        {
+          "in": "story",
+          "beat": "Ch. 01: Boonberries keep a drop of borrowed summer light beneath winter ice."
+        },
+        {
+          "in": "lanes",
+          "beat": "Eating boonberries lights the clear way up the lanes in teal a breath before it is needed."
+        },
+        {
+          "in": "story",
+          "beat": "Ch. 21: Boof leaves dropped boonberry crumbs on the wet granite to read the road by nose."
+        }
+      ]
     },
     {
       "id": "plain-lines",
@@ -511,7 +625,18 @@
             12,
             13,
             14,
-            15
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
           ]
         },
         "lanes": {
@@ -592,7 +717,8 @@
             2,
             9,
             11,
-            13
+            13,
+            26
           ]
         },
         "lanes": {
@@ -622,7 +748,21 @@
       "rhymes": [
         "missing-day"
       ],
-      "wound_in": "2026_11_09.E"
+      "wound_in": "2026_11_09.E",
+      "track": [
+        {
+          "in": "story",
+          "beat": "Ch. 01–13: A warm egg found in a winter furrow refuses every map and leaves its shell warm and unexplained."
+        },
+        {
+          "in": "lanes",
+          "beat": "At the very top of the lanes, something warm and egg-shaped settles the pie and forgives the next knock."
+        },
+        {
+          "in": "story",
+          "beat": "Ch. 26: Beyond the Turning lanterns, the warmth in the dawnward furrow remains calm and unanswered."
+        }
+      ]
     },
     {
       "id": "forgiving-glass",
@@ -641,7 +781,9 @@
         "story": {
           "says": "Anything struck goes to the bonk-kiln, which melts the blow out and pours it off clear; put a palm to a pane and you can feel the blow it forgave.",
           "chambers": [
-            6
+            6,
+            19,
+            25
           ]
         },
         "lanes": {
@@ -708,7 +850,9 @@
         "story": {
           "says": "Two beavers take the whole evening over a dam, wanting the wording exact; the water held back in steps comes down to the well slow and clear.",
           "chambers": [
-            8
+            8,
+            20,
+            23
           ]
         },
         "lanes": {
@@ -775,7 +919,10 @@
           "says": "The gate-book names him a parcel, the repair log a door, the night-school roll a pupil; Mx. BoneWAP posts all three. The porter signs the damage in his own name.",
           "chambers": [
             4,
-            15
+            15,
+            17,
+            22,
+            24
           ]
         },
         "lanes": {
@@ -811,6 +958,20 @@
       ],
       "rhymes": [
         "forgiving-glass"
+      ],
+      "track": [
+        {
+          "in": "story",
+          "beat": "Ch. 15: One doorstep files the same arrival as parcel, door, and pupil; Mx. BoneWAP posts all three."
+        },
+        {
+          "in": "lanes",
+          "beat": "A feast clerk knocks with a DAMAGE slip; share a whole slice and the slip reads SETTLED."
+        },
+        {
+          "in": "story",
+          "beat": "Ch. 17 & 24: Four-cornered sheets and four masking shutters teach clerks to leave one slot open."
+        }
       ]
     },
     {
@@ -835,7 +996,8 @@
             8,
             12,
             13,
-            14
+            14,
+            26
           ]
         },
         "lanes": {
@@ -915,12 +1077,15 @@
           "chambers": [
             13,
             16,
+            25,
             26
           ]
         },
         "lanes": {
           "says": "When the pie spills, the card counts the plates the carry left for the washer-up: one for every WAP.",
-          "kinds": [],
+          "kinds": [
+            "carrier-washer"
+          ],
           "moments": [
             "plates"
           ]
@@ -990,7 +1155,14 @@
             1,
             2,
             7,
-            12
+            12,
+            14,
+            16,
+            17,
+            21,
+            24,
+            25,
+            26
           ]
         },
         "lanes": {
@@ -1019,6 +1191,20 @@
       },
       "rhymes": [
         "plain-lines"
+      ],
+      "track": [
+        {
+          "in": "story",
+          "beat": "Ch. 01–12: Boof works for the land, trusts scent before name, and keeps one warm furrow open."
+        },
+        {
+          "in": "lanes",
+          "beat": "Boof crosses the lanes on her own business; brushing past her steadies the pie to level."
+        },
+        {
+          "in": "story",
+          "beat": "Ch. 21 & 24–25: From fourteen inches up she opens two shutters at once and unlatches the bakehouse damper."
+        }
       ]
     },
     {
@@ -1038,7 +1224,11 @@
         "story": {
           "says": "The ant-streets run ruled and straight; a torch is relit from the end of a line arm, and the arm stays shorter.",
           "chambers": [
-            14
+            14,
+            16,
+            22,
+            23,
+            26
           ]
         },
         "lanes": {
@@ -1067,6 +1257,20 @@
       },
       "rhymes": [
         "plain-lines"
+      ],
+      "track": [
+        {
+          "in": "story",
+          "beat": "Ch. 14: On the missing Thursday, a plain line arm relights an ant torch and stays a hair shorter."
+        },
+        {
+          "in": "lanes",
+          "beat": "From Chapter Fourteen onward, the figure carries the pie with a shorter right arm warm at the tip."
+        },
+        {
+          "in": "story",
+          "beat": "Ch. 16 & 23: The shorter reach folds towels round saucer rims and steadies twine at the night school."
+        }
       ]
     }
   ]

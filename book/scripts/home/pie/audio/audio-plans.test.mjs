@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 
 import { colourPlan, harmonicBridgePlan, chapterArcPlan } from './harmony.mjs';
 import { jazzStyleFor, registerJazzStyle, registerJazzLean, jazzPhrasePlan, compVoicingPlan, walkingBassPlan } from './jazz.mjs';
-import { composePhraseVariation, themeFlourishPlan } from './story-plans.mjs';
-import { roomPlan, shelfColorParams, stingPlan } from './scored-plans.mjs';
+import { composePhraseVariation, themeFlourishPlan, characterArcPlan } from './story-plans.mjs';
+import { roomPlan, shelfColorParams, stingPlan, ambiencePlan, materialPlan } from './scored-plans.mjs';
 
 test('harmonicBridgePlan maps chapters onto the mod-13 ring and Pythagorean comma convergents', () => {
   const ch1 = harmonicBridgePlan(1);
@@ -77,4 +77,37 @@ test('roomPlan, colourPlan, walkingBassPlan, and shelfColorParams preserve bound
   const arc = chapterArcPlan({ chapter: 9, progress: 0.9, bar: 3 });
   assert.equal(arc.withhold, true);
   assert.ok(compVoicingPlan({ bassOffset: 0, compSemis: [4, 7, 11], prevVoicing: [4, 7, 11] }).length === 3);
+});
+
+test('Book Two character motifs, characterArcPlan evolution, and worldbuilding ambiences/materials stay bounded', () => {
+  for (const who of ['washer', 'crier', 'glazier', 'lockkeeper', 'clem', 'baker']) {
+    const f = themeFlourishPlan(who, 'trick');
+    assert.equal(f.who, who);
+    assert.ok(f.notes.length >= 3);
+  }
+  const baneEarly = characterArcPlan('bane', 6);
+  const baneSweet = characterArcPlan('bane', 20);
+  assert.equal(baneEarly.phase, 'scheming');
+  assert.equal(baneSweet.phase, 'orchard_jam');
+  assert.notEqual(baneEarly.lean, baneSweet.lean);
+
+  const boonEarly = characterArcPlan('boon', 6);
+  const boonEnd = characterArcPlan('boon', 26);
+  assert.equal(boonEnd.phase, 'carrying_plates');
+  assert.ok(boonEnd.notes.length > boonEarly.notes.length);
+
+  const washerCurtain = characterArcPlan('washer', 16);
+  const washerHonour = characterArcPlan('washer', 26);
+  assert.equal(washerCurtain.phase, 'behind_the_curtain');
+  assert.equal(washerHonour.phase, 'place_of_honour');
+  assert.ok(washerHonour.notes.length > washerCurtain.notes.length);
+
+  for (const bed of ['scullery', 'belfry', 'canal', 'bakehouse']) {
+    const a = ambiencePlan(bed);
+    assert.ok(a && a.level <= 0.012);
+  }
+  for (const mat of ['stoneware', 'copper']) {
+    const m = materialPlan(mat);
+    assert.ok(m.length >= 2 && m.every((n) => n.vol <= 0.03));
+  }
 });

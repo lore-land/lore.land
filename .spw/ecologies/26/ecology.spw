@@ -88,7 +88,7 @@
   material: "steam 2, glass 1, ink 1"
   container: "room 3, gathering 1"
   cast: "boof 2, boon 1"
-  tropes: "floating-title beyond-the-frame"
+  tropes: "exactly-one floating-title never-smaller wap off-switch said-so plain-lines warm-question missing-day beyond-the-frame right-angle-companion torch-arm"
   wonders_echoed: "torch-ants jazz-geese open-brace leave-room-for-the-path brass-place-marker bitter-orchard-jam"
   %title_on_page: 1
   %biome_on_page: 0.78

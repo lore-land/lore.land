@@ -113,6 +113,7 @@
   factshift_quest_navigation: ~"./caches/factshift-quest-navigation.spw"
   phrase_plan: ~"./caches/phrase-plan.spw"
   novel_pacing: ~"./caches/novel-pacing.spw"
+  ecosystem_pacing_direction: ~"./caches/ecosystem-pacing-direction.spw"
   mount: ~"./mount.spw"
 }
 

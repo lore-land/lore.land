@@ -92,7 +92,7 @@
   material: "steam 3, frost 2, ink 2, berry 1"
   container: "window 3, passage 2, room 2, gathering 1"
   cast: "boof 6"
-  tropes: "floating-title plain-lines missing-day torch-arm"
+  tropes: "floating-title plain-lines missing-day right-angle-companion torch-arm"
   wonders_echoed: "torch-ants echo-wrens lag-stag jazz-geese ink-herons open-brace hearth-drift try-it-again promise-the-next-stone open-nothing-before-it-has-filled leave-room-for-the-path waxed-slice"
   %title_on_page: 1
   %biome_on_page: 0.57

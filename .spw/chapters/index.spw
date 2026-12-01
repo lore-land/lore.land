@@ -103,13 +103,13 @@
     title: "Ledger of Unasked Questions"
     &file: ~".spw/chapters/17.spw"
     &ecology: ~".spw/ecologies/17/ecology.spw"
-    sections: 5
+    sections: 6
   }
   c18: {
     title: "Flour in the Bell-Tower"
     &file: ~".spw/chapters/18.spw"
     &ecology: ~".spw/ecologies/18/ecology.spw"
-    sections: 5
+    sections: 6
   }
   c19: {
     title: "The Snails Who Ate the Prices"

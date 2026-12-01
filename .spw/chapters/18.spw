@@ -15,15 +15,15 @@
 $[chapter/18/made_of]{
   spell: ^chapter[18]{
     .rooms[ ![belfry_stair]@porter !{flour_cloud}@the_land @[silent_rope]@mime
-      .{settled_loft}@boof ]
-    @told_by[narrator the_bonk echo reflection]
+      .{settled_loft}@boof ~<kiln_alley_steps>@porter ]
+    @told_by[narrator the_bonk echo reflection path]
     $brass $flour $oak
     *wonders{ $belfry_louvres }
     =palette[belfry_flour]
     ~berries{ $boneberry[burnt_ends] }
   }
-  rooms: "Four rooms: two [ ] windows and two { } rooms; one kept by porter, the rest by the land, mime and Boof."
-  told_by: "Told by the narrator, the bonk, an echo and the record."
+  rooms: "Five rooms: two [ ] windows, two { } rooms and a < > passage; two kept by porter, the rest by the land, mime and Boof."
+  told_by: "Told by the narrator, the bonk, an echo, the record and the path."
   made_of: "Made most of brass and bronze, then flour, then oak and frame."
   wonders: "First met here: the belfry louvres."
   palette: "Its palette is belfry flour, earned a layer at a time: suspended sifted wheat, sun-shaft bronze, and crisp black ink untouched by dust."
@@ -39,8 +39,8 @@ $[chapter/18/made_of]{
 ^[chapter/18/spine]{
   =prev{ ~".spw/chapters/17.spw#chapter_17" }
   =next{ ~".spw/chapters/19.spw#chapter_19" }
-  weave: "{} [] <> <> <>"
-  reading: "the telling opens; the plate catches the light; a bonk rings like a struck bell; an echo answers in a borrowed voice; the reflection reads back by candlelight"
+  weave: "{} [] <> <> <> <>"
+  reading: "the telling opens; the plate catches the light; a bonk rings like a struck bell; an echo answers in a borrowed voice; the reflection reads back by candlelight; the path unrolls itself, listening"
 }
 
 ^[chapter/18/sections][
@@ -50,7 +50,7 @@ $[chapter/18/made_of]{
     title: "The Steep Timber Stair"
     room: ![belfry_stair]@porter
     air: "Ninety narrow oak treads coated in fine white meal, rising into bright slats of winter sun."
-    excerpt: "After three sacks spoiled at the parcel gate, Bonk City’s porters moved the remaining feast flour to the driest room in town: the timber loft directly under the belfry louvres. Ninety narrow treads wound up the inside..."
+    excerpt: "After three sacks spoiled in the damp at the parcel gate, Bonk City’s porters hauled the remaining feast flour to the driest room in town: the timber loft directly under the belfry louvres. Ninety narrow oak treads sp..."
     route: ^[chapter/18/s01]{open}
   }
   s02: [
@@ -64,7 +64,7 @@ $[chapter/18/made_of]{
     type: "custom-bonk"
     room: !{flour_cloud}@the_land
     air: "One loose board tips, and twenty pounds of sifted wheat become the room's whole weather."
-    excerpt: "At the top landing, a single floorboard had worked its oak peg half an inch proud. Nobody had noticed it while stacking sacks. When a hurried apprentice bell-ringer stepped down hard on its lip to check the strike-cor..."
+    excerpt: "At the top landing, one single oak floorboard had worked its wooden peg half an inch proud during the morning freeze. The porter had stepped cleanly over it, feeling the give through his sole. Behind him, the hurried ..."
     route: ^[chapter/18/s03]{open}
   >
   s04: <
@@ -72,7 +72,7 @@ $[chapter/18/made_of]{
     type: "custom-echo"
     room: @[silent_rope]@mime
     air: "A mime pulls an invisible bell rope, and the real bronze clapper answers in thick white velvet."
-    excerpt: "Nobody touched the real strike-cord. Across the loft, however, a solitary mime who had wandered up from the square to escape a troupe rehearsal had already gripped an invisible rope with both white-gloved palms and le..."
+    excerpt: "True to the porter’s word, nobody laid a finger on the hemp strike-cord. Across the far side of the loft, however, someone else had climbed up ten minutes earlier to escape a crowded rehearsal of Mimes Against WAP in ..."
     route: ^[chapter/18/s04]{open}
   >
   s05: <
@@ -80,8 +80,16 @@ $[chapter/18/made_of]{
     type: "custom-reflection"
     room: .{settled_loft}@boof
     air: "Down in the square, everyone looks up at the missed chime and sets their watches together."
-    excerpt: "Down in the plaza, three hundred conversations stopped at once. People in Bonk City can talk through any brass chime without missing a comma, yet a single hour that fails to ring stops every boot on the cobbles. Heads..."
+    excerpt: "Down in Bonk City’s square, three hundred conversations stopped at the same heartbeat. Citizens can talk straight through a bronze bell without dropping a comma; they have done it for forty years. Yet one single hour ..."
     route: ^[chapter/18/s05]{open}
+  >
+  s06: <
+    handle: "custom-path/06"
+    type: "custom-path"
+    room: ~<kiln_alley_steps>@porter
+    air: "Down at street level, the pale flour ring drifts toward the glaziers' alley where chalk ticks on glass."
+    excerpt: "Descending ninety white-dusted treads took half the time of climbing them. At the tower door, the porter shook the last flour from his cuffs and pointed down the narrow cut between the lantern market and the old kiln...."
+    route: ^[chapter/18/s06]{open}
   >
 ]
 
@@ -98,13 +106,17 @@ $[chapter/18/made_of]{
     register: "the book reading itself back by candlelight, tallying its own spells"
     .enters: "custom-reflection/05"
   >
+  path: <
+    register: "a road conjured by walking; it unwalks itself behind you"
+    .enters: "custom-path/06"
+  >
 }
 
 %[chapter/18/measures]{
-  %sections: 5
+  %sections: 6
   %prose: 1
   %plates: 1
-  %voices: 3
+  %voices: 4
 }
 
 #[chapter/18/lore]{

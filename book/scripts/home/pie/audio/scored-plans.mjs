@@ -184,7 +184,11 @@ export function motifPlan(id, stageIndex, { refrain = null } = {}) {
 /* ─── Character cadence ─── */
 
 /** @type {Readonly<Record<string, string>>} */
-const OWN_VOICE = Object.freeze({ boof: 'marimba', ants: 'marimba', genie: 'vibes', boon: 'honk', bane: 'honk', bonewap: 'marimba', porter: 'marimba', clerk: 'kalimba', clown: 'honk' });
+const OWN_VOICE = Object.freeze({
+  boof: 'marimba', ants: 'marimba', genie: 'vibes', boon: 'honk', bane: 'honk', bonewap: 'marimba',
+  porter: 'marimba', clerk: 'kalimba', clown: 'honk',
+  washer: 'vibes', crier: 'celesta', glazier: 'celesta', lockkeeper: 'kalimba', clem: 'vibes', baker: 'marimba'
+});
 
 /**
  * A character's own time as notes, unplayed. The figure is unvoiced; the mime is the rest.
@@ -215,7 +219,11 @@ export const AMBIENCES = Object.freeze({
   lane: { level: 0.01, colour: 'brown', band: [260, 1100], flutter: { rate: 0.19, depth: 0.3 } },
   square: { level: 0.009, colour: 'pink', band: [200, 2400], flutter: { rate: 0.09, depth: 0.35 } },
   court: { level: 0.005, colour: 'white', band: [700, 4200], flutter: { rate: 0.07, depth: 0.15 } },
-  hall: { level: 0.012, colour: 'brown', band: [90, 420], flutter: { rate: 0.11, depth: 0.2 } }
+  hall: { level: 0.012, colour: 'brown', band: [90, 420], flutter: { rate: 0.11, depth: 0.2 } },
+  scullery: { level: 0.007, colour: 'pink', band: [320, 2600], flutter: { rate: 0.16, depth: 0.28 }, drops: { everySec: 0.9, level: 0.009 } },
+  belfry: { level: 0.006, colour: 'brown', band: [110, 620], flutter: { rate: 0.08, depth: 0.35 } },
+  canal: { level: 0.008, colour: 'pink', band: [180, 1400], flutter: { rate: 0.14, depth: 0.4 }, drops: { everySec: 1.2, level: 0.008 } },
+  bakehouse: { level: 0.01, colour: 'brown', band: [80, 380], flutter: { rate: 0.12, depth: 0.24 } }
 });
 
 /** @type {Readonly<Record<string, number>>} */
@@ -281,7 +289,9 @@ export const MATERIALS = Object.freeze({
   ink: [{ voice: 'swell', bass: 0, at: 0, dur: 0.8, vol: 0.022 }],
   brass: [{ voice: 'bar', bass: 12, at: 0, dur: 0.6, vol: 0.026 }],
   steam: [{ voice: 'hiss', band: [400, 2400], at: 0, dur: 0.7, vol: 0.024, q: 1.5 }],
-  oak: [{ voice: 'marimba', bass: 12, at: 0, dur: 0.3, vol: 0.03 }, { voice: 'hiss', band: [2500, 2300], at: 0, dur: 0.03, vol: 0.012, q: 3 }]
+  oak: [{ voice: 'marimba', bass: 12, at: 0, dur: 0.3, vol: 0.03 }, { voice: 'hiss', band: [2500, 2300], at: 0, dur: 0.03, vol: 0.012, q: 3 }],
+  stoneware: [{ voice: 'bar', tone: 4, at: 0, dur: 0.32, vol: 0.02 }, { voice: 'vibes', tone: 5, at: 0.06, dur: 0.36, vol: 0.018 }],
+  copper: [{ voice: 'bar', bass: 7, at: 0, dur: 0.5, vol: 0.024 }, { voice: 'swell', wave: 'sine', tone: 3, at: 0.1, dur: 0.55, vol: 0.014 }]
 });
 
 /** @type {Map<string, MaterialNote[]>} */

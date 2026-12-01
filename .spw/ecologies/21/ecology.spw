@@ -88,7 +88,7 @@
   material: "flour 2, ink 1, steam 1"
   container: "room 2, gathering 1, window 1"
   cast: "boof 3"
-  tropes: ""
+  tropes: "glimpse plain-lines right-angle-companion"
   wonders_echoed: "torch-ants chime-gutters build-where-it-leans found-line"
   %title_on_page: 1
   %biome_on_page: 0.56

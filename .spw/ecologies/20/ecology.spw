@@ -88,7 +88,7 @@
   material: "flour 1, ink 1, oak 1"
   container: "room 3, passage 1"
   cast: "boof 1"
-  tropes: ""
+  tropes: "silent-protest off-switch said-so plain-lines slow-gift"
   wonders_echoed: "seam-otters ink-herons rail-pins two-springs-one-bed"
   %title_on_page: 0.67
   %biome_on_page: 0.65

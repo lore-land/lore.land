@@ -57,6 +57,12 @@
   *mime{ ~pattern[silence] #says["heard by what goes missing: the groove rests on their beats"] }
   *ants{ ~walk[tonnetz] $timbre[marimba_bar] #math["chords stepping through the Tonnetz by P, L and R, one street lit at a time"] }
   *figure{ ~notes[0] #says["the carrier is the pulse itself"] }
+  *washer{ ~notes[0 2 0 3] $timbre[glass] #says["stoneware rinsed and stacked dry: steady fourths over cold spring water"] }
+  *crier{ ~notes[0 4 2] $timbre[wood] #says["a brass cart-bell calling Friday straight over a missing Thursday"] }
+  *glazier{ ~notes[0 3 4] $timbre[glass] #says["clear panes ringing open once the chalk tariffs are grazed clean"] }
+  *lockkeeper{ ~notes[0 2 3] ~meters[3 6] $timbre[wood] #says["sweet brine and bitter runoff alternating cleanly every third chime"] }
+  *clem{ ~notes[0 2 4 1] $timbre[odd] #says["three widths round a pie tin and one honest sliver left singing"] }
+  *baker{ ~notes[0 1 3 0] $timbre[marimba_bar] #says["warm brick-vault yeast rising before the damper swings open"] }
 }
 
 # Bindings: every thing in the lanes, its pattern, timbre, motif, register and budget (sounds in ten seconds).
@@ -82,6 +88,12 @@
   *porter{ &kind[character] @motif[porter] .register[mid] %budget[1] }
   *clown{ &kind[character] @motif[clown] .register[mid] %budget[3] }
   *ants{ &kind[character] @motif[ants] .register[high] %budget[2] }
+  *washer{ &kind[character] @motif[washer] .register[mid] %budget[2] }
+  *crier{ &kind[character] @motif[crier] .register[high] %budget[1] }
+  *glazier{ &kind[character] @motif[glazier] .register[high] %budget[1] }
+  *lockkeeper{ &kind[character] @motif[lockkeeper] .register[low] %budget[1] }
+  *clem{ &kind[character] @motif[clem] .register[mid] %budget[1] }
+  *baker{ &kind[character] @motif[baker] .register[low] %budget[1] }
   *torch_ants{ &kind[power] ~pattern[canon] @motif[ants] .register[high] %budget[2] #says["lit streets: the ants walk the chords"] }
   *salt_whales{ &kind[power] $timbre[undertone] .register[low] %budget[1] #says["old roads under the crust, sung in undertones"] }
   *echo_wrens{ &kind[power] ~pattern[canon] %delay[4] %voices[3] .register[high] %budget[3] #says["everything again, a beat late, three times"] }

@@ -5186,6 +5186,49 @@ main.chapter [data-ebook-section] p {
   text-underline-offset: 0.16em;
 }
 
+.chapter-trope-trail {
+  margin: 0.45rem 0 0.25rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--color-text-alt, #5a554c);
+}
+
+.chapter-trope-trail-label,
+.chapter-trope-strand {
+  font-family: "JetBrainsMono", var(--font-family-mono, monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-accent-main, #246270);
+}
+
+.chapter-trope-trail a {
+  color: var(--color-accent-main, #246270);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-accent-main, #246270) 35%, transparent);
+}
+
+.chapter-trope-trail a:hover {
+  border-bottom-color: currentColor;
+}
+
+.chapter-trope-track {
+  margin: 0.4rem 0 0.5rem;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.chapter-trope-strand {
+  display: inline-block;
+  margin-right: 0.35rem;
+  padding: 0.05rem 0.35rem;
+  border-radius: 0.25rem;
+  background: color-mix(in srgb, var(--color-accent-main, #246270) 10%, transparent);
+}
+
 @media print {
   .chapter-stumble-bar,
   .chapter-table-tools,

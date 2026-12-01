@@ -532,6 +532,61 @@ export function themeFlourishPlan(who = 'boof', event = 'trick') {
           { voice: 'marimba', deg: 4, octave: 12, at: 0.1, dur: 0.2, vol: 0.025, side: 0.15 }
         ]
       };
+    case 'washer':
+      return {
+        who: 'washer', event, lean: 'open_quartal',
+        notes: [
+          { voice: 'vibes', deg: 0, octave: 12, at: 0, dur: 0.2, vol: 0.026, side: -0.14 },
+          { voice: 'celesta', deg: 2, octave: 12, at: 0.075, dur: 0.22, vol: 0.022, side: 0.04 },
+          { voice: 'vibes', deg: 3, octave: 12, at: 0.15, dur: 0.3, vol: 0.026, side: 0.16 }
+        ]
+      };
+    case 'crier':
+      return {
+        who: 'crier', event, lean: 'lydian_court',
+        notes: [
+          { voice: 'celesta', deg: 0, octave: 12, at: 0, dur: 0.18, vol: 0.026, side: -0.12 },
+          { voice: 'celesta', deg: 4, octave: 12, at: 0.08, dur: 0.24, vol: 0.026, side: 0.12 },
+          { voice: 'vibes', deg: 2, octave: 12, at: 0.16, dur: 0.26, vol: 0.022, side: 0 }
+        ]
+      };
+    case 'glazier':
+      return {
+        who: 'glazier', event, lean: 'lydian_court',
+        notes: [
+          { voice: 'celesta', deg: 0, octave: 24, at: 0, dur: 0.26, vol: 0.022, side: -0.16 },
+          { voice: 'celesta', deg: 3, octave: 24, at: 0.07, dur: 0.28, vol: 0.022, side: 0 },
+          { voice: 'musicBox', deg: 4, octave: 24, at: 0.14, dur: 0.36, vol: 0.02, side: 0.16 }
+        ]
+      };
+    case 'lockkeeper':
+      return {
+        who: 'lockkeeper', event, lean: 'backdoor_cadence',
+        notes: [
+          { voice: 'kalimba', deg: 0, octave: 12, at: 0, dur: 0.16, vol: 0.026, side: -0.15 },
+          { voice: 'kalimba', deg: 2, octave: 12, at: 0.09, dur: 0.16, vol: 0.026, side: 0.15 },
+          { voice: 'marimba', deg: 3, octave: 0, at: 0.18, dur: 0.28, vol: 0.028, side: 0 }
+        ]
+      };
+    case 'clem':
+      return {
+        who: 'clem', event, lean: 'poised_69',
+        notes: [
+          { voice: 'vibes', deg: 0, octave: 12, at: 0, dur: 0.22, vol: 0.026, side: -0.12 },
+          { voice: 'vibes', deg: 2, octave: 12, at: 0.08, dur: 0.22, vol: 0.024, side: 0.06 },
+          { voice: 'vibes', deg: 4, octave: 12, at: 0.16, dur: 0.28, vol: 0.026, side: 0.14 },
+          { voice: 'celesta', deg: 1, octave: 24, at: 0.25, dur: 0.24, vol: 0.018, side: 0.2 }
+        ]
+      };
+    case 'baker':
+      return {
+        who: 'baker', event, lean: 'open_quartal',
+        notes: [
+          { voice: 'marimba', deg: 0, octave: 0, at: 0, dur: 0.24, vol: 0.032, side: -0.1 },
+          { voice: 'marimba', deg: 1, octave: 12, at: 0.08, dur: 0.2, vol: 0.026, side: 0.05 },
+          { voice: 'vibes', deg: 3, octave: 12, at: 0.16, dur: 0.3, vol: 0.026, side: 0.15 }
+        ]
+      };
     default:
       return {
         who: 'figure', event, lean: 'poised_69',
@@ -541,6 +596,70 @@ export function themeFlourishPlan(who = 'boof', event = 'trick') {
         ]
       };
   }
+}
+
+/**
+ * Character-arc harmonic development planner: evolves a character's thematic flourish
+ * according to where the reader/player stands in the 26-chapter story.
+ *   - Mr. BaneWAP re-sweetens after Chapter 12 (bitter inversion softens into warm orchard cadence in ch20/26)
+ *   - Mr. BoonWAP gains grounded stoneware bass weight in Chapter 26 when he carries trays himself
+ *   - The washer-up rises from cool scullery fourths (ch16) into warm Great Table honour (ch26)
+ *   - Boof widens from curious Book One nose-steps into a steady Book Two horizon fifth (ch14+)
+ *   - The figure shifts cleanly by one crisp interval after relighting the ant torch in Chapter 14
+ *
+ * @param {string} [who]
+ * @param {number} [chapter]
+ * @param {{ event?: string }} [opts]
+ * @returns {{ who: string, chapter: number, phase: string, event: string, lean: string, notes: StoryNote[] }}
+ */
+export function characterArcPlan(who = 'boof', chapter = 1, { event = 'trick' } = {}) {
+  const n = clamp(Math.round(Number(chapter) || 1), 1, 26);
+  const base = themeFlourishPlan(who, event);
+  const norm = base.who;
+  let phase = n <= 13 ? 'book_one' : 'book_two';
+  let lean = base.lean;
+  let notes = base.notes.map((note) => ({ ...note }));
+
+  if (norm === 'bane') {
+    if (n >= 20) {
+      phase = 'orchard_jam';
+      lean = 'poised_69';
+      notes = composePhraseVariation(notes, 'retrograde').map((note) => (
+        note.voice === 'tock' ? { ...note, voice: 'vibes', deg: 4, octave: 12, dur: 0.3, vol: 0.024 } : note
+      ));
+    } else if (n >= 12) {
+      phase = 'resweetened';
+      lean = 'backdoor_cadence';
+      notes = composePhraseVariation(notes, 'augment');
+    } else {
+      phase = 'scheming';
+    }
+  } else if (norm === 'boon') {
+    if (n >= 26) {
+      phase = 'carrying_plates';
+      lean = 'open_quartal';
+      notes = [{ voice: 'marimba', bass: 0, at: 0, dur: 0.34, vol: 0.03, side: 0 }, ...notes];
+    } else if (n >= 16) {
+      phase = 'second_place';
+      notes = composePhraseVariation(notes, 'echo', { delay: 0.14, decay: 0.5 });
+    }
+  } else if (norm === 'washer') {
+    if (n >= 26) {
+      phase = 'place_of_honour';
+      lean = 'lydian_court';
+      notes = [...composePhraseVariation(notes, 'transpose', { steps: 2 }), { voice: 'celesta', deg: 5, octave: 24, at: 0.24, dur: 0.42, vol: 0.022, side: 0.18 }];
+    } else {
+      phase = 'behind_the_curtain';
+    }
+  } else if (norm === 'boof' && n >= 14) {
+    phase = 'keeps_mornings';
+    notes = [...notes, { voice: 'marimba', deg: 4, octave: 12, at: 0.22, dur: 0.26, vol: 0.022, side: 0.18 }];
+  } else if (norm === 'figure' && n >= 14) {
+    phase = 'torch_arm';
+    notes = composePhraseVariation(notes, 'diminish');
+  }
+
+  return { who: norm, chapter: n, phase, event, lean, notes };
 }
 
 /**

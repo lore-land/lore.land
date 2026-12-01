@@ -77,9 +77,32 @@ export function initTropeStrip({ chapterData, root = document } = {}) {
       });
       spellEl.classList.add('is-compact');
       spwWrap.append(spellEl);
+      const trailChambers = chambersOf(detail.t).released;
+      const trailNode = trailChambers.length > 1
+        ? el('p', { className: 'chapter-trope-trail' },
+          el('span', { className: 'chapter-trope-trail-label', text: 'Turns across: ' }),
+          ...trailChambers.flatMap((ch, idx) => {
+            const nn = String(ch).padStart(2, '0');
+            const sep = idx > 0 ? document.createTextNode(' · ') : null;
+            const item = ch === n
+              ? el('strong', { text: `Ch. ${nn}` })
+              : el('a', { href: `/book/chapter/${nn}/`, text: `Ch. ${nn}` });
+            return sep ? [sep, item] : [item];
+          }),
+          document.createTextNode(' · '),
+          el('a', { href: `/pie/?chapter=${n}`, text: 'Meet in /pie/ →' }))
+        : null;
+      const trackNode = detail.shown.index >= 2 && Array.isArray(detail.t.track) && detail.t.track.length
+        ? el('ol', { className: 'chapter-trope-track', 'aria-label': 'Story and lanes track' },
+          ...detail.t.track.map((st) => el('li', { 'data-strand': st.in },
+            el('span', { className: 'chapter-trope-strand', text: st.in === 'lanes' ? 'Lanes' : 'Story' }),
+            document.createTextNode(` ${st.beat}`))))
+        : null;
       detailNode = el('div', { className: 'chapter-trope-detail', 'data-stage': detail.shown.stage },
         el('p', { className: 'chapter-trope-words', text: detail.shown.words }),
         ladder,
+        trailNode,
+        trackNode,
         el('p', { className: 'chapter-trope-deepen', text: detail.shown.deepen }),
         spwWrap);
     }

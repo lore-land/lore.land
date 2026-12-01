@@ -88,7 +88,7 @@
   material: "flour 2, brass 1, steam 1"
   container: "room 4"
   cast: "boof 1, boon 1"
-  tropes: ""
+  tropes: "never-smaller wap silent-protest said-so glimpse plain-lines forgiving-glass beyond-the-frame right-angle-companion"
   wonders_echoed: "early-bees bonk-kiln hearth-drift open-nothing-before-it-has-filled bitter-orchard-jam bakehouse-vault"
   %title_on_page: 1
   %biome_on_page: 0.6

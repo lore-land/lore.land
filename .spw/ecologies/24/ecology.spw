@@ -88,7 +88,7 @@
   material: "brass 1, glass 1, ink 1, oak 1"
   container: "window 4"
   cast: "boof 1"
-  tropes: ""
+  tropes: "plain-lines records right-angle-companion"
   wonders_echoed: "brace-boxes door-rule council-slab write-it-before-you-argue-it"
   %title_on_page: 1
   %biome_on_page: 0.65

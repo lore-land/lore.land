@@ -88,7 +88,7 @@
   material: "brass 1, flour 1, ink 1, steam 1"
   container: "passage 3, room 1"
   cast: ""
-  tropes: ""
+  tropes: "plain-lines records torch-arm"
   wonders_echoed: "gate-pigeons promise-the-next-stone sliver-tin bridge-receipts"
   %title_on_page: 1
   %biome_on_page: 0.74

@@ -6,7 +6,7 @@
   "summary": {
     "books": 2,
     "chapters": 26,
-    "totalWords": 32663,
+    "totalWords": 34193,
     "cast": 17,
     "playableCarriers": 6,
     "wonders": 98,
@@ -3124,7 +3124,9 @@
       "statement": "Someone is destined to spill exactly one pie. The prophecy is very clear about the number and no help at all about the name.",
       "chambers": [
         6,
-        15
+        15,
+        23,
+        26
       ],
       "lanesKinds": []
     },
@@ -3145,7 +3147,8 @@
         "carrier-porter",
         "carrier-clerk",
         "carrier-genie",
-        "carrier-clown"
+        "carrier-clown",
+        "carrier-washer"
       ]
     },
     {
@@ -3155,7 +3158,10 @@
       "statement": "A pie that serves itself in slices and is never smaller. People hear a boast; it is only arithmetic.",
       "chambers": [
         6,
-        12
+        12,
+        16,
+        25,
+        26
       ],
       "lanesKinds": [
         "boon",
@@ -3170,7 +3176,9 @@
       "sigil": "&",
       "statement": "A pie in the face is a gift the face wanted. Bonk City's word for it is WAP, after the sound it makes.",
       "chambers": [
-        6
+        6,
+        25,
+        26
       ],
       "lanesKinds": [
         "clown",
@@ -3183,7 +3191,10 @@
       "sigil": "=",
       "statement": "A protest that agrees with you silently, and a wall that is imaginary and also there.",
       "chambers": [
-        11
+        11,
+        18,
+        20,
+        25
       ],
       "lanesKinds": [
         "mime",
@@ -3198,7 +3209,9 @@
       "statement": "A scheme is not a scheme until it is announced to someone who did not ask, and every scheme carries its own off switch: a clause the schemer wrote himself and never reads.",
       "chambers": [
         11,
-        12
+        12,
+        20,
+        26
       ],
       "lanesKinds": [
         "bane",
@@ -3212,7 +3225,10 @@
       "statement": "A foretelling of chaos that comes because it was said; whoever waits for it flinches because they were waiting.",
       "chambers": [
         4,
-        11
+        11,
+        20,
+        25,
+        26
       ],
       "lanesKinds": [
         "baneberry"
@@ -3226,7 +3242,9 @@
       "chambers": [
         1,
         2,
-        6
+        6,
+        21,
+        25
       ],
       "lanesKinds": [
         "berry"
@@ -3246,7 +3264,18 @@
         12,
         13,
         14,
-        15
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
       ],
       "lanesKinds": [
         "carrier-figure"
@@ -3262,7 +3291,8 @@
         2,
         9,
         11,
-        13
+        13,
+        26
       ],
       "lanesKinds": [
         "egg"
@@ -3274,7 +3304,9 @@
       "sigil": "#",
       "statement": "Bonk City's glass is melted down from things struck and forgiven into transparency; it remembers every blow.",
       "chambers": [
-        6
+        6,
+        19,
+        25
       ],
       "lanesKinds": [
         "pane",
@@ -3287,7 +3319,9 @@
       "sigil": "~",
       "statement": "Slowing is a gift, never a penalty: the land at a beaver's pace while you keep your own.",
       "chambers": [
-        8
+        8,
+        20,
+        23
       ],
       "lanesKinds": [
         "beaver"
@@ -3300,7 +3334,10 @@
       "statement": "Three records of one visitor disagree, and all three are correct.",
       "chambers": [
         4,
-        15
+        15,
+        17,
+        22,
+        24
       ],
       "lanesKinds": [
         "clerk",
@@ -3318,7 +3355,8 @@
         8,
         12,
         13,
-        14
+        14,
+        26
       ],
       "lanesKinds": []
     },
@@ -3330,9 +3368,12 @@
       "chambers": [
         13,
         16,
+        25,
         26
       ],
-      "lanesKinds": []
+      "lanesKinds": [
+        "carrier-washer"
+      ]
     },
     {
       "id": "right-angle-companion",
@@ -3343,7 +3384,14 @@
         1,
         2,
         7,
-        12
+        12,
+        14,
+        16,
+        17,
+        21,
+        24,
+        25,
+        26
       ],
       "lanesKinds": [
         "boof"
@@ -3355,7 +3403,11 @@
       "sigil": "*",
       "statement": "A dead torch in an ant-street is relit from the end of a drawn arm; the arm stays shorter, warm at the tip.",
       "chambers": [
-        14
+        14,
+        16,
+        22,
+        23,
+        26
       ],
       "lanesKinds": [
         "furrow"
@@ -5424,7 +5476,7 @@
       "epigraph": "An answer filed early has nowhere to put the stranger who arrives with four corners.",
       "mood": "inquiry",
       "period": "winter",
-      "wordCount": 552,
+      "wordCount": 1428,
       "href": "/book/chapter/17/",
       "pieScene": "court",
       "pieDoor": "/pie/?scene=court&chapter=17",
@@ -5468,6 +5520,14 @@
           "type": "custom-reflection",
           "spw": ".{blotter_dust}@clerk",
           "air": "The owl keeps the gap clear; the unspent coincidence goes back into the open air.",
+          "status": "set"
+        },
+        {
+          "index": 5,
+          "title": null,
+          "type": "custom-path",
+          "spw": "~<bell_hill_path>@boof",
+          "air": "Down the hill steps, a pale puff of wheat drifts out of the belfry louvres across the winter roofs.",
           "status": "set"
         }
       ],
@@ -5534,7 +5594,7 @@
       "epigraph": "A bell does not need to ring to make the whole square look up.",
       "mood": "labyrinth",
       "period": "winter",
-      "wordCount": 561,
+      "wordCount": 1215,
       "href": "/book/chapter/18/",
       "pieScene": "lanes",
       "pieDoor": "/pie/?scene=lanes&chapter=18",
@@ -5578,6 +5638,14 @@
           "type": "custom-reflection",
           "spw": ".{settled_loft}@boof",
           "air": "Down in the square, everyone looks up at the missed chime and sets their watches together.",
+          "status": "set"
+        },
+        {
+          "index": 5,
+          "title": null,
+          "type": "custom-path",
+          "spw": "~<kiln_alley_steps>@porter",
+          "air": "Down at street level, the pale flour ring drifts toward the glaziers' alley where chalk ticks on glass.",
           "status": "set"
         }
       ],
