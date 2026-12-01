@@ -1,0 +1,90 @@
+# Novel Pacing — Books One and Two at Novel Length, Room by Room
+# Workshop retention for the pacing session of 2026-11-30.
+# Cache posture: keep the measures, the frames and the open calls. Do not alter story canon, do not treat a proposed budget as a decision, and do not treat a planned room as a written one.
+#>lore_land_novel_pacing
+#:cache #!pacing #!story #!game
+#:layer #!pragmatics
+#:status #!proposed
+
+~<rationale>{
+  On 30 November 2026 the maker asked for Book One and Book Two to reach novel length, and to think through a source Spw for pacing. No such source exists yet: the prose is the chapter JSON, and the chapter mirrors, the ecologies and the progression audit are all measured from it. A pacing source would be the first Spw upstream of the prose, saying what a room is for and how long it runs, with the tools measuring the gap. This cache holds the measures taken that day, the frames tried and the calls still open. Nothing here sets a room.
+}
+
+^"meta"{
+  .updated: "2026-11-30"
+  .role: "Engineering and story handle for growing the first two books room by room, and for how that growth meets the lanes, the collections and the living book"
+  .consumer: "lore.land"
+  .posture: "workshop retention, not chapter canon; budgets proposed, no room written to one"
+}
+
+&refs{
+  caches: ~"./index.spw#lore_land_caches_index"
+  book_two: ~"../surfaces/wonder-about-pie.spw#book_two"
+  book_three: ~"../surfaces/book-three.spw#lore_land_book_three"
+  rooms: ~"../surfaces/rooms.spw#lore_land_surfaces_rooms"
+  progression: ~"../audits/progression.spw#lore_land_audits_progression"
+  substrate: ~"./chapter-substrate.spw#lore_land_chapter_substrate"
+  story: ~"../story-boonhonk.spw#lore_land_story_boonhonk"
+  levels: ~"../runtime/pie-levels.spw#lore_land_runtime_pie_levels"
+  prose: "book/content/chapters/*.json"
+  leg: "book/scripts/home/pie-game.mjs"
+  read_rooms: "book/scripts/modules/rooms.mjs"
+}
+
+%"measured"{
+  .note: "counted 2026-11-30 from the chapter JSON at variant zero: every paragraph and pull inside a room, nested blocks included; titles, epigraphs, captions, alt text, scenes, lore and tables left out"
+  %book_one: 19278
+  %book_two: 11666
+  %total: 30944
+  chapters: "1 to 13 run 1163 to 1894 words; 14 and 15 run 2826 and 2572; 16 to 26 run 518 to 775"
+  sentence_words: "1 to 13 average 11 to 15 words a sentence; 14 and 15 average 14 and 15; 16 to 26 average 18 to 23, with longer words (5.7 to 6.1 letters a word against 5.3 to 5.5)"
+  spoken: "0 to 9 words in a hundred sit inside quotation marks, in every chapter"
+  shape: "chapters 3 to 13 each hold five rooms, a passage third (the Fool in ten of them) and a passage last; twelve of the thirteen Book One chapters close on a passage. 16 to 26 each hold four rooms, and eight of the eleven close on a ground room (.)"
+  offers: "the progression audit counts 2 things to keep in each of 16 to 26 against an average of 7.1, with spikes of 14 to 20 at 1, 3, 4, 6 and 15"
+  leg: "a pie leg is clamp(characters / 22, 200, 480) cobbles; 480 cobbles hold about 1950 words; at 24 px a cobble and 150 to 350 px a second, a full leg runs about 33 to 77 seconds"
+  positions: "read rooms (lore.rooms.v1) are kept by room number, an untitled room is anchored by its position (chapter-NN-section-NN), and pie-rules.spw links eight such anchors"
+}
+
+^"frames"{
+  .note: "frames tried in the session: ways to look, not rules"
+  taste: "growth by a new scene, a person or a visible cost, set against growth by more description of what is there; a passage read as a beat that keeps its length; the tonal_contract test (story-boonhonk) asked of each room: does it hold a want, a cost or a change"
+  reading: "230 words a minute (the chapter read-time chip): 4000 words is about 17 minutes, a room of 600 about 3"
+  lanes: "a leg that does not grow with the prose; the question is which words ride it"
+  living: "rooms.spw already lets a room go out as a drafting door with a due date and be set later, so a chapter can grow in place"
+  duration: "Genette's narrative duration as a frame: scene, summary, pause, stretch and ellipsis, story time against reading time. Read through it, 16 to 26 lean toward summary, the Thursday of 14 is an ellipsis given a place, and the flour cloud, the lag-stag and the slow beaver are stretches"
+  three_clocks: "story time, reading time and play time (PLAN.E three_clocks): at 4000 words, a chapter such as 16 would be one supper course of story, about 17 minutes of reading and about a minute of carry"
+  strata: "book-three.spw proposes revision as worldbuilding: Books One and Two open to re-derivation, earlier layers kept readable in the strata library. Growing the books in public, room by room, is one reading of that"
+}
+
+^"room_record"{
+  .status: "a proposed shape for one room of the pacing source; it reads whole with the bundled parser, and every reference in it resolves today"
+  r03: { .spw: "&[scullery_steam]@washer" =grow: "deepen" %words: 800 %now: 228 ~span: scene !rule: beyond_the_frame *arrives: ["stacked-plate"] ?branch: ["steam-kind"] &pays: [c15_r06] &plants: [c26] want: "" turn: "" }
+  roles: "=grow: hold (a passage keeps its length) or deepen · %words: planned and now · ~span: how story time runs in the room · !rule: what the room hands the lanes · *arrives: what can be kept there · ?branch: where a telling or a fork opens · &pays and &plants: what it collects and what it leaves for later · want and turn: prose, written by the maker"
+  sigils: "each sigil is the role it already has (OPERATOR_ROLES); only short names and references carry one, and the prose fields carry none"
+}
+
+^"systems"{
+  .note: "how a room-level pacing source would meet what the book and the lanes already do. Readings, and proposals for the maker"
+  challenge: "the lanes speed with time and chapter number (the pace in pie-game.mjs), and each level carries a tension curve set by hand (the leg pace in pie-levels.spw). Proposed: the order of a chapter's rooms sets that curve, so a repeated room shape is also a repeated leg shape"
+  minigames: "a brass horn starts one of three: Vane Alley, The Parade, The Long View. Each sketch in 16 to 26 rests on one mechanical conceit. Proposed set pieces: 18, flour haze (sight); 20, the lock on every third chime (timing); 24, four shutters (split views); 25, the damper (pressure). book-three.spw dynamic_establishment already orders such a thing: a rule lived in a room, then a closing card, then the lanes"
+  rewards: "nothing is scored or bought; reading rooms steadies the pie and kept wonders give gifts. Proposed: one or two arrivals a room, and kept things that change later reading, as sightings steady the figure"
+  branching: "variant zero is canon and is what length counts; tellings, forks, lenses and the way-through line are words beyond it, with no budget yet. Proposed: a room's turn as the natural fork point, and a branch that shows something only it can, never one that withholds the plot"
+  consequence: "wonder-about-pie.spw threads_paid lists what Book Two collects from Book One; carries lean a chapter and the mimes can hold one. At novel length a plant and its payoff can sit tens of thousands of words apart, and room-level links would let a check find a payoff with no plant"
+  collecting: "rhythms found, tellings heard at an hour, rooms lit, found lines: experiences more than objects. Release by room adds being there when a room was set; the continuity promise keeps arriving later free of loss"
+  spacetime: "see frames: duration, three_clocks, strata. Proposed: a stretch room in the prose slows the lanes as the lag-stag does"
+}
+
+^"holds"{
+  measured: "the two drafts read whole with the bundled parser (complete, no prose fallback); nothing was run against the site"
+  still_open: "no room has been written to a budget, and no grown chapter has been read aloud or played"
+  unpublished: "the budgets, their seed tool and a chapter 16 pilot with proposed rooms stay in .studio, unpublished, until the maker moves them"
+}
+
+?open[
+  "How long is a book: about 52000 words (4000 a chapter) or nearer 80000 (about 6150)?"
+  "Does every chapter start equal, or do some carry more?"
+  "What rides a long chapter's leg: each room's opening and turn, faster words, or a longer leg?"
+  "Are rooms kept by signature before any room is inserted, so read marks and the eight anchors in pie-rules.spw stay where they are?"
+  "Which sketches become set-piece minigames, and which give one leg a rule?"
+  "Does the pacing source gain span, rule, arrivals, branch and links for every room, or only where a room has them?"
+]

@@ -101,13 +101,13 @@
   plate_state: "public"
   og_card: ~"../../../book/images/og/chapter-19.jpg"
   palette: "priced-pane"
-  characters_met: []
+  characters_met: ["glazier"]
   lanes_introduced: []
 }
 
 %"gut_health"{
-  flora: { rooms: 4 sections: 5 wonders: 0 creatures: 0 lore_lines: 3 }
-  wonder_ids: []
+  flora: { rooms: 4 sections: 5 wonders: 1 creatures: 0 lore_lines: 3 }
+  wonder_ids: ["chalk-tariffs"]
   permeability: "live page + /pie/ voyage leg + ?/ doors"
 }
 

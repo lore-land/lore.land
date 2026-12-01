@@ -181,7 +181,7 @@ import { carryFor, keepCarry, mimesHold, readCarries, carriesSummary, chapterLis
 import { collectWonder, KIND_SIGIL } from '../modules/almanac.mjs?v=2026_11_16.B';
 import { SIGHTINGS, readSightings, recordSighting } from '../modules/sightings.mjs?v=2026_11_05.B';
 import { TOTAL_CHAPTERS } from '../modules/book-extent.mjs';
-import { CARDS, CARD_TYPES } from './pie-cards.mjs?v=2026_11_11.A';
+import { CARDS, CARD_TYPES } from './pie-cards.mjs?v=2026_11_16.B';
 import { turnCard as shelveCard, cardsTurned } from '../modules/collection.mjs?v=2026_11_16.B';
 import { POWER_SPELLS, WORDS, powersInPlay, takePowersFromAddress, readSpells, describePower, visitSpells, setVisitSpells, powersLink, carryProvenance } from './pie-powers.mjs?v=2026_11_09.F';
 import { loadRules, readRules, writePower, loadParser, RULES_URL } from './pie-spw.mjs?v=2026_11_16.B';
@@ -251,11 +251,13 @@ import { initPieSetup } from './pie/ui/setup.mjs';
 import { initPieCards, SPRITES } from './pie/ui/cards.mjs';
 import { initPieWorkbench } from './pie/ui/workbench.mjs';
 import { initPieInput } from './pie/sim/input.mjs';
+import { chapterRuleFor, chapterKnockScale, listChapterRules } from './pie/story/chapter-rules.mjs';
 
 export {
   RECIPES, registerRecipe, unregisterRecipe, listRecipes,
   registerThingRenderer, unregisterThingRenderer,
-  registerCarrierRenderer, unregisterCarrierRenderer
+  registerCarrierRenderer, unregisterCarrierRenderer,
+  chapterRuleFor, listChapterRules
 };
 
 const reduced = typeof window !== 'undefined' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
@@ -797,8 +799,10 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
   };
   let chosenIntention = '';
   let creatorStyle = activeCreatorStyle();
+  const wantedCarrierId = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('carrier') : null;
+  const startCarrier = () => (wantedCarrierId && CARRIERS.some((c) => c.id === wantedCarrierId) ? carrierById(wantedCarrierId) : drawCarrierLot());
   const domainTune = (domainId) => effectiveDomain(domainId, tuningDomains);
-  const fresh = (carrier = drawCarrierLot(), startChap = chosenStartChapter) => ({
+  const fresh = (carrier = startCarrier(), startChap = chosenStartChapter) => ({
     heardThemes: [],
     carrier,
     charm: activeCombine(),
@@ -943,8 +947,9 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     const fedBonus = run.fed > 0 ? 1.25 : 1;   // a boneberry meal: steadier on your feet
     // Rooms read in this chapter: the pie knows the way here (up to a third steadier).
     const knownBonus = 1 + Math.min(0.32, roomsReadIn(run.chapter) * 0.04);
+    const ruleMult = chapterRuleFor(run.chapter)?.settleMult || 1;
     const tunePoise = domainTune('arcs').recovery_grace || 1;
-    return run.carrier.settle * figureBonus * charmBonus * fedBonus * knownBonus * Number(tunePoise);
+    return run.carrier.settle * figureBonus * charmBonus * fedBonus * knownBonus * ruleMult * Number(tunePoise);
   };
   const spawnRing = (x, y, maxR = 28, color = colors.gold, dur = 0.55, dashed = false) => {
     if (!reduced?.matches && run) run.rings.push({ x, y, r: 4, maxR, t: 0, dur, color, dashed });
@@ -3152,6 +3157,18 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
       run.satisfied += 1;
       run.gladT = 1.4;
       if (run.carrier.id === 'genie') run.trueAim = Math.max(run.trueAim, 2);
+      if (run.carrier.id === 'washer') run.wobble = Math.max(0, run.wobble - 0.14);
+      const chRule = chapterRuleFor(run.chapter);
+      if (chRule) {
+        if (chRule.wapCalm) run.wobble = Math.max(0, run.wobble - chRule.wapCalm);
+        if (chRule.crustBonus) run.aura = Math.min(1, run.aura + chRule.crustBonus);
+        if (chRule.fillingBonus) run.filling = Math.min(1, run.filling + chRule.fillingBonus);
+        if (chRule.thirdChime && run.satisfied % 3 === 0) {
+          run.wobble = Math.max(0, run.wobble - 0.16);
+          run.filling = Math.min(1, run.filling + 0.12);
+          run.tags.push({ x: run.x, y: run.y - 98, t: 0, text: 'THIRD CHIME · STEADIED' });
+        }
+      }
       meanwhile('clown', 'glad', pick(['WAP!', 'Again!', 'Ha!']));
       lean('satisfied');
       tally('wap', 0.5, 'satisfied');
@@ -3876,7 +3893,10 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     }
     const who = first ? `Under the hat: ${run.carrier.name}.${run.carrier.says ? ` ${run.carrier.says}` : ''}${REASONS[run.carrier.id]?.escape ? ` ${REASONS[run.carrier.id].escape}` : ''}` : '';
     const held = run.tally.held ? 'The mimes hold this chapter: out-do them before it ends to win it back.' : '';
-    const line = [note, lapped ? (run.lap ? 'The book again, and faster.' : 'Back to the beginning of the book.') : '', who, moved, held].filter(Boolean).join(' ');
+    const chRule = chapterRuleFor(n);
+    const ruleLine = chRule ? `${chRule.name}: ${chRule.says}` : '';
+    if (chRule?.flourHaze) dust(0.35);
+    const line = [note, lapped ? (run.lap ? 'The book again, and faster.' : 'Back to the beginning of the book.') : '', who, moved, ruleLine, held].filter(Boolean).join(' ');
     const known = roomsReadIn(n);
     const total = ROOM_TOTALS[n] || 0;
     const knownWords = known ? ` You have read ${known}${total ? ` of ${total}` : ''} room${known === 1 ? '' : 's'} here: the pie knows the way${total && known >= total ? ', and the pies will tell you what they know of it' : ''}.` : '';
@@ -4130,7 +4150,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     // Bonk glass remembers: a pane struck here is one more blow the margin's lantern glass counts (references.json glass).
     if (thing.kind === 'pane' && run.legEvents) run.legEvents.pane_struck = (run.legEvents.pane_struck || 0) + 1;
     // How a carrier takes a knock: the porter barely, the clerk and the clown badly; a savoury pie cushions more.
-    let tilt = cost.tilt * clamp(run.carrier.wobble / 0.18, 0.7, 1.3) * (['savoury', 'royal'].includes(recipeIdNow()) ? 0.75 : 1);
+    const chRule = chapterRuleFor(run.chapter);
+    let tilt = cost.tilt * clamp(run.carrier.wobble / 0.18, 0.7, 1.3) * (['savoury', 'royal'].includes(recipeIdNow()) ? 0.75 : 1) * chapterKnockScale(chRule, thing.kind);
     const frilled = run.frill > 0;
     if (frilled) {
       // Frill-lichen: more edge than room, and a knock lands on the edge.
@@ -5624,6 +5645,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
             if (thing.rival) lean('turned');
             run.hopClears = (run.hopClears || 0) + 1;
             run.sliceReady = Math.min(1, run.sliceReady + 0.3);
+            if (chapterRuleFor(run.chapter)?.doubleShutter) run.wobble = Math.max(0, run.wobble - 0.12);
             // In time: cleared in the hang, the flat top of the hop. A run of them is a rhythm (manual hops only).
             const inTime = !run.autoHopUsed && inHang();
             if (inTime) {
@@ -5859,9 +5881,16 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
         if (thing.kind === 'puddle') {
           if (!thing.slipped) {
             thing.slipped = true;
-            sfx('splash', 0, thing.x, thing.y);
-            run.wobble = Math.min(1.2, run.wobble + 0.36);
-            say('A puddle. The pie slides.');
+            if (run.carrier.id === 'washer') {
+              sfx('deft');
+              run.wobble = Math.max(0, run.wobble - 0.08);
+              run.tags.push({ x: thing.x, y: thing.y - 24, t: 0, text: 'STEADY STACK · WIPED CLEAN' });
+              say('Cold water underfoot: the washer-up keeps her balance.');
+            } else {
+              sfx('splash', 0, thing.x, thing.y);
+              run.wobble = Math.min(1.2, run.wobble + 0.36);
+              say('A puddle. The pie slides.');
+            }
           }
           continue;
         }

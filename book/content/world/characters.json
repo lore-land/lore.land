@@ -27,6 +27,62 @@
       "limit": "Cannot read, and will not be told what a smell means.",
       "escape": "She crosses your lanes on her own business. For a moment you are someone a dog has no opinion about.",
       "reason": "The book needed a witness with no stake in being believed. A working dog notices and does not interpret, so the reader gets to.",
+      "weight": {
+        "carries": "The rounds: every fence line, every morning, nothing unaccounted for.",
+        "hands_on": "Never all of it. She works for the land, and the land does the keeping.",
+        "eased": "Her wish, when she knows it, is small: one warm furrow kept open for whatever arrives next without a receipt.",
+        "ground": "Chapter 12, the logline; Chapter 14, a dog keeps mornings, not weeks"
+      },
+      "ties": [
+        {
+          "to": "ants",
+          "kind": "shares_rounds",
+          "chapters": [
+            1,
+            14,
+            21
+          ],
+          "note": "Walks above their lit winter streets by nose."
+        },
+        {
+          "to": "genie",
+          "kind": "paid_for",
+          "chapters": [
+            3,
+            5,
+            12
+          ],
+          "note": "Made a wish too small for his scales; he paid a Thursday for it."
+        },
+        {
+          "to": "figure",
+          "kind": "first_witness",
+          "chapters": [
+            14,
+            15,
+            16,
+            26
+          ],
+          "note": "Finds him on the missing Thursday and leaves the chosen ribbon on a peg beside him."
+        },
+        {
+          "to": "washer",
+          "kind": "keeps_company",
+          "chapters": [
+            16,
+            26
+          ],
+          "note": "Leaves the brass seat to sit on dry flagstones by the slate tub."
+        },
+        {
+          "to": "baker",
+          "kind": "opens_vent",
+          "chapters": [
+            25
+          ],
+          "note": "Unlatches the bakehouse damper before the feast crust scorches."
+        }
+      ],
       "svg": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"Boof\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-boof\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#f3e3c8\"/><g clip-path=\"url(#lore-portrait-clip-boof)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#c86d2c\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#2f2018\" opacity=\"0.11\"/> <path d=\"M28 62 Q22 40 38 30 Q50 22 62 30 Q74 38 72 56 Q70 70 56 74 L44 74 Q30 72 28 62Z\" fill=\"#8a5a32\"/> <path d=\"M30 40 Q18 44 20 62 Q24 66 30 60Z\" fill=\"#8a5a32\" opacity=\"0.9\"/> <path d=\"M60 30 Q70 24 76 34 Q74 42 66 40Z\" fill=\"#8a5a32\"/> <path d=\"M52 52 Q66 50 78 56 Q80 64 70 66 Q58 66 52 60Z\" fill=\"#d9b48a\"/> <circle cx=\"78\" cy=\"57\" r=\"4\" fill=\"#2f2018\"/> <circle cx=\"56\" cy=\"44\" r=\"3\" fill=\"#2f2018\"/> <path d=\"M36 50 q-3 8 0 15 M42 40 q-4 2 -6 6\" stroke-width=\"1\" stroke=\"#2f2018\" fill=\"none\" opacity=\"0.35\"/> <path d=\"M40 74 Q50 80 60 74\" stroke-width=\"4\" stroke=\"#c86d2c\" fill=\"none\"/> <path d=\"M84 50 q4 -3 8 0 M84 44 q4 -3 8 0\" stroke-width=\"1.6\" stroke=\"#2f2018\" fill=\"none\" opacity=\"0.6\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#c86d2c\"/></svg>",
       "moods": {
         "calm": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"Boof\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-boof\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#f3e3c8\"/><g clip-path=\"url(#lore-portrait-clip-boof)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#c86d2c\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#2f2018\" opacity=\"0.11\"/> <path d=\"M28 62 Q22 40 38 30 Q50 22 62 30 Q74 38 72 56 Q70 70 56 74 L44 74 Q30 72 28 62Z\" fill=\"#8a5a32\"/> <path d=\"M30 40 Q18 44 20 62 Q24 66 30 60Z\" fill=\"#8a5a32\" opacity=\"0.9\"/> <path d=\"M60 30 Q70 24 76 34 Q74 42 66 40Z\" fill=\"#8a5a32\"/> <path d=\"M52 52 Q66 50 78 56 Q80 64 70 66 Q58 66 52 60Z\" fill=\"#d9b48a\"/> <circle cx=\"78\" cy=\"57\" r=\"4\" fill=\"#2f2018\"/> <circle cx=\"56\" cy=\"44\" r=\"3\" fill=\"#2f2018\"/> <path d=\"M36 50 q-3 8 0 15 M42 40 q-4 2 -6 6\" stroke-width=\"1\" stroke=\"#2f2018\" fill=\"none\" opacity=\"0.35\"/> <path d=\"M40 74 Q50 80 60 74\" stroke-width=\"4\" stroke=\"#c86d2c\" fill=\"none\"/> <path d=\"M84 50 q4 -3 8 0 M84 44 q4 -3 8 0\" stroke-width=\"1.6\" stroke=\"#2f2018\" fill=\"none\" opacity=\"0.6\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#c86d2c\"/></svg>",
@@ -62,6 +118,32 @@
       "limit": "Will not go anywhere unlit.",
       "escape": "While they walk with you the way is lit, and it is somebody else’s job.",
       "reason": "A wish this large needs something small that goes on working around it. The ants keep the book’s scale honest.",
+      "weight": {
+        "carries": "The light, street by street, all winter.",
+        "hands_on": "Torch to torch: no ant holds a street alone, and a detour is a street nobody has lit yet.",
+        "eased": "Lines that run straight on a day nobody else keeps.",
+        "ground": "Chapter 14, the torch-lines running straight; Chapter 1, the ant hearths"
+      },
+      "ties": [
+        {
+          "to": "boof",
+          "kind": "shares_rounds",
+          "chapters": [
+            1,
+            14,
+            21
+          ],
+          "note": "Her mornings follow their root-warmth."
+        },
+        {
+          "to": "figure",
+          "kind": "relights_torch",
+          "chapters": [
+            14
+          ],
+          "note": "One dead torch relit from a plain line arm, leaving the arm a hair shorter."
+        }
+      ],
       "svg": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The torch-ants\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-ants\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#f6ead2\"/><g clip-path=\"url(#lore-portrait-clip-ants)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#f6b24a\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#c86d2c\" opacity=\"0.11\"/> <path d=\"M10 70 Q50 62 90 70\" stroke-width=\"2\" stroke=\"#c86d2c\" fill=\"none\" opacity=\"0.5\"/> <ellipse cx=\"16\" cy=\"66\" rx=\"5\" ry=\"4\" fill=\"#3a2a20\"/><ellipse cx=\"22\" cy=\"64\" rx=\"4\" ry=\"3.5\" fill=\"#3a2a20\"/><circle cx=\"27\" cy=\"62\" r=\"3.2\" fill=\"#3a2a20\"/> <path d=\"M14 69 l-3 5 M20 67 l0 6 M25 66 l3 5\" stroke-width=\"1.4\" stroke=\"#3a2a20\"/> <path d=\"M28 60 l4 -14\" stroke-width=\"1.6\" stroke=\"#c86d2c\"/> <path d=\"M32 46 q-3 -6 0 -10 q3 4 0 10Z\" fill=\"#f6b24a\"/> <ellipse cx=\"44\" cy=\"65\" rx=\"5\" ry=\"4\" fill=\"#3a2a20\"/><ellipse cx=\"50\" cy=\"63\" rx=\"4\" ry=\"3.5\" fill=\"#3a2a20\"/><circle cx=\"55\" cy=\"61\" r=\"3.2\" fill=\"#3a2a20\"/> <path d=\"M42 68 l-3 5 M48 66 l0 6 M53 65 l3 5\" stroke-width=\"1.4\" stroke=\"#3a2a20\"/> <path d=\"M56 59 l4 -14\" stroke-width=\"1.6\" stroke=\"#c86d2c\"/> <path d=\"M60 45 q-3 -6 0 -10 q3 4 0 10Z\" fill=\"#f6b24a\"/> <ellipse cx=\"72\" cy=\"64\" rx=\"5\" ry=\"4\" fill=\"#3a2a20\"/><ellipse cx=\"78\" cy=\"62\" rx=\"4\" ry=\"3.5\" fill=\"#3a2a20\"/><circle cx=\"83\" cy=\"60\" r=\"3.2\" fill=\"#3a2a20\"/> <path d=\"M70 67 l-3 5 M76 65 l0 6 M81 64 l3 5\" stroke-width=\"1.4\" stroke=\"#3a2a20\"/> <path d=\"M84 58 l4 -14\" stroke-width=\"1.6\" stroke=\"#c86d2c\"/> <path d=\"M88 44 q-3 -6 0 -10 q3 4 0 10Z\" fill=\"#f6b24a\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#f6b24a\"/></svg>",
       "moods": {
         "calm": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The torch-ants\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-ants\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#f6ead2\"/><g clip-path=\"url(#lore-portrait-clip-ants)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#f6b24a\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#c86d2c\" opacity=\"0.11\"/> <path d=\"M10 70 Q50 62 90 70\" stroke-width=\"2\" stroke=\"#c86d2c\" fill=\"none\" opacity=\"0.5\"/> <ellipse cx=\"16\" cy=\"66\" rx=\"5\" ry=\"4\" fill=\"#3a2a20\"/><ellipse cx=\"22\" cy=\"64\" rx=\"4\" ry=\"3.5\" fill=\"#3a2a20\"/><circle cx=\"27\" cy=\"62\" r=\"3.2\" fill=\"#3a2a20\"/> <path d=\"M14 69 l-3 5 M20 67 l0 6 M25 66 l3 5\" stroke-width=\"1.4\" stroke=\"#3a2a20\"/> <path d=\"M28 60 l4 -14\" stroke-width=\"1.6\" stroke=\"#c86d2c\"/> <path d=\"M32 46 q-3 -6 0 -10 q3 4 0 10Z\" fill=\"#f6b24a\"/> <ellipse cx=\"44\" cy=\"65\" rx=\"5\" ry=\"4\" fill=\"#3a2a20\"/><ellipse cx=\"50\" cy=\"63\" rx=\"4\" ry=\"3.5\" fill=\"#3a2a20\"/><circle cx=\"55\" cy=\"61\" r=\"3.2\" fill=\"#3a2a20\"/> <path d=\"M42 68 l-3 5 M48 66 l0 6 M53 65 l3 5\" stroke-width=\"1.4\" stroke=\"#3a2a20\"/> <path d=\"M56 59 l4 -14\" stroke-width=\"1.6\" stroke=\"#c86d2c\"/> <path d=\"M60 45 q-3 -6 0 -10 q3 4 0 10Z\" fill=\"#f6b24a\"/> <ellipse cx=\"72\" cy=\"64\" rx=\"5\" ry=\"4\" fill=\"#3a2a20\"/><ellipse cx=\"78\" cy=\"62\" rx=\"4\" ry=\"3.5\" fill=\"#3a2a20\"/><circle cx=\"83\" cy=\"60\" r=\"3.2\" fill=\"#3a2a20\"/> <path d=\"M70 67 l-3 5 M76 65 l0 6 M81 64 l3 5\" stroke-width=\"1.4\" stroke=\"#3a2a20\"/> <path d=\"M84 58 l4 -14\" stroke-width=\"1.6\" stroke=\"#c86d2c\"/> <path d=\"M88 44 q-3 -6 0 -10 q3 4 0 10Z\" fill=\"#f6b24a\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#f6b24a\"/></svg>",
@@ -97,6 +179,41 @@
       "limit": "Cannot read a want as small as hers, and cannot stop pricing.",
       "escape": "For a carry you are unhurried and very good at your job.",
       "reason": "Wish stories usually take the genie for granted. This one keeps asking who pays for a granted thing.",
+      "weight": {
+        "carries": "The price of every granted thing, worked out to the coincidence.",
+        "hands_on": "He paid for hers himself: everything he had left, and one Thursday.",
+        "eased": "The week forgets his Thursday, but a dog keeps mornings, not weeks, and the field keeps everything.",
+        "ground": "Chapter 5, the slate and the weight; Chapter 14, the opening"
+      },
+      "ties": [
+        {
+          "to": "boof",
+          "kind": "granted",
+          "chapters": [
+            3,
+            5,
+            12
+          ],
+          "note": "Closed his practice by paying everything he had left plus a Thursday."
+        },
+        {
+          "to": "crier",
+          "kind": "week_seam",
+          "chapters": [
+            14
+          ],
+          "note": "His spent Thursday is the day her Friday cart arrives straight after."
+        },
+        {
+          "to": "bane",
+          "kind": "balances",
+          "chapters": [
+            4,
+            26
+          ],
+          "note": "Both count prices; off-season, the Genie stops pricing laughs."
+        }
+      ],
       "svg": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The Genie, off-season\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-genie\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#e6eef5\"/><g clip-path=\"url(#lore-portrait-clip-genie)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#c4922e\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#1d2a44\" opacity=\"0.11\"/> <path d=\"M50 84 Q34 80 40 66 Q30 56 38 44 Q42 30 50 28 Q58 30 62 44 Q70 56 60 66 Q66 80 50 84Z\" fill=\"#7fb4c0\" opacity=\"0.9\"/> <path d=\"M36 30 Q50 16 64 30 Q58 34 50 34 Q42 34 36 30Z\" fill=\"#2b5aa6\"/> <circle cx=\"50\" cy=\"20\" r=\"3\" fill=\"#c4922e\"/> <path d=\"M40 62 q10 6 20 0 M43 72 q7 4 14 0\" stroke-width=\"0.9\" stroke=\"#2b5aa6\" fill=\"none\" opacity=\"0.45\"/> <path d=\"M42 44 q3 2 6 0 M52 44 q3 2 6 0\" stroke-width=\"1.8\" stroke=\"#1d2a44\" fill=\"none\"/><path d=\"M45 54 q5 2 10 0\" stroke-width=\"1.6\" stroke=\"#1d2a44\" fill=\"none\"/> <circle cx=\"70\" cy=\"62\" r=\"5\" fill=\"#c4922e\"/><circle cx=\"70\" cy=\"62\" r=\"2\" fill=\"#e6eef5\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#c4922e\"/></svg>",
       "moods": {
         "calm": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The Genie, off-season\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-genie\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#e6eef5\"/><g clip-path=\"url(#lore-portrait-clip-genie)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#c4922e\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#1d2a44\" opacity=\"0.11\"/> <path d=\"M50 84 Q34 80 40 66 Q30 56 38 44 Q42 30 50 28 Q58 30 62 44 Q70 56 60 66 Q66 80 50 84Z\" fill=\"#7fb4c0\" opacity=\"0.9\"/> <path d=\"M36 30 Q50 16 64 30 Q58 34 50 34 Q42 34 36 30Z\" fill=\"#2b5aa6\"/> <circle cx=\"50\" cy=\"20\" r=\"3\" fill=\"#c4922e\"/> <path d=\"M40 62 q10 6 20 0 M43 72 q7 4 14 0\" stroke-width=\"0.9\" stroke=\"#2b5aa6\" fill=\"none\" opacity=\"0.45\"/> <path d=\"M42 44 q3 2 6 0 M52 44 q3 2 6 0\" stroke-width=\"1.8\" stroke=\"#1d2a44\" fill=\"none\"/><path d=\"M45 54 q5 2 10 0\" stroke-width=\"1.6\" stroke=\"#1d2a44\" fill=\"none\"/> <circle cx=\"70\" cy=\"62\" r=\"5\" fill=\"#c4922e\"/><circle cx=\"70\" cy=\"62\" r=\"2\" fill=\"#e6eef5\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#c4922e\"/></svg>",
@@ -132,6 +249,43 @@
       "limit": "What he announces comes true, and he cannot help leaving an off switch.",
       "escape": "He is the trouble, and the trouble has a switch on it.",
       "reason": "A villain who always leaves an off switch can be foiled by anyone paying attention. The fear has a floor, so it can be played with.",
+      "weight": {
+        "carries": "He offers to. He proposed the wish be sold to someone prepared to bear its responsibilities, and supplied his own name.",
+        "hands_on": "Not willingly; it has to be foiled out of his hands, and he always leaves the switch.",
+        "eased": "Splitting himself as an apology, and being received warm.",
+        "ground": "Chapter 4, the council; Chapter 12, re-sweetened"
+      },
+      "ties": [
+        {
+          "to": "boon",
+          "kind": "foil",
+          "chapters": [
+            6,
+            11,
+            12,
+            26
+          ],
+          "note": "Re-sweetened at the bridge; opposite halves of the same pie arithmetic."
+        },
+        {
+          "to": "mime",
+          "kind": "recruits",
+          "chapters": [
+            5,
+            6,
+            18
+          ],
+          "note": "Claims they agreed with him silently."
+        },
+        {
+          "to": "lockkeeper",
+          "kind": "samples_jam",
+          "chapters": [
+            20
+          ],
+          "note": "Tastes bitter orchard jam on the canal coping wall."
+        }
+      ],
       "svg": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"Mr. BaneWAP\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-bane\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#ebe2f0\"/><g clip-path=\"url(#lore-portrait-clip-bane)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#b04558\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#1f1426\" opacity=\"0.11\"/> <ellipse cx=\"50\" cy=\"66\" rx=\"34\" ry=\"8\" fill=\"#1f1426\" opacity=\"0.25\"/> <path d=\"M18 58 Q20 34 50 30 Q80 34 82 58 Q66 66 50 66 Q34 66 18 58Z\" fill=\"#4a2c5a\"/> <circle cx=\"34\" cy=\"44\" r=\"4\" fill=\"#7a3f9a\"/><circle cx=\"32.8\" cy=\"42.8\" r=\"1.1\" fill=\"#d8c4ea\" opacity=\"0.7\"/><circle cx=\"48\" cy=\"38\" r=\"4\" fill=\"#7a3f9a\"/><circle cx=\"46.8\" cy=\"36.8\" r=\"1.1\" fill=\"#d8c4ea\" opacity=\"0.7\"/><circle cx=\"62\" cy=\"44\" r=\"4\" fill=\"#7a3f9a\"/><circle cx=\"60.8\" cy=\"42.8\" r=\"1.1\" fill=\"#d8c4ea\" opacity=\"0.7\"/><circle cx=\"42\" cy=\"54\" r=\"4\" fill=\"#7a3f9a\"/><circle cx=\"40.8\" cy=\"52.8\" r=\"1.1\" fill=\"#d8c4ea\" opacity=\"0.7\"/><circle cx=\"58\" cy=\"54\" r=\"4\" fill=\"#7a3f9a\"/><circle cx=\"56.8\" cy=\"52.8\" r=\"1.1\" fill=\"#d8c4ea\" opacity=\"0.7\"/> <path d=\"M38 50 l6 3 M62 50 l-6 3\" stroke-width=\"2\" stroke=\"#1f1426\"/><path d=\"M42 60 q8 -4 16 0\" stroke-width=\"2\" stroke=\"#1f1426\" fill=\"none\"/> <path d=\"M50 30 q2 -8 8 -10\" stroke-width=\"1.8\" stroke=\"#b04558\" fill=\"none\"/> <rect x=\"70\" y=\"20\" width=\"12\" height=\"8\" rx=\"2\" fill=\"#1f1426\"/><path d=\"M76 24 l4 -6\" stroke-width=\"2\" stroke=\"#b04558\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#b04558\"/></svg>",
       "moods": {
         "calm": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"Mr. BaneWAP\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-bane\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#ebe2f0\"/><g clip-path=\"url(#lore-portrait-clip-bane)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#b04558\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#1f1426\" opacity=\"0.11\"/> <ellipse cx=\"50\" cy=\"66\" rx=\"34\" ry=\"8\" fill=\"#1f1426\" opacity=\"0.25\"/> <path d=\"M18 58 Q20 34 50 30 Q80 34 82 58 Q66 66 50 66 Q34 66 18 58Z\" fill=\"#4a2c5a\"/> <circle cx=\"34\" cy=\"44\" r=\"4\" fill=\"#7a3f9a\"/><circle cx=\"32.8\" cy=\"42.8\" r=\"1.1\" fill=\"#d8c4ea\" opacity=\"0.7\"/><circle cx=\"48\" cy=\"38\" r=\"4\" fill=\"#7a3f9a\"/><circle cx=\"46.8\" cy=\"36.8\" r=\"1.1\" fill=\"#d8c4ea\" opacity=\"0.7\"/><circle cx=\"62\" cy=\"44\" r=\"4\" fill=\"#7a3f9a\"/><circle cx=\"60.8\" cy=\"42.8\" r=\"1.1\" fill=\"#d8c4ea\" opacity=\"0.7\"/><circle cx=\"42\" cy=\"54\" r=\"4\" fill=\"#7a3f9a\"/><circle cx=\"40.8\" cy=\"52.8\" r=\"1.1\" fill=\"#d8c4ea\" opacity=\"0.7\"/><circle cx=\"58\" cy=\"54\" r=\"4\" fill=\"#7a3f9a\"/><circle cx=\"56.8\" cy=\"52.8\" r=\"1.1\" fill=\"#d8c4ea\" opacity=\"0.7\"/> <path d=\"M38 50 l6 3 M62 50 l-6 3\" stroke-width=\"2\" stroke=\"#1f1426\"/><path d=\"M42 60 q8 -4 16 0\" stroke-width=\"2\" stroke=\"#1f1426\" fill=\"none\"/> <path d=\"M50 30 q2 -8 8 -10\" stroke-width=\"1.8\" stroke=\"#b04558\" fill=\"none\"/> <rect x=\"70\" y=\"20\" width=\"12\" height=\"8\" rx=\"2\" fill=\"#1f1426\"/><path d=\"M76 24 l4 -6\" stroke-width=\"2\" stroke=\"#b04558\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#b04558\"/></svg>",
@@ -167,6 +321,44 @@
       "limit": "Cannot get smaller, so nothing he gives costs him, and he has never noticed.",
       "escape": "Near him there is enough. For once nobody is counting.",
       "reason": "Generosity with no cost is a comfort and a problem. He is funny so a reader can enjoy him before asking what it would take to be him.",
+      "weight": {
+        "carries": "Everyone’s supper, and he never feels it.",
+        "hands_on": "In slices, to anyone, and he is never smaller for it.",
+        "eased": "Nothing needs easing, which is his limit: giving is not subtraction if the filling is true, and he has never had to ask what it costs anyone else.",
+        "ground": "Chapter 6; Chapter 12, receiving BaneWAP"
+      },
+      "ties": [
+        {
+          "to": "bane",
+          "kind": "foil",
+          "chapters": [
+            6,
+            11,
+            12,
+            26
+          ],
+          "note": "Receives BaneWAP warm at the bridge."
+        },
+        {
+          "to": "washer",
+          "kind": "learns_weight",
+          "chapters": [
+            16,
+            26
+          ],
+          "note": "Carries stoneware plates himself at the Great Table while she sits in honour."
+        },
+        {
+          "to": "clown",
+          "kind": "holds_court",
+          "chapters": [
+            6,
+            25,
+            26
+          ],
+          "note": "Never smaller for every slice served."
+        }
+      ],
       "svg": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"Mr. BoonWAP\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-boon\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#fbecc4\"/><g clip-path=\"url(#lore-portrait-clip-boon)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#e0a23a\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#6a3a14\" opacity=\"0.11\"/> <ellipse cx=\"50\" cy=\"70\" rx=\"36\" ry=\"7\" fill=\"#6a3a14\" opacity=\"0.2\"/> <path d=\"M16 60 Q18 34 50 28 Q82 34 84 60 Q68 68 50 68 Q32 68 16 60Z\" fill=\"#e0a95a\"/> <path d=\"M20 58 Q34 52 50 54 Q66 52 80 58\" stroke-width=\"4\" stroke=\"#4d9f97\" fill=\"none\"/> <circle cx=\"26\" cy=\"38.32\" r=\"3\" fill=\"#e0a95a\" stroke=\"#b9773a\" stroke-width=\"1\"/><circle cx=\"36\" cy=\"36.52\" r=\"3\" fill=\"#e0a95a\" stroke=\"#b9773a\" stroke-width=\"1\"/><circle cx=\"46\" cy=\"34.72\" r=\"3\" fill=\"#e0a95a\" stroke=\"#b9773a\" stroke-width=\"1\"/><circle cx=\"56\" cy=\"35.08\" r=\"3\" fill=\"#e0a95a\" stroke=\"#b9773a\" stroke-width=\"1\"/><circle cx=\"66\" cy=\"36.88\" r=\"3\" fill=\"#e0a95a\" stroke=\"#b9773a\" stroke-width=\"1\"/><circle cx=\"76\" cy=\"38.68\" r=\"3\" fill=\"#e0a95a\" stroke=\"#b9773a\" stroke-width=\"1\"/> <circle cx=\"40\" cy=\"44\" r=\"3\" fill=\"#6a3a14\"/><circle cx=\"60\" cy=\"44\" r=\"3\" fill=\"#6a3a14\"/><path d=\"M40 50 q10 8 20 0\" stroke-width=\"2.4\" stroke=\"#6a3a14\" fill=\"none\"/> <path d=\"M44 22 q-4 -6 0 -10 M56 22 q4 -6 0 -10\" stroke-width=\"1.6\" stroke=\"#e0a23a\" fill=\"none\" opacity=\"0.7\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#e0a23a\"/></svg>",
       "moods": {
         "calm": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"Mr. BoonWAP\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-boon\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#fbecc4\"/><g clip-path=\"url(#lore-portrait-clip-boon)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#e0a23a\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#6a3a14\" opacity=\"0.11\"/> <ellipse cx=\"50\" cy=\"70\" rx=\"36\" ry=\"7\" fill=\"#6a3a14\" opacity=\"0.2\"/> <path d=\"M16 60 Q18 34 50 28 Q82 34 84 60 Q68 68 50 68 Q32 68 16 60Z\" fill=\"#e0a95a\"/> <path d=\"M20 58 Q34 52 50 54 Q66 52 80 58\" stroke-width=\"4\" stroke=\"#4d9f97\" fill=\"none\"/> <circle cx=\"26\" cy=\"38.32\" r=\"3\" fill=\"#e0a95a\" stroke=\"#b9773a\" stroke-width=\"1\"/><circle cx=\"36\" cy=\"36.52\" r=\"3\" fill=\"#e0a95a\" stroke=\"#b9773a\" stroke-width=\"1\"/><circle cx=\"46\" cy=\"34.72\" r=\"3\" fill=\"#e0a95a\" stroke=\"#b9773a\" stroke-width=\"1\"/><circle cx=\"56\" cy=\"35.08\" r=\"3\" fill=\"#e0a95a\" stroke=\"#b9773a\" stroke-width=\"1\"/><circle cx=\"66\" cy=\"36.88\" r=\"3\" fill=\"#e0a95a\" stroke=\"#b9773a\" stroke-width=\"1\"/><circle cx=\"76\" cy=\"38.68\" r=\"3\" fill=\"#e0a95a\" stroke=\"#b9773a\" stroke-width=\"1\"/> <circle cx=\"40\" cy=\"44\" r=\"3\" fill=\"#6a3a14\"/><circle cx=\"60\" cy=\"44\" r=\"3\" fill=\"#6a3a14\"/><path d=\"M40 50 q10 8 20 0\" stroke-width=\"2.4\" stroke=\"#6a3a14\" fill=\"none\"/> <path d=\"M44 22 q-4 -6 0 -10 M56 22 q4 -6 0 -10\" stroke-width=\"1.6\" stroke=\"#e0a23a\" fill=\"none\" opacity=\"0.7\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#e0a23a\"/></svg>",
@@ -202,6 +394,32 @@
       "limit": "Will not say what it cannot show.",
       "escape": "Nothing near it is pretending.",
       "reason": "Between what could be and what it will cost, the book needed someone who asks only what remains. BoneWAP is exact so the other two can be excessive.",
+      "weight": {
+        "carries": "Only what the frame will bear, declared.",
+        "hands_on": "Posts the receipt, so the weight is written where everyone can see it.",
+        "eased": "A beam that answers when tapped.",
+        "ground": "Chapter 10, set the wish on the frame; Chapter 12, both receipts"
+      },
+      "ties": [
+        {
+          "to": "porter",
+          "kind": "posts_receipts",
+          "chapters": [
+            15
+          ],
+          "note": "Pins all three arrival records side by side without erasing any."
+        },
+        {
+          "to": "boon",
+          "kind": "grounds",
+          "chapters": [
+            10,
+            12,
+            26
+          ],
+          "note": "Taps the longest trestle leg with a felt mallet to test the joinery."
+        }
+      ],
       "svg": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"BoneWAP\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-bonewap\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#f2efe9\"/><g clip-path=\"url(#lore-portrait-clip-bonewap)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#a8564a\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#3a302a\" opacity=\"0.11\"/> <ellipse cx=\"50\" cy=\"70\" rx=\"34\" ry=\"7\" fill=\"#3a302a\" opacity=\"0.18\"/> <path d=\"M18 60 Q20 34 50 30 Q80 34 82 60 Q66 68 50 68 Q34 68 18 60Z\" fill=\"#efe6d6\" stroke-width=\"1.5\" stroke=\"#3a302a\"/> <path d=\"M28 40 L72 60 M28 60 L72 40 M50 30 L50 68 M20 50 L80 50\" stroke-width=\"1.6\" stroke=\"#a8564a\" opacity=\"0.7\"/> <rect x=\"34.5\" y=\"42.5\" width=\"3\" height=\"3\" rx=\"0.6\" fill=\"#3a302a\" opacity=\"0.65\"/><rect x=\"62.5\" y=\"42.5\" width=\"3\" height=\"3\" rx=\"0.6\" fill=\"#3a302a\" opacity=\"0.65\"/><rect x=\"34.5\" y=\"54.5\" width=\"3\" height=\"3\" rx=\"0.6\" fill=\"#3a302a\" opacity=\"0.65\"/><rect x=\"62.5\" y=\"54.5\" width=\"3\" height=\"3\" rx=\"0.6\" fill=\"#3a302a\" opacity=\"0.65\"/><rect x=\"48.5\" y=\"37.5\" width=\"3\" height=\"3\" rx=\"0.6\" fill=\"#3a302a\" opacity=\"0.65\"/> <circle cx=\"41\" cy=\"45\" r=\"2.6\" fill=\"#3a302a\"/><circle cx=\"59\" cy=\"45\" r=\"2.6\" fill=\"#3a302a\"/><path d=\"M42 56 h16\" stroke-width=\"2\" stroke=\"#3a302a\"/> <path d=\"M78 22 l-12 14\" stroke-width=\"3\" stroke=\"#3a302a\"/><rect x=\"74\" y=\"14\" width=\"12\" height=\"8\" rx=\"3\" fill=\"#a8564a\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#a8564a\"/></svg>",
       "moods": {
         "calm": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"BoneWAP\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-bonewap\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#f2efe9\"/><g clip-path=\"url(#lore-portrait-clip-bonewap)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#a8564a\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#3a302a\" opacity=\"0.11\"/> <ellipse cx=\"50\" cy=\"70\" rx=\"34\" ry=\"7\" fill=\"#3a302a\" opacity=\"0.18\"/> <path d=\"M18 60 Q20 34 50 30 Q80 34 82 60 Q66 68 50 68 Q34 68 18 60Z\" fill=\"#efe6d6\" stroke-width=\"1.5\" stroke=\"#3a302a\"/> <path d=\"M28 40 L72 60 M28 60 L72 40 M50 30 L50 68 M20 50 L80 50\" stroke-width=\"1.6\" stroke=\"#a8564a\" opacity=\"0.7\"/> <rect x=\"34.5\" y=\"42.5\" width=\"3\" height=\"3\" rx=\"0.6\" fill=\"#3a302a\" opacity=\"0.65\"/><rect x=\"62.5\" y=\"42.5\" width=\"3\" height=\"3\" rx=\"0.6\" fill=\"#3a302a\" opacity=\"0.65\"/><rect x=\"34.5\" y=\"54.5\" width=\"3\" height=\"3\" rx=\"0.6\" fill=\"#3a302a\" opacity=\"0.65\"/><rect x=\"62.5\" y=\"54.5\" width=\"3\" height=\"3\" rx=\"0.6\" fill=\"#3a302a\" opacity=\"0.65\"/><rect x=\"48.5\" y=\"37.5\" width=\"3\" height=\"3\" rx=\"0.6\" fill=\"#3a302a\" opacity=\"0.65\"/> <circle cx=\"41\" cy=\"45\" r=\"2.6\" fill=\"#3a302a\"/><circle cx=\"59\" cy=\"45\" r=\"2.6\" fill=\"#3a302a\"/><path d=\"M42 56 h16\" stroke-width=\"2\" stroke=\"#3a302a\"/> <path d=\"M78 22 l-12 14\" stroke-width=\"3\" stroke=\"#3a302a\"/><rect x=\"74\" y=\"14\" width=\"12\" height=\"8\" rx=\"3\" fill=\"#a8564a\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#a8564a\"/></svg>",
@@ -237,6 +455,39 @@
       "limit": "One rule kept thirty years, and he has broken it once.",
       "escape": "For a carry you are the one who does not get moved.",
       "reason": "Book Two asks who gets let in. The porter answers with his shoulder before any record does.",
+      "weight": {
+        "carries": "A gate hung for three porters and kept by one.",
+        "hands_on": "Into the wall: the storm-weight, an iron counterweight, does what two more porters would.",
+        "eased": "Holding it for a stranger, and signing for the spoiled flour in his own name.",
+        "ground": "Chapter 15, the parcel gate"
+      },
+      "ties": [
+        {
+          "to": "figure",
+          "kind": "held_gate",
+          "chapters": [
+            15
+          ],
+          "note": "Held the parcel gate in a storm and signed the spoiled flour in his own name."
+        },
+        {
+          "to": "clerk",
+          "kind": "files_damage",
+          "chapters": [
+            15,
+            22
+          ],
+          "note": "Signs the DAMAGE slips and carries the pie tin by hand."
+        },
+        {
+          "to": "bonewap",
+          "kind": "posts_receipts",
+          "chapters": [
+            15
+          ],
+          "note": "Logs the door repair beside the parcel book."
+        }
+      ],
       "svg": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The porter\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-porter\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#e8e2d6\"/><g clip-path=\"url(#lore-portrait-clip-porter)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#5d6a73\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#22262a\" opacity=\"0.11\"/> <rect x=\"34\" y=\"40\" width=\"32\" height=\"36\" rx=\"6\" fill=\"#5d6a73\"/> <path d=\"M36 42 L60 72\" stroke-width=\"3\" stroke=\"#b9773a\" opacity=\"0.85\"/><rect x=\"46\" y=\"54\" width=\"5\" height=\"5\" rx=\"1\" fill=\"#22262a\"/> <circle cx=\"50\" cy=\"30\" r=\"10\" fill=\"#b9773a\"/> <path d=\"M38 24 Q50 14 62 24 L64 26 L36 26Z\" fill=\"#22262a\"/> <circle cx=\"50\" cy=\"21\" r=\"1.8\" fill=\"#b9773a\"/> <circle cx=\"46\" cy=\"30\" r=\"1.6\" fill=\"#22262a\"/><circle cx=\"54\" cy=\"30\" r=\"1.6\" fill=\"#22262a\"/> <path d=\"M40 46 v26 M60 46 v26\" stroke-width=\"1\" stroke=\"#22262a\" opacity=\"0.3\"/> <rect x=\"58\" y=\"52\" width=\"22\" height=\"16\" rx=\"2\" fill=\"#b9773a\"/><path d=\"M58 60 h22 M69 52 v16\" stroke-width=\"1.4\" stroke=\"#22262a\"/><circle cx=\"69\" cy=\"60\" r=\"2\" fill=\"#22262a\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#5d6a73\"/></svg>",
       "moods": {
         "calm": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The porter\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-porter\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#e8e2d6\"/><g clip-path=\"url(#lore-portrait-clip-porter)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#5d6a73\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#22262a\" opacity=\"0.11\"/> <rect x=\"34\" y=\"40\" width=\"32\" height=\"36\" rx=\"6\" fill=\"#5d6a73\"/> <path d=\"M36 42 L60 72\" stroke-width=\"3\" stroke=\"#b9773a\" opacity=\"0.85\"/><rect x=\"46\" y=\"54\" width=\"5\" height=\"5\" rx=\"1\" fill=\"#22262a\"/> <circle cx=\"50\" cy=\"30\" r=\"10\" fill=\"#b9773a\"/> <path d=\"M38 24 Q50 14 62 24 L64 26 L36 26Z\" fill=\"#22262a\"/> <circle cx=\"50\" cy=\"21\" r=\"1.8\" fill=\"#b9773a\"/> <circle cx=\"46\" cy=\"30\" r=\"1.6\" fill=\"#22262a\"/><circle cx=\"54\" cy=\"30\" r=\"1.6\" fill=\"#22262a\"/> <path d=\"M40 46 v26 M60 46 v26\" stroke-width=\"1\" stroke=\"#22262a\" opacity=\"0.3\"/> <rect x=\"58\" y=\"52\" width=\"22\" height=\"16\" rx=\"2\" fill=\"#b9773a\"/><path d=\"M58 60 h22 M69 52 v16\" stroke-width=\"1.4\" stroke=\"#22262a\"/><circle cx=\"69\" cy=\"60\" r=\"2\" fill=\"#22262a\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#5d6a73\"/></svg>",
@@ -273,6 +524,30 @@
       "limit": "Can write only what fits on the line.",
       "escape": "For a carry your nerves are your job, and they make you quick.",
       "reason": "Records are comedy and care here. The clerk is anxious so the paperwork can be tender.",
+      "weight": {
+        "carries": "Every slip, filed by evening.",
+        "hands_on": "A line for the cause: the slip carries the knock so nobody has to remember it.",
+        "eased": "A word at the top, and the line filled.",
+        "ground": "Chapter 15, the DAMAGE slips"
+      },
+      "ties": [
+        {
+          "to": "porter",
+          "kind": "files_damage",
+          "chapters": [
+            15
+          ],
+          "note": "A word at the top, a line for the cause."
+        },
+        {
+          "to": "clown",
+          "kind": "uneven_spill",
+          "chapters": [
+            26
+          ],
+          "note": "Stepping out of a clown bow spills exactly one warm slice on the cobbles."
+        }
+      ],
       "svg": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"A feast clerk\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-clerk\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#f3ece0\"/><g clip-path=\"url(#lore-portrait-clip-clerk)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#c0392b\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#1d1d22\" opacity=\"0.11\"/> <rect x=\"40\" y=\"40\" width=\"20\" height=\"38\" rx=\"5\" fill=\"#3d4a5c\"/> <circle cx=\"50\" cy=\"30\" r=\"8\" fill=\"#e9d8c4\"/> <circle cx=\"47\" cy=\"30\" r=\"2.8\" fill=\"none\" stroke-width=\"0.9\" stroke=\"#1d1d22\" opacity=\"0.65\"/><circle cx=\"53\" cy=\"30\" r=\"2.8\" fill=\"none\" stroke-width=\"0.9\" stroke=\"#1d1d22\" opacity=\"0.65\"/> <path d=\"M56 24 l7 -6\" stroke-width=\"1.4\" stroke=\"#c0392b\" stroke-linecap=\"round\"/> <circle cx=\"47\" cy=\"30\" r=\"1.4\" fill=\"#1d1d22\"/><circle cx=\"53\" cy=\"30\" r=\"1.4\" fill=\"#1d1d22\"/> <path d=\"M45 40 l5 7 l5 -7\" stroke-width=\"1\" stroke=\"#c0392b\" fill=\"none\" opacity=\"0.7\"/> <rect x=\"58\" y=\"34\" width=\"22\" height=\"28\" rx=\"1.5\" fill=\"#fffdf6\" stroke-width=\"1\" stroke=\"#1d1d22\"/> <rect x=\"65\" y=\"32\" width=\"8\" height=\"3\" rx=\"1\" fill=\"#1d1d22\"/> <text x=\"69\" y=\"43\" font-size=\"5.5\" font-family=\"ui-monospace, monospace\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#c0392b\">DAMAGE</text> <path d=\"M61 50 h16 M61 55 h12\" stroke-width=\"1\" stroke=\"#1d1d22\" opacity=\"0.6\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#c0392b\"/></svg>",
       "moods": {
         "calm": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"A feast clerk\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-clerk\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#f3ece0\"/><g clip-path=\"url(#lore-portrait-clip-clerk)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#c0392b\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#1d1d22\" opacity=\"0.11\"/> <rect x=\"40\" y=\"40\" width=\"20\" height=\"38\" rx=\"5\" fill=\"#3d4a5c\"/> <circle cx=\"50\" cy=\"30\" r=\"8\" fill=\"#e9d8c4\"/> <circle cx=\"47\" cy=\"30\" r=\"2.8\" fill=\"none\" stroke-width=\"0.9\" stroke=\"#1d1d22\" opacity=\"0.65\"/><circle cx=\"53\" cy=\"30\" r=\"2.8\" fill=\"none\" stroke-width=\"0.9\" stroke=\"#1d1d22\" opacity=\"0.65\"/> <path d=\"M56 24 l7 -6\" stroke-width=\"1.4\" stroke=\"#c0392b\" stroke-linecap=\"round\"/> <circle cx=\"47\" cy=\"30\" r=\"1.4\" fill=\"#1d1d22\"/><circle cx=\"53\" cy=\"30\" r=\"1.4\" fill=\"#1d1d22\"/> <path d=\"M45 40 l5 7 l5 -7\" stroke-width=\"1\" stroke=\"#c0392b\" fill=\"none\" opacity=\"0.7\"/> <rect x=\"58\" y=\"34\" width=\"22\" height=\"28\" rx=\"1.5\" fill=\"#fffdf6\" stroke-width=\"1\" stroke=\"#1d1d22\"/> <rect x=\"65\" y=\"32\" width=\"8\" height=\"3\" rx=\"1\" fill=\"#1d1d22\"/> <text x=\"69\" y=\"43\" font-size=\"5.5\" font-family=\"ui-monospace, monospace\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#c0392b\">DAMAGE</text> <path d=\"M61 50 h16 M61 55 h12\" stroke-width=\"1\" stroke=\"#1d1d22\" opacity=\"0.6\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#c0392b\"/></svg>",
@@ -308,6 +583,49 @@
       "limit": "Four lines, two dots, and a hat that will not land.",
       "escape": "For a carry nobody knows who you are, and your hands are very fine.",
       "reason": "Nobody in the book has said, and this card will not either.",
+      "weight": {
+        "carries": "Nobody has said.",
+        "hands_on": "Nobody has said.",
+        "eased": "Nobody has said.",
+        "ground": "Chapters 14 and 15"
+      },
+      "ties": [
+        {
+          "to": "boof",
+          "kind": "witnessed_by",
+          "chapters": [
+            14,
+            15,
+            16,
+            26
+          ],
+          "note": "Stands ninety degrees to the seating plan while she keeps watch."
+        },
+        {
+          "to": "washer",
+          "kind": "dries_plates",
+          "chapters": [
+            16
+          ],
+          "note": "Folds a flour-sack towel cleanly round every saucer rim with his shorter arm."
+        },
+        {
+          "to": "porter",
+          "kind": "let_in_by",
+          "chapters": [
+            15
+          ],
+          "note": "Passes beneath the lintel while the hat stays clear."
+        },
+        {
+          "to": "ants",
+          "kind": "relights_torch",
+          "chapters": [
+            14
+          ],
+          "note": "Leaves a piece of line burning on the straight ant-street."
+        }
+      ],
       "svg": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The figure in plain lines\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-figure\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#f4f1ea\"/><g clip-path=\"url(#lore-portrait-clip-figure)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#c4922e\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#1d1d22\" opacity=\"0.11\"/> <path d=\"M36 18 Q50 12 64 18 Q66 22 64 24 L36 24 Q34 22 36 18Z\" fill=\"#3a3a40\"/> <circle cx=\"50\" cy=\"38\" r=\"9\" fill=\"none\" stroke-width=\"2.4\" stroke=\"#1d1d22\"/> <circle cx=\"47\" cy=\"38\" r=\"1.3\" fill=\"#1d1d22\"/><circle cx=\"53\" cy=\"38\" r=\"1.3\" fill=\"#1d1d22\"/> <rect x=\"42\" y=\"50\" width=\"16\" height=\"20\" fill=\"none\" stroke-width=\"2.4\" stroke=\"#1d1d22\"/> <path d=\"M42 54 l-8 10 M58 54 l8 10 M46 70 l-3 12 M54 70 l3 12\" stroke-width=\"2.4\" stroke=\"#1d1d22\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#c4922e\"/></svg>",
       "moods": {
         "calm": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The figure in plain lines\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-figure\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#f4f1ea\"/><g clip-path=\"url(#lore-portrait-clip-figure)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#c4922e\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#1d1d22\" opacity=\"0.11\"/> <path d=\"M36 18 Q50 12 64 18 Q66 22 64 24 L36 24 Q34 22 36 18Z\" fill=\"#3a3a40\"/> <circle cx=\"50\" cy=\"38\" r=\"9\" fill=\"none\" stroke-width=\"2.4\" stroke=\"#1d1d22\"/> <circle cx=\"47\" cy=\"38\" r=\"1.3\" fill=\"#1d1d22\"/><circle cx=\"53\" cy=\"38\" r=\"1.3\" fill=\"#1d1d22\"/> <rect x=\"42\" y=\"50\" width=\"16\" height=\"20\" fill=\"none\" stroke-width=\"2.4\" stroke=\"#1d1d22\"/> <path d=\"M42 54 l-8 10 M58 54 l8 10 M46 70 l-3 12 M54 70 l3 12\" stroke-width=\"2.4\" stroke=\"#1d1d22\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#c4922e\"/></svg>",
@@ -343,6 +661,41 @@
       "limit": "Cannot have a small feeling.",
       "escape": "For a carry everything lands bigger and nobody minds.",
       "reason": "The clown wants exactly what is about to happen to them, which turns slapstick into a gift. Nobody in the lanes is a victim.",
+      "weight": {
+        "carries": "A feeling bigger than the moment.",
+        "hands_on": "Straight back, as delight: a pie in the face, done right, is a kindness.",
+        "eased": "Nobody minds how big it lands.",
+        "ground": "The lanes"
+      },
+      "ties": [
+        {
+          "to": "boon",
+          "kind": "loves_wap",
+          "chapters": [
+            6,
+            26
+          ],
+          "note": "Delighted by every slice, rich or thin."
+        },
+        {
+          "to": "baker",
+          "kind": "waits_politely",
+          "chapters": [
+            25
+          ],
+          "note": "Forty clowns wait outdoors in good manners while the vault bakes."
+        },
+        {
+          "to": "mime",
+          "kind": "contest",
+          "chapters": [
+            6,
+            18,
+            25
+          ],
+          "note": "Mirth against quiet walls across the lanes."
+        }
+      ],
       "svg": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"A clown\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-clown\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#fdf1e6\"/><g clip-path=\"url(#lore-portrait-clip-clown)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#d6473e\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#2a2026\" opacity=\"0.11\"/> <circle cx=\"50\" cy=\"46\" r=\"20\" fill=\"#fbf7f0\"/> <path d=\"M28 66 Q50 58 72 66 Q66 74 50 74 Q34 74 28 66Z\" fill=\"#d6473e\" opacity=\"0.85\"/> <circle cx=\"50\" cy=\"48\" r=\"5\" fill=\"#d6473e\"/> <path d=\"M40 40 l4 -3 M60 40 l-4 -3\" stroke-width=\"2\" stroke=\"#2a2026\"/><circle cx=\"42\" cy=\"42\" r=\"2\" fill=\"#2a2026\"/><circle cx=\"58\" cy=\"42\" r=\"2\" fill=\"#2a2026\"/><path d=\"M40 55 q10 8 20 0\" stroke-width=\"2.4\" stroke=\"#2a2026\" fill=\"none\"/> <circle cx=\"36\" cy=\"26\" r=\"5\" fill=\"#d6473e\"/><circle cx=\"64\" cy=\"26\" r=\"5\" fill=\"#d6473e\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#d6473e\"/></svg>",
       "moods": {
         "calm": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"A clown\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-clown\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#fdf1e6\"/><g clip-path=\"url(#lore-portrait-clip-clown)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#d6473e\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#2a2026\" opacity=\"0.11\"/> <circle cx=\"50\" cy=\"46\" r=\"20\" fill=\"#fbf7f0\"/> <path d=\"M28 66 Q50 58 72 66 Q66 74 50 74 Q34 74 28 66Z\" fill=\"#d6473e\" opacity=\"0.85\"/> <circle cx=\"50\" cy=\"48\" r=\"5\" fill=\"#d6473e\"/> <path d=\"M40 40 l4 -3 M60 40 l-4 -3\" stroke-width=\"2\" stroke=\"#2a2026\"/><circle cx=\"42\" cy=\"42\" r=\"2\" fill=\"#2a2026\"/><circle cx=\"58\" cy=\"42\" r=\"2\" fill=\"#2a2026\"/><path d=\"M40 55 q10 8 20 0\" stroke-width=\"2.4\" stroke=\"#2a2026\" fill=\"none\"/> <circle cx=\"36\" cy=\"26\" r=\"5\" fill=\"#d6473e\"/><circle cx=\"64\" cy=\"26\" r=\"5\" fill=\"#d6473e\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#d6473e\"/></svg>",
@@ -378,6 +731,31 @@
       "limit": "Cannot say so.",
       "escape": "Someone else has decided not to explain.",
       "reason": "A contest needs someone who cannot be argued with. The mimes take the words away so a reader feels what a chapter loses without them, and can carry them back.",
+      "weight": {
+        "carries": "The words a chapter loses.",
+        "hands_on": "Only to someone who carries them back.",
+        "eased": "A slice over their heads, very clearly.",
+        "ground": "The lanes"
+      },
+      "ties": [
+        {
+          "to": "bane",
+          "kind": "silent_march",
+          "chapters": [
+            5,
+            6
+          ],
+          "note": "Shakes flour from blank placards into the air."
+        },
+        {
+          "to": "baker",
+          "kind": "leans_on_racks",
+          "chapters": [
+            25
+          ],
+          "note": "Leans invisibly on warming racks on Feast Eve."
+        }
+      ],
       "svg": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"A mime\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-mime\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#eceff3\"/><g clip-path=\"url(#lore-portrait-clip-mime)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#3c4555\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#1d1d22\" opacity=\"0.11\"/> <rect x=\"38\" y=\"54\" width=\"24\" height=\"26\" rx=\"4\" fill=\"#fbfbfd\"/> <path d=\"M38 60 h24 M38 66 h24 M38 72 h24\" stroke-width=\"2.4\" stroke=\"#3c4555\"/> <ellipse cx=\"50\" cy=\"40\" rx=\"11\" ry=\"13\" fill=\"#fbfbfd\" stroke-width=\"1\" stroke=\"#1d1d22\"/> <path d=\"M45 37 v4 M55 37 v4\" stroke-width=\"1.8\" stroke=\"#1d1d22\"/><path d=\"M46 47 q4 2 8 0\" stroke-width=\"1.6\" stroke=\"#3c4555\" fill=\"none\"/> <rect x=\"20\" y=\"42\" width=\"10\" height=\"15\" rx=\"4\" fill=\"#fbfbfd\" stroke-width=\"1\" stroke=\"#1d1d22\"/><rect x=\"70\" y=\"42\" width=\"10\" height=\"15\" rx=\"4\" fill=\"#fbfbfd\" stroke-width=\"1\" stroke=\"#1d1d22\"/> <path d=\"M30 50 h8 M62 50 h8\" stroke-width=\"2\" stroke=\"#fbfbfd\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#3c4555\"/></svg>",
       "moods": {
         "calm": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"A mime\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-mime\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#eceff3\"/><g clip-path=\"url(#lore-portrait-clip-mime)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#3c4555\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#1d1d22\" opacity=\"0.11\"/> <rect x=\"38\" y=\"54\" width=\"24\" height=\"26\" rx=\"4\" fill=\"#fbfbfd\"/> <path d=\"M38 60 h24 M38 66 h24 M38 72 h24\" stroke-width=\"2.4\" stroke=\"#3c4555\"/> <ellipse cx=\"50\" cy=\"40\" rx=\"11\" ry=\"13\" fill=\"#fbfbfd\" stroke-width=\"1\" stroke=\"#1d1d22\"/> <path d=\"M45 37 v4 M55 37 v4\" stroke-width=\"1.8\" stroke=\"#1d1d22\"/><path d=\"M46 47 q4 2 8 0\" stroke-width=\"1.6\" stroke=\"#3c4555\" fill=\"none\"/> <rect x=\"20\" y=\"42\" width=\"10\" height=\"15\" rx=\"4\" fill=\"#fbfbfd\" stroke-width=\"1\" stroke=\"#1d1d22\"/><rect x=\"70\" y=\"42\" width=\"10\" height=\"15\" rx=\"4\" fill=\"#fbfbfd\" stroke-width=\"1\" stroke=\"#1d1d22\"/> <path d=\"M30 50 h8 M62 50 h8\" stroke-width=\"2\" stroke=\"#fbfbfd\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#3c4555\"/></svg>",
@@ -385,6 +763,396 @@
         "worried": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"A mime\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-mime\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#eceff3\"/><g clip-path=\"url(#lore-portrait-clip-mime)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#3c4555\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#1d1d22\" opacity=\"0.11\"/> <rect x=\"38\" y=\"54\" width=\"24\" height=\"26\" rx=\"4\" fill=\"#fbfbfd\"/> <path d=\"M38 60 h24 M38 66 h24 M38 72 h24\" stroke-width=\"2.4\" stroke=\"#3c4555\"/> <ellipse cx=\"50\" cy=\"40\" rx=\"11\" ry=\"13\" fill=\"#fbfbfd\" stroke-width=\"1\" stroke=\"#1d1d22\"/> <path d=\"M45 37 v4 M55 37 v4 M42 34 l5 -1.6 M58 34 l-5 -1.6\" stroke-width=\"1.6\" stroke=\"#1d1d22\"/><path d=\"M46 48 q4 -3 8 0\" stroke-width=\"1.6\" stroke=\"#3c4555\" fill=\"none\"/> <rect x=\"20\" y=\"42\" width=\"10\" height=\"15\" rx=\"4\" fill=\"#fbfbfd\" stroke-width=\"1\" stroke=\"#1d1d22\"/><rect x=\"70\" y=\"42\" width=\"10\" height=\"15\" rx=\"4\" fill=\"#fbfbfd\" stroke-width=\"1\" stroke=\"#1d1d22\"/> <path d=\"M30 50 h8 M62 50 h8\" stroke-width=\"2\" stroke=\"#fbfbfd\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#3c4555\"/><path d=\"M83 14 q5 9 0 12 q-5 -3 0 -12Z\" fill=\"#7fb4c0\" stroke=\"#3c6f86\" stroke-width=\"0.8\"/><path d=\"M71 12 q3 -2 6 0 M88 32 q3 -2 6 0\" stroke-width=\"1.6\" stroke=\"#1d1d22\" fill=\"none\" opacity=\"0.7\"/></svg>",
         "surprised": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"A mime\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-mime\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#eceff3\"/><g clip-path=\"url(#lore-portrait-clip-mime)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#3c4555\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#1d1d22\" opacity=\"0.11\"/> <rect x=\"38\" y=\"54\" width=\"24\" height=\"26\" rx=\"4\" fill=\"#fbfbfd\"/> <path d=\"M38 60 h24 M38 66 h24 M38 72 h24\" stroke-width=\"2.4\" stroke=\"#3c4555\"/> <ellipse cx=\"50\" cy=\"40\" rx=\"11\" ry=\"13\" fill=\"#fbfbfd\" stroke-width=\"1\" stroke=\"#1d1d22\"/> <path d=\"M45 35 v6 M55 35 v6\" stroke-width=\"2\" stroke=\"#1d1d22\"/><circle cx=\"50\" cy=\"47.5\" r=\"2.4\" fill=\"none\" stroke-width=\"1.6\" stroke=\"#3c4555\"/> <rect x=\"20\" y=\"42\" width=\"10\" height=\"15\" rx=\"4\" fill=\"#fbfbfd\" stroke-width=\"1\" stroke=\"#1d1d22\"/><rect x=\"70\" y=\"42\" width=\"10\" height=\"15\" rx=\"4\" fill=\"#fbfbfd\" stroke-width=\"1\" stroke=\"#1d1d22\"/> <path d=\"M30 50 h8 M62 50 h8\" stroke-width=\"2\" stroke=\"#fbfbfd\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#3c4555\"/><path d=\"M84 8 v12\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke=\"#3c4555\"/><circle cx=\"84\" cy=\"26\" r=\"2\" fill=\"#3c4555\"/></svg>",
         "thinking": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"A mime\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-mime\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#eceff3\"/><g clip-path=\"url(#lore-portrait-clip-mime)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#3c4555\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#1d1d22\" opacity=\"0.11\"/> <rect x=\"38\" y=\"54\" width=\"24\" height=\"26\" rx=\"4\" fill=\"#fbfbfd\"/> <path d=\"M38 60 h24 M38 66 h24 M38 72 h24\" stroke-width=\"2.4\" stroke=\"#3c4555\"/> <ellipse cx=\"50\" cy=\"40\" rx=\"11\" ry=\"13\" fill=\"#fbfbfd\" stroke-width=\"1\" stroke=\"#1d1d22\"/> <path d=\"M45 39 h3 M55 37 v4\" stroke-width=\"1.8\" stroke=\"#1d1d22\"/><path d=\"M46 47 h8\" stroke-width=\"1.6\" stroke=\"#3c4555\"/> <rect x=\"20\" y=\"42\" width=\"10\" height=\"15\" rx=\"4\" fill=\"#fbfbfd\" stroke-width=\"1\" stroke=\"#1d1d22\"/><rect x=\"70\" y=\"42\" width=\"10\" height=\"15\" rx=\"4\" fill=\"#fbfbfd\" stroke-width=\"1\" stroke=\"#1d1d22\"/> <path d=\"M30 50 h8 M62 50 h8\" stroke-width=\"2\" stroke=\"#fbfbfd\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#3c4555\"/><path d=\"M79 13 q0 -6 6 -6 q6 0 6 5 q0 4 -5 6 v3\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke=\"#3c4555\" fill=\"none\"/><circle cx=\"86\" cy=\"26\" r=\"1.8\" fill=\"#3c4555\"/></svg>"
+      }
+    },
+    {
+      "id": "washer",
+      "name": "The washer-up",
+      "first": 16,
+      "href": "/characters/#char-washer",
+      "line": "Stands behind the green baize curtain washing stoneware stacks taller than the feast. Sits in honour at the Great Table.",
+      "material": "steam",
+      "palette": {
+        "ground": "#e7f0ee",
+        "a": "#2e5d64",
+        "b": "#d8cfc0",
+        "c": "#1e2c30",
+        "d": "#e9c8aa",
+        "accent": "#c4922e"
+      },
+      "spell": "@washer{ .type[character] .first[chapter_16] $steam #name[\"The washer-up\"] }",
+      "traits": [
+        "dry humour",
+        "cold-water steady",
+        "unhurried"
+      ],
+      "temperament": "Wastes neither soap nor speeches; reaches the bottom of the stack.",
+      "knack": "Steady stack: wipes away puddle and flour slips, and every WAP steadies the pie twice as cleanly.",
+      "want": "Dry towels, warm water for once, and a chair where nobody slides a dirty plate past her elbow.",
+      "limit": "The pie never shrinks, so the trays behind the curtain never pause on their own.",
+      "escape": "For a carry your hands know the weight of stoneware, and slips wash clean off the plate.",
+      "reason": "Every endless feast hides a sink. The washer-up makes maintenance visible without lecturing, and earns the head of the Great Table.",
+      "weight": {
+        "carries": "Every plate an endless pie leaves behind the baize curtain.",
+        "hands_on": "Plate by wet plate, to two plain ink hands drying beside the tub.",
+        "eased": "Dry hands at the head of the Great Table while Mr. BoonWAP carries the tray himself.",
+        "ground": "Chapter 16, Behind the Curtain; Chapter 26, The Great Table"
+      },
+      "ties": [
+        {
+          "to": "figure",
+          "kind": "dries_plates",
+          "chapters": [
+            16
+          ],
+          "note": "He does not drop them and does not give speeches about endless crust."
+        },
+        {
+          "to": "boof",
+          "kind": "keeps_company",
+          "chapters": [
+            16,
+            26
+          ],
+          "note": "Receives the chosen ribbon left on a dry apron peg."
+        },
+        {
+          "to": "boon",
+          "kind": "trades_places",
+          "chapters": [
+            16,
+            26
+          ],
+          "note": "Sits in honour at the Great Table while he carries the tray."
+        },
+        {
+          "to": "baker",
+          "kind": "shares_kitchen",
+          "chapters": [
+            25
+          ],
+          "note": "Off duty beside the warm brick vault on Feast Eve."
+        }
+      ],
+      "svg": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The washer-up\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-washer\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#e7f0ee\"/><g clip-path=\"url(#lore-portrait-clip-washer)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#c4922e\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#1e2c30\" opacity=\"0.11\"/> <rect x=\"34\" y=\"44\" width=\"32\" height=\"36\" rx=\"6\" fill=\"#2e5d64\"/> <path d=\"M39 48 h22 v30 h-22Z\" fill=\"#d8cfc0\"/> <circle cx=\"50\" cy=\"31\" r=\"10\" fill=\"#e9c8aa\"/> <path d=\"M39 27 Q50 17 61 27 Q56 23 50 23 Q44 23 39 27Z\" fill=\"#1e2c30\"/> <circle cx=\"50\" cy=\"18\" r=\"4\" fill=\"#1e2c30\"/> <circle cx=\"46.5\" cy=\"31\" r=\"1.5\" fill=\"#1e2c30\"/><circle cx=\"53.5\" cy=\"31\" r=\"1.5\" fill=\"#1e2c30\"/><path d=\"M46 36 q4 1.6 8 0\" stroke-width=\"1.3\" stroke=\"#1e2c30\" fill=\"none\"/> <ellipse cx=\"74\" cy=\"60\" rx=\"12\" ry=\"12\" fill=\"#d8cfc0\" stroke-width=\"1.8\" stroke=\"#1e2c30\"/><ellipse cx=\"74\" cy=\"60\" rx=\"7\" ry=\"7\" fill=\"none\" stroke-width=\"1\" stroke=\"#c4922e\"/> <path d=\"M22 44 q-3 -6 0 -11 M28 40 q3 -5 0 -9\" stroke-width=\"1.5\" stroke=\"#2e5d64\" fill=\"none\" opacity=\"0.55\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#c4922e\"/></svg>",
+      "moods": {
+        "calm": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The washer-up\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-washer\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#e7f0ee\"/><g clip-path=\"url(#lore-portrait-clip-washer)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#c4922e\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#1e2c30\" opacity=\"0.11\"/> <rect x=\"34\" y=\"44\" width=\"32\" height=\"36\" rx=\"6\" fill=\"#2e5d64\"/> <path d=\"M39 48 h22 v30 h-22Z\" fill=\"#d8cfc0\"/> <circle cx=\"50\" cy=\"31\" r=\"10\" fill=\"#e9c8aa\"/> <path d=\"M39 27 Q50 17 61 27 Q56 23 50 23 Q44 23 39 27Z\" fill=\"#1e2c30\"/> <circle cx=\"50\" cy=\"18\" r=\"4\" fill=\"#1e2c30\"/> <circle cx=\"46.5\" cy=\"31\" r=\"1.5\" fill=\"#1e2c30\"/><circle cx=\"53.5\" cy=\"31\" r=\"1.5\" fill=\"#1e2c30\"/><path d=\"M46 36 q4 1.6 8 0\" stroke-width=\"1.3\" stroke=\"#1e2c30\" fill=\"none\"/> <ellipse cx=\"74\" cy=\"60\" rx=\"12\" ry=\"12\" fill=\"#d8cfc0\" stroke-width=\"1.8\" stroke=\"#1e2c30\"/><ellipse cx=\"74\" cy=\"60\" rx=\"7\" ry=\"7\" fill=\"none\" stroke-width=\"1\" stroke=\"#c4922e\"/> <path d=\"M22 44 q-3 -6 0 -11 M28 40 q3 -5 0 -9\" stroke-width=\"1.5\" stroke=\"#2e5d64\" fill=\"none\" opacity=\"0.55\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#c4922e\"/></svg>",
+        "glad": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The washer-up\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-washer\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#e7f0ee\"/><g clip-path=\"url(#lore-portrait-clip-washer)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#c4922e\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#1e2c30\" opacity=\"0.11\"/> <rect x=\"34\" y=\"44\" width=\"32\" height=\"36\" rx=\"6\" fill=\"#2e5d64\"/> <path d=\"M39 48 h22 v30 h-22Z\" fill=\"#d8cfc0\"/> <circle cx=\"50\" cy=\"31\" r=\"10\" fill=\"#e9c8aa\"/> <path d=\"M39 27 Q50 17 61 27 Q56 23 50 23 Q44 23 39 27Z\" fill=\"#1e2c30\"/> <circle cx=\"50\" cy=\"18\" r=\"4\" fill=\"#1e2c30\"/> <path d=\"M44.5 31 q2 -2.4 4 0 M51.5 31 q2 -2.4 4 0\" stroke-width=\"1.4\" stroke=\"#1e2c30\" fill=\"none\"/><path d=\"M45.5 35.5 q4.5 3.5 9 0\" stroke-width=\"1.4\" stroke=\"#1e2c30\" fill=\"none\"/> <ellipse cx=\"74\" cy=\"60\" rx=\"12\" ry=\"12\" fill=\"#d8cfc0\" stroke-width=\"1.8\" stroke=\"#1e2c30\"/><ellipse cx=\"74\" cy=\"60\" rx=\"7\" ry=\"7\" fill=\"none\" stroke-width=\"1\" stroke=\"#c4922e\"/> <path d=\"M22 44 q-3 -6 0 -11 M28 40 q3 -5 0 -9\" stroke-width=\"1.5\" stroke=\"#2e5d64\" fill=\"none\" opacity=\"0.55\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#c4922e\"/><path d=\"M80 20 l6 -6 M84 28 l8 -2 M74 15 l1 -8\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke=\"#c4922e\" fill=\"none\"/></svg>",
+        "worried": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The washer-up\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-washer\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#e7f0ee\"/><g clip-path=\"url(#lore-portrait-clip-washer)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#c4922e\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#1e2c30\" opacity=\"0.11\"/> <rect x=\"34\" y=\"44\" width=\"32\" height=\"36\" rx=\"6\" fill=\"#2e5d64\"/> <path d=\"M39 48 h22 v30 h-22Z\" fill=\"#d8cfc0\"/> <circle cx=\"50\" cy=\"31\" r=\"10\" fill=\"#e9c8aa\"/> <path d=\"M39 27 Q50 17 61 27 Q56 23 50 23 Q44 23 39 27Z\" fill=\"#1e2c30\"/> <circle cx=\"50\" cy=\"18\" r=\"4\" fill=\"#1e2c30\"/> <circle cx=\"46.5\" cy=\"31.5\" r=\"1.5\" fill=\"#1e2c30\"/><circle cx=\"53.5\" cy=\"31.5\" r=\"1.5\" fill=\"#1e2c30\"/><path d=\"M46 37 q4 -2 8 0\" stroke-width=\"1.3\" stroke=\"#1e2c30\" fill=\"none\"/> <ellipse cx=\"74\" cy=\"60\" rx=\"12\" ry=\"12\" fill=\"#d8cfc0\" stroke-width=\"1.8\" stroke=\"#1e2c30\"/><ellipse cx=\"74\" cy=\"60\" rx=\"7\" ry=\"7\" fill=\"none\" stroke-width=\"1\" stroke=\"#c4922e\"/> <path d=\"M22 44 q-3 -6 0 -11 M28 40 q3 -5 0 -9\" stroke-width=\"1.5\" stroke=\"#2e5d64\" fill=\"none\" opacity=\"0.55\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#c4922e\"/><path d=\"M83 14 q5 9 0 12 q-5 -3 0 -12Z\" fill=\"#7fb4c0\" stroke=\"#3c6f86\" stroke-width=\"0.8\"/><path d=\"M71 12 q3 -2 6 0 M88 32 q3 -2 6 0\" stroke-width=\"1.6\" stroke=\"#1e2c30\" fill=\"none\" opacity=\"0.7\"/></svg>",
+        "surprised": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The washer-up\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-washer\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#e7f0ee\"/><g clip-path=\"url(#lore-portrait-clip-washer)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#c4922e\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#1e2c30\" opacity=\"0.11\"/> <rect x=\"34\" y=\"44\" width=\"32\" height=\"36\" rx=\"6\" fill=\"#2e5d64\"/> <path d=\"M39 48 h22 v30 h-22Z\" fill=\"#d8cfc0\"/> <circle cx=\"50\" cy=\"31\" r=\"10\" fill=\"#e9c8aa\"/> <path d=\"M39 27 Q50 17 61 27 Q56 23 50 23 Q44 23 39 27Z\" fill=\"#1e2c30\"/> <circle cx=\"50\" cy=\"18\" r=\"4\" fill=\"#1e2c30\"/> <circle cx=\"46.5\" cy=\"31\" r=\"2.1\" fill=\"#1e2c30\"/><circle cx=\"53.5\" cy=\"31\" r=\"2.1\" fill=\"#1e2c30\"/><circle cx=\"50\" cy=\"36.5\" r=\"1.6\" fill=\"#1e2c30\"/> <ellipse cx=\"74\" cy=\"60\" rx=\"12\" ry=\"12\" fill=\"#d8cfc0\" stroke-width=\"1.8\" stroke=\"#1e2c30\"/><ellipse cx=\"74\" cy=\"60\" rx=\"7\" ry=\"7\" fill=\"none\" stroke-width=\"1\" stroke=\"#c4922e\"/> <path d=\"M22 44 q-3 -6 0 -11 M28 40 q3 -5 0 -9\" stroke-width=\"1.5\" stroke=\"#2e5d64\" fill=\"none\" opacity=\"0.55\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#c4922e\"/><path d=\"M84 8 v12\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke=\"#c4922e\"/><circle cx=\"84\" cy=\"26\" r=\"2\" fill=\"#c4922e\"/></svg>",
+        "thinking": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The washer-up\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-washer\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#e7f0ee\"/><g clip-path=\"url(#lore-portrait-clip-washer)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#c4922e\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#1e2c30\" opacity=\"0.11\"/> <rect x=\"34\" y=\"44\" width=\"32\" height=\"36\" rx=\"6\" fill=\"#2e5d64\"/> <path d=\"M39 48 h22 v30 h-22Z\" fill=\"#d8cfc0\"/> <circle cx=\"50\" cy=\"31\" r=\"10\" fill=\"#e9c8aa\"/> <path d=\"M39 27 Q50 17 61 27 Q56 23 50 23 Q44 23 39 27Z\" fill=\"#1e2c30\"/> <circle cx=\"50\" cy=\"18\" r=\"4\" fill=\"#1e2c30\"/> <path d=\"M44.5 31 h4\" stroke-width=\"1.5\" stroke=\"#1e2c30\"/><circle cx=\"53.5\" cy=\"31\" r=\"1.5\" fill=\"#1e2c30\"/><path d=\"M46.5 36.2 h7\" stroke-width=\"1.2\" stroke=\"#1e2c30\"/> <ellipse cx=\"74\" cy=\"60\" rx=\"12\" ry=\"12\" fill=\"#d8cfc0\" stroke-width=\"1.8\" stroke=\"#1e2c30\"/><ellipse cx=\"74\" cy=\"60\" rx=\"7\" ry=\"7\" fill=\"none\" stroke-width=\"1\" stroke=\"#c4922e\"/> <path d=\"M22 44 q-3 -6 0 -11 M28 40 q3 -5 0 -9\" stroke-width=\"1.5\" stroke=\"#2e5d64\" fill=\"none\" opacity=\"0.55\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#c4922e\"/><path d=\"M79 13 q0 -6 6 -6 q6 0 6 5 q0 4 -5 6 v3\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke=\"#c4922e\" fill=\"none\"/><circle cx=\"86\" cy=\"26\" r=\"1.8\" fill=\"#c4922e\"/></svg>"
+      }
+    },
+    {
+      "id": "crier",
+      "name": "The crier",
+      "first": 14,
+      "href": "/characters/#char-crier",
+      "line": "Drives the brass-belled Friday cart announcing the Feast of the Uneven Slice. Writes down what she saw, even when it has no name.",
+      "material": "brass",
+      "palette": {
+        "ground": "#f5ecd8",
+        "a": "#8c3f2b",
+        "b": "#d2a246",
+        "c": "#261b18",
+        "d": "#e6c5a3",
+        "accent": "#c86d2c"
+      },
+      "spell": "@crier{ .type[character] .first[chapter_14] $brass #name[\"The crier\"] }",
+      "traits": [
+        "brass-belled",
+        "punctual",
+        "takes notes"
+      ],
+      "temperament": "Calls the day as she finds it, even when a Thursday goes missing.",
+      "knack": null,
+      "want": "To ring Friday cleanly and get the Feast notice posted before noon.",
+      "limit": "Can only announce what fits on a chalked board.",
+      "escape": "While the bell rings, the week remembers which day comes next.",
+      "reason": "When a day disappears, somebody has to arrive on time for the next one so the missing shape shows.",
+      "weight": {
+        "carries": "Friday morning into a town that skipped Thursday.",
+        "hands_on": "By brass bell and posted notice along the cart road.",
+        "eased": "Writing down plainly what she saw in the field without forcing a name on it.",
+        "ground": "Chapter 14, the crier cart"
+      },
+      "ties": [
+        {
+          "to": "genie",
+          "kind": "week_seam",
+          "chapters": [
+            14
+          ],
+          "note": "Arrives on Friday straight over the missing Thursday."
+        },
+        {
+          "to": "figure",
+          "kind": "first_report",
+          "chapters": [
+            14
+          ],
+          "note": "Mistakes him for a scarecrow and records honestly that she saw a hat."
+        }
+      ],
+      "svg": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The crier\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-crier\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#f5ecd8\"/><g clip-path=\"url(#lore-portrait-clip-crier)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#c86d2c\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#261b18\" opacity=\"0.11\"/> <path d=\"M34 44 L66 44 L70 80 L30 80Z\" fill=\"#8c3f2b\"/> <circle cx=\"50\" cy=\"31\" r=\"9.5\" fill=\"#e6c5a3\"/> <path d=\"M36 25 Q50 15 64 25 L60 27 L40 27Z\" fill=\"#261b18\"/> <circle cx=\"46.5\" cy=\"31\" r=\"1.5\" fill=\"#261b18\"/><circle cx=\"53.5\" cy=\"31\" r=\"1.5\" fill=\"#261b18\"/><path d=\"M46 36 q4 2 8 0\" stroke-width=\"1.4\" stroke=\"#261b18\" fill=\"none\"/> <path d=\"M74 42 L82 60 L66 60Z\" fill=\"#d2a246\" stroke-width=\"1.2\" stroke=\"#261b18\"/><circle cx=\"74\" cy=\"61\" r=\"2.2\" fill=\"#261b18\"/> <path d=\"M74 37 v5\" stroke-width=\"2.4\" stroke=\"#261b18\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#c86d2c\"/></svg>",
+      "moods": {
+        "calm": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The crier\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-crier\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#f5ecd8\"/><g clip-path=\"url(#lore-portrait-clip-crier)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#c86d2c\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#261b18\" opacity=\"0.11\"/> <path d=\"M34 44 L66 44 L70 80 L30 80Z\" fill=\"#8c3f2b\"/> <circle cx=\"50\" cy=\"31\" r=\"9.5\" fill=\"#e6c5a3\"/> <path d=\"M36 25 Q50 15 64 25 L60 27 L40 27Z\" fill=\"#261b18\"/> <circle cx=\"46.5\" cy=\"31\" r=\"1.5\" fill=\"#261b18\"/><circle cx=\"53.5\" cy=\"31\" r=\"1.5\" fill=\"#261b18\"/><path d=\"M46 36 q4 2 8 0\" stroke-width=\"1.4\" stroke=\"#261b18\" fill=\"none\"/> <path d=\"M74 42 L82 60 L66 60Z\" fill=\"#d2a246\" stroke-width=\"1.2\" stroke=\"#261b18\"/><circle cx=\"74\" cy=\"61\" r=\"2.2\" fill=\"#261b18\"/> <path d=\"M74 37 v5\" stroke-width=\"2.4\" stroke=\"#261b18\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#c86d2c\"/></svg>",
+        "glad": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The crier\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-crier\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#f5ecd8\"/><g clip-path=\"url(#lore-portrait-clip-crier)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#c86d2c\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#261b18\" opacity=\"0.11\"/> <path d=\"M34 44 L66 44 L70 80 L30 80Z\" fill=\"#8c3f2b\"/> <circle cx=\"50\" cy=\"31\" r=\"9.5\" fill=\"#e6c5a3\"/> <path d=\"M36 25 Q50 15 64 25 L60 27 L40 27Z\" fill=\"#261b18\"/> <path d=\"M44.5 31 q2 -2.2 4 0 M51.5 31 q2 -2.2 4 0\" stroke-width=\"1.4\" stroke=\"#261b18\" fill=\"none\"/><path d=\"M45 35 q5 4 10 0\" stroke-width=\"1.4\" stroke=\"#261b18\" fill=\"none\"/> <path d=\"M74 42 L82 60 L66 60Z\" fill=\"#d2a246\" stroke-width=\"1.2\" stroke=\"#261b18\"/><circle cx=\"74\" cy=\"61\" r=\"2.2\" fill=\"#261b18\"/> <path d=\"M74 37 v5\" stroke-width=\"2.4\" stroke=\"#261b18\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#c86d2c\"/><path d=\"M80 20 l6 -6 M84 28 l8 -2 M74 15 l1 -8\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke=\"#c86d2c\" fill=\"none\"/></svg>",
+        "worried": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The crier\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-crier\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#f5ecd8\"/><g clip-path=\"url(#lore-portrait-clip-crier)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#c86d2c\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#261b18\" opacity=\"0.11\"/> <path d=\"M34 44 L66 44 L70 80 L30 80Z\" fill=\"#8c3f2b\"/> <circle cx=\"50\" cy=\"31\" r=\"9.5\" fill=\"#e6c5a3\"/> <path d=\"M36 25 Q50 15 64 25 L60 27 L40 27Z\" fill=\"#261b18\"/> <circle cx=\"46.5\" cy=\"31.5\" r=\"1.5\" fill=\"#261b18\"/><circle cx=\"53.5\" cy=\"31.5\" r=\"1.5\" fill=\"#261b18\"/><path d=\"M46 37 q4 -2 8 0\" stroke-width=\"1.3\" stroke=\"#261b18\" fill=\"none\"/> <path d=\"M74 42 L82 60 L66 60Z\" fill=\"#d2a246\" stroke-width=\"1.2\" stroke=\"#261b18\"/><circle cx=\"74\" cy=\"61\" r=\"2.2\" fill=\"#261b18\"/> <path d=\"M74 37 v5\" stroke-width=\"2.4\" stroke=\"#261b18\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#c86d2c\"/><path d=\"M83 14 q5 9 0 12 q-5 -3 0 -12Z\" fill=\"#7fb4c0\" stroke=\"#3c6f86\" stroke-width=\"0.8\"/><path d=\"M71 12 q3 -2 6 0 M88 32 q3 -2 6 0\" stroke-width=\"1.6\" stroke=\"#261b18\" fill=\"none\" opacity=\"0.7\"/></svg>",
+        "surprised": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The crier\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-crier\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#f5ecd8\"/><g clip-path=\"url(#lore-portrait-clip-crier)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#c86d2c\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#261b18\" opacity=\"0.11\"/> <path d=\"M34 44 L66 44 L70 80 L30 80Z\" fill=\"#8c3f2b\"/> <circle cx=\"50\" cy=\"31\" r=\"9.5\" fill=\"#e6c5a3\"/> <path d=\"M36 25 Q50 15 64 25 L60 27 L40 27Z\" fill=\"#261b18\"/> <circle cx=\"46.5\" cy=\"31\" r=\"2\" fill=\"#261b18\"/><circle cx=\"53.5\" cy=\"31\" r=\"2\" fill=\"#261b18\"/><ellipse cx=\"50\" cy=\"36.5\" rx=\"2\" ry=\"2.4\" fill=\"#261b18\"/> <path d=\"M74 42 L82 60 L66 60Z\" fill=\"#d2a246\" stroke-width=\"1.2\" stroke=\"#261b18\"/><circle cx=\"74\" cy=\"61\" r=\"2.2\" fill=\"#261b18\"/> <path d=\"M74 37 v5\" stroke-width=\"2.4\" stroke=\"#261b18\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#c86d2c\"/><path d=\"M84 8 v12\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke=\"#c86d2c\"/><circle cx=\"84\" cy=\"26\" r=\"2\" fill=\"#c86d2c\"/></svg>",
+        "thinking": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The crier\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-crier\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#f5ecd8\"/><g clip-path=\"url(#lore-portrait-clip-crier)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#c86d2c\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#261b18\" opacity=\"0.11\"/> <path d=\"M34 44 L66 44 L70 80 L30 80Z\" fill=\"#8c3f2b\"/> <circle cx=\"50\" cy=\"31\" r=\"9.5\" fill=\"#e6c5a3\"/> <path d=\"M36 25 Q50 15 64 25 L60 27 L40 27Z\" fill=\"#261b18\"/> <circle cx=\"47.5\" cy=\"30.5\" r=\"1.5\" fill=\"#261b18\"/><circle cx=\"54.5\" cy=\"30.5\" r=\"1.5\" fill=\"#261b18\"/><path d=\"M46.5 36.2 h7\" stroke-width=\"1.2\" stroke=\"#261b18\"/> <path d=\"M74 42 L82 60 L66 60Z\" fill=\"#d2a246\" stroke-width=\"1.2\" stroke=\"#261b18\"/><circle cx=\"74\" cy=\"61\" r=\"2.2\" fill=\"#261b18\"/> <path d=\"M74 37 v5\" stroke-width=\"2.4\" stroke=\"#261b18\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#c86d2c\"/><path d=\"M79 13 q0 -6 6 -6 q6 0 6 5 q0 4 -5 6 v3\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke=\"#c86d2c\" fill=\"none\"/><circle cx=\"86\" cy=\"26\" r=\"1.8\" fill=\"#c86d2c\"/></svg>"
+      }
+    },
+    {
+      "id": "glazier",
+      "name": "The oldest glazier",
+      "first": 19,
+      "href": "/characters/#char-glazier",
+      "line": "Sets Bonk glass with a horn putty-knife and leaves the evening panes clear for the pane-snails to graze clean.",
+      "material": "glass",
+      "palette": {
+        "ground": "#e8eff2",
+        "a": "#3d6d7c",
+        "b": "#b7d4dc",
+        "c": "#1b2c34",
+        "d": "#e2c4a6",
+        "accent": "#4d9f97"
+      },
+      "spell": "@glazier{ .type[character] .first[chapter_19] $glass #name[\"The oldest glazier\"] }",
+      "traits": [
+        "patient hands",
+        "listens to panes",
+        "trusts snails"
+      ],
+      "temperament": "Knows light passes cleanest through glass nobody has priced.",
+      "knack": null,
+      "want": "Clear panes that hold winter light without chalk tariffs snagging the sun.",
+      "limit": "Guild tariffs go up faster than putty dries.",
+      "escape": "At dusk the pane-snails do the honest accounting for free.",
+      "reason": "Bonk glass remembers every knock; the glazier shows what craft looks like when price tags get in the way of light.",
+      "weight": {
+        "carries": "The panes that keep winter out and light clear along glaziers alley.",
+        "hands_on": "With putty-knife and patience until dusk brings the pane-snails.",
+        "eased": "Unpriced glass letting clean morning light through.",
+        "ground": "Chapter 19, The Snails Who Ate the Prices"
+      },
+      "ties": [
+        {
+          "to": "boof",
+          "kind": "clear_glass",
+          "chapters": [
+            19
+          ],
+          "note": "Watches pane-snails eat the chalk tariffs clear at dusk."
+        },
+        {
+          "to": "bonewap",
+          "kind": "craft_guild",
+          "chapters": [
+            19,
+            26
+          ],
+          "note": "Shares the Great Table with Bonk City makers."
+        }
+      ],
+      "svg": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The oldest glazier\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-glazier\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#e8eff2\"/><g clip-path=\"url(#lore-portrait-clip-glazier)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#4d9f97\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#1b2c34\" opacity=\"0.11\"/> <rect x=\"35\" y=\"44\" width=\"30\" height=\"36\" rx=\"5\" fill=\"#3d6d7c\"/> <circle cx=\"50\" cy=\"31\" r=\"9.5\" fill=\"#e2c4a6\"/> <path d=\"M40 24 Q50 18 60 24\" stroke-width=\"3\" stroke=\"#b7d4dc\" fill=\"none\" stroke-linecap=\"round\"/> <rect x=\"43\" y=\"28\" width=\"5.5\" height=\"5\" rx=\"1\" fill=\"none\" stroke-width=\"1.1\" stroke=\"#1b2c34\"/><rect x=\"51.5\" y=\"28\" width=\"5.5\" height=\"5\" rx=\"1\" fill=\"none\" stroke-width=\"1.1\" stroke=\"#1b2c34\"/> <circle cx=\"45.8\" cy=\"30.5\" r=\"1.3\" fill=\"#1b2c34\"/><circle cx=\"54.2\" cy=\"30.5\" r=\"1.3\" fill=\"#1b2c34\"/><path d=\"M46.5 36 h7\" stroke-width=\"1.2\" stroke=\"#1b2c34\"/> <rect x=\"64\" y=\"42\" width=\"18\" height=\"24\" rx=\"1.5\" fill=\"#b7d4dc\" opacity=\"0.7\" stroke-width=\"1.4\" stroke=\"#1b2c34\"/> <path d=\"M67 47 l9 12 M71 45 l7 9\" stroke-width=\"1\" stroke=\"#fff\" opacity=\"0.7\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#4d9f97\"/></svg>",
+      "moods": {
+        "calm": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The oldest glazier\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-glazier\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#e8eff2\"/><g clip-path=\"url(#lore-portrait-clip-glazier)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#4d9f97\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#1b2c34\" opacity=\"0.11\"/> <rect x=\"35\" y=\"44\" width=\"30\" height=\"36\" rx=\"5\" fill=\"#3d6d7c\"/> <circle cx=\"50\" cy=\"31\" r=\"9.5\" fill=\"#e2c4a6\"/> <path d=\"M40 24 Q50 18 60 24\" stroke-width=\"3\" stroke=\"#b7d4dc\" fill=\"none\" stroke-linecap=\"round\"/> <rect x=\"43\" y=\"28\" width=\"5.5\" height=\"5\" rx=\"1\" fill=\"none\" stroke-width=\"1.1\" stroke=\"#1b2c34\"/><rect x=\"51.5\" y=\"28\" width=\"5.5\" height=\"5\" rx=\"1\" fill=\"none\" stroke-width=\"1.1\" stroke=\"#1b2c34\"/> <circle cx=\"45.8\" cy=\"30.5\" r=\"1.3\" fill=\"#1b2c34\"/><circle cx=\"54.2\" cy=\"30.5\" r=\"1.3\" fill=\"#1b2c34\"/><path d=\"M46.5 36 h7\" stroke-width=\"1.2\" stroke=\"#1b2c34\"/> <rect x=\"64\" y=\"42\" width=\"18\" height=\"24\" rx=\"1.5\" fill=\"#b7d4dc\" opacity=\"0.7\" stroke-width=\"1.4\" stroke=\"#1b2c34\"/> <path d=\"M67 47 l9 12 M71 45 l7 9\" stroke-width=\"1\" stroke=\"#fff\" opacity=\"0.7\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#4d9f97\"/></svg>",
+        "glad": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The oldest glazier\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-glazier\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#e8eff2\"/><g clip-path=\"url(#lore-portrait-clip-glazier)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#4d9f97\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#1b2c34\" opacity=\"0.11\"/> <rect x=\"35\" y=\"44\" width=\"30\" height=\"36\" rx=\"5\" fill=\"#3d6d7c\"/> <circle cx=\"50\" cy=\"31\" r=\"9.5\" fill=\"#e2c4a6\"/> <path d=\"M40 24 Q50 18 60 24\" stroke-width=\"3\" stroke=\"#b7d4dc\" fill=\"none\" stroke-linecap=\"round\"/> <rect x=\"43\" y=\"28\" width=\"5.5\" height=\"5\" rx=\"1\" fill=\"none\" stroke-width=\"1.1\" stroke=\"#1b2c34\"/><rect x=\"51.5\" y=\"28\" width=\"5.5\" height=\"5\" rx=\"1\" fill=\"none\" stroke-width=\"1.1\" stroke=\"#1b2c34\"/> <circle cx=\"45.8\" cy=\"30.5\" r=\"1.3\" fill=\"#1b2c34\"/><circle cx=\"54.2\" cy=\"30.5\" r=\"1.3\" fill=\"#1b2c34\"/><path d=\"M46 35.5 q4 3 8 0\" stroke-width=\"1.3\" stroke=\"#1b2c34\" fill=\"none\"/> <rect x=\"64\" y=\"42\" width=\"18\" height=\"24\" rx=\"1.5\" fill=\"#b7d4dc\" opacity=\"0.7\" stroke-width=\"1.4\" stroke=\"#1b2c34\"/> <path d=\"M67 47 l9 12 M71 45 l7 9\" stroke-width=\"1\" stroke=\"#fff\" opacity=\"0.7\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#4d9f97\"/><path d=\"M80 20 l6 -6 M84 28 l8 -2 M74 15 l1 -8\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke=\"#4d9f97\" fill=\"none\"/></svg>",
+        "worried": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The oldest glazier\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-glazier\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#e8eff2\"/><g clip-path=\"url(#lore-portrait-clip-glazier)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#4d9f97\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#1b2c34\" opacity=\"0.11\"/> <rect x=\"35\" y=\"44\" width=\"30\" height=\"36\" rx=\"5\" fill=\"#3d6d7c\"/> <circle cx=\"50\" cy=\"31\" r=\"9.5\" fill=\"#e2c4a6\"/> <path d=\"M40 24 Q50 18 60 24\" stroke-width=\"3\" stroke=\"#b7d4dc\" fill=\"none\" stroke-linecap=\"round\"/> <rect x=\"43\" y=\"28\" width=\"5.5\" height=\"5\" rx=\"1\" fill=\"none\" stroke-width=\"1.1\" stroke=\"#1b2c34\"/><rect x=\"51.5\" y=\"28\" width=\"5.5\" height=\"5\" rx=\"1\" fill=\"none\" stroke-width=\"1.1\" stroke=\"#1b2c34\"/> <circle cx=\"45.8\" cy=\"31\" r=\"1.3\" fill=\"#1b2c34\"/><circle cx=\"54.2\" cy=\"31\" r=\"1.3\" fill=\"#1b2c34\"/><path d=\"M46 37 q4 -2 8 0\" stroke-width=\"1.3\" stroke=\"#1b2c34\" fill=\"none\"/> <rect x=\"64\" y=\"42\" width=\"18\" height=\"24\" rx=\"1.5\" fill=\"#b7d4dc\" opacity=\"0.7\" stroke-width=\"1.4\" stroke=\"#1b2c34\"/> <path d=\"M67 47 l9 12 M71 45 l7 9\" stroke-width=\"1\" stroke=\"#fff\" opacity=\"0.7\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#4d9f97\"/><path d=\"M83 14 q5 9 0 12 q-5 -3 0 -12Z\" fill=\"#7fb4c0\" stroke=\"#3c6f86\" stroke-width=\"0.8\"/><path d=\"M71 12 q3 -2 6 0 M88 32 q3 -2 6 0\" stroke-width=\"1.6\" stroke=\"#1b2c34\" fill=\"none\" opacity=\"0.7\"/></svg>",
+        "surprised": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The oldest glazier\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-glazier\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#e8eff2\"/><g clip-path=\"url(#lore-portrait-clip-glazier)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#4d9f97\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#1b2c34\" opacity=\"0.11\"/> <rect x=\"35\" y=\"44\" width=\"30\" height=\"36\" rx=\"5\" fill=\"#3d6d7c\"/> <circle cx=\"50\" cy=\"31\" r=\"9.5\" fill=\"#e2c4a6\"/> <path d=\"M40 24 Q50 18 60 24\" stroke-width=\"3\" stroke=\"#b7d4dc\" fill=\"none\" stroke-linecap=\"round\"/> <rect x=\"43\" y=\"28\" width=\"5.5\" height=\"5\" rx=\"1\" fill=\"none\" stroke-width=\"1.1\" stroke=\"#1b2c34\"/><rect x=\"51.5\" y=\"28\" width=\"5.5\" height=\"5\" rx=\"1\" fill=\"none\" stroke-width=\"1.1\" stroke=\"#1b2c34\"/> <circle cx=\"45.8\" cy=\"30.5\" r=\"1.8\" fill=\"#1b2c34\"/><circle cx=\"54.2\" cy=\"30.5\" r=\"1.8\" fill=\"#1b2c34\"/><circle cx=\"50\" cy=\"36.5\" r=\"1.6\" fill=\"#1b2c34\"/> <rect x=\"64\" y=\"42\" width=\"18\" height=\"24\" rx=\"1.5\" fill=\"#b7d4dc\" opacity=\"0.7\" stroke-width=\"1.4\" stroke=\"#1b2c34\"/> <path d=\"M67 47 l9 12 M71 45 l7 9\" stroke-width=\"1\" stroke=\"#fff\" opacity=\"0.7\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#4d9f97\"/><path d=\"M84 8 v12\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke=\"#4d9f97\"/><circle cx=\"84\" cy=\"26\" r=\"2\" fill=\"#4d9f97\"/></svg>",
+        "thinking": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The oldest glazier\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-glazier\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#e8eff2\"/><g clip-path=\"url(#lore-portrait-clip-glazier)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#4d9f97\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#1b2c34\" opacity=\"0.11\"/> <rect x=\"35\" y=\"44\" width=\"30\" height=\"36\" rx=\"5\" fill=\"#3d6d7c\"/> <circle cx=\"50\" cy=\"31\" r=\"9.5\" fill=\"#e2c4a6\"/> <path d=\"M40 24 Q50 18 60 24\" stroke-width=\"3\" stroke=\"#b7d4dc\" fill=\"none\" stroke-linecap=\"round\"/> <rect x=\"43\" y=\"28\" width=\"5.5\" height=\"5\" rx=\"1\" fill=\"none\" stroke-width=\"1.1\" stroke=\"#1b2c34\"/><rect x=\"51.5\" y=\"28\" width=\"5.5\" height=\"5\" rx=\"1\" fill=\"none\" stroke-width=\"1.1\" stroke=\"#1b2c34\"/> <path d=\"M44 30.5 h3.6\" stroke-width=\"1.4\" stroke=\"#1b2c34\"/><circle cx=\"54.2\" cy=\"30.5\" r=\"1.3\" fill=\"#1b2c34\"/> <rect x=\"64\" y=\"42\" width=\"18\" height=\"24\" rx=\"1.5\" fill=\"#b7d4dc\" opacity=\"0.7\" stroke-width=\"1.4\" stroke=\"#1b2c34\"/> <path d=\"M67 47 l9 12 M71 45 l7 9\" stroke-width=\"1\" stroke=\"#fff\" opacity=\"0.7\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#4d9f97\"/><path d=\"M79 13 q0 -6 6 -6 q6 0 6 5 q0 4 -5 6 v3\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke=\"#4d9f97\" fill=\"none\"/><circle cx=\"86\" cy=\"26\" r=\"1.8\" fill=\"#4d9f97\"/></svg>"
+      }
+    },
+    {
+      "id": "lockkeeper",
+      "name": "The canal lockkeeper",
+      "first": 20,
+      "href": "/characters/#char-lockkeeper",
+      "line": "Works the swollen sill where sweet brine meets bitter orchard runoff, alternating the gates every third chime beside seam-otters.",
+      "material": "oak",
+      "palette": {
+        "ground": "#e5ece8",
+        "a": "#465e55",
+        "b": "#b8945e",
+        "c": "#1c2824",
+        "d": "#ddb896",
+        "accent": "#7a5c3c"
+      },
+      "spell": "@lockkeeper{ .type[character] .first[chapter_20] $oak #name[\"The canal lockkeeper\"] }",
+      "traits": [
+        "counts in threes",
+        "water-wise",
+        "even-handed"
+      ],
+      "temperament": "Keeps sweet brine and bitter runoff taking turns under the sill.",
+      "knack": null,
+      "want": "Both springs balanced so neither orchards nor barges flood.",
+      "limit": "Only one gate can open at a chime.",
+      "escape": "Count to three and even bitter water has its turn.",
+      "reason": "Between sweetness and bitterness, someone has to work the physical sill that lets both flow without ruining the canal.",
+      "weight": {
+        "carries": "The balance between sweet brine and bitter orchard runoff.",
+        "hands_on": "Every third chime, alternating the gates with seam-otters knotting the reeds.",
+        "eased": "A jar of honest bitter jam shared on the coping wall.",
+        "ground": "Chapter 20, Two Springs Under the Sill"
+      },
+      "ties": [
+        {
+          "to": "bane",
+          "kind": "samples_jam",
+          "chapters": [
+            20
+          ],
+          "note": "Shares bitter orchard jam on the canal coping wall."
+        },
+        {
+          "to": "boof",
+          "kind": "third_chime",
+          "chapters": [
+            20
+          ],
+          "note": "Works the lock while seam-otters knot rush reeds beneath the sill."
+        }
+      ],
+      "svg": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The canal lockkeeper\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-lockkeeper\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#e5ece8\"/><g clip-path=\"url(#lore-portrait-clip-lockkeeper)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#7a5c3c\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#1c2824\" opacity=\"0.11\"/> <rect x=\"33\" y=\"43\" width=\"34\" height=\"37\" rx=\"6\" fill=\"#465e55\"/> <path d=\"M33 56 h34\" stroke-width=\"3\" stroke=\"#b8945e\"/> <circle cx=\"50\" cy=\"30\" r=\"9.5\" fill=\"#ddb896\"/> <path d=\"M38 24 Q50 16 62 24 L62 27 L38 27Z\" fill=\"#1c2824\"/> <circle cx=\"46.5\" cy=\"30\" r=\"1.5\" fill=\"#1c2824\"/><circle cx=\"53.5\" cy=\"30\" r=\"1.5\" fill=\"#1c2824\"/><path d=\"M46 35.5 h8\" stroke-width=\"1.3\" stroke=\"#1c2824\"/> <path d=\"M72 34 v34 M65 44 h14\" stroke-width=\"3\" stroke=\"#b8945e\" stroke-linecap=\"round\"/> <path d=\"M18 72 q8 -4 16 0 t16 0\" stroke-width=\"1.6\" stroke=\"#b8945e\" fill=\"none\" opacity=\"0.6\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#7a5c3c\"/></svg>",
+      "moods": {
+        "calm": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The canal lockkeeper\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-lockkeeper\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#e5ece8\"/><g clip-path=\"url(#lore-portrait-clip-lockkeeper)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#7a5c3c\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#1c2824\" opacity=\"0.11\"/> <rect x=\"33\" y=\"43\" width=\"34\" height=\"37\" rx=\"6\" fill=\"#465e55\"/> <path d=\"M33 56 h34\" stroke-width=\"3\" stroke=\"#b8945e\"/> <circle cx=\"50\" cy=\"30\" r=\"9.5\" fill=\"#ddb896\"/> <path d=\"M38 24 Q50 16 62 24 L62 27 L38 27Z\" fill=\"#1c2824\"/> <circle cx=\"46.5\" cy=\"30\" r=\"1.5\" fill=\"#1c2824\"/><circle cx=\"53.5\" cy=\"30\" r=\"1.5\" fill=\"#1c2824\"/><path d=\"M46 35.5 h8\" stroke-width=\"1.3\" stroke=\"#1c2824\"/> <path d=\"M72 34 v34 M65 44 h14\" stroke-width=\"3\" stroke=\"#b8945e\" stroke-linecap=\"round\"/> <path d=\"M18 72 q8 -4 16 0 t16 0\" stroke-width=\"1.6\" stroke=\"#b8945e\" fill=\"none\" opacity=\"0.6\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#7a5c3c\"/></svg>",
+        "glad": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The canal lockkeeper\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-lockkeeper\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#e5ece8\"/><g clip-path=\"url(#lore-portrait-clip-lockkeeper)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#7a5c3c\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#1c2824\" opacity=\"0.11\"/> <rect x=\"33\" y=\"43\" width=\"34\" height=\"37\" rx=\"6\" fill=\"#465e55\"/> <path d=\"M33 56 h34\" stroke-width=\"3\" stroke=\"#b8945e\"/> <circle cx=\"50\" cy=\"30\" r=\"9.5\" fill=\"#ddb896\"/> <path d=\"M38 24 Q50 16 62 24 L62 27 L38 27Z\" fill=\"#1c2824\"/> <path d=\"M44.5 30 q2 -2 4 0 M51.5 30 q2 -2 4 0\" stroke-width=\"1.3\" stroke=\"#1c2824\" fill=\"none\"/><path d=\"M46 35 q4 3 8 0\" stroke-width=\"1.3\" stroke=\"#1c2824\" fill=\"none\"/> <path d=\"M72 34 v34 M65 44 h14\" stroke-width=\"3\" stroke=\"#b8945e\" stroke-linecap=\"round\"/> <path d=\"M18 72 q8 -4 16 0 t16 0\" stroke-width=\"1.6\" stroke=\"#b8945e\" fill=\"none\" opacity=\"0.6\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#7a5c3c\"/><path d=\"M80 20 l6 -6 M84 28 l8 -2 M74 15 l1 -8\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke=\"#7a5c3c\" fill=\"none\"/></svg>",
+        "worried": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The canal lockkeeper\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-lockkeeper\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#e5ece8\"/><g clip-path=\"url(#lore-portrait-clip-lockkeeper)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#7a5c3c\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#1c2824\" opacity=\"0.11\"/> <rect x=\"33\" y=\"43\" width=\"34\" height=\"37\" rx=\"6\" fill=\"#465e55\"/> <path d=\"M33 56 h34\" stroke-width=\"3\" stroke=\"#b8945e\"/> <circle cx=\"50\" cy=\"30\" r=\"9.5\" fill=\"#ddb896\"/> <path d=\"M38 24 Q50 16 62 24 L62 27 L38 27Z\" fill=\"#1c2824\"/> <circle cx=\"46.5\" cy=\"30.5\" r=\"1.5\" fill=\"#1c2824\"/><circle cx=\"53.5\" cy=\"30.5\" r=\"1.5\" fill=\"#1c2824\"/><path d=\"M46 36.5 q4 -2 8 0\" stroke-width=\"1.3\" stroke=\"#1c2824\" fill=\"none\"/> <path d=\"M72 34 v34 M65 44 h14\" stroke-width=\"3\" stroke=\"#b8945e\" stroke-linecap=\"round\"/> <path d=\"M18 72 q8 -4 16 0 t16 0\" stroke-width=\"1.6\" stroke=\"#b8945e\" fill=\"none\" opacity=\"0.6\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#7a5c3c\"/><path d=\"M83 14 q5 9 0 12 q-5 -3 0 -12Z\" fill=\"#7fb4c0\" stroke=\"#3c6f86\" stroke-width=\"0.8\"/><path d=\"M71 12 q3 -2 6 0 M88 32 q3 -2 6 0\" stroke-width=\"1.6\" stroke=\"#1c2824\" fill=\"none\" opacity=\"0.7\"/></svg>",
+        "surprised": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The canal lockkeeper\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-lockkeeper\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#e5ece8\"/><g clip-path=\"url(#lore-portrait-clip-lockkeeper)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#7a5c3c\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#1c2824\" opacity=\"0.11\"/> <rect x=\"33\" y=\"43\" width=\"34\" height=\"37\" rx=\"6\" fill=\"#465e55\"/> <path d=\"M33 56 h34\" stroke-width=\"3\" stroke=\"#b8945e\"/> <circle cx=\"50\" cy=\"30\" r=\"9.5\" fill=\"#ddb896\"/> <path d=\"M38 24 Q50 16 62 24 L62 27 L38 27Z\" fill=\"#1c2824\"/> <circle cx=\"46.5\" cy=\"30\" r=\"2\" fill=\"#1c2824\"/><circle cx=\"53.5\" cy=\"30\" r=\"2\" fill=\"#1c2824\"/><circle cx=\"50\" cy=\"36\" r=\"1.6\" fill=\"#1c2824\"/> <path d=\"M72 34 v34 M65 44 h14\" stroke-width=\"3\" stroke=\"#b8945e\" stroke-linecap=\"round\"/> <path d=\"M18 72 q8 -4 16 0 t16 0\" stroke-width=\"1.6\" stroke=\"#b8945e\" fill=\"none\" opacity=\"0.6\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#7a5c3c\"/><path d=\"M84 8 v12\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke=\"#7a5c3c\"/><circle cx=\"84\" cy=\"26\" r=\"2\" fill=\"#7a5c3c\"/></svg>",
+        "thinking": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The canal lockkeeper\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-lockkeeper\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#e5ece8\"/><g clip-path=\"url(#lore-portrait-clip-lockkeeper)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#7a5c3c\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#1c2824\" opacity=\"0.11\"/> <rect x=\"33\" y=\"43\" width=\"34\" height=\"37\" rx=\"6\" fill=\"#465e55\"/> <path d=\"M33 56 h34\" stroke-width=\"3\" stroke=\"#b8945e\"/> <circle cx=\"50\" cy=\"30\" r=\"9.5\" fill=\"#ddb896\"/> <path d=\"M38 24 Q50 16 62 24 L62 27 L38 27Z\" fill=\"#1c2824\"/> <path d=\"M44.5 30 h4\" stroke-width=\"1.5\" stroke=\"#1c2824\"/><circle cx=\"53.5\" cy=\"30\" r=\"1.5\" fill=\"#1c2824\"/> <path d=\"M72 34 v34 M65 44 h14\" stroke-width=\"3\" stroke=\"#b8945e\" stroke-linecap=\"round\"/> <path d=\"M18 72 q8 -4 16 0 t16 0\" stroke-width=\"1.6\" stroke=\"#b8945e\" fill=\"none\" opacity=\"0.6\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#7a5c3c\"/><path d=\"M79 13 q0 -6 6 -6 q6 0 6 5 q0 4 -5 6 v3\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke=\"#7a5c3c\" fill=\"none\"/><circle cx=\"86\" cy=\"26\" r=\"1.8\" fill=\"#7a5c3c\"/></svg>"
+      }
+    },
+    {
+      "id": "clem",
+      "name": "Clem Furrow",
+      "first": 23,
+      "href": "/characters/#char-clem",
+      "line": "An adult night-school pupil who walks brass dividers round a pie tin after work and laughs loud enough to carry across the Great Table.",
+      "material": "brass",
+      "palette": {
+        "ground": "#f4ebdc",
+        "a": "#6b4c35",
+        "b": "#d4a348",
+        "c": "#241c16",
+        "d": "#e2be9c",
+        "accent": "#c4922e"
+      },
+      "spell": "@clem{ .type[character] .first[chapter_23] $brass #name[\"Clem Furrow\"] }",
+      "traits": [
+        "night learner",
+        "steady with string",
+        "warm laugh"
+      ],
+      "temperament": "Measures three widths and welcomes the honest sliver left over.",
+      "knack": null,
+      "want": "To measure a pie tin cleanly after a long shift, with good company at the bench.",
+      "limit": "The string always leaves a stubborn sliver past three widths.",
+      "escape": "At night school nobody is graded, and the remainder is where the laugh lives.",
+      "reason": "Wonder About Pi(e) belongs to grown-ups leaning over chalk and string after work, not only to courts and prophecies.",
+      "weight": {
+        "carries": "A brass divider, a length of string, and a laugh for the night-school bench.",
+        "hands_on": "Across the long bench to Noor, Ida Bell, and one blank line on the roll.",
+        "eased": "Unison fourths steadying tired hands after the shift.",
+        "ground": "Chapter 23, Pi at the Night School; Chapter 26, The Great Table"
+      },
+      "ties": [
+        {
+          "to": "porter",
+          "kind": "night_school",
+          "chapters": [
+            23,
+            26
+          ],
+          "note": "Adult learners measuring pi together after the day shift."
+        },
+        {
+          "to": "bonewap",
+          "kind": "great_table",
+          "chapters": [
+            23,
+            26
+          ],
+          "note": "Brings the night-school dividers that cut the uneven ceremonial slice."
+        }
+      ],
+      "svg": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"Clem Furrow\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-clem\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#f4ebdc\"/><g clip-path=\"url(#lore-portrait-clip-clem)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#c4922e\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#241c16\" opacity=\"0.11\"/> <rect x=\"34\" y=\"44\" width=\"32\" height=\"36\" rx=\"7\" fill=\"#6b4c35\"/> <circle cx=\"50\" cy=\"31\" r=\"10\" fill=\"#e2be9c\"/> <path d=\"M40 25 Q50 17 60 25\" stroke-width=\"3.2\" stroke=\"#241c16\" fill=\"none\" stroke-linecap=\"round\"/> <circle cx=\"46\" cy=\"31\" r=\"1.6\" fill=\"#241c16\"/><circle cx=\"54\" cy=\"31\" r=\"1.6\" fill=\"#241c16\"/><path d=\"M45 36 q5 3.5 10 0\" stroke-width=\"1.6\" stroke=\"#241c16\" fill=\"none\"/> <path d=\"M74 36 L66 64 M74 36 L82 64\" stroke-width=\"2.2\" stroke=\"#d4a348\" stroke-linecap=\"round\"/> <circle cx=\"74\" cy=\"36\" r=\"2.6\" fill=\"#c4922e\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#c4922e\"/></svg>",
+      "moods": {
+        "calm": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"Clem Furrow\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-clem\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#f4ebdc\"/><g clip-path=\"url(#lore-portrait-clip-clem)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#c4922e\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#241c16\" opacity=\"0.11\"/> <rect x=\"34\" y=\"44\" width=\"32\" height=\"36\" rx=\"7\" fill=\"#6b4c35\"/> <circle cx=\"50\" cy=\"31\" r=\"10\" fill=\"#e2be9c\"/> <path d=\"M40 25 Q50 17 60 25\" stroke-width=\"3.2\" stroke=\"#241c16\" fill=\"none\" stroke-linecap=\"round\"/> <circle cx=\"46\" cy=\"31\" r=\"1.6\" fill=\"#241c16\"/><circle cx=\"54\" cy=\"31\" r=\"1.6\" fill=\"#241c16\"/><path d=\"M45 36 q5 3.5 10 0\" stroke-width=\"1.6\" stroke=\"#241c16\" fill=\"none\"/> <path d=\"M74 36 L66 64 M74 36 L82 64\" stroke-width=\"2.2\" stroke=\"#d4a348\" stroke-linecap=\"round\"/> <circle cx=\"74\" cy=\"36\" r=\"2.6\" fill=\"#c4922e\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#c4922e\"/></svg>",
+        "glad": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"Clem Furrow\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-clem\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#f4ebdc\"/><g clip-path=\"url(#lore-portrait-clip-clem)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#c4922e\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#241c16\" opacity=\"0.11\"/> <rect x=\"34\" y=\"44\" width=\"32\" height=\"36\" rx=\"7\" fill=\"#6b4c35\"/> <circle cx=\"50\" cy=\"31\" r=\"10\" fill=\"#e2be9c\"/> <path d=\"M40 25 Q50 17 60 25\" stroke-width=\"3.2\" stroke=\"#241c16\" fill=\"none\" stroke-linecap=\"round\"/> <path d=\"M44 31 q2 -2.6 4 0 M52 31 q2 -2.6 4 0\" stroke-width=\"1.6\" stroke=\"#241c16\" fill=\"none\"/><path d=\"M44 35 q6 5 12 0Z\" fill=\"#241c16\"/> <path d=\"M74 36 L66 64 M74 36 L82 64\" stroke-width=\"2.2\" stroke=\"#d4a348\" stroke-linecap=\"round\"/> <circle cx=\"74\" cy=\"36\" r=\"2.6\" fill=\"#c4922e\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#c4922e\"/><path d=\"M80 20 l6 -6 M84 28 l8 -2 M74 15 l1 -8\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke=\"#c4922e\" fill=\"none\"/></svg>",
+        "worried": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"Clem Furrow\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-clem\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#f4ebdc\"/><g clip-path=\"url(#lore-portrait-clip-clem)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#c4922e\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#241c16\" opacity=\"0.11\"/> <rect x=\"34\" y=\"44\" width=\"32\" height=\"36\" rx=\"7\" fill=\"#6b4c35\"/> <circle cx=\"50\" cy=\"31\" r=\"10\" fill=\"#e2be9c\"/> <path d=\"M40 25 Q50 17 60 25\" stroke-width=\"3.2\" stroke=\"#241c16\" fill=\"none\" stroke-linecap=\"round\"/> <circle cx=\"46\" cy=\"31.5\" r=\"1.6\" fill=\"#241c16\"/><circle cx=\"54\" cy=\"31.5\" r=\"1.6\" fill=\"#241c16\"/><path d=\"M46 37 q4 -2 8 0\" stroke-width=\"1.4\" stroke=\"#241c16\" fill=\"none\"/> <path d=\"M74 36 L66 64 M74 36 L82 64\" stroke-width=\"2.2\" stroke=\"#d4a348\" stroke-linecap=\"round\"/> <circle cx=\"74\" cy=\"36\" r=\"2.6\" fill=\"#c4922e\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#c4922e\"/><path d=\"M83 14 q5 9 0 12 q-5 -3 0 -12Z\" fill=\"#7fb4c0\" stroke=\"#3c6f86\" stroke-width=\"0.8\"/><path d=\"M71 12 q3 -2 6 0 M88 32 q3 -2 6 0\" stroke-width=\"1.6\" stroke=\"#241c16\" fill=\"none\" opacity=\"0.7\"/></svg>",
+        "surprised": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"Clem Furrow\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-clem\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#f4ebdc\"/><g clip-path=\"url(#lore-portrait-clip-clem)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#c4922e\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#241c16\" opacity=\"0.11\"/> <rect x=\"34\" y=\"44\" width=\"32\" height=\"36\" rx=\"7\" fill=\"#6b4c35\"/> <circle cx=\"50\" cy=\"31\" r=\"10\" fill=\"#e2be9c\"/> <path d=\"M40 25 Q50 17 60 25\" stroke-width=\"3.2\" stroke=\"#241c16\" fill=\"none\" stroke-linecap=\"round\"/> <circle cx=\"46\" cy=\"31\" r=\"2.2\" fill=\"#241c16\"/><circle cx=\"54\" cy=\"31\" r=\"2.2\" fill=\"#241c16\"/><circle cx=\"50\" cy=\"36.5\" r=\"2\" fill=\"#241c16\"/> <path d=\"M74 36 L66 64 M74 36 L82 64\" stroke-width=\"2.2\" stroke=\"#d4a348\" stroke-linecap=\"round\"/> <circle cx=\"74\" cy=\"36\" r=\"2.6\" fill=\"#c4922e\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#c4922e\"/><path d=\"M84 8 v12\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke=\"#c4922e\"/><circle cx=\"84\" cy=\"26\" r=\"2\" fill=\"#c4922e\"/></svg>",
+        "thinking": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"Clem Furrow\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-clem\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#f4ebdc\"/><g clip-path=\"url(#lore-portrait-clip-clem)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#c4922e\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#241c16\" opacity=\"0.11\"/> <rect x=\"34\" y=\"44\" width=\"32\" height=\"36\" rx=\"7\" fill=\"#6b4c35\"/> <circle cx=\"50\" cy=\"31\" r=\"10\" fill=\"#e2be9c\"/> <path d=\"M40 25 Q50 17 60 25\" stroke-width=\"3.2\" stroke=\"#241c16\" fill=\"none\" stroke-linecap=\"round\"/> <circle cx=\"47\" cy=\"30.5\" r=\"1.6\" fill=\"#241c16\"/><circle cx=\"55\" cy=\"30.5\" r=\"1.6\" fill=\"#241c16\"/><path d=\"M46 36.2 h8\" stroke-width=\"1.3\" stroke=\"#241c16\"/> <path d=\"M74 36 L66 64 M74 36 L82 64\" stroke-width=\"2.2\" stroke=\"#d4a348\" stroke-linecap=\"round\"/> <circle cx=\"74\" cy=\"36\" r=\"2.6\" fill=\"#c4922e\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#c4922e\"/><path d=\"M79 13 q0 -6 6 -6 q6 0 6 5 q0 4 -5 6 v3\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke=\"#c4922e\" fill=\"none\"/><circle cx=\"86\" cy=\"26\" r=\"1.8\" fill=\"#c4922e\"/></svg>"
+      }
+    },
+    {
+      "id": "baker",
+      "name": "The head baker",
+      "first": 25,
+      "href": "/characters/#char-baker",
+      "line": "Tends the brick bakehouse vault on Feast Eve, watching yeast rise and damper pressure while forty clowns wait politely outside.",
+      "material": "flour",
+      "palette": {
+        "ground": "#f7efe2",
+        "a": "#efe6d6",
+        "b": "#c26d3a",
+        "c": "#32221a",
+        "d": "#e5c1a0",
+        "accent": "#d98a3c"
+      },
+      "spell": "@baker{ .type[character] .first[chapter_25] $flour #name[\"The head baker\"] }",
+      "traits": [
+        "flour-dusted",
+        "heat-minded",
+        "keeps the vent"
+      ],
+      "temperament": "Listens to the brick vault before the crust can scorch.",
+      "knack": null,
+      "want": "An even bake under the brick vault and the damper pulled on time.",
+      "limit": "Forty polite clowns outside still heat the room with expectation.",
+      "escape": "Bread and pie answer to heat and air, never to speeches.",
+      "reason": "Before the Great Table can gather, one kitchen has to hold every unfinished ingredient without scorching the crust.",
+      "weight": {
+        "carries": "Every unfinished ingredient of Book Two under one warm brick vault.",
+        "hands_on": "Through the open damper before the crust scorches.",
+        "eased": "Forty hungry clowns waiting politely outdoors while the bake finishes.",
+        "ground": "Chapter 25, Before the Vault Opens Itself"
+      },
+      "ties": [
+        {
+          "to": "boof",
+          "kind": "opens_vent",
+          "chapters": [
+            25
+          ],
+          "note": "Boof unlatches the damper before the crust scorches."
+        },
+        {
+          "to": "clown",
+          "kind": "waits_politely",
+          "chapters": [
+            25
+          ],
+          "note": "Forty clowns wait patiently outside the brick bakehouse."
+        },
+        {
+          "to": "washer",
+          "kind": "shares_kitchen",
+          "chapters": [
+            25,
+            26
+          ],
+          "note": "Kitchen neighbours turning out the Feast of the Uneven Slice."
+        }
+      ],
+      "svg": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The head baker\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-baker\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#f7efe2\"/><g clip-path=\"url(#lore-portrait-clip-baker)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#d98a3c\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#32221a\" opacity=\"0.11\"/> <rect x=\"33\" y=\"45\" width=\"34\" height=\"35\" rx=\"7\" fill=\"#efe6d6\" stroke-width=\"1.2\" stroke=\"#32221a\"/> <path d=\"M42 45 v35 M58 45 v35\" stroke-width=\"1.2\" stroke=\"#c26d3a\" opacity=\"0.7\"/> <circle cx=\"50\" cy=\"33\" r=\"9.5\" fill=\"#e5c1a0\"/> <path d=\"M38 26 Q36 14 45 16 Q50 10 55 16 Q64 14 62 26Z\" fill=\"#efe6d6\" stroke-width=\"1.2\" stroke=\"#32221a\"/> <circle cx=\"46.5\" cy=\"33\" r=\"1.5\" fill=\"#32221a\"/><circle cx=\"53.5\" cy=\"33\" r=\"1.5\" fill=\"#32221a\"/><path d=\"M46 38 q4 2 8 0\" stroke-width=\"1.4\" stroke=\"#32221a\" fill=\"none\"/> <path d=\"M74 36 v36\" stroke-width=\"2.4\" stroke=\"#32221a\"/><rect x=\"67\" y=\"54\" width=\"14\" height=\"16\" rx=\"2\" fill=\"#c26d3a\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#d98a3c\"/></svg>",
+      "moods": {
+        "calm": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The head baker\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-baker\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#f7efe2\"/><g clip-path=\"url(#lore-portrait-clip-baker)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#d98a3c\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#32221a\" opacity=\"0.11\"/> <rect x=\"33\" y=\"45\" width=\"34\" height=\"35\" rx=\"7\" fill=\"#efe6d6\" stroke-width=\"1.2\" stroke=\"#32221a\"/> <path d=\"M42 45 v35 M58 45 v35\" stroke-width=\"1.2\" stroke=\"#c26d3a\" opacity=\"0.7\"/> <circle cx=\"50\" cy=\"33\" r=\"9.5\" fill=\"#e5c1a0\"/> <path d=\"M38 26 Q36 14 45 16 Q50 10 55 16 Q64 14 62 26Z\" fill=\"#efe6d6\" stroke-width=\"1.2\" stroke=\"#32221a\"/> <circle cx=\"46.5\" cy=\"33\" r=\"1.5\" fill=\"#32221a\"/><circle cx=\"53.5\" cy=\"33\" r=\"1.5\" fill=\"#32221a\"/><path d=\"M46 38 q4 2 8 0\" stroke-width=\"1.4\" stroke=\"#32221a\" fill=\"none\"/> <path d=\"M74 36 v36\" stroke-width=\"2.4\" stroke=\"#32221a\"/><rect x=\"67\" y=\"54\" width=\"14\" height=\"16\" rx=\"2\" fill=\"#c26d3a\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#d98a3c\"/></svg>",
+        "glad": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The head baker\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-baker\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#f7efe2\"/><g clip-path=\"url(#lore-portrait-clip-baker)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#d98a3c\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#32221a\" opacity=\"0.11\"/> <rect x=\"33\" y=\"45\" width=\"34\" height=\"35\" rx=\"7\" fill=\"#efe6d6\" stroke-width=\"1.2\" stroke=\"#32221a\"/> <path d=\"M42 45 v35 M58 45 v35\" stroke-width=\"1.2\" stroke=\"#c26d3a\" opacity=\"0.7\"/> <circle cx=\"50\" cy=\"33\" r=\"9.5\" fill=\"#e5c1a0\"/> <path d=\"M38 26 Q36 14 45 16 Q50 10 55 16 Q64 14 62 26Z\" fill=\"#efe6d6\" stroke-width=\"1.2\" stroke=\"#32221a\"/> <path d=\"M44.5 33 q2 -2.2 4 0 M51.5 33 q2 -2.2 4 0\" stroke-width=\"1.4\" stroke=\"#32221a\" fill=\"none\"/><path d=\"M45.5 37.5 q4.5 3.6 9 0\" stroke-width=\"1.4\" stroke=\"#32221a\" fill=\"none\"/> <path d=\"M74 36 v36\" stroke-width=\"2.4\" stroke=\"#32221a\"/><rect x=\"67\" y=\"54\" width=\"14\" height=\"16\" rx=\"2\" fill=\"#c26d3a\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#d98a3c\"/><path d=\"M80 20 l6 -6 M84 28 l8 -2 M74 15 l1 -8\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke=\"#d98a3c\" fill=\"none\"/></svg>",
+        "worried": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The head baker\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-baker\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#f7efe2\"/><g clip-path=\"url(#lore-portrait-clip-baker)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#d98a3c\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#32221a\" opacity=\"0.11\"/> <rect x=\"33\" y=\"45\" width=\"34\" height=\"35\" rx=\"7\" fill=\"#efe6d6\" stroke-width=\"1.2\" stroke=\"#32221a\"/> <path d=\"M42 45 v35 M58 45 v35\" stroke-width=\"1.2\" stroke=\"#c26d3a\" opacity=\"0.7\"/> <circle cx=\"50\" cy=\"33\" r=\"9.5\" fill=\"#e5c1a0\"/> <path d=\"M38 26 Q36 14 45 16 Q50 10 55 16 Q64 14 62 26Z\" fill=\"#efe6d6\" stroke-width=\"1.2\" stroke=\"#32221a\"/> <circle cx=\"46.5\" cy=\"33.5\" r=\"1.5\" fill=\"#32221a\"/><circle cx=\"53.5\" cy=\"33.5\" r=\"1.5\" fill=\"#32221a\"/><path d=\"M46 39 q4 -2 8 0\" stroke-width=\"1.3\" stroke=\"#32221a\" fill=\"none\"/> <path d=\"M74 36 v36\" stroke-width=\"2.4\" stroke=\"#32221a\"/><rect x=\"67\" y=\"54\" width=\"14\" height=\"16\" rx=\"2\" fill=\"#c26d3a\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#d98a3c\"/><path d=\"M83 14 q5 9 0 12 q-5 -3 0 -12Z\" fill=\"#7fb4c0\" stroke=\"#3c6f86\" stroke-width=\"0.8\"/><path d=\"M71 12 q3 -2 6 0 M88 32 q3 -2 6 0\" stroke-width=\"1.6\" stroke=\"#32221a\" fill=\"none\" opacity=\"0.7\"/></svg>",
+        "surprised": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The head baker\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-baker\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#f7efe2\"/><g clip-path=\"url(#lore-portrait-clip-baker)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#d98a3c\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#32221a\" opacity=\"0.11\"/> <rect x=\"33\" y=\"45\" width=\"34\" height=\"35\" rx=\"7\" fill=\"#efe6d6\" stroke-width=\"1.2\" stroke=\"#32221a\"/> <path d=\"M42 45 v35 M58 45 v35\" stroke-width=\"1.2\" stroke=\"#c26d3a\" opacity=\"0.7\"/> <circle cx=\"50\" cy=\"33\" r=\"9.5\" fill=\"#e5c1a0\"/> <path d=\"M38 26 Q36 14 45 16 Q50 10 55 16 Q64 14 62 26Z\" fill=\"#efe6d6\" stroke-width=\"1.2\" stroke=\"#32221a\"/> <circle cx=\"46.5\" cy=\"33\" r=\"2.1\" fill=\"#32221a\"/><circle cx=\"53.5\" cy=\"33\" r=\"2.1\" fill=\"#32221a\"/><circle cx=\"50\" cy=\"38.5\" r=\"1.7\" fill=\"#32221a\"/> <path d=\"M74 36 v36\" stroke-width=\"2.4\" stroke=\"#32221a\"/><rect x=\"67\" y=\"54\" width=\"14\" height=\"16\" rx=\"2\" fill=\"#c26d3a\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#d98a3c\"/><path d=\"M84 8 v12\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke=\"#d98a3c\"/><circle cx=\"84\" cy=\"26\" r=\"2\" fill=\"#d98a3c\"/></svg>",
+        "thinking": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"The head baker\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-baker\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#f7efe2\"/><g clip-path=\"url(#lore-portrait-clip-baker)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#d98a3c\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#32221a\" opacity=\"0.11\"/> <rect x=\"33\" y=\"45\" width=\"34\" height=\"35\" rx=\"7\" fill=\"#efe6d6\" stroke-width=\"1.2\" stroke=\"#32221a\"/> <path d=\"M42 45 v35 M58 45 v35\" stroke-width=\"1.2\" stroke=\"#c26d3a\" opacity=\"0.7\"/> <circle cx=\"50\" cy=\"33\" r=\"9.5\" fill=\"#e5c1a0\"/> <path d=\"M38 26 Q36 14 45 16 Q50 10 55 16 Q64 14 62 26Z\" fill=\"#efe6d6\" stroke-width=\"1.2\" stroke=\"#32221a\"/> <path d=\"M44.5 33 h4\" stroke-width=\"1.5\" stroke=\"#32221a\"/><circle cx=\"53.5\" cy=\"33\" r=\"1.5\" fill=\"#32221a\"/> <path d=\"M74 36 v36\" stroke-width=\"2.4\" stroke=\"#32221a\"/><rect x=\"67\" y=\"54\" width=\"14\" height=\"16\" rx=\"2\" fill=\"#c26d3a\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#d98a3c\"/><path d=\"M79 13 q0 -6 6 -6 q6 0 6 5 q0 4 -5 6 v3\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke=\"#d98a3c\" fill=\"none\"/><circle cx=\"86\" cy=\"26\" r=\"1.8\" fill=\"#d98a3c\"/></svg>"
       }
     }
   ]

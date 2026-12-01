@@ -18,12 +18,14 @@ $[chapter/26/made_of]{
       ^{open_ring}@boof ]
     @told_by[narrator boof awakening reflection]
     $steam $ink $oak
+    *wonders{ *voided_thursday_confetti #uneven_slice_saying }
     =palette[uneven_feast]
     ~berries{ $boneberry[burnt_ends] }
   }
   rooms: "Four rooms: three { } rooms and a ( ) gathering; two kept by Boof, the rest by Mr. BoonWAP and the land."
   told_by: "Told by the narrator, Boof, the bloom and the record."
   made_of: "Made most of steam and warmth, then ink and line, then oak and frame."
+  wonders: "First met here: voided Thursday confetti and a saying, “An uneven slice lets the ring turn”."
   palette: "Its palette is the uneven slice, earned a layer at a time: parchment linen, lantern gold, and deep feast teal at the Turning of the Year."
   berries: "A boneberry in this chapter tastes of burnt ends."
 }

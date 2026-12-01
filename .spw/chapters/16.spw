@@ -17,12 +17,16 @@ $[chapter/16/made_of]{
     .rooms[ .{brass_marker}@boonwap @{second_place}@boof &[scullery_steam]@washer ?{endless_stack}@the_land ]
     @told_by[narrator boof reflection]
     $flour $ink $brass
+    *wonders{ .brass_place_marker *baize_curtain }
+    &met[washer]
     =palette[scullery_steam]
     ~berries{ $boneberry[burnt_ends] }
   }
   rooms: "Four rooms: three { } rooms and a [ ] window; one kept by Mr. BoonWAP, the rest by Boof, washer and the land."
   told_by: "Told by the narrator, Boof and the record."
   made_of: "Made most of flour, then ink and line, then brass and bronze."
+  wonders: "First met here: the brass place marker and the green baize curtain."
+  met: "Met here for the first time: the washer-up."
   palette: "Its palette is scullery steam, earned a layer at a time: coarse linen, warm brass markers, and wet stoneware behind a baize curtain."
   berries: "A boneberry in this chapter tastes of burnt ends."
 }

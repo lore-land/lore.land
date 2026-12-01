@@ -5091,3 +5091,105 @@ aside > .rail-reserve {
     display: none;
   }
 }
+
+/* ─── Stumble-upon orientation & readability rhythm ───────────────────── */
+.chapter-stumble-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 0.75rem;
+  margin: 0.55rem auto 0.85rem;
+  padding: 0.38rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--color-text-main, #222) 12%, transparent);
+  background: color-mix(in srgb, var(--bg-color-main, #f6f0e4) 72%, transparent);
+  font-family: "JetBrainsMono", var(--font-family-mono, monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  color: var(--color-text-alt, #5a554c);
+}
+
+.chapter-stumble-place {
+  font-weight: 600;
+  color: var(--color-text-main, #222);
+}
+
+.chapter-stumble-bar a {
+  color: var(--color-accent-main, #246270);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-accent-main, #246270) 35%, transparent);
+  padding-bottom: 0.05rem;
+}
+
+.chapter-stumble-bar a:hover {
+  border-bottom-color: currentColor;
+}
+
+main.chapter [data-ebook-section] p {
+  text-wrap: pretty;
+  hyphens: none;
+  hanging-punctuation: first last;
+}
+
+.chapter-table-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--table-ink, #246270) 18%, transparent);
+}
+
+.chapter-table-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.34rem 0.7rem;
+  border-radius: 0.4rem;
+  border: 1px solid color-mix(in srgb, var(--table-ink, #246270) 36%, transparent);
+  background: color-mix(in srgb, var(--bg-color-main, #f6f0e4) 85%, transparent);
+  color: var(--color-text-main, #222);
+  font-family: "JetBrainsMono", var(--font-family-mono, monospace);
+  font-size: 0.74rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.chapter-table-btn:hover {
+  border-color: var(--table-ink, #246270);
+}
+
+.chapter-table-btn--accent {
+  background: var(--table-ink, #246270);
+  border-color: var(--table-ink, #246270);
+  color: #fdfaf2;
+}
+
+.chapter-table-roll-out {
+  min-height: 1.2em;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--table-ink, #246270);
+}
+
+.chapter-table-dice li.is-rolled,
+.chapter-table-slot li.is-rolled {
+  background: color-mix(in srgb, var(--table-ink, #246270) 14%, transparent);
+  border-radius: 0.3rem;
+  padding: 0.15rem 0.4rem;
+  font-weight: 600;
+}
+
+.chapter-table-cast-link {
+  color: var(--table-ink, #246270);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+@media print {
+  .chapter-stumble-bar,
+  .chapter-table-tools,
+  .chapter-table-roll-out {
+    display: none !important;
+  }
+}

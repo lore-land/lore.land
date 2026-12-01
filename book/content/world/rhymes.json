@@ -36,7 +36,7 @@
     "skipped": []
   },
   "counts": {
-    "found": 108,
+    "found": 110,
     "kept": 80,
     "rhymes": 80,
     "refrains": 0,
@@ -1220,6 +1220,61 @@
     {
       "id": "rhyme-14",
       "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 6,
+      "instances": 10,
+      "files": [
+        ".spw/chapters/03.spw",
+        ".spw/chapters/04.spw",
+        ".spw/chapters/06.spw",
+        ".spw/chapters/10.spw",
+        ".spw/chapters/16.spw",
+        ".spw/chapters/19.spw",
+        ".spw/chapters/20.spw",
+        ".spw/chapters/21.spw",
+        ".spw/chapters/23.spw",
+        ".spw/chapters/25.spw"
+      ],
+      "chapters": [
+        3,
+        4,
+        6,
+        10,
+        16,
+        19,
+        20,
+        21,
+        23,
+        25
+      ],
+      "template": "&_[_]",
+      "holes": [
+        {
+          "kind": "Operation",
+          "fillers": [
+            "met",
+            ""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "genie",
+            "banewap",
+            "boonwap",
+            "bonewap"
+          ],
+          "distinct": 10
+        }
+      ],
+      "tropes": [
+        "floating-title"
+      ]
+    },
+    {
+      "id": "rhyme-15",
+      "kind": "rhyme",
       "head": "Parameter",
       "nodes": 48,
       "instances": 9,
@@ -1310,7 +1365,7 @@
       ]
     },
     {
-      "id": "rhyme-15",
+      "id": "rhyme-16",
       "kind": "rhyme",
       "head": "Parameter",
       "nodes": 50,
@@ -1398,7 +1453,7 @@
       ]
     },
     {
-      "id": "rhyme-16",
+      "id": "rhyme-17",
       "kind": "rhyme",
       "head": "Expression",
       "nodes": 21,
@@ -1472,7 +1527,7 @@
       ]
     },
     {
-      "id": "rhyme-17",
+      "id": "rhyme-18",
       "kind": "rhyme",
       "head": "Expression",
       "nodes": 7,
@@ -1513,7 +1568,7 @@
       "tropes": []
     },
     {
-      "id": "rhyme-18",
+      "id": "rhyme-19",
       "kind": "rhyme",
       "head": "Expression",
       "nodes": 12,
@@ -1563,7 +1618,7 @@
       ]
     },
     {
-      "id": "rhyme-19",
+      "id": "rhyme-20",
       "kind": "rhyme",
       "head": "Parameter",
       "nodes": 7,
@@ -1602,7 +1657,7 @@
       "tropes": []
     },
     {
-      "id": "rhyme-20",
+      "id": "rhyme-21",
       "kind": "rhyme",
       "head": "Parameter",
       "nodes": 7,
@@ -1637,53 +1692,6 @@
         }
       ],
       "tropes": []
-    },
-    {
-      "id": "rhyme-21",
-      "kind": "rhyme",
-      "head": "Expression",
-      "nodes": 6,
-      "instances": 6,
-      "files": [
-        ".spw/chapters/03.spw",
-        ".spw/chapters/04.spw",
-        ".spw/chapters/06.spw",
-        ".spw/chapters/10.spw",
-        ".spw/chapters/14.spw",
-        ".spw/chapters/21.spw"
-      ],
-      "chapters": [
-        3,
-        4,
-        6,
-        10,
-        14,
-        21
-      ],
-      "template": "&_[_]",
-      "holes": [
-        {
-          "kind": "Operation",
-          "fillers": [
-            "met",
-            ""
-          ],
-          "distinct": 2
-        },
-        {
-          "kind": "Identifier",
-          "fillers": [
-            "genie",
-            "banewap",
-            "boonwap",
-            "bonewap"
-          ],
-          "distinct": 6
-        }
-      ],
-      "tropes": [
-        "floating-title"
-      ]
     },
     {
       "id": "rhyme-22",
@@ -2859,6 +2867,48 @@
       "nodes": 9,
       "instances": 3,
       "files": [
+        ".spw/chapters/01.spw",
+        ".spw/chapters/14.spw",
+        ".spw/chapters/15.spw"
+      ],
+      "chapters": [
+        1,
+        14,
+        15
+      ],
+      "template": "&met[_ _]",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "boof",
+            "figure",
+            "porter"
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "ants",
+            "crier",
+            "clerk"
+          ],
+          "distinct": 3
+        }
+      ],
+      "tropes": [
+        "floating-title",
+        "plain-lines"
+      ]
+    },
+    {
+      "id": "rhyme-43",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 9,
+      "instances": 3,
+      "files": [
         ".spw/chapters/03.spw",
         ".spw/chapters/11.spw",
         ".spw/chapters/14.spw"
@@ -2883,7 +2933,7 @@
       "tropes": []
     },
     {
-      "id": "rhyme-43",
+      "id": "rhyme-44",
       "kind": "rhyme",
       "head": "Expression",
       "nodes": 9,
@@ -2913,7 +2963,7 @@
       "tropes": []
     },
     {
-      "id": "rhyme-44",
+      "id": "rhyme-45",
       "kind": "rhyme",
       "head": "Parameter",
       "nodes": 7,
@@ -2943,7 +2993,7 @@
       "tropes": []
     },
     {
-      "id": "rhyme-45",
+      "id": "rhyme-46",
       "kind": "rhyme",
       "head": "Parameter",
       "nodes": 7,
@@ -2973,7 +3023,7 @@
       "tropes": []
     },
     {
-      "id": "rhyme-46",
+      "id": "rhyme-47",
       "kind": "rhyme",
       "head": "Parameter",
       "nodes": 7,
@@ -3003,7 +3053,7 @@
       "tropes": []
     },
     {
-      "id": "rhyme-47",
+      "id": "rhyme-48",
       "kind": "rhyme",
       "head": "Parameter",
       "nodes": 7,
@@ -3033,7 +3083,7 @@
       "tropes": []
     },
     {
-      "id": "rhyme-48",
+      "id": "rhyme-49",
       "kind": "rhyme",
       "head": "Parameter",
       "nodes": 7,
@@ -3063,7 +3113,7 @@
       "tropes": []
     },
     {
-      "id": "rhyme-49",
+      "id": "rhyme-50",
       "kind": "rhyme",
       "head": "Parameter",
       "nodes": 7,
@@ -3093,7 +3143,7 @@
       "tropes": []
     },
     {
-      "id": "rhyme-50",
+      "id": "rhyme-51",
       "kind": "rhyme",
       "head": "Parameter",
       "nodes": 7,
@@ -3123,7 +3173,7 @@
       "tropes": []
     },
     {
-      "id": "rhyme-51",
+      "id": "rhyme-52",
       "kind": "rhyme",
       "head": "Parameter",
       "nodes": 6,
@@ -3161,7 +3211,67 @@
       "tropes": []
     },
     {
-      "id": "rhyme-52",
+      "id": "rhyme-53",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 6,
+      "instances": 3,
+      "files": [
+        ".spw/chapters/17.spw",
+        ".spw/chapters/19.spw",
+        ".spw/chapters/20.spw"
+      ],
+      "chapters": [
+        17,
+        19,
+        20
+      ],
+      "template": "*wonders{ *_ }",
+      "holes": [
+        {
+          "kind": "Operation",
+          "fillers": [
+            "four_corner_sheet",
+            "chalk_tariffs",
+            "bitter_orchard_jam"
+          ],
+          "distinct": 3
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-54",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 6,
+      "instances": 3,
+      "files": [
+        ".spw/chapters/18.spw",
+        ".spw/chapters/21.spw",
+        ".spw/chapters/25.spw"
+      ],
+      "chapters": [
+        18,
+        21,
+        25
+      ],
+      "template": "*wonders{ $_ }",
+      "holes": [
+        {
+          "kind": "Operation",
+          "fillers": [
+            "belfry_louvres",
+            "kitchen_drain_grates",
+            "brass_vent_lever"
+          ],
+          "distinct": 3
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-55",
       "kind": "rhyme",
       "head": "Parameter",
       "nodes": 6,
@@ -3199,7 +3309,7 @@
       "tropes": []
     },
     {
-      "id": "rhyme-53",
+      "id": "rhyme-56",
       "kind": "rhyme",
       "head": "Parameter",
       "nodes": 55,
@@ -3268,7 +3378,7 @@
       ]
     },
     {
-      "id": "rhyme-54",
+      "id": "rhyme-57",
       "kind": "rhyme",
       "head": "Parameter",
       "nodes": 55,
@@ -3338,7 +3448,7 @@
       ]
     },
     {
-      "id": "rhyme-55",
+      "id": "rhyme-58",
       "kind": "rhyme",
       "head": "Parameter",
       "nodes": 55,
@@ -3408,7 +3518,7 @@
       ]
     },
     {
-      "id": "rhyme-56",
+      "id": "rhyme-59",
       "kind": "rhyme",
       "head": "Parameter",
       "nodes": 55,
@@ -3477,7 +3587,7 @@
       ]
     },
     {
-      "id": "rhyme-57",
+      "id": "rhyme-60",
       "kind": "rhyme",
       "head": "Parameter",
       "nodes": 55,
@@ -3547,7 +3657,7 @@
       ]
     },
     {
-      "id": "rhyme-58",
+      "id": "rhyme-61",
       "kind": "rhyme",
       "head": "Parameter",
       "nodes": 55,
@@ -3606,7 +3716,7 @@
       "tropes": []
     },
     {
-      "id": "rhyme-59",
+      "id": "rhyme-62",
       "kind": "rhyme",
       "head": "Parameter",
       "nodes": 55,
@@ -3675,7 +3785,7 @@
       ]
     },
     {
-      "id": "rhyme-60",
+      "id": "rhyme-63",
       "kind": "rhyme",
       "head": "Parameter",
       "nodes": 50,
@@ -3745,7 +3855,7 @@
       ]
     },
     {
-      "id": "rhyme-61",
+      "id": "rhyme-64",
       "kind": "rhyme",
       "head": "Parameter",
       "nodes": 50,
@@ -3815,7 +3925,7 @@
       ]
     },
     {
-      "id": "rhyme-62",
+      "id": "rhyme-65",
       "kind": "rhyme",
       "head": "Parameter",
       "nodes": 50,
@@ -3885,7 +3995,7 @@
       ]
     },
     {
-      "id": "rhyme-63",
+      "id": "rhyme-66",
       "kind": "rhyme",
       "head": "Parameter",
       "nodes": 48,
@@ -3947,7 +4057,7 @@
       ]
     },
     {
-      "id": "rhyme-64",
+      "id": "rhyme-67",
       "kind": "rhyme",
       "head": "Expression",
       "nodes": 16,
@@ -3999,7 +4109,7 @@
       ]
     },
     {
-      "id": "rhyme-65",
+      "id": "rhyme-68",
       "kind": "rhyme",
       "head": "Expression",
       "nodes": 27,
@@ -4061,7 +4171,7 @@
       ]
     },
     {
-      "id": "rhyme-66",
+      "id": "rhyme-69",
       "kind": "rhyme",
       "head": "Parameter",
       "nodes": 7,
@@ -4089,7 +4199,7 @@
       "tropes": []
     },
     {
-      "id": "rhyme-67",
+      "id": "rhyme-70",
       "kind": "rhyme",
       "head": "Expression",
       "nodes": 10,
@@ -4132,45 +4242,7 @@
       "tropes": []
     },
     {
-      "id": "rhyme-68",
-      "kind": "rhyme",
-      "head": "Expression",
-      "nodes": 9,
-      "instances": 2,
-      "files": [
-        ".spw/chapters/01.spw",
-        ".spw/chapters/15.spw"
-      ],
-      "chapters": [
-        1,
-        15
-      ],
-      "template": "&met[_ _]",
-      "holes": [
-        {
-          "kind": "Identifier",
-          "fillers": [
-            "boof",
-            "porter"
-          ],
-          "distinct": 2
-        },
-        {
-          "kind": "Identifier",
-          "fillers": [
-            "ants",
-            "clerk"
-          ],
-          "distinct": 2
-        }
-      ],
-      "tropes": [
-        "floating-title",
-        "records"
-      ]
-    },
-    {
-      "id": "rhyme-69",
+      "id": "rhyme-71",
       "kind": "rhyme",
       "head": "Expression",
       "nodes": 9,
@@ -4197,7 +4269,7 @@
       "tropes": []
     },
     {
-      "id": "rhyme-70",
+      "id": "rhyme-72",
       "kind": "rhyme",
       "head": "Expression",
       "nodes": 9,
@@ -4224,7 +4296,7 @@
       "tropes": []
     },
     {
-      "id": "rhyme-71",
+      "id": "rhyme-73",
       "kind": "rhyme",
       "head": "Expression",
       "nodes": 9,
@@ -4251,7 +4323,7 @@
       "tropes": []
     },
     {
-      "id": "rhyme-72",
+      "id": "rhyme-74",
       "kind": "rhyme",
       "head": "Expression",
       "nodes": 9,
@@ -4278,7 +4350,7 @@
       "tropes": []
     },
     {
-      "id": "rhyme-73",
+      "id": "rhyme-75",
       "kind": "rhyme",
       "head": "Expression",
       "nodes": 9,
@@ -4305,7 +4377,7 @@
       "tropes": []
     },
     {
-      "id": "rhyme-74",
+      "id": "rhyme-76",
       "kind": "rhyme",
       "head": "Expression",
       "nodes": 9,
@@ -4332,7 +4404,7 @@
       "tropes": []
     },
     {
-      "id": "rhyme-75",
+      "id": "rhyme-77",
       "kind": "rhyme",
       "head": "Parameter",
       "nodes": 7,
@@ -4359,7 +4431,7 @@
       "tropes": []
     },
     {
-      "id": "rhyme-76",
+      "id": "rhyme-78",
       "kind": "rhyme",
       "head": "Parameter",
       "nodes": 7,
@@ -4386,7 +4458,7 @@
       "tropes": []
     },
     {
-      "id": "rhyme-77",
+      "id": "rhyme-79",
       "kind": "rhyme",
       "head": "Parameter",
       "nodes": 7,
@@ -4413,7 +4485,7 @@
       "tropes": []
     },
     {
-      "id": "rhyme-78",
+      "id": "rhyme-80",
       "kind": "rhyme",
       "head": "Parameter",
       "nodes": 7,
@@ -4433,60 +4505,6 @@
           "fillers": [
             "canal_lock",
             "bakehouse_vault"
-          ],
-          "distinct": 2
-        }
-      ],
-      "tropes": []
-    },
-    {
-      "id": "rhyme-79",
-      "kind": "rhyme",
-      "head": "Parameter",
-      "nodes": 7,
-      "instances": 2,
-      "files": [
-        ".spw/chapters/07.spw",
-        ".spw/chapters/13.spw"
-      ],
-      "chapters": [
-        7,
-        13
-      ],
-      "template": "#[_]",
-      "holes": [
-        {
-          "kind": "Identifier",
-          "fillers": [
-            "oath_shadow",
-            "great_book"
-          ],
-          "distinct": 2
-        }
-      ],
-      "tropes": []
-    },
-    {
-      "id": "rhyme-80",
-      "kind": "rhyme",
-      "head": "Parameter",
-      "nodes": 7,
-      "instances": 2,
-      "files": [
-        ".spw/chapters/08.spw",
-        ".spw/chapters/23.spw"
-      ],
-      "chapters": [
-        8,
-        23
-      ],
-      "template": "%(_)",
-      "holes": [
-        {
-          "kind": "Identifier",
-          "fillers": [
-            "taproom",
-            "chalk_circle"
           ],
           "distinct": 2
         }

@@ -1,0 +1,40 @@
+# Game Ecosystem Seed — lore.land as a Portable World-Seed
+# Publishes lore.land's books, cast ecology, almanac wonders, chapter play tables,
+# playable carriers, recipes, and chapter-born lane rules as one versioned JSON/Spw contract.
+#>lore_land_surfaces_ecosystem_seed
+#:surface #!canon #!architecture #!ecosystem
+#:layer #!pragmatics
+#:status #!live
+
+~<rationale>{
+  A worldbuilding site becomes the seed for a game ecosystem when every narrative artifact —
+  who lives here, what they want, what weight they carry, what wonders inhabit each chamber,
+  and which physical rules govern play — is published once from source canon and consumable
+  by browser games, tabletop groups, and sibling hosts without scraping prose.
+}
+
+^"seed_contract"{
+  .schema: "lore.land/ecosystem-seed/1"
+  .artifact: ~"../../book/content/world/ecosystem-seed.json"
+  .generator: ~"../../book/scripts/tools/build-ecosystem-seed.mjs"
+  .command: "npm run spw:ecosystem-seed"
+  .cast_hub: "/characters/"
+  .game_door: "/pie/"
+  .transport: "#spw64= base64url URL fragments (book/scripts/modules/spw-portable.mjs)"
+}
+
+^"exports"{
+  books: "Ring-of-thirteen book metadata, 26 chapters, room signatures, word counts, moods, and portable #spw64= chamber seeds."
+  cast: "17 characters across Books One and Two with traits, wants, limits, weights, playable carrier stats, and ecology ties."
+  ecology: "98 almanac wonders across 6 kinds (creature, antique, artifact, contrivance, bracework, saying) covering chapters 01..26."
+  play: "6 playable /pie/ carriers, 6 architectural scenes, 11 Book Two chapter-born mechanical rules, pie recipes, and 17 winding tropes."
+  tables: "26 tabletop/RPG chamber kits (place, light, people, 3 hooks, d6 encounters, finds, bracework moves, and closing questions)."
+}
+
+^"canon_guards"{
+  figure: "The figure in plain lines stays unnamed: one circle, one rectangle, four lines, two dots. Always ink."
+  egg: "The warm Egg stays unexplained."
+  compass: "No cardinal directions — dawnward, hearthward, duskward."
+  care: "Children are never cast as portraits, collectibles, or lane obstacles."
+  continuity: "Room reading state (lore.rooms.v1) is keyed by immutable room signatures so growing chapters never shift saved progress."
+}

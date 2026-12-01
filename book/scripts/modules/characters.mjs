@@ -68,6 +68,36 @@ export const CHARACTERS = Object.freeze({
     name: 'A mime', card: 'mime', first: null, href: '/pie/',
     line: 'Silent, white-gloved, palms flat on a wall that is not there. Gathers baneberries for Mr. BaneWAP, in pantomime.',
     palette: { ground: '#eceff3', a: '#fbfbfd', b: '#3c4555', c: '#1d1d22', accent: '#3c4555' }, material: 'glass'
+  },
+  washer: {
+    name: 'The washer-up', card: 'carrier-washer', first: 16, href: '/characters/#char-washer',
+    line: 'Stands behind the green baize curtain washing stoneware stacks taller than the feast. Sits in honour at the Great Table.',
+    palette: { ground: '#e7f0ee', a: '#2e5d64', b: '#d8cfc0', c: '#1e2c30', d: '#e9c8aa', accent: '#c4922e' }, material: 'steam'
+  },
+  crier: {
+    name: 'The crier', card: 'crier', first: 14, href: '/characters/#char-crier',
+    line: 'Drives the brass-belled Friday cart announcing the Feast of the Uneven Slice. Writes down what she saw, even when it has no name.',
+    palette: { ground: '#f5ecd8', a: '#8c3f2b', b: '#d2a246', c: '#261b18', d: '#e6c5a3', accent: '#c86d2c' }, material: 'brass'
+  },
+  glazier: {
+    name: 'The oldest glazier', card: 'glazier', first: 19, href: '/characters/#char-glazier',
+    line: 'Sets Bonk glass with a horn putty-knife and leaves the evening panes clear for the pane-snails to graze clean.',
+    palette: { ground: '#e8eff2', a: '#3d6d7c', b: '#b7d4dc', c: '#1b2c34', d: '#e2c4a6', accent: '#4d9f97' }, material: 'glass'
+  },
+  lockkeeper: {
+    name: 'The canal lockkeeper', card: 'lockkeeper', first: 20, href: '/characters/#char-lockkeeper',
+    line: 'Works the swollen sill where sweet brine meets bitter orchard runoff, alternating the gates every third chime beside seam-otters.',
+    palette: { ground: '#e5ece8', a: '#465e55', b: '#b8945e', c: '#1c2824', d: '#ddb896', accent: '#7a5c3c' }, material: 'oak'
+  },
+  clem: {
+    name: 'Clem Furrow', card: 'clem', first: 23, href: '/characters/#char-clem',
+    line: 'An adult night-school pupil who walks brass dividers round a pie tin after work and laughs loud enough to carry across the Great Table.',
+    palette: { ground: '#f4ebdc', a: '#6b4c35', b: '#d4a348', c: '#241c16', d: '#e2be9c', accent: '#c4922e' }, material: 'brass'
+  },
+  baker: {
+    name: 'The head baker', card: 'baker', first: 25, href: '/characters/#char-baker',
+    line: 'Tends the brick bakehouse vault on Feast Eve, watching yeast rise and damper pressure while forty clowns wait politely outside.',
+    palette: { ground: '#f7efe2', a: '#efe6d6', b: '#c26d3a', c: '#32221a', d: '#e5c1a0', accent: '#d98a3c' }, material: 'flour'
   }
 });
 
@@ -86,7 +116,13 @@ export const MODELS = Object.freeze({
   clerk: { traits: ['precise', 'quick', 'nervous'], temperament: 'A word at the top, a line for the cause.', knack: 'Quick feet: a wider moment to chain one hop into the next.' },
   figure: { traits: ['plain lines', 'unnamed', 'under the hat'], temperament: 'Nobody has said who; the hat has an opinion.', knack: 'Fine hands: the needle turns a finer notch, steadier with every stroke noticed.' },
   clown: { traits: ['loves WAP', 'big feelings', 'forgiving'], temperament: 'A pie in the face is a kindness, done right.', knack: 'Big feelings: every impact lands bigger.' },
-  mime: { traits: ['silent', 'white-gloved', 'very clear about walls'], temperament: 'Says nothing, and is very clear about it.' }
+  mime: { traits: ['silent', 'white-gloved', 'very clear about walls'], temperament: 'Says nothing, and is very clear about it.' },
+  washer: { traits: ['dry humour', 'cold-water steady', 'unhurried'], temperament: 'Wastes neither soap nor speeches; reaches the bottom of the stack.', knack: 'Steady stack: wipes away puddle and flour slips, and every WAP steadies the pie twice as cleanly.' },
+  crier: { traits: ['brass-belled', 'punctual', 'takes notes'], temperament: 'Calls the day as she finds it, even when a Thursday goes missing.' },
+  glazier: { traits: ['patient hands', 'listens to panes', 'trusts snails'], temperament: 'Knows light passes cleanest through glass nobody has priced.' },
+  lockkeeper: { traits: ['counts in threes', 'water-wise', 'even-handed'], temperament: 'Keeps sweet brine and bitter runoff taking turns under the sill.' },
+  clem: { traits: ['night learner', 'steady with string', 'warm laugh'], temperament: 'Measures three widths and welcomes the honest sliver left over.' },
+  baker: { traits: ['flour-dusted', 'heat-minded', 'keeps the vent'], temperament: 'Listens to the brick vault before the crust can scorch.' }
 });
 /* Why each one is drawn the way they are. A character is a want and a limit on one sheet. `escape` is what you get to be
  * while they carry, or while they keep you company: the lanes are for getting away, and this is who from. `reason` is the
@@ -102,7 +138,13 @@ export const REASONS = Object.freeze({
   clerk: { want: 'Every slip filed by evening.', limit: 'Can write only what fits on the line.', escape: 'For a carry your nerves are your job, and they make you quick.', reason: 'Records are comedy and care here. The clerk is anxious so the paperwork can be tender.' },
   figure: { want: 'Nobody has said.', limit: 'Four lines, two dots, and a hat that will not land.', escape: 'For a carry nobody knows who you are, and your hands are very fine.', reason: 'Nobody in the book has said, and this card will not either.' },
   clown: { want: 'A pie in the face, done right.', limit: 'Cannot have a small feeling.', escape: 'For a carry everything lands bigger and nobody minds.', reason: 'The clown wants exactly what is about to happen to them, which turns slapstick into a gift. Nobody in the lanes is a victim.' },
-  mime: { want: 'Quiet, where the pie words were.', limit: 'Cannot say so.', escape: 'Someone else has decided not to explain.', reason: 'A contest needs someone who cannot be argued with. The mimes take the words away so a reader feels what a chapter loses without them, and can carry them back.' }
+  mime: { want: 'Quiet, where the pie words were.', limit: 'Cannot say so.', escape: 'Someone else has decided not to explain.', reason: 'A contest needs someone who cannot be argued with. The mimes take the words away so a reader feels what a chapter loses without them, and can carry them back.' },
+  washer: { want: 'Dry towels, warm water for once, and a chair where nobody slides a dirty plate past her elbow.', limit: 'The pie never shrinks, so the trays behind the curtain never pause on their own.', escape: 'For a carry your hands know the weight of stoneware, and slips wash clean off the plate.', reason: 'Every endless feast hides a sink. The washer-up makes maintenance visible without lecturing, and earns the head of the Great Table.' },
+  crier: { want: 'To ring Friday cleanly and get the Feast notice posted before noon.', limit: 'Can only announce what fits on a chalked board.', escape: 'While the bell rings, the week remembers which day comes next.', reason: 'When a day disappears, somebody has to arrive on time for the next one so the missing shape shows.' },
+  glazier: { want: 'Clear panes that hold winter light without chalk tariffs snagging the sun.', limit: 'Guild tariffs go up faster than putty dries.', escape: 'At dusk the pane-snails do the honest accounting for free.', reason: 'Bonk glass remembers every knock; the glazier shows what craft looks like when price tags get in the way of light.' },
+  lockkeeper: { want: 'Both springs balanced so neither orchards nor barges flood.', limit: 'Only one gate can open at a chime.', escape: 'Count to three and even bitter water has its turn.', reason: 'Between sweetness and bitterness, someone has to work the physical sill that lets both flow without ruining the canal.' },
+  clem: { want: 'To measure a pie tin cleanly after a long shift, with good company at the bench.', limit: 'The string always leaves a stubborn sliver past three widths.', escape: 'At night school nobody is graded, and the remainder is where the laugh lives.', reason: 'Wonder About Pi(e) belongs to grown-ups leaning over chalk and string after work, not only to courts and prophecies.' },
+  baker: { want: 'An even bake under the brick vault and the damper pulled on time.', limit: 'Forty polite clowns outside still heat the room with expectation.', escape: 'Bread and pie answer to heat and air, never to speeches.', reason: 'Before the Great Table can gather, one kitchen has to hold every unfinished ingredient without scorching the crust.' }
 });
 
 /* The weight each one carries. The book keeps asking who catches the weight of a granted thing (Chapter Five: ask the
@@ -120,7 +162,98 @@ export const WEIGHT = Object.freeze({
   clerk: { carries: 'Every slip, filed by evening.', hands_on: 'A line for the cause: the slip carries the knock so nobody has to remember it.', eased: 'A word at the top, and the line filled.', ground: 'Chapter 15, the DAMAGE slips' },
   figure: { carries: 'Nobody has said.', hands_on: 'Nobody has said.', eased: 'Nobody has said.', ground: 'Chapters 14 and 15' },
   clown: { carries: 'A feeling bigger than the moment.', hands_on: 'Straight back, as delight: a pie in the face, done right, is a kindness.', eased: 'Nobody minds how big it lands.', ground: 'The lanes' },
-  mime: { carries: 'The words a chapter loses.', hands_on: 'Only to someone who carries them back.', eased: 'A slice over their heads, very clearly.', ground: 'The lanes' }
+  mime: { carries: 'The words a chapter loses.', hands_on: 'Only to someone who carries them back.', eased: 'A slice over their heads, very clearly.', ground: 'The lanes' },
+  washer: { carries: 'Every plate an endless pie leaves behind the baize curtain.', hands_on: 'Plate by wet plate, to two plain ink hands drying beside the tub.', eased: 'Dry hands at the head of the Great Table while Mr. BoonWAP carries the tray himself.', ground: 'Chapter 16, Behind the Curtain; Chapter 26, The Great Table' },
+  crier: { carries: 'Friday morning into a town that skipped Thursday.', hands_on: 'By brass bell and posted notice along the cart road.', eased: 'Writing down plainly what she saw in the field without forcing a name on it.', ground: 'Chapter 14, the crier cart' },
+  glazier: { carries: 'The panes that keep winter out and light clear along glaziers alley.', hands_on: 'With putty-knife and patience until dusk brings the pane-snails.', eased: 'Unpriced glass letting clean morning light through.', ground: 'Chapter 19, The Snails Who Ate the Prices' },
+  lockkeeper: { carries: 'The balance between sweet brine and bitter orchard runoff.', hands_on: 'Every third chime, alternating the gates with seam-otters knotting the reeds.', eased: 'A jar of honest bitter jam shared on the coping wall.', ground: 'Chapter 20, Two Springs Under the Sill' },
+  clem: { carries: 'A brass divider, a length of string, and a laugh for the night-school bench.', hands_on: 'Across the long bench to Noor, Ida Bell, and one blank line on the roll.', eased: 'Unison fourths steadying tired hands after the shift.', ground: 'Chapter 23, Pi at the Night School; Chapter 26, The Great Table' },
+  baker: { carries: 'Every unfinished ingredient of Book Two under one warm brick vault.', hands_on: 'Through the open damper before the crust scorches.', eased: 'Forty hungry clowns waiting politely outdoors while the bake finishes.', ground: 'Chapter 25, Before the Vault Opens Itself' }
+});
+
+/* Character ecology ties: who crosses paths with whom, in which chambers, and through what shared craft. */
+export const ECOLOGY_TIES = Object.freeze({
+  boof: [
+    { to: 'ants', kind: 'shares_rounds', chapters: [1, 14, 21], note: 'Walks above their lit winter streets by nose.' },
+    { to: 'genie', kind: 'paid_for', chapters: [3, 5, 12], note: 'Made a wish too small for his scales; he paid a Thursday for it.' },
+    { to: 'figure', kind: 'first_witness', chapters: [14, 15, 16, 26], note: 'Finds him on the missing Thursday and leaves the chosen ribbon on a peg beside him.' },
+    { to: 'washer', kind: 'keeps_company', chapters: [16, 26], note: 'Leaves the brass seat to sit on dry flagstones by the slate tub.' },
+    { to: 'baker', kind: 'opens_vent', chapters: [25], note: 'Unlatches the bakehouse damper before the feast crust scorches.' }
+  ],
+  ants: [
+    { to: 'boof', kind: 'shares_rounds', chapters: [1, 14, 21], note: 'Her mornings follow their root-warmth.' },
+    { to: 'figure', kind: 'relights_torch', chapters: [14], note: 'One dead torch relit from a plain line arm, leaving the arm a hair shorter.' }
+  ],
+  genie: [
+    { to: 'boof', kind: 'granted', chapters: [3, 5, 12], note: 'Closed his practice by paying everything he had left plus a Thursday.' },
+    { to: 'crier', kind: 'week_seam', chapters: [14], note: 'His spent Thursday is the day her Friday cart arrives straight after.' },
+    { to: 'bane', kind: 'balances', chapters: [4, 26], note: 'Both count prices; off-season, the Genie stops pricing laughs.' }
+  ],
+  bane: [
+    { to: 'boon', kind: 'foil', chapters: [6, 11, 12, 26], note: 'Re-sweetened at the bridge; opposite halves of the same pie arithmetic.' },
+    { to: 'mime', kind: 'recruits', chapters: [5, 6, 18], note: 'Claims they agreed with him silently.' },
+    { to: 'lockkeeper', kind: 'samples_jam', chapters: [20], note: 'Tastes bitter orchard jam on the canal coping wall.' }
+  ],
+  boon: [
+    { to: 'bane', kind: 'foil', chapters: [6, 11, 12, 26], note: 'Receives BaneWAP warm at the bridge.' },
+    { to: 'washer', kind: 'learns_weight', chapters: [16, 26], note: 'Carries stoneware plates himself at the Great Table while she sits in honour.' },
+    { to: 'clown', kind: 'holds_court', chapters: [6, 25, 26], note: 'Never smaller for every slice served.' }
+  ],
+  bonewap: [
+    { to: 'porter', kind: 'posts_receipts', chapters: [15], note: 'Pins all three arrival records side by side without erasing any.' },
+    { to: 'boon', kind: 'grounds', chapters: [10, 12, 26], note: 'Taps the longest trestle leg with a felt mallet to test the joinery.' }
+  ],
+  porter: [
+    { to: 'figure', kind: 'held_gate', chapters: [15], note: 'Held the parcel gate in a storm and signed the spoiled flour in his own name.' },
+    { to: 'clerk', kind: 'files_damage', chapters: [15, 22], note: 'Signs the DAMAGE slips and carries the pie tin by hand.' },
+    { to: 'bonewap', kind: 'posts_receipts', chapters: [15], note: 'Logs the door repair beside the parcel book.' }
+  ],
+  clerk: [
+    { to: 'porter', kind: 'files_damage', chapters: [15], note: 'A word at the top, a line for the cause.' },
+    { to: 'clown', kind: 'uneven_spill', chapters: [26], note: 'Stepping out of a clown bow spills exactly one warm slice on the cobbles.' }
+  ],
+  figure: [
+    { to: 'boof', kind: 'witnessed_by', chapters: [14, 15, 16, 26], note: 'Stands ninety degrees to the seating plan while she keeps watch.' },
+    { to: 'washer', kind: 'dries_plates', chapters: [16], note: 'Folds a flour-sack towel cleanly round every saucer rim with his shorter arm.' },
+    { to: 'porter', kind: 'let_in_by', chapters: [15], note: 'Passes beneath the lintel while the hat stays clear.' },
+    { to: 'ants', kind: 'relights_torch', chapters: [14], note: 'Leaves a piece of line burning on the straight ant-street.' }
+  ],
+  clown: [
+    { to: 'boon', kind: 'loves_wap', chapters: [6, 26], note: 'Delighted by every slice, rich or thin.' },
+    { to: 'baker', kind: 'waits_politely', chapters: [25], note: 'Forty clowns wait outdoors in good manners while the vault bakes.' },
+    { to: 'mime', kind: 'contest', chapters: [6, 18, 25], note: 'Mirth against quiet walls across the lanes.' }
+  ],
+  mime: [
+    { to: 'bane', kind: 'silent_march', chapters: [5, 6], note: 'Shakes flour from blank placards into the air.' },
+    { to: 'baker', kind: 'leans_on_racks', chapters: [25], note: 'Leans invisibly on warming racks on Feast Eve.' }
+  ],
+  washer: [
+    { to: 'figure', kind: 'dries_plates', chapters: [16], note: 'He does not drop them and does not give speeches about endless crust.' },
+    { to: 'boof', kind: 'keeps_company', chapters: [16, 26], note: 'Receives the chosen ribbon left on a dry apron peg.' },
+    { to: 'boon', kind: 'trades_places', chapters: [16, 26], note: 'Sits in honour at the Great Table while he carries the tray.' },
+    { to: 'baker', kind: 'shares_kitchen', chapters: [25], note: 'Off duty beside the warm brick vault on Feast Eve.' }
+  ],
+  crier: [
+    { to: 'genie', kind: 'week_seam', chapters: [14], note: 'Arrives on Friday straight over the missing Thursday.' },
+    { to: 'figure', kind: 'first_report', chapters: [14], note: 'Mistakes him for a scarecrow and records honestly that she saw a hat.' }
+  ],
+  glazier: [
+    { to: 'boof', kind: 'clear_glass', chapters: [19], note: 'Watches pane-snails eat the chalk tariffs clear at dusk.' },
+    { to: 'bonewap', kind: 'craft_guild', chapters: [19, 26], note: 'Shares the Great Table with Bonk City makers.' }
+  ],
+  lockkeeper: [
+    { to: 'bane', kind: 'samples_jam', chapters: [20], note: 'Shares bitter orchard jam on the canal coping wall.' },
+    { to: 'boof', kind: 'third_chime', chapters: [20], note: 'Works the lock while seam-otters knot rush reeds beneath the sill.' }
+  ],
+  clem: [
+    { to: 'porter', kind: 'night_school', chapters: [23, 26], note: 'Adult learners measuring pi together after the day shift.' },
+    { to: 'bonewap', kind: 'great_table', chapters: [23, 26], note: 'Brings the night-school dividers that cut the uneven ceremonial slice.' }
+  ],
+  baker: [
+    { to: 'boof', kind: 'opens_vent', chapters: [25], note: 'Boof unlatches the damper before the crust scorches.' },
+    { to: 'clown', kind: 'waits_politely', chapters: [25], note: 'Forty clowns wait patiently outside the brick bakehouse.' },
+    { to: 'washer', kind: 'shares_kitchen', chapters: [25, 26], note: 'Kitchen neighbours turning out the Feast of the Uneven Slice.' }
+  ]
 });
 
 /* What they remember of you: the lanes' deeds, said from their side. Counted, never set. Returns '' for someone you have not touched. */
@@ -132,7 +265,9 @@ const REMEMBERS = Object.freeze({
   clerk: ['knocked', 'The slips say %n knock%s, each with a line for the cause.'],
   clown: ['satisfied', '%n went home delighted.'],
   mime: ['over_mimes', '%n slice%s over their heads. They are very clear about it.'],
-  ants: ['furrow', '%n warm furrow%s crossed, on streets they lit.']
+  ants: ['furrow', '%n warm furrow%s crossed, on streets they lit.'],
+  washer: ['satisfied', '%n plate%s stacked clean after the WAPs. She has not dropped one.'],
+  baker: ['shared', '%n warm slice%s shared before the crust cooled.']
 });
 export function remembers(id, deeds = {}) {
   const [key, says] = REMEMBERS[id] || [];
@@ -247,7 +382,53 @@ const DRAW = Object.freeze({
     <ellipse cx="50" cy="40" rx="11" ry="13" ${f('a')} stroke-width="1" ${s('c')}/>
     ${mien({ calm: `<path d="M45 37 v4 M55 37 v4" stroke-width="1.8" ${s('c')}/><path d="M46 47 q4 2 8 0" stroke-width="1.6" ${s('b')} fill="none"/>`, glad: `<path d="M43 39 q2 -3 4 0 M53 39 q2 -3 4 0" stroke-width="1.6" ${s('c')} fill="none"/><path d="M45 46 q5 4 10 0" stroke-width="1.6" ${s('b')} fill="none"/>`, worried: `<path d="M45 37 v4 M55 37 v4 M42 34 l5 -1.6 M58 34 l-5 -1.6" stroke-width="1.6" ${s('c')}/><path d="M46 48 q4 -3 8 0" stroke-width="1.6" ${s('b')} fill="none"/>`, surprised: `<path d="M45 35 v6 M55 35 v6" stroke-width="2" ${s('c')}/><circle cx="50" cy="47.5" r="2.4" fill="none" stroke-width="1.6" ${s('b')}/>`, thinking: `<path d="M45 39 h3 M55 37 v4" stroke-width="1.8" ${s('c')}/><path d="M46 47 h8" stroke-width="1.6" ${s('b')}/>` })}
     <rect x="20" y="42" width="10" height="15" rx="4" ${f('a')} stroke-width="1" ${s('c')}/><rect x="70" y="42" width="10" height="15" rx="4" ${f('a')} stroke-width="1" ${s('c')}/>
-    <path d="M30 50 h8 M62 50 h8" stroke-width="2" ${s('a')}/>`
+    <path d="M30 50 h8 M62 50 h8" stroke-width="2" ${s('a')}/>`,
+  washer: (f) => `
+    <rect x="34" y="44" width="32" height="36" rx="6" ${f('a')}/>
+    <path d="M39 48 h22 v30 h-22Z" ${f('b')}/>
+    <circle cx="50" cy="31" r="10" ${f('d')}/>
+    <path d="M39 27 Q50 17 61 27 Q56 23 50 23 Q44 23 39 27Z" ${f('c')}/>
+    <circle cx="50" cy="18" r="4" ${f('c')}/>
+    ${mien({ calm: `<circle cx="46.5" cy="31" r="1.5" ${f('c')}/><circle cx="53.5" cy="31" r="1.5" ${f('c')}/><path d="M46 36 q4 1.6 8 0" stroke-width="1.3" ${s('c')} fill="none"/>`, glad: `<path d="M44.5 31 q2 -2.4 4 0 M51.5 31 q2 -2.4 4 0" stroke-width="1.4" ${s('c')} fill="none"/><path d="M45.5 35.5 q4.5 3.5 9 0" stroke-width="1.4" ${s('c')} fill="none"/>`, worried: `<circle cx="46.5" cy="31.5" r="1.5" ${f('c')}/><circle cx="53.5" cy="31.5" r="1.5" ${f('c')}/><path d="M46 37 q4 -2 8 0" stroke-width="1.3" ${s('c')} fill="none"/>`, surprised: `<circle cx="46.5" cy="31" r="2.1" ${f('c')}/><circle cx="53.5" cy="31" r="2.1" ${f('c')}/><circle cx="50" cy="36.5" r="1.6" ${f('c')}/>`, thinking: `<path d="M44.5 31 h4" stroke-width="1.5" ${s('c')}/><circle cx="53.5" cy="31" r="1.5" ${f('c')}/><path d="M46.5 36.2 h7" stroke-width="1.2" ${s('c')}/>` })}
+    <ellipse cx="74" cy="60" rx="12" ry="12" ${f('b')} stroke-width="1.8" ${s('c')}/><ellipse cx="74" cy="60" rx="7" ry="7" fill="none" stroke-width="1" ${s('accent')}/>
+    <path d="M22 44 q-3 -6 0 -11 M28 40 q3 -5 0 -9" stroke-width="1.5" ${s('a')} fill="none" opacity="0.55"/>`,
+  crier: (f) => `
+    <path d="M34 44 L66 44 L70 80 L30 80Z" ${f('a')}/>
+    <circle cx="50" cy="31" r="9.5" ${f('d')}/>
+    <path d="M36 25 Q50 15 64 25 L60 27 L40 27Z" ${f('c')}/>
+    ${mien({ calm: `<circle cx="46.5" cy="31" r="1.5" ${f('c')}/><circle cx="53.5" cy="31" r="1.5" ${f('c')}/><path d="M46 36 q4 2 8 0" stroke-width="1.4" ${s('c')} fill="none"/>`, glad: `<path d="M44.5 31 q2 -2.2 4 0 M51.5 31 q2 -2.2 4 0" stroke-width="1.4" ${s('c')} fill="none"/><path d="M45 35 q5 4 10 0" stroke-width="1.4" ${s('c')} fill="none"/>`, worried: `<circle cx="46.5" cy="31.5" r="1.5" ${f('c')}/><circle cx="53.5" cy="31.5" r="1.5" ${f('c')}/><path d="M46 37 q4 -2 8 0" stroke-width="1.3" ${s('c')} fill="none"/>`, surprised: `<circle cx="46.5" cy="31" r="2" ${f('c')}/><circle cx="53.5" cy="31" r="2" ${f('c')}/><ellipse cx="50" cy="36.5" rx="2" ry="2.4" ${f('c')}/>`, thinking: `<circle cx="47.5" cy="30.5" r="1.5" ${f('c')}/><circle cx="54.5" cy="30.5" r="1.5" ${f('c')}/><path d="M46.5 36.2 h7" stroke-width="1.2" ${s('c')}/>` })}
+    <path d="M74 42 L82 60 L66 60Z" ${f('b')} stroke-width="1.2" ${s('c')}/><circle cx="74" cy="61" r="2.2" ${f('c')}/>
+    <path d="M74 37 v5" stroke-width="2.4" ${s('c')}/>`,
+  glazier: (f) => `
+    <rect x="35" y="44" width="30" height="36" rx="5" ${f('a')}/>
+    <circle cx="50" cy="31" r="9.5" ${f('d')}/>
+    <path d="M40 24 Q50 18 60 24" stroke-width="3" ${s('b')} fill="none" stroke-linecap="round"/>
+    <rect x="43" y="28" width="5.5" height="5" rx="1" fill="none" stroke-width="1.1" ${s('c')}/><rect x="51.5" y="28" width="5.5" height="5" rx="1" fill="none" stroke-width="1.1" ${s('c')}/>
+    ${mien({ calm: `<circle cx="45.8" cy="30.5" r="1.3" ${f('c')}/><circle cx="54.2" cy="30.5" r="1.3" ${f('c')}/><path d="M46.5 36 h7" stroke-width="1.2" ${s('c')}/>`, glad: `<circle cx="45.8" cy="30.5" r="1.3" ${f('c')}/><circle cx="54.2" cy="30.5" r="1.3" ${f('c')}/><path d="M46 35.5 q4 3 8 0" stroke-width="1.3" ${s('c')} fill="none"/>`, worried: `<circle cx="45.8" cy="31" r="1.3" ${f('c')}/><circle cx="54.2" cy="31" r="1.3" ${f('c')}/><path d="M46 37 q4 -2 8 0" stroke-width="1.3" ${s('c')} fill="none"/>`, surprised: `<circle cx="45.8" cy="30.5" r="1.8" ${f('c')}/><circle cx="54.2" cy="30.5" r="1.8" ${f('c')}/><circle cx="50" cy="36.5" r="1.6" ${f('c')}/>`, thinking: `<path d="M44 30.5 h3.6" stroke-width="1.4" ${s('c')}/><circle cx="54.2" cy="30.5" r="1.3" ${f('c')}/>` })}
+    <rect x="64" y="42" width="18" height="24" rx="1.5" ${f('b')} opacity="0.7" stroke-width="1.4" ${s('c')}/>
+    <path d="M67 47 l9 12 M71 45 l7 9" stroke-width="1" stroke="#fff" opacity="0.7"/>`,
+  lockkeeper: (f) => `
+    <rect x="33" y="43" width="34" height="37" rx="6" ${f('a')}/>
+    <path d="M33 56 h34" stroke-width="3" ${s('b')}/>
+    <circle cx="50" cy="30" r="9.5" ${f('d')}/>
+    <path d="M38 24 Q50 16 62 24 L62 27 L38 27Z" ${f('c')}/>
+    ${mien({ calm: `<circle cx="46.5" cy="30" r="1.5" ${f('c')}/><circle cx="53.5" cy="30" r="1.5" ${f('c')}/><path d="M46 35.5 h8" stroke-width="1.3" ${s('c')}/>`, glad: `<path d="M44.5 30 q2 -2 4 0 M51.5 30 q2 -2 4 0" stroke-width="1.3" ${s('c')} fill="none"/><path d="M46 35 q4 3 8 0" stroke-width="1.3" ${s('c')} fill="none"/>`, worried: `<circle cx="46.5" cy="30.5" r="1.5" ${f('c')}/><circle cx="53.5" cy="30.5" r="1.5" ${f('c')}/><path d="M46 36.5 q4 -2 8 0" stroke-width="1.3" ${s('c')} fill="none"/>`, surprised: `<circle cx="46.5" cy="30" r="2" ${f('c')}/><circle cx="53.5" cy="30" r="2" ${f('c')}/><circle cx="50" cy="36" r="1.6" ${f('c')}/>`, thinking: `<path d="M44.5 30 h4" stroke-width="1.5" ${s('c')}/><circle cx="53.5" cy="30" r="1.5" ${f('c')}/>` })}
+    <path d="M72 34 v34 M65 44 h14" stroke-width="3" ${s('b')} stroke-linecap="round"/>
+    <path d="M18 72 q8 -4 16 0 t16 0" stroke-width="1.6" ${s('b')} fill="none" opacity="0.6"/>`,
+  clem: (f) => `
+    <rect x="34" y="44" width="32" height="36" rx="7" ${f('a')}/>
+    <circle cx="50" cy="31" r="10" ${f('d')}/>
+    <path d="M40 25 Q50 17 60 25" stroke-width="3.2" ${s('c')} fill="none" stroke-linecap="round"/>
+    ${mien({ calm: `<circle cx="46" cy="31" r="1.6" ${f('c')}/><circle cx="54" cy="31" r="1.6" ${f('c')}/><path d="M45 36 q5 3.5 10 0" stroke-width="1.6" ${s('c')} fill="none"/>`, glad: `<path d="M44 31 q2 -2.6 4 0 M52 31 q2 -2.6 4 0" stroke-width="1.6" ${s('c')} fill="none"/><path d="M44 35 q6 5 12 0Z" ${f('c')}/>`, worried: `<circle cx="46" cy="31.5" r="1.6" ${f('c')}/><circle cx="54" cy="31.5" r="1.6" ${f('c')}/><path d="M46 37 q4 -2 8 0" stroke-width="1.4" ${s('c')} fill="none"/>`, surprised: `<circle cx="46" cy="31" r="2.2" ${f('c')}/><circle cx="54" cy="31" r="2.2" ${f('c')}/><circle cx="50" cy="36.5" r="2" ${f('c')}/>`, thinking: `<circle cx="47" cy="30.5" r="1.6" ${f('c')}/><circle cx="55" cy="30.5" r="1.6" ${f('c')}/><path d="M46 36.2 h8" stroke-width="1.3" ${s('c')}/>` })}
+    <path d="M74 36 L66 64 M74 36 L82 64" stroke-width="2.2" ${s('b')} stroke-linecap="round"/>
+    <circle cx="74" cy="36" r="2.6" ${f('accent')}/>`,
+  baker: (f) => `
+    <rect x="33" y="45" width="34" height="35" rx="7" ${f('a')} stroke-width="1.2" ${s('c')}/>
+    <path d="M42 45 v35 M58 45 v35" stroke-width="1.2" ${s('b')} opacity="0.7"/>
+    <circle cx="50" cy="33" r="9.5" ${f('d')}/>
+    <path d="M38 26 Q36 14 45 16 Q50 10 55 16 Q64 14 62 26Z" ${f('a')} stroke-width="1.2" ${s('c')}/>
+    ${mien({ calm: `<circle cx="46.5" cy="33" r="1.5" ${f('c')}/><circle cx="53.5" cy="33" r="1.5" ${f('c')}/><path d="M46 38 q4 2 8 0" stroke-width="1.4" ${s('c')} fill="none"/>`, glad: `<path d="M44.5 33 q2 -2.2 4 0 M51.5 33 q2 -2.2 4 0" stroke-width="1.4" ${s('c')} fill="none"/><path d="M45.5 37.5 q4.5 3.6 9 0" stroke-width="1.4" ${s('c')} fill="none"/>`, worried: `<circle cx="46.5" cy="33.5" r="1.5" ${f('c')}/><circle cx="53.5" cy="33.5" r="1.5" ${f('c')}/><path d="M46 39 q4 -2 8 0" stroke-width="1.3" ${s('c')} fill="none"/>`, surprised: `<circle cx="46.5" cy="33" r="2.1" ${f('c')}/><circle cx="53.5" cy="33" r="2.1" ${f('c')}/><circle cx="50" cy="38.5" r="1.7" ${f('c')}/>`, thinking: `<path d="M44.5 33 h4" stroke-width="1.5" ${s('c')}/><circle cx="53.5" cy="33" r="1.5" ${f('c')}/>` })}
+    <path d="M74 36 v36" stroke-width="2.4" ${s('c')}/><rect x="67" y="54" width="14" height="16" rx="2" ${f('b')}/>`
 });
 
 /* Fill and stroke, either as CSS custom properties (in-page: a silhouette until met) or as plain colours. */
@@ -294,7 +475,13 @@ const STAND = Object.freeze({
   clerk: (p) => `<ellipse cx="50" cy="97" rx="14" ry="2.6" fill="#000" opacity="0.25"/><path d="M45 74 v22 M55 74 v22" stroke="${p.c}" stroke-width="4" stroke-linecap="round"/><rect x="40" y="34" width="20" height="44" rx="5" fill="${p.a}"/><circle cx="50" cy="23" r="9" fill="${p.d}"/><circle cx="47" cy="23" r="1.5" fill="${p.c}"/><circle cx="53" cy="23" r="1.5" fill="${p.c}"/><path d="M45 36 l5 7 l5 -7" stroke="${p.b}" stroke-width="1" fill="none"/><rect x="60" y="30" width="24" height="32" rx="1.5" fill="#fffdf6" stroke="${p.c}" stroke-width="1"/><path d="M63 38 h18" stroke="${p.b}" stroke-width="2.4"/><path d="M63 46 h18 M63 52 h13" stroke="${p.c}" stroke-width="1" opacity="0.6"/>`,
   figure: (p) => `<circle cx="50" cy="34" r="11" fill="none" stroke="${p.a}" stroke-width="2.6"/><circle cx="46" cy="34" r="1.5" fill="${p.a}"/><circle cx="54" cy="34" r="1.5" fill="${p.a}"/><rect x="41" y="48" width="18" height="26" fill="none" stroke="${p.a}" stroke-width="2.6"/><path d="M41 52 l-10 14 M59 52 l10 14 M45 74 l-4 22 M55 74 l4 22" stroke="${p.a}" stroke-width="2.6"/><path d="M36 11 Q50 4 64 11 Q66 15 64 17 L36 17 Q34 15 36 11Z" fill="${p.b}"/>`,
   clown: (p) => `<ellipse cx="50" cy="97" rx="26" ry="3" fill="#000" opacity="0.25"/><path d="M42 76 L38 94 M58 76 L62 94" stroke="${p.b}" stroke-width="7"/><ellipse cx="33" cy="95" rx="11" ry="4" fill="${p.c}"/><ellipse cx="67" cy="95" rx="11" ry="4" fill="${p.c}"/><path d="M32 46 Q50 38 68 46 L64 80 Q50 84 36 80Z" fill="${p.b}"/><circle cx="44" cy="58" r="2.4" fill="${p.a}"/><circle cx="56" cy="66" r="2.4" fill="${p.a}"/><circle cx="50" cy="26" r="15" fill="${p.a}"/><circle cx="50" cy="28" r="4" fill="${p.b}"/><circle cx="44" cy="23" r="1.8" fill="${p.c}"/><circle cx="56" cy="23" r="1.8" fill="${p.c}"/><path d="M42 34 q8 6 16 0" stroke="${p.c}" stroke-width="2" fill="none"/><circle cx="35" cy="14" r="5" fill="${p.b}"/><circle cx="65" cy="14" r="5" fill="${p.b}"/>`,
-  mime: (p) => `<ellipse cx="46" cy="97" rx="16" ry="2.6" fill="#000" opacity="0.25"/><path d="M42 72 v24 M52 72 v24" stroke="${p.c}" stroke-width="5" stroke-linecap="round"/><rect x="36" y="38" width="22" height="36" rx="4" fill="${p.a}"/><path d="M36 46 h22 M36 54 h22 M36 62 h22" stroke="${p.b}" stroke-width="2.4"/><ellipse cx="47" cy="25" rx="10" ry="12" fill="${p.a}" stroke="${p.c}" stroke-width="1"/><path d="M43 22 v4 M51 22 v4" stroke="${p.c}" stroke-width="1.8"/><path d="M44 31 q3 2 6 0" stroke="${p.b}" stroke-width="1.5" fill="none"/><path d="M58 44 L74 40 M58 54 L74 56" stroke="${p.a}" stroke-width="4" stroke-linecap="round"/><rect x="74" y="32" width="8" height="14" rx="3" fill="${p.a}" stroke="${p.c}" stroke-width="1"/><rect x="74" y="50" width="8" height="14" rx="3" fill="${p.a}" stroke="${p.c}" stroke-width="1"/><path d="M84 24 V74" stroke="${p.a}" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.7"/>`
+  mime: (p) => `<ellipse cx="46" cy="97" rx="16" ry="2.6" fill="#000" opacity="0.25"/><path d="M42 72 v24 M52 72 v24" stroke="${p.c}" stroke-width="5" stroke-linecap="round"/><rect x="36" y="38" width="22" height="36" rx="4" fill="${p.a}"/><path d="M36 46 h22 M36 54 h22 M36 62 h22" stroke="${p.b}" stroke-width="2.4"/><ellipse cx="47" cy="25" rx="10" ry="12" fill="${p.a}" stroke="${p.c}" stroke-width="1"/><path d="M43 22 v4 M51 22 v4" stroke="${p.c}" stroke-width="1.8"/><path d="M44 31 q3 2 6 0" stroke="${p.b}" stroke-width="1.5" fill="none"/><path d="M58 44 L74 40 M58 54 L74 56" stroke="${p.a}" stroke-width="4" stroke-linecap="round"/><rect x="74" y="32" width="8" height="14" rx="3" fill="${p.a}" stroke="${p.c}" stroke-width="1"/><rect x="74" y="50" width="8" height="14" rx="3" fill="${p.a}" stroke="${p.c}" stroke-width="1"/><path d="M84 24 V74" stroke="${p.a}" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.7"/>`,
+  washer: (p) => `<ellipse cx="50" cy="97" rx="20" ry="3" fill="#000" opacity="0.24"/><path d="M42 74 v22 M58 74 v22" stroke="${p.c}" stroke-width="6" stroke-linecap="round"/><rect x="33" y="34" width="34" height="44" rx="6" fill="${p.a}"/><rect x="39" y="40" width="22" height="36" rx="2" fill="${p.b}"/><circle cx="50" cy="22" r="10" fill="${p.d}"/><circle cx="50" cy="11" r="4" fill="${p.c}"/><circle cx="46.5" cy="22" r="1.5" fill="${p.c}"/><circle cx="53.5" cy="22" r="1.5" fill="${p.c}"/><circle cx="76" cy="52" r="11" fill="${p.b}" stroke="${p.c}" stroke-width="1.6"/>`,
+  crier: (p) => `<ellipse cx="50" cy="97" rx="18" ry="3" fill="#000" opacity="0.24"/><path d="M43 74 v22 M57 74 v22" stroke="${p.c}" stroke-width="5.5" stroke-linecap="round"/><path d="M35 34 L65 34 L69 78 L31 78Z" fill="${p.a}"/><circle cx="50" cy="22" r="9.5" fill="${p.d}"/><path d="M37 16 Q50 7 63 16Z" fill="${p.c}"/><path d="M74 36 L82 54 L66 54Z" fill="${p.b}" stroke="${p.c}" stroke-width="1.2"/>`,
+  glazier: (p) => `<ellipse cx="50" cy="97" rx="18" ry="3" fill="#000" opacity="0.24"/><path d="M43 74 v22 M57 74 v22" stroke="${p.c}" stroke-width="5.5" stroke-linecap="round"/><rect x="35" y="34" width="30" height="44" rx="5" fill="${p.a}"/><circle cx="50" cy="22" r="9.5" fill="${p.d}"/><rect x="65" y="34" width="18" height="28" rx="1.5" fill="${p.b}" opacity="0.8" stroke="${p.c}" stroke-width="1.4"/>`,
+  lockkeeper: (p) => `<ellipse cx="50" cy="97" rx="20" ry="3" fill="#000" opacity="0.24"/><path d="M42 74 v22 M58 74 v22" stroke="${p.c}" stroke-width="6" stroke-linecap="round"/><rect x="33" y="34" width="34" height="44" rx="6" fill="${p.a}"/><path d="M33 48 h34" stroke="${p.b}" stroke-width="3"/><circle cx="50" cy="22" r="9.5" fill="${p.d}"/><path d="M74 26 v48 M67 38 h14" stroke="${p.b}" stroke-width="3" stroke-linecap="round"/>`,
+  clem: (p) => `<ellipse cx="50" cy="97" rx="19" ry="3" fill="#000" opacity="0.24"/><path d="M42 74 v22 M58 74 v22" stroke="${p.c}" stroke-width="6" stroke-linecap="round"/><rect x="34" y="35" width="32" height="43" rx="7" fill="${p.a}"/><circle cx="50" cy="22" r="10" fill="${p.d}"/><path d="M74 34 L66 64 M74 34 L82 64" stroke="${p.b}" stroke-width="2.2" stroke-linecap="round"/>`,
+  baker: (p) => `<ellipse cx="50" cy="97" rx="20" ry="3" fill="#000" opacity="0.24"/><path d="M42 74 v22 M58 74 v22" stroke="${p.c}" stroke-width="6" stroke-linecap="round"/><rect x="33" y="36" width="34" height="42" rx="7" fill="${p.a}" stroke="${p.c}" stroke-width="1.2"/><circle cx="50" cy="24" r="9.5" fill="${p.d}"/><path d="M38 18 Q36 6 45 8 Q50 2 55 8 Q64 6 62 18Z" fill="${p.a}" stroke="${p.c}" stroke-width="1.2"/><path d="M74 28 v44" stroke="${p.c}" stroke-width="2.4"/><rect x="67" y="48" width="14" height="16" rx="2" fill="${p.b}"/>`
 });
 /** Someone's whole figure as an SVG group in a 100 × 100 box, feet at the foot of it, to set inside a larger drawing. */
 export const figureGroup = (id) => (STAND[id] && CHARACTERS[id] ? STAND[id](CHARACTERS[id].palette) : '');
@@ -305,6 +492,8 @@ export function charactersSheet() {
     id, name: c.name, first: c.first, href: c.href, line: c.line, material: c.material, palette: c.palette, spell: identitySpell(id),
     traits: MODELS[id]?.traits || [], temperament: MODELS[id]?.temperament || '', knack: MODELS[id]?.knack || null,
     want: REASONS[id]?.want || '', limit: REASONS[id]?.limit || '', escape: REASONS[id]?.escape || '', reason: REASONS[id]?.reason || '',
+    weight: WEIGHT[id] || null,
+    ties: ECOLOGY_TIES[id] || [],
     svg: portraitSVG(id, { standalone: true, size: 256 }),
     moods: Object.fromEntries(MOODS.map((mood) => [mood, portraitSVG(id, { standalone: true, size: 256, mood })]))
   }));

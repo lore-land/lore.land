@@ -18,12 +18,16 @@ $[chapter/19/made_of]{
       .{unpriced_glass}@the_land ]
     @told_by[narrator mirror boof reflection]
     $glass $ink $oak
+    *wonders{ *chalk_tariffs }
+    &met[glazier]
     =palette[priced_pane]
     ~berries{ $boneberry[burnt_ends] }
   }
   rooms: "Four rooms: two [ ] windows and two { } rooms; two kept by glazier, the rest by Boof and the land."
   told_by: "Told by the narrator, the mirror, Boof and the record."
   made_of: "Made most of Bonk glass, then ink and line, then oak and frame."
+  wonders: "First met here: the chalk tariffs."
+  met: "Met here for the first time: the oldest glazier."
   palette: "Its palette is the priced pane, earned a layer at a time: cool window teal, linseed putty, and amber lantern-light clearing along a snail trail."
   berries: "A boneberry in this chapter tastes of burnt ends."
 }

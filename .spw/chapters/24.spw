@@ -18,12 +18,14 @@ $[chapter/24/made_of]{
       .[open_courtyard]@judge ]
     @told_by[narrator paradox game reflection]
     $brass $oak $ink
+    *wonders{ $masking_shutters .bakehouse_vault }
     =palette[four_shutters]
     ~berries{ $boneberry[salted_flatbread] }
   }
   rooms: "Four rooms: four [ ] windows; two kept by judge, the rest by the land and Boof."
   told_by: "Told by the narrator, a paradox, the fold and the record."
   made_of: "Made most of brass and bronze, then oak and frame, then ink and line."
+  wonders: "First met here: the four masking shutters and the great bakehouse vault."
   palette: "Its palette is four shutters, earned a layer at a time: partitioned booth stone, crimson judge wax, and four quarters of one courtyard."
   berries: "A boneberry in this chapter tastes of salted flatbread."
 }

@@ -18,12 +18,16 @@ $[chapter/23/made_of]{
       ^(sliver_left)@boof ]
     @told_by[narrator song reflection]
     $ink $brass $oak
+    *wonders{ #sliver_saying }
+    &met[clem]
     =palette[night_chalk]
     ~berries{ $boneberry[rib_tips] }
   }
   rooms: "Four rooms: four ( ) gatherings; two kept by teacher, the rest by the land and Boof."
   told_by: "Told by the narrator, a song and the record."
   made_of: "Made most of ink and line, then brass and bronze, then oak and frame."
+  wonders: "First met here: a saying, “You cannot bully a circumference”."
+  met: "Met here for the first time: Clem Furrow."
   palette: "Its palette is night chalk, earned a layer at a time: slate blue evening, tallow gold, and an unclosed chalk circle on a bench."
   berries: "A boneberry in this chapter tastes of rib tips."
 }

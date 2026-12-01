@@ -242,6 +242,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     let destroyReferences = null;
     let destroyTropes = null;
     let destroySightings = null;
+    let destroyChamberSeed = null;
     let cancelIdle = () => {};
 
     cancelIdle = whenIdle(async () => {
@@ -253,7 +254,8 @@ document.addEventListener('DOMContentLoaded', async () => {
           import('./modules/sightings.mjs?v=2026_11_05.B'),
           import('./modules/references.mjs?v=2026_11_16.B'),
           import('./modules/trope-strip.mjs?v=2026_11_16.B'),
-          import('./modules/glyph-discovery.mjs?v=2026_03_02.A')
+          import('./modules/glyph-discovery.mjs?v=2026_03_02.A'),
+          import('./modules/chamber-seed.mjs')
         ]);
         setupMotifDiscovery(chapterData, announce);
         destroyAttention = initAttentionDetails({ root });
@@ -269,7 +271,8 @@ document.addEventListener('DOMContentLoaded', async () => {
           { initSightings },
           { initReferences },
           { initTropeStrip },
-          { initGlyphDiscovery }
+          { initGlyphDiscovery },
+          { initChamberSeed }
         ] = await idleModulesPromise;
         if (isDisposed) return;
         initSpwEthosIntegration({
@@ -293,6 +296,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
         // The tropes this chapter tells, each at the stage this reader has reached (the trope-reveal trial).
         destroyTropes = initTropeStrip({ chapterData, root: chapterContent || document });
+        destroyChamberSeed = initChamberSeed({ chapterData, announce });
         requestAnimationFrame(() => {
           if (!isDisposed) initGlyphDiscovery(chapterContent, glyphTier);
         });
@@ -352,6 +356,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (destroyReferences) destroyReferences();
       if (destroyTropes) destroyTropes();
       if (destroySightings) destroySightings();
+      if (destroyChamberSeed) destroyChamberSeed();
       if (destroySwUpdate) destroySwUpdate();
       if (destroyAttention) destroyAttention();
       if (destroyShader) destroyShader();

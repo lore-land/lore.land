@@ -39,6 +39,7 @@ const DOOR_PAGES = [
   'index.html',
   'topics/index.html',
   'scriptorium/index.html',
+  'characters/index.html',
   'characters/boof.html',
   'world/civic-magic.html',
   'world/boonberry-commons.html',

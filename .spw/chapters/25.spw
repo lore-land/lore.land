@@ -18,12 +18,16 @@ $[chapter/25/made_of]{
       .{feast_eve}@the_land ]
     @told_by[narrator boonberry boof reflection]
     $steam $flour $oak
+    *wonders{ $brass_vent_lever }
+    &met[baker]
     =palette[hearth_vault]
     ~berries{ boonberry $boneberry[roast_chestnut_and_sage] }
   }
   rooms: "Four rooms: four { } rooms; one kept by baker, the rest by Mr. BoonWAP, Boof and the land."
   told_by: "Told by the narrator, the boonberries, Boof and the record."
   made_of: "Made most of steam and warmth, then flour, then oak and frame."
+  wonders: "First met here: the brass vent lever."
+  met: "Met here for the first time: the head baker."
   palette: "Its palette is hearth vault, earned a layer at a time: warm brick glow, rising yeast cream, and oak ember red before the latch opens."
   berries: "Here boonberries foresee; a boneberry in this chapter tastes of roast chestnut and sage."
 }

@@ -105,7 +105,7 @@
   plate_state: "study"
   og_card: ~"../../../book/images/og/chapter-14.jpg"
   palette: "hill-moon"
-  characters_met: ["figure"]
+  characters_met: ["figure", "crier"]
   lanes_introduced: []
 }
 

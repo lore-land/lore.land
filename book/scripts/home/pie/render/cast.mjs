@@ -157,6 +157,23 @@ export function initCastRenderer({
       head('#fbf6ee');
       ctx.fillStyle = '#d6473e';
       ctx.beginPath(); ctx.arc(x, y - 43, 2.6, 0, Math.PI * 2); ctx.fill();
+    } else if (who === 'washer') {
+      legs('#1e2c30');
+      ctx.fillStyle = '#2e5d64';
+      ctx.beginPath(); ctx.roundRect(x - 11, y - 34, 22, 28, 6); ctx.fill();
+      ctx.fillStyle = '#d8cfc0';
+      ctx.fillRect(x - 7, y - 28, 14, 21);
+      ctx.strokeStyle = '#c4922e';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(x - 10, y - 28); ctx.lineTo(x + 10, y - 28); ctx.stroke();
+      // Stoneware plate tucked smoothly under one elbow
+      ctx.fillStyle = '#f2ede3';
+      ctx.strokeStyle = '#1e2c30';
+      ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.ellipse(x + 11, y - 19, 4.5, 6, 0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      head('#e9c8aa');
+      ctx.fillStyle = '#1e2c30';
+      ctx.beginPath(); ctx.arc(x, y - 54, 4, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
   }

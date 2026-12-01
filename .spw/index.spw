@@ -37,6 +37,7 @@
   cullet_deck: ~"./surfaces/cullet-deck.spw"
   tropes: ~"./surfaces/tropes.spw"
   ecology: ~"./surfaces/ecology.spw"
+  ecosystem_seed: ~"./surfaces/ecosystem-seed.spw"
   texture_website: ~"./surfaces/texture-website.spw"
   autonomous_feedback: ~"./surfaces/autonomous-feedback.spw"
   affordances: ~"./surfaces/affordances.spw"
@@ -111,6 +112,7 @@
   workbench_direction: ~"./caches/workbench-direction.spw"
   factshift_quest_navigation: ~"./caches/factshift-quest-navigation.spw"
   phrase_plan: ~"./caches/phrase-plan.spw"
+  novel_pacing: ~"./caches/novel-pacing.spw"
   mount: ~"./mount.spw"
 }
 

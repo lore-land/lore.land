@@ -48,6 +48,7 @@ export default defineConfig({
                 boonberryCommons: resolve(__dirname, 'world/boonberry-commons.html'),
                 scriptorium: resolve(__dirname, 'scriptorium/index.html'),
                 topics: resolve(__dirname, 'topics/index.html'),
+                characters: resolve(__dirname, 'characters/index.html'),
                 boof: resolve(__dirname, 'characters/boof.html'),
                 zine: resolve(__dirname, 'zine/index.html'),
                 folios: resolve(__dirname, 'folios/index.html'),

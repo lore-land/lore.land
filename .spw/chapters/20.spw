@@ -18,12 +18,16 @@ $[chapter/20/made_of]{
       .{tide_sill}@lockkeeper ]
     @told_by[narrator path boof reflection]
     $oak $ink $brass
+    *wonders{ *bitter_orchard_jam }
+    &met[lockkeeper]
     =palette[lock_sill]
     ~berries{ baneberry $boneberry[grilled_river_corn] }
   }
   rooms: "Four rooms: three { } rooms and a < > passage; two kept by lockkeeper, the rest by the land and Boof."
   told_by: "Told by the narrator, the path, Boof and the record."
   made_of: "Made most of oak and frame, then ink and line, then brass and bronze."
+  wonders: "First met here: bitter orchard jam."
+  met: "Met here for the first time: the canal lockkeeper."
   palette: "Its palette is the lock sill, earned a layer at a time: wet oak green, berry-dark brine, and bitter plum jam on dry canal stone."
   berries: "Here baneberries foretell; a boneberry in this chapter tastes of grilled river corn."
 }

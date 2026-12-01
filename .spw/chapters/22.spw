@@ -18,12 +18,14 @@ $[chapter/22/made_of]{
       .{return_duct}@porter ]
     @told_by[narrator fool labyrinth reflection]
     $brass $steam $ink
+    *wonders{ $copper_parcel_chute @cellar_mice }
     =palette[copper_chute]
     ~berries{ boonberry $boneberry[falafel] }
   }
   rooms: "Four rooms: three < > passages and a { } room; two kept by porter, the rest by fool and the land."
   told_by: "Told by the narrator, the Fool, the labyrinth and the record."
   made_of: "Made most of brass and bronze, then steam and warmth, then ink and line."
+  wonders: "First met here: the copper parcel chute and the cellar mice."
   palette: "Its palette is copper chute, earned a layer at a time: warm riveted copper, cinnamon cellar air, and pink return slips rising in a draft."
   berries: "Here boonberries foresee; a boneberry in this chapter tastes of falafel."
 }

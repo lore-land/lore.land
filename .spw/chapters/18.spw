@@ -18,12 +18,14 @@ $[chapter/18/made_of]{
       .{settled_loft}@boof ]
     @told_by[narrator the_bonk echo reflection]
     $brass $flour $oak
+    *wonders{ $belfry_louvres }
     =palette[belfry_flour]
     ~berries{ $boneberry[burnt_ends] }
   }
   rooms: "Four rooms: two [ ] windows and two { } rooms; one kept by porter, the rest by the land, mime and Boof."
   told_by: "Told by the narrator, the bonk, an echo and the record."
   made_of: "Made most of brass and bronze, then flour, then oak and frame."
+  wonders: "First met here: the belfry louvres."
   palette: "Its palette is belfry flour, earned a layer at a time: suspended sifted wheat, sun-shaft bronze, and crisp black ink untouched by dust."
   berries: "A boneberry in this chapter tastes of burnt ends."
 }

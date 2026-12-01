@@ -174,6 +174,12 @@ function dressRoom(elem, room) {
     return;
   }
   elem.setAttribute('id', room.id);
+  if (room.reading?.label) {
+    elem.dataset.roomLabel = room.reading.label;
+  }
+  if (room.reading?.raw) {
+    elem.dataset.roomSig = room.reading.raw;
+  }
   const classes = room.reading ? ['room', `room--${room.reading.kind}`, `room-motion--${room.reading.motion}`] : ['room'];
   if (room.drafting) {
     classes.push('is-drafting');
@@ -438,6 +444,19 @@ function renderHead(h, data, inWhich, rooms = []) {
     head.append(h('p', { className: 'chapter-in-which' }, `In which ${line}.`));
   }
 
+  // Calm stumble-upon orientation bar: where you are in the two books, reading time, and doors to cast/play.
+  const chNum = Number(data.chapterNumber) || 1;
+  const bookLabel = chNum <= 13 ? 'Book One' : 'Book Two · Wonder About Pi(e)';
+  const minutes = readMinutes(data.sections);
+  const stumble = h('nav', { className: 'chapter-stumble-bar', 'aria-label': 'Chapter orientation' },
+    h('span', { className: 'chapter-stumble-place' }, `${bookLabel} · ~${minutes} min`),
+    chNum > 1 ? h('a', { href: '/book/chapter/01/' }, 'Begin at Ch. 01') : null,
+    h('a', { href: '/characters/' }, 'The cast'),
+    h('a', { href: `/pie/?chapter=${chNum}&from=${encodeURIComponent(`/book/chapter/${padChapterNumber(chNum)}/`)}` }, 'Play this scene'),
+    data.table ? h('a', { href: '#table' }, 'At the table') : null
+  );
+  head.append(stumble);
+
   if (data.epigraph) {
     head.append(h('p', { className: 'chapter-epigraph', dataset: { component: 'chapter-epigraph' } }, data.epigraph));
   }
@@ -461,7 +480,6 @@ function renderHead(h, data, inWhich, rooms = []) {
       h('p', { className: 'chapter-lens-gloss', 'aria-live': 'polite' }, '')
     )
   ));
-  const minutes = readMinutes(data.sections);
   head.append(h('p', { className: 'read-time read-time--chapter', hidden: '' }, `${minutes} min read`));
   return head;
 }

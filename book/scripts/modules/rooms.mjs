@@ -27,6 +27,7 @@
  */
 import { readRoom, roomDoor, ROOM_KINDS } from './room-signature.mjs?v=2026_11_08.W';
 import { settle } from './settled.mjs?v=2026_11_16.B';
+import { resolveReadIndices, serializeReadRooms, parseRoomSignatureHash } from './rooms-state.mjs';
 
 const ROOMS_KEY = 'lore.rooms.v1';
 const SWITCH = 'data-switch-room-by-room';
@@ -46,16 +47,26 @@ function readAll() {
   }
 }
 
-/** The rooms read in one chapter, as a Set of room numbers (1-based). */
-export function roomsRead(chapterNumber) {
-  const list = readAll()[String(chapterNumber)];
-  return new Set(Array.isArray(list) ? list.filter((n) => Number.isInteger(n) && n > 0) : []);
+function pageRoomLabels() {
+  if (typeof document === 'undefined') return [];
+  const main = document.getElementById('chapter-content');
+  if (!main) return [];
+  return [...main.querySelectorAll(':scope > .room')].map((node) => (
+    node.dataset.roomLabel || readRoom(node.querySelector(':scope > .room-head .room-sig')?.textContent)?.label || ''
+  ));
 }
 
-function keepRead(chapterNumber, read) {
+/** The rooms read in one chapter, as a Set of room numbers (1-based). Accepts legacy indices or signature labels. */
+export function roomsRead(chapterNumber, roomLabels = null) {
+  const list = readAll()[String(chapterNumber)];
+  const labels = Array.isArray(roomLabels) ? roomLabels : pageRoomLabels();
+  return resolveReadIndices(list, labels);
+}
+
+function keepRead(chapterNumber, read, roomLabels = []) {
   try {
     const all = readAll();
-    all[String(chapterNumber)] = [...read].sort((a, b) => a - b);
+    all[String(chapterNumber)] = serializeReadRooms(read, roomLabels, all[String(chapterNumber)]);
     window.localStorage.setItem(ROOMS_KEY, JSON.stringify(all));
   } catch {
     // Storage blocked: the rooms stay lit for this visit.
@@ -89,20 +100,25 @@ export function initRooms({ chapterData, nav = null, announce } = {}) {
   if (!nodes.length) return () => {};
 
   // Each room is read from its own doorplate, so the page and its signatures can never drift apart.
-  const rooms = nodes.map((node, index) => ({
-    n: index + 1,
-    node,
-    reading: readRoom(node.querySelector(':scope > .room-head .room-sig')?.textContent),
-    drafting: node.classList.contains('is-drafting'),
-    name: node.querySelector(':scope > h2')?.textContent.trim() || ''
-  }));
+  const rooms = nodes.map((node, index) => {
+    const reading = readRoom(node.querySelector(':scope > .room-head .room-sig')?.textContent);
+    return {
+      n: index + 1,
+      node,
+      reading,
+      label: node.dataset.roomLabel || reading?.label || '',
+      drafting: node.classList.contains('is-drafting'),
+      name: node.querySelector(':scope > h2')?.textContent.trim() || ''
+    };
+  });
+  const roomLabels = rooms.map((room) => room.label);
   const total = rooms.length;
   const settable = rooms.filter((room) => !room.drafting);
   const chips = new Map([...main.querySelectorAll('.room-strip .room-chip[data-room-index]')]
     .map((chip) => [Number(chip.dataset.roomIndex), chip]));
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  let read = roomsRead(chapterNumber);
+  let read = roomsRead(chapterNumber, roomLabels);
   let current = 0;
   let byRoom = false;
   let armed = false;
@@ -120,7 +136,7 @@ export function initRooms({ chapterData, nav = null, announce } = {}) {
     if (!room || room.drafting || read.has(n)) return;
     const wasAll = settable.every((r) => read.has(r.n));
     read = new Set(read).add(n);
-    keepRead(chapterNumber, read);
+    keepRead(chapterNumber, read, roomLabels);
     room.node.classList.add('is-read');
     paintChips();
     const chip = chips.get(n);
@@ -337,6 +353,10 @@ export function initRooms({ chapterData, nav = null, announce } = {}) {
   const firstUnread = () => (settable.find((room) => !read.has(room.n)) || settable[0])?.n || 1;
 
   const fromHash = () => {
+    const sigLabel = parseRoomSignatureHash(window.location.hash || '');
+    if (sigLabel) {
+      return rooms.find((room) => room.label === sigLabel) || null;
+    }
     const id = decodeURIComponent((window.location.hash || '').slice(1));
     if (!id) return null;
     try {

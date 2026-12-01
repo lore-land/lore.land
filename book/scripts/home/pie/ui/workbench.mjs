@@ -843,7 +843,7 @@ export function initPieWorkbench({
         scenes: SCENES.map((s) => ({ id: s.id, card: s.card, tint: s.tint, rain: Boolean(s.rain), kinds: s.kinds, low: s.low || ['puddle'], presence: s.presence || null, chapters: Object.entries(CHAPTER_SCENE).filter(([, id]) => id === s.id).map(([n]) => Number(n)) })),
         sprites,
         recipes: Object.values(RECIPES),
-        figures: ['carrier-figure', 'carrier-porter', 'carrier-clerk', 'carrier-genie', 'carrier-clown', 'boon', 'bane', 'boof'],
+        figures: ['carrier-figure', 'carrier-porter', 'carrier-clerk', 'carrier-genie', 'carrier-clown', 'carrier-washer', 'boon', 'bane', 'boof'],
         to_add_a_level: [
           'a scene: id, card line, tint (a --hub-* mix), rain or not',
           'a ground: drawGroundFor(scene) — the ground pattern under the lanes, drawn at any scroll',

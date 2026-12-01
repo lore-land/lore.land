@@ -171,7 +171,9 @@ export const CARRIERS = Object.freeze([
   { id: 'genie', name: 'the Genie, off-season', weight: 1.5, step: 0.15, wobble: 0.16, hurried: 0.26, settle: 0.7, width: 24, says: 'Glides. Settles a pie the way he settles a price.',
     knack: { id: 'true_after', name: 'True after a WAP', says: 'Each clown satisfied, the needle points true for two seconds.' } },
   { id: 'clown', name: 'a clown', weight: 1, step: 0.09, wobble: 0.25, hurried: 0.4, settle: 0.42, width: 24, says: 'A clown, carrying a pie. Everyone is nervous.',
-    knack: { id: 'big_feelings', name: 'Big feelings', says: 'Everything lands bigger: a third more drama in every pop, splat and bonk.' } }
+    knack: { id: 'big_feelings', name: 'Big feelings', says: 'Everything lands bigger: a third more drama in every pop, splat and bonk.' } },
+  { id: 'washer', name: 'the washer-up from behind the curtain', weight: 1.8, step: 0.11, wobble: 0.14, hurried: 0.24, settle: 0.62, width: 24, says: 'Cold spring water, dry towels, and stoneware hands.',
+    knack: { id: 'steady_stack', name: 'Steady stack', says: 'Puddles wipe clean with no slip tilt, and every satisfied WAP steadies the plate twice as smoothly.' } }
 ]);
 /* A carrier's model, as a reader would weigh it: steady (settles a tilt), quick (between steps), calm
  * (wobbles less at a knock), unhurried (wobbles less when hurried). Each 0..1 across the five. */

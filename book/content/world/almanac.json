@@ -2390,6 +2390,394 @@
         "height": 960,
         "alt": "A dark pressed rose with a thorn on its stem, laid across the small print of a creased contract"
       }
+    },
+    {
+      "id": "brass-place-marker",
+      "name": "The brass place marker",
+      "kind": "antique",
+      "region": "Bonk City plaza",
+      "terms": [
+        "brass place marker",
+        "brass marker"
+      ],
+      "note": "A heavy curved brass tent set beside the second place at Mr. BoonWAP’s long table, polished bright enough to hold the seat even after the guest slips away.",
+      "hint": "Shines at the second place of the plaza supper.",
+      "home": 16,
+      "echoes": [
+        26
+      ],
+      "provenance": {
+        "made": "cast by the plaza foundry for the Feast of the Uneven Slice",
+        "kept": "the feast stewards, who polish it before every speech",
+        "remembers": "a dark dog’s nose reflected solemnly in the brass before she ducked under the linen"
+      },
+      "prompt": {
+        "vantage": "chin-level along a coarse linen trestle, staring straight into a curved brass tent marker",
+        "light": "late afternoon lantern gold pooling across polished brass and hot berry steam",
+        "scent": "brass polish, starched linen, warm cloves, cold marrow under the bench",
+        "edges": [
+          "a curved dark dog-nose reflected cleanly in the brass face",
+          "a folded silk ribbon untied beside a clean stoneware saucer",
+          "a heavy green baize curtain billowing with wet kitchen steam behind the hall"
+        ],
+        "hint": "still life of a curved polished brass place marker on coarse feast linen, reflecting a shaggy dog’s nose, warm lantern glow, green baize curtain behind, painterly"
+      }
+    },
+    {
+      "id": "baize-curtain",
+      "name": "The green baize curtain",
+      "kind": "artifact",
+      "region": "the plaza scullery",
+      "terms": [
+        "baize curtain"
+      ],
+      "note": "Heavy wool baize hung between Mr. BoonWAP’s cheering trestle and the cold spring tub. Every toast in front slides another wet tray underneath it.",
+      "hint": "Divides the cheering table from the cold spring sink.",
+      "home": 16,
+      "echoes": [],
+      "residue": {
+        "left_by": "a feast that counted the slices at the front and never counted the plates at the back",
+        "obliges": "whoever hears the wet clink behind the cheers to pick up a dry towel"
+      },
+      "prompt": {
+        "vantage": "low by the flagstones where trays slide beneath a heavy green wool hem",
+        "light": "gold lantern glow bleeding under one side, cool tallow reflection over dark teal rinse water on the other",
+        "scent": "damp wool baize, lye soap, cold spring water, rinsed berry syrup",
+        "edges": [
+          "towers of rinsed stoneware rising behind the cloth",
+          "a dry wooden peg holding a folded chosen ribbon beside damp aprons",
+          "steam curling up into brick rafters"
+        ],
+        "hint": "heavy green baize curtain parting a sunlit feast hall from a vaulted steaming brick scullery with towers of stoneware plates, painterly"
+      }
+    },
+    {
+      "id": "four-corner-sheet",
+      "name": "The four-cornered sheet",
+      "kind": "artifact",
+      "region": "Council Hill pavilion",
+      "terms": [
+        "four right-angled corners"
+      ],
+      "note": "A square sheet of coarse paper marked with four clean black ink corners pointing out toward four edges and nothing in the middle. No Yes or No tray ever closed flat over it.",
+      "hint": "Left on the inquiry pavilion blotter where answers are filed before noon.",
+      "home": 17,
+      "echoes": [],
+      "residue": {
+        "left_by": "a quiet visitor who handed in four directions instead of one yes or no",
+        "obliges": "keeping one pigeonhole open for whatever has not been asked yet"
+      },
+      "prompt": {
+        "vantage": "looking straight down onto an ink-stained oak clerk’s blotter",
+        "light": "cool hillside daylight through sixteen open pillars",
+        "scent": "blotter shavings, iron-gall ink, cedar pigeonholes, crosswind dust",
+        "edges": [
+          "four crisp right-angled ink corners facing outward on coarse rag paper",
+          "brass ruler and rubber YES/NO stamps pushed aside",
+          "a grey shelf-owl watching from an open cedar compartment above"
+        ],
+        "hint": "overhead still life of a coarse square sheet with four crisp black ink corners on a municipal clerk’s blotter beside brass rulers and open cedar trays, painterly"
+      }
+    },
+    {
+      "id": "belfry-louvres",
+      "name": "The belfry louvres",
+      "kind": "contrivance",
+      "region": "Bonk City bell-tower",
+      "terms": [
+        "belfry louvres",
+        "slatted louvres"
+      ],
+      "note": "Tall slatted oak shutters around the great hour bell that keep rain off the dry feast flour and once puffed a pale halo of white wheat straight out over the square.",
+      "hint": "High timber slats above ninety flour-dusted treads.",
+      "home": 18,
+      "echoes": [],
+      "prompt": {
+        "vantage": "inside the timber belfry looking out through angled oak slats toward the winter square below",
+        "light": "solid shafts of afternoon sun cutting through suspended pastry flour like a white lantern",
+        "scent": "dry wheat flour, old waxed twine, cold bronze, chimney-swift feathers",
+        "edges": [
+          "rings of white flour drifting out over slate roofs",
+          "small brass load-bells hanging quietly from rafters",
+          "chimney-swifts threading the slats in dark quick arcs"
+        ],
+        "hint": "vaulted wooden bell-tower interior with angled oak louvres pouring solid sunlit shafts through a luminous white flour cloud, painterly"
+      }
+    },
+    {
+      "id": "chalk-tariffs",
+      "name": "The chalk tariffs",
+      "kind": "artifact",
+      "region": "glaziers’ alley",
+      "terms": [
+        "chalk tariffs",
+        "chalked tariff"
+      ],
+      "note": "Rising hourly prices ticked onto the corners of unbroken Bonk glass. Light snags and bends crooked on every numeral until pane-snails graze the glass clear at dusk.",
+      "hint": "Ticked higher on every chime along glaziers’ alley, until dusk.",
+      "home": 19,
+      "echoes": [],
+      "residue": {
+        "left_by": "a guild custom of pricing unbroken panes by the hour",
+        "obliges": "leaving at least one clear pane unpriced so neighbours can see the same street"
+      },
+      "prompt": {
+        "vantage": "close beside a timber easel leaning into a narrow cobbled alley at dusk",
+        "light": "dent-lantern gold passing cleanly through clear glass and snagging against white chalk numerals",
+        "scent": "linseed putty, cold chalk dust, damp mortar, winter cobbles",
+        "edges": [
+          "a translucent pane-snail leaving a silver cleared loop across a half-eaten numeral",
+          "a struck price tag dangling from a broken thread in the gutter",
+          "a bread cart visible cleanly through the cleared square"
+        ],
+        "hint": "close study of a framed glass pane on an alley easel at lantern dusk, white chalk prices half grazed clean by glowing translucent pane-snails, painterly"
+      }
+    },
+    {
+      "id": "bitter-orchard-jam",
+      "name": "Bitter orchard jam",
+      "kind": "artifact",
+      "region": "the canal lock",
+      "terms": [
+        "bitter orchard jam",
+        "dark orchard preserve",
+        "sharp orchard jam"
+      ],
+      "note": "Cooked plum-terrace fruit sharpened with quince rind and a single honest pinch of baneberry. A whole bowl ruins supper; a pinch keeps sweetness from turning cloying.",
+      "hint": "Shared from a little stone pot on the canal coping wall and along the Great Table.",
+      "home": 20,
+      "echoes": [
+        25,
+        26
+      ],
+      "residue": {
+        "left_by": "Mr. BaneWAP, re-sweetened, after twelve chapters of learning the right measure",
+        "obliges": "passing the spoon before making a threat"
+      },
+      "prompt": {
+        "vantage": "resting on a dry canal coping stone above swirling sweet and bitter water",
+        "light": "low autumn-winter gold catching violet-dark preserve on the back of a tin spoon",
+        "scent": "cooked plum, bitter quince rind, wet canal oak, cold river mist",
+        "edges": [
+          "a small stoneware pot with a tin spoon standing upright",
+          "seam-otters rolling through knotted rush reeds below the sill",
+          "a neat wedge of crust resting beside the jar"
+        ],
+        "hint": "small stoneware pot of deep violet-amber orchard preserve with a tin spoon on a weathered canal wall above swirling water and otters, painterly"
+      }
+    },
+    {
+      "id": "kitchen-drain-grates",
+      "name": "The iron drain grates",
+      "kind": "contrivance",
+      "region": "Bonk City kerbs",
+      "terms": [
+        "iron drain grates",
+        "warm iron grate"
+      ],
+      "note": "Cast-iron kerb grates breathing warm cinnamon and berry steam up from the guild kitchens fourteen inches off the paving slabs — a plain map for anyone reading by nose.",
+      "hint": "Breathe warm kitchen steam along the cobblestones at dog height.",
+      "home": 21,
+      "echoes": [],
+      "prompt": {
+        "vantage": "fourteen inches off wet granite setts, looking past a steaming kerb grate down a guild lane",
+        "light": "cool sky mirrored upside down in kerb puddles beside warm amber kitchen glow beneath iron bars",
+        "scent": "cinnamon vapour, pine tar, tallow boot-blacking, wet granite",
+        "edges": [
+          "guild boots stepping around a torch-ant detour",
+          "a bruised boonberry crumb left untouched beside a wheel rut",
+          "the rim of a bowler hat reflected in a kerb puddle"
+        ],
+        "hint": "low dog-height view along wet cobblestones beside a cast-iron drain grate breathing amber cinnamon steam, sky puddles and guild boots, painterly"
+      }
+    },
+    {
+      "id": "copper-parcel-chute",
+      "name": "The copper parcel chute",
+      "kind": "contrivance",
+      "region": "the guild basements",
+      "terms": [
+        "copper parcel chute"
+      ],
+      "note": "Riveted behind Bonk City’s kitchens by tinsmiths who thought stairs insulted flour. Every bundle dropped down its throat lands as an honest handwritten description of what another neighbour is packing.",
+      "hint": "Riveted behind the kitchens, buzzing with dry brass static and cinnamon air.",
+      "home": 22,
+      "echoes": [],
+      "prompt": {
+        "vantage": "inside a vaulted cellar looking up the riveted elbow of a polished copper drop chute",
+        "light": "warm cellar tallow reflecting bright amber off riveted copper and fluttering pink return slips",
+        "scent": "warm cinnamon air, dry brass static, butcher paper, smoked salt, parcel twine",
+        "edges": [
+          "two gate-pigeons napping calmly on the upper intake latch",
+          "a narrow parallel return duct whistling softly upward",
+          "cellar mice curling inside a woven landing hamper"
+        ],
+        "hint": "riveted copper parcel chute curving into a warm stone guild cellar with a woven hamper, pink fluttering receipts, and brass static glow, painterly"
+      }
+    },
+    {
+      "id": "cellar-mice",
+      "name": "The cellar mice",
+      "kind": "creature",
+      "region": "the guild basements",
+      "terms": [
+        "cellar mice"
+      ],
+      "note": "Cheerful basement dwellers who ride trailing parcel-ribbon ends like winter sleds and nap inside woven landing hampers while porters read surprise inventories.",
+      "hint": "Ride trailing parcel ribbons in the warm basements behind the kitchens.",
+      "home": 22,
+      "echoes": [],
+      "motion": "roams",
+      "misread": "Stewards assume they steal the parcels, when they only keep the twine warm and never touch the receipts.",
+      "prompt": {
+        "vantage": "eye-level with the rim of a woven cellar landing hamper",
+        "light": "warm amber glow off riveted copper pipes onto soft brown fur and butcher paper",
+        "scent": "hemp twine, pastry dust, dry copper warmth, sweet ribbon starch",
+        "edges": [
+          "three small mice riding a curling silk ribbon end",
+          "a pink receipt reading received in passing resting on the stone",
+          "an unmarked brass hatch cracked half an inch along the wall"
+        ],
+        "hint": "three small brown cellar mice riding a silk ribbon end into a woven hamper beside a glowing copper chute in a cozy stone basement, painterly"
+      }
+    },
+    {
+      "id": "sliver-saying",
+      "name": "You cannot bully a circumference",
+      "kind": "saying",
+      "region": "the adult night school",
+      "terms": [
+        "you cannot bully a circumference into a whole number"
+      ],
+      "note": "Ida Bell’s gentle check at the night-school bench when someone leans too hard on the oak ruler trying to force pi to come out even.",
+      "hint": "Spoken over chalk, twine, and brass dividers after the day shift.",
+      "home": 23,
+      "echoes": [],
+      "craft": "When an honest measurement leaves a remainder, listen to the load-beetles in the bench instead of forcing the gap shut: the sliver is where the craft and the company live."
+    },
+    {
+      "id": "masking-shutters",
+      "name": "The four masking shutters",
+      "kind": "contrivance",
+      "region": "the courtyard viewing booth",
+      "terms": [
+        "masking shutters",
+        "masking shutter"
+      ],
+      "note": "Four small hinged apertures cut through a partitioned pine gallery so four judges could score one courtyard separately — proving four opposite laws until two shutters open at once.",
+      "hint": "Hinged apertures in a turpentine-scented judging wall.",
+      "home": 24,
+      "echoes": [],
+      "prompt": {
+        "vantage": "inside a fresh-shaved pine booth looking out through two wide-open neighbouring shutters at once",
+        "light": "criss-cross winter sunbeams knitting scattered scorecards back into one bright courtyard",
+        "scent": "turpentine paint thinner, fresh pine shavings, brass bolt oil, dry quill ink",
+        "edges": [
+          "four scorecards clipped together with one brass clip",
+          "a porter’s basket, a clown’s dishcloth, and a sweeping broom crossing the same sunlit cobbles",
+          "a folded pine divider propped back on its hook"
+        ],
+        "hint": "interior of a wooden viewing booth with two hinged shutters thrown wide so crossing sunbeams unite a winter courtyard and scattered scorecards, painterly"
+      }
+    },
+    {
+      "id": "bakehouse-vault",
+      "name": "The great bakehouse vault",
+      "kind": "antique",
+      "region": "Bonk City bakehouse",
+      "terms": [
+        "bakehouse vault"
+      ],
+      "note": "A curved brick ceiling whose back flue warms the bonk-kiln next door. On Feast Eve it holds every unfinished ingredient of Book Two under one rising tide of yeast and oak embers.",
+      "hint": "Curved brick ceiling humming like a kettle before the Turning of the Year.",
+      "home": 24,
+      "echoes": [
+        25
+      ],
+      "provenance": {
+        "made": "laid brick by brick beside the bonk-kiln so no winter heat went wasted",
+        "kept": "the head baker and every neighbour dropping off winter berries, flour, and cider",
+        "remembers": "forty clowns waiting politely outside the sill while six mimes warmed their palms at invisible racks"
+      },
+      "prompt": {
+        "vantage": "standing by the central brick pier looking up into the glowing domed ceiling and three oven doors",
+        "light": "red-gold oak embers and amber bubbling crust warming teal winter twilight beyond the arched doorway",
+        "scent": "rising yeast, toasted flour, thawed boonberries, savoury boneberries, hot cider",
+        "edges": [
+          "forty polite clowns silhouetted outside the wide arch holding their hats",
+          "early bees humming along a sunlit window ledge",
+          "bright berry steam curling toward a high iron vent"
+        ],
+        "hint": "glowing vaulted brick bakehouse interior on winter twilight, three warm oven doors, berry steam rising, polite silhouettes waiting outside the arch, painterly"
+      }
+    },
+    {
+      "id": "brass-vent-lever",
+      "name": "The brass vent lever",
+      "kind": "contrivance",
+      "region": "Bonk City bakehouse",
+      "terms": [
+        "brass vent lever",
+        "high damper"
+      ],
+      "note": "A counterweighted damper latch set at dog-nose height beside the central bakehouse oven. Nudged two heartbeats before the crust can scorch, it sends a bright ribbon of berry steam across the roofs.",
+      "hint": "Releases the bakehouse pressure right before the feast walks outside.",
+      "home": 25,
+      "echoes": [],
+      "prompt": {
+        "vantage": "close to the warm brick pier at dog-nose height beside a gleaming brass vent lever",
+        "light": "red-gold oven glow glinting off brass while teal winter dusk pours through the high opened damper",
+        "scent": "hot iron, sweet berry steam, oak ash, toasted crust",
+        "edges": [
+          "a dark working dog nudging the brass handle cleanly upward",
+          "a bright plume of berry steam curling out over slate plaza roofs",
+          "long wooden baker’s peels hoisted in the background"
+        ],
+        "hint": "warm brick bakehouse pier with a gleaming brass damper lever nudged open by a working dog, bright berry steam escaping into winter twilight, painterly"
+      }
+    },
+    {
+      "id": "voided-thursday-confetti",
+      "name": "Voided Thursday confetti",
+      "kind": "artifact",
+      "region": "Bonk City’s Great Table",
+      "terms": [
+        "voided Thursday slips",
+        "voided Thursday confetti"
+      ],
+      "note": "Cheerful handfuls of bright paper scraps cut from the day nobody kept, tossed from upper windows over the Great Table. One curled scrap under a laughing clerk’s heel fulfills the prophecy cleanly.",
+      "hint": "Drifts through lantern light over the Great Table at the Turning of the Year.",
+      "home": 26,
+      "echoes": [],
+      "residue": {
+        "left_by": "a missing Thursday turned into celebration instead of debt",
+        "obliges": "accepting one honest uneven spill so the ring can turn onward"
+      },
+      "prompt": {
+        "vantage": "low beside wet cobblestones under a lantern-lit trestle table leg",
+        "light": "three hundred amber dent-lanterns turning falling white paper scraps bright gold in deep teal dusk",
+        "scent": "warm boonberry crust, hot spiced cider, clean winter river air, lamp oil",
+        "edges": [
+          "one curled slip caught beneath a clerk’s heel beside a spilled crust-up slice",
+          "a polite column of torch-ants hurrying out with tiny lifted embers",
+          "nine jazz-geese banking overhead across the twilight sky"
+        ],
+        "hint": "low painterly scene beside a lantern-lit winter feast table, golden confetti of paper slips drifting over wet cobbles beside one spilled slice of berry pie and tiny ember-bearing ants"
+      }
+    },
+    {
+      "id": "uneven-slice-saying",
+      "name": "An uneven slice lets the ring turn",
+      "kind": "saying",
+      "region": "Bonk City’s Great Table",
+      "terms": [
+        "an uneven slice lets the ring turn onward without resetting"
+      ],
+      "note": "The Turning of the Year’s quiet settlement: a circle closed too tight can only repeat itself, while an honest remainder opens the path into whatever arrives next.",
+      "hint": "Spoken at the Great Table after exactly one slice meets the cobbles.",
+      "home": 26,
+      "echoes": [],
+      "craft": "Leave an intentional seam at the close of a work — an open brace, an unrounded sliver, a question unanswered — so the next ring inherits momentum instead of starting over."
     }
   ]
 }

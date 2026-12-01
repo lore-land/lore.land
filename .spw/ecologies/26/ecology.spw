@@ -89,7 +89,7 @@
   container: "room 3, gathering 1"
   cast: "boof 2, boon 1"
   tropes: "floating-title beyond-the-frame"
-  wonders_echoed: "torch-ants jazz-geese open-brace leave-room-for-the-path"
+  wonders_echoed: "torch-ants jazz-geese open-brace leave-room-for-the-path brass-place-marker bitter-orchard-jam"
   %title_on_page: 1
   %biome_on_page: 0.78
 }
@@ -106,8 +106,8 @@
 }
 
 %"gut_health"{
-  flora: { rooms: 4 sections: 5 wonders: 0 creatures: 0 lore_lines: 4 }
-  wonder_ids: []
+  flora: { rooms: 4 sections: 5 wonders: 2 creatures: 0 lore_lines: 4 }
+  wonder_ids: ["voided-thursday-confetti", "uneven-slice-saying"]
   permeability: "live page + /pie/ voyage leg + ?/ doors"
 }
 

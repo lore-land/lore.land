@@ -89,7 +89,7 @@
   container: "room 4"
   cast: "boof 1, boon 1"
   tropes: ""
-  wonders_echoed: "early-bees bonk-kiln hearth-drift open-nothing-before-it-has-filled"
+  wonders_echoed: "early-bees bonk-kiln hearth-drift open-nothing-before-it-has-filled bitter-orchard-jam bakehouse-vault"
   %title_on_page: 1
   %biome_on_page: 0.6
 }
@@ -101,13 +101,13 @@
   plate_state: "public"
   og_card: ~"../../../book/images/og/chapter-25.jpg"
   palette: "hearth-vault"
-  characters_met: []
+  characters_met: ["baker"]
   lanes_introduced: []
 }
 
 %"gut_health"{
-  flora: { rooms: 4 sections: 5 wonders: 0 creatures: 0 lore_lines: 3 }
-  wonder_ids: []
+  flora: { rooms: 4 sections: 5 wonders: 1 creatures: 0 lore_lines: 3 }
+  wonder_ids: ["brass-vent-lever"]
   permeability: "live page + /pie/ voyage leg + ?/ doors"
 }
 

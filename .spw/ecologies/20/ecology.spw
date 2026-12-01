@@ -101,13 +101,13 @@
   plate_state: "public"
   og_card: ~"../../../book/images/og/chapter-20.jpg"
   palette: "lock-sill"
-  characters_met: []
+  characters_met: ["lockkeeper"]
   lanes_introduced: []
 }
 
 %"gut_health"{
-  flora: { rooms: 4 sections: 5 wonders: 0 creatures: 0 lore_lines: 3 }
-  wonder_ids: []
+  flora: { rooms: 4 sections: 5 wonders: 1 creatures: 0 lore_lines: 3 }
+  wonder_ids: ["bitter-orchard-jam"]
   permeability: "live page + /pie/ voyage leg + ?/ doors"
 }
 

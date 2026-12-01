@@ -18,12 +18,14 @@ $[chapter/17/made_of]{
       .{blotter_dust}@clerk ]
     @told_by[narrator labyrinth boof reflection]
     $ink $brass $berry
+    *wonders{ *four_corner_sheet }
     =palette[blotter_check]
     ~berries{ $boneberry[salted_flatbread] }
   }
   rooms: "Four rooms: two { } rooms, a [ ] window and a ( ) gathering; two kept by clerk, the rest by the land and Boof."
   told_by: "Told by the narrator, the labyrinth, Boof and the record."
   made_of: "Made most of ink and line, then brass and bronze, then boonberries."
+  wonders: "First met here: the four-cornered sheet."
   palette: "Its palette is blotter check, earned a layer at a time: cool slate tiles, blotter dust, and blue ink on an unasked question."
   berries: "A boneberry in this chapter tastes of salted flatbread."
 }
