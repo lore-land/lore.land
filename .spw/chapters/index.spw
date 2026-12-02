@@ -121,19 +121,19 @@
     title: "Two Springs Under the Sill"
     &file: ~".spw/chapters/20.spw"
     &ecology: ~".spw/ecologies/20/ecology.spw"
-    sections: 5
+    sections: 7
   }
   c21: {
     title: "At the Nose of the Work"
     &file: ~".spw/chapters/21.spw"
     &ecology: ~".spw/ecologies/21/ecology.spw"
-    sections: 5
+    sections: 7
   }
   c22: {
     title: "Three Roofs Higher"
     &file: ~".spw/chapters/22.spw"
     &ecology: ~".spw/ecologies/22/ecology.spw"
-    sections: 5
+    sections: 7
   }
   c23: {
     title: "Pi at the Night School"

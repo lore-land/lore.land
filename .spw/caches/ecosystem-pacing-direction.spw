@@ -53,14 +53,16 @@
   ch17_measure: "1426 words, 5 rooms, 12.2 words/sentence, 66 max paragraph, 24% spoken, closes on passage ~<bell_hill_path>@boof"
   ch18_measure: "1213 words, 5 rooms, 16.0 words/sentence, 64 max paragraph, 13% spoken, closes on passage ~<kiln_alley_steps>@porter"
   ch19_measure: "1727 words, 6 rooms, 80 max paragraph, 28% spoken, closes on passage ~<towpath_bend>@boof; includes apprentice Toma choice, Boof savory kiln boneberries, and winter moon over unpriced glass"
-  ch20_to_ch26_measure: "522 to 685 words each, 4 rooms each; seven still close on ground rooms"
+  ch20_to_ch22_measure: "ch20 (6 rooms, dry-bank MAW mime + tidal moon perigee + BaneWAP sometimes jam, closes ~<grate_step>@boof), ch21 (6 rooms, 14-inch cobble wet-ring inference + boneberry reward, closes ~<cellar_draught>@boof), ch22 (6 rooms, grounded Boof + Boonberry Fool hatch scene + hand-carried sliver tin + quiet wondering clown, closes !<school_stair>@porter)"
+  ch23_to_ch26_measure: "522 to 685 words each, 4 rooms each; four still close on ground rooms"
 }
 
 ^"landed"{
   foundation: "signature-keyed room state (rooms-state.mjs), Cast and Ecology Hub (/characters/), 17 canonical characters with ECOLOGY_TIES, 15 native Book Two wonders (98 total), 6th playable carrier washer in /pie/, pure chapter rules for ch16 to ch26 (chapter-rules.mjs), Play This Chamber drawer (chamber-seed.mjs), and public ecosystem-seed.json"
   tropes: "all 17 tropes mapped across Books One and Two in tropes.json with non-empty story/lanes track stations (0 zero-track tropes); trope-strip.mjs renders clickable cross-chapter trail links and story/lanes stations"
-  audio: "6 Book Two character motifs added to audio-tropes.spw (18 themes total); authored =develop arcs extended to ch16, ch17, ch18, ch19, ch21, ch23, ch24 (16 authored developments total); characterArcPlan(who, chapter, opts) added in story-plans.mjs and wired in pie-sound.mjs; scullery, belfry, canal, bakehouse ambiences and stoneware, copper materials added in scored-plans.mjs"
-  prose: "Book Two pacing expansion landed for ch16 (The Second Place), ch17 (Ledger of Unasked Questions), ch18 (Flour in the Bell-Tower), and ch19 (The Snails Who Ate the Prices)"
+  audio: "6 Book Two character motifs added to audio-tropes.spw (18 themes total); authored =develop arcs extended to ch16, ch17, ch18, ch19, ch21, ch23, ch24 (16 authored developments total); characterArcPlan(who, chapter, opts), temporalThemePlan({ hour, theme, elapsed }), tropeChallengePlan(tropeId, stage), and piApproximationPlan(step) added in story-plans.mjs with gravy_hallway style in jazz.mjs and wired in pie-sound.mjs; scullery, belfry, canal, bakehouse ambiences and stoneware, copper materials added in scored-plans.mjs"
+  gameplay: "quiet clown-wondering satisfaction added in pie-game.mjs (unannounced, never explicit); 4 new Book Two pie-lore.json lines (boneberry reward, moon portal myth, Boonberry Fool hatch, Gravy Davis hallway-jazz rumour)"
+  prose: "Book Two pacing expansion landed for ch16 through ch22 (The Second Place, Ledger of Unasked Questions, Flour in the Bell-Tower, The Snails Who Ate the Prices, Two Springs Under the Sill, At the Nose of the Work, Three Roofs Higher)"
   pure_modules: "three strict @ts-check modules with passing unit tests added and ready to wire: audience-gate.mjs (Household Key + Late Table + checkLateTwin validator), folio-value.mjs (formula-only Seeds ask within -25% to +15%, %fulfill, and reachability audit), and margin-notes.mjs (six-word hospitality grammar + #spw64= Spw note-passing with HELD and audience guards)"
 }
 

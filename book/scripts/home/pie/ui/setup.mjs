@@ -38,6 +38,8 @@ const MAP_PARTS = Object.freeze([
 const SOUND_CLUSTERS = Object.freeze([
   ['storybook', 'Storybook', 'Even & folk-scored', { music: 'full', themes: 'themes', glow: 'bar', cues: 'shaped', feel: 'written', swing: 'chapter', voicing: 'folk', motifCues: 'room', songSpace: 'natural', mix: 'balanced', ear: 'open' }],
   ['hearth_jazz', 'Hearth jazz', 'Deep pocket, vibes & cues', { music: 'full', themes: 'themes', glow: 'beat', cues: 'shaped', feel: 'jazz', swing: 'deep', voicing: 'warm', motifCues: 'board', songSpace: 'hall', mix: 'music', ear: 'warm' }],
+  ['gravy_hallway', 'Gravy hallway', 'Swung late-hour brass & pocket', { music: 'full', themes: 'themes', glow: 'beat', cues: 'shaped', feel: 'jazz', swing: 'deep', voicing: 'velvet', motifCues: 'board', songSpace: 'hall', mix: 'music', ear: 'warm' }],
+  ['night_school', 'Night school', 'Clean fourths, chalk pulse & study', { music: 'full', themes: 'themes', glow: 'bar', cues: 'shaped', feel: 'written', swing: 'lilt', voicing: 'bright', motifCues: 'room', songSpace: 'natural', mix: 'balanced', ear: 'near' }],
   ['by_ear', 'By ear', 'Strong lane & motif cues', { music: 'groove', themes: 'calls', glow: 'beat', cues: 'shaped', feel: 'jazz', swing: 'lilt', voicing: 'bright', motifCues: 'board', songSpace: 'natural', mix: 'ear', ear: 'bright' }],
   ['hushed', 'Hushed', 'Close room, straight time', { music: 'quiet', themes: 'calls', glow: 'off', cues: 'one', feel: 'written', swing: 'straight', voicing: 'velvet', motifCues: 'off', songSpace: 'close', mix: 'balanced', ear: 'hush' }]
 ]);
@@ -73,7 +75,7 @@ export function initPieSetup({
   const filling = () => getFullOn() && setting('fill') === 'fill';
   let activeGroup = record.view?.setupTab || 'layouts';
   let boardExchangeOpen = false;
-  let soundPresetsOpen = false;
+  let soundPresetsOpen = true;
 
   const coarseQuery = window.matchMedia('(pointer: coarse)');
   function shortWindow() { return window.innerHeight < 36 * 16 && window.innerWidth > window.innerHeight * 1.15; }
@@ -733,7 +735,10 @@ export function initPieSetup({
         const glow = setting('glow');
         const rhythm = nodeOf('div', 'pie-setup-rhythm');
         const rhythmHead = nodeOf('div', 'pie-setup-rhythm-head');
-        rhythmHead.append(nodeOf('strong', '', `${Math.round(tempo)} BPM · ${Math.round(swing * 100)}% swing`));
+        const hNow = new Date().getHours();
+        const periodNow = hNow >= 5 && hNow < 9 ? 'dawn' : hNow >= 9 && hNow < 17 ? 'day' : hNow >= 17 && hNow < 21 ? 'dusk' : 'night';
+        const coverNow = document.documentElement.dataset.binding || document.documentElement.dataset.theme || 'rag';
+        rhythmHead.append(nodeOf('strong', '', `${Math.round(tempo)} BPM · ${Math.round(swing * 100)}% swing · ${periodNow} · ${coverNow}`));
         rhythm.append(rhythmHead);
         const measure = nodeOf('div', 'pie-setup-measure');
         measure.setAttribute('aria-hidden', 'true');

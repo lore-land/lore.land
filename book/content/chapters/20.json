@@ -1,10 +1,10 @@
 {
   "chapterNumber": 20,
   "title": "Two Springs Under the Sill",
-  "logline": "At a swollen canal lock where sweetened brine meets bitter orchard runoff, the gates learn to share one chamber by taking turns every third chime — while Mr. BaneWAP sits on the wall tasting bitter jam.",
+  "logline": "At a swollen canal lock where sweetened brine meets bitter orchard runoff, the gates learn to share one chamber by taking turns every third chime — while a dry-bank mime and a re-sweetened Mr. BaneWAP test where courtesy ends.",
   "epigraph": "Two waters need never pretend to be one in order to share a sill.",
   "inWhich": "two canal gates share a swollen sill by taking turns every third chime, while Mr. BaneWAP tastes bitter jam",
-  "description": "Chapter 20 of Lore.Land: Two Springs Under the Sill. Where Boon.land's sweet canal meets bitter orchard runoff, wet oak lock gates swell shut because one gate belongs to the commons and the other invoices tolls. Seam-otters knot rush reeds, a mime paddles without a boat, and a re-sweetened Mr. BaneWAP samples bitter jam on the stone wall as the chamber learns to alternate every third chime.",
+  "description": "Chapter 20 of Lore.Land: Two Springs Under the Sill. Where Boon.land's sweet canal meets bitter orchard runoff, wet oak lock gates swell shut under a close winter moon. A dry-bank mime guards a quiet yard, seam-otters knot rush reeds, and a re-sweetened Mr. BaneWAP samples bitter orchard jam on the stone coping wall as the chamber learns to alternate every third chime.",
   "mood": "path",
   "period": "winter",
   "pillars": [
@@ -65,7 +65,8 @@
         "Boof",
         "paws",
         "nose",
-        "coping"
+        "coping",
+        "boneberry"
       ]
     },
     {
@@ -79,7 +80,8 @@
         "seam-otters",
         "ink-herons",
         "springs",
-        "chime"
+        "chime",
+        "moon"
       ]
     },
     {
@@ -118,6 +120,7 @@
         "air": "Sweetened brine on one beam, bitter orchard water on the other, and wet oak swelling shut between them."
       },
       "data-motif": "confluence",
+      "data-trope": "slow-gift",
       "climate": {
         "tempo": "day",
         "tint": "teal",
@@ -138,7 +141,7 @@
       "content": [
         {
           "type": "paragraph",
-          "text": "Below the old kiln, where the town’s drainage meets the river meadows, sat a narrow stone canal lock that nobody liked to hurry through. Two waters pressed against its timber doors: sweetened river brine on the townward side, and tart, bitter orchard runoff coming down off {{orchard-slope}}.",
+          "text": "Below the old kiln, where Bonk City’s drainage met the river meadows, sat a narrow stone canal lock that nobody liked to hurry through. Two waters pressed hard against its timber doors: sweetened river brine on the townward side, and tart, bitter orchard runoff coming down off {{orchard-slope}}.",
           "slots": {
             "orchard-slope": {
               "clock": "day",
@@ -153,7 +156,19 @@
         },
         {
           "type": "paragraph",
-          "text": "The lock’s oak gates had swollen tight in the rain. Worse, they answered to two separate charters: the upper leaf belonged to Boon.land’s commons and opened for nothing, while the lower leaf had been bolted with brass rail-pins by an old toll guild that still expected every gallon to declare its errand."
+          "text": "That afternoon the winter moon hung unusually large and pale above the alder trees, three days from its closest swing to the earth. Even an inland canal feels that pull. Both waters stood two hand-breadths higher on the masonry than the autumn gauge allowed."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Perigee tide,” the lockkeeper muttered, squinting up at the white disc while he wiped grease off his knuckles. “Folks at the tavern swear there’s a portal to Boon.land tucked into the dark crater on the upper rim. All I know is when she swings close, my oak swells tight as a barrel.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "From the bow of a low cider barge, the toll-guild boatman spat neatly into the foam. “Portal on the moon is fine for engineers with brass pockets. Down here I’ve got forty casks of late-pressed apples and an invoice that doubles if I miss evening bell.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "The lock’s oak gates answered to two stubborn charters. The upper leaf belonged to Boon.land’s commons and opened for nothing; the lower leaf had been bolted with brass rail-pins by the toll guild, who expected every gallon to declare its errand before it passed."
         },
         {
           "type": "paragraph",
@@ -174,12 +189,59 @@
       "figcaption": "Two Springs Under the Sill: alternating gates every third chime lets both waters pass without blending."
     },
     {
+      "type": "custom-mirror",
+      "room": {
+        "spw": "?[dry_bank]@mime",
+        "air": "A courteous mime keeps one stone patch completely dry, never refusing out loud and never letting a drop cross."
+      },
+      "data-motif": "silence",
+      "data-trope": "silent-protest",
+      "climate": {
+        "tempo": "sunset",
+        "tint": "teal",
+        "hook": "dry-bank"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Ten paces from the lower bollard lay a tidy flagstone landing that belonged to three riverside cottages. Not a splash of canal spray had touched it all afternoon. A tall mime from Mimes Against WAP stood squarely on the kerb in clean white gloves, palms pressed flat against an invisible waist-high seawall.",
+          "lean": "bane"
+        },
+        {
+          "type": "paragraph",
+          "text": "Beside the mime’s boot leaned a neatly painted blank placard — no slogan, no grievance, only crisp white board so every passerby could read their own preferred reason onto it. Every time the swollen lock splashed over the coping, the spray stopped dead against thin air and fell back into the ditch."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Mind moving your wall two feet back, friend?” the boatman called, coiling his hemp line. “I need the dry stone to set my gangplank before the lock drops.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "The mime did not scowl. He did not shout or wave the boatman off. He tipped his head with exquisite neighbourhood courtesy, dusted an imaginary speck off his lapel, and kept both palms planted firm. Nothing was refused aloud; nothing got through."
+        },
+        {
+          "type": "paragraph",
+          "text": "“See that?” the lockkeeper murmured to Boof, nodding at the dry flagstones. “Half the time their quiet keeps flour out of the bell-loft and water out of a cellar. The other half, nobody can land a sack of supper because the bank prefers to stay tidy.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof trotted up to the invisible edge until her whiskers bent slightly against the calm air. She did not bark at the wall. Instead, she found a dry piece of lime-chalk near the bollard and nudged a neat three-sided bracket across the dry stone with her nose, leaving the fourth side open toward the barge."
+        },
+        {
+          "type": "paragraph",
+          "text": "The mime blinked twice. He looked down at the dog’s chalked threshold, then up at the boatman’s waiting plank, and slowly folded one invisible pane inward on silent hinges — just wide enough for two boots and a dry rope, while the cottages’ doorstep stayed spotless behind him.",
+          "lean": "boon"
+        }
+      ]
+    },
+    {
       "type": "custom-path",
       "room": {
         "spw": "&<third_chime>@the_land",
         "air": "The otters knot reeds, a mime paddles without a boat, and the sill takes turns by threes."
       },
       "data-motif": "confluence",
+      "data-trope": "off-switch",
       "climate": {
         "tempo": "sunset",
         "tint": "gold",
@@ -188,17 +250,33 @@
       "content": [
         {
           "type": "paragraph",
-          "text": "In the center of the lock chamber, seam-otters rolled happily along the unblended boundary, one paw in sweet water and one in bitter, knotting green rush reeds into small floating rings. Directly above them, a serious mime perched on the empty air six inches over the swirl and paddled smoothly across with an invisible oar, paying neither water a toll.",
+          "text": "Out in the center of the lock chamber, seam-otters rolled happily along the unblended boundary, one paw in sweet water and one in bitter, knotting green rush reeds into small floating rings. Directly above them, a second mime perched on empty air six inches over the swirl and paddled smoothly across with an invisible oar, paying neither water a toll.",
           "lean": "boon"
         },
         {
           "type": "paragraph",
-          "text": "The lockkeeper leaned both elbows on his iron crank and sighed. “Two springs, one bed, the bridge folk say — easy to say when you don’t have swollen oak jammed in both grooves.”"
+          "text": "“Two springs, one bed, the bridge folk say,” the lockkeeper sighed, leaning both elbows on his iron crank. “Easy to say when you don’t have swollen oak jammed in both grooves and a guild ledger waiting on the lower pin.”"
         },
         {
           "type": "paragraph",
-          "text": "Standing dry on the narrow stone sill between the gates, the figure lifted one straight ink arm on the tower’s first chime, waited through the second, and pointed cleanly at the upper rail-pin on the third. The lockkeeper shrugged, pulled one pin alone, and let the sweet water drop cleanly into the chamber. Three chimes later he pulled the lower pin instead. Neither gate had to agree with the other; alternating every third chime, both currents passed straight down the reach.",
+          "text": "“If I pull the commons leaf first,” the boatman warned, “the sweet brine floods my toll gate and the clerk bills me for undeclared sugar.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“And if I pull yours first,” the lockkeeper answered, “the bitter runoff sours the town cistern. So we stand here until the moon swings away?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Standing dry on the narrow stone sill between the gates, the figure in plain lines lifted one straight ink arm on the belfry’s first distant chime, waited steadily through the second, and pointed cleanly at the upper rail-pin on the third. His floating bowler hat tilted half a notch toward the crank."
+        },
+        {
+          "type": "paragraph",
+          "text": "The lockkeeper gave a short laugh, drew the upper pin alone, and let the sweet water drop cleanly into the chamber while the toll gate stayed seated. Three chimes later he latched the upper leaf and drew the lower rail-pin instead. Neither gate had to agree with the other; alternating every third chime, both currents passed straight down the reach without fouling a single barrel.",
           "lean": "bone"
+        },
+        {
+          "type": "paragraph",
+          "text": "The cider barge glided through on the second turn, its hemp line catching the one dry stepping-stone Boof had chalked open on the mime’s bank. The boatman tossed a crumpled crust to the seam-otters and reached into his coat pocket for Boof — first holding out a sticky sweet bun, which she sniffed once and politely declined, then producing a dark, kiln-dried boneberry smelling of smoked oak and rib tips. Boof’s tail gave one solid thump against the stone, and she crunched it down with complete satisfaction."
         }
       ]
     },
@@ -209,6 +287,7 @@
         "air": "On the coping stone, Mr. BaneWAP sits without a single scheme, tasting jam from a tin spoon."
       },
       "data-motif": "berries",
+      "data-trope": "said-so",
       "climate": {
         "tempo": "sunset",
         "tint": "hearth",
@@ -217,7 +296,7 @@
       "content": [
         {
           "type": "paragraph",
-          "text": "On the dry coping wall beside the lower sluice sat Mr. BaneWAP — smaller, tidier, and far quieter than he had been back in Book One, before his schemes gave out at the confluence. Beside his crust rested a little stone jar of dark orchard preserve, sharp with {{jam-note}}.",
+          "text": "On the dry coping wall beside the lower sluice sat Mr. BaneWAP — smaller, tidier, and far quieter than he had been back in Book One, before his schemes gave out at the confluence. Beside his crust rested a little stone jar of bitter orchard jam, dark orchard preserve sharp with {{jam-note}}.",
           "slots": {
             "jam-note": {
               "clock": "hour",
@@ -234,6 +313,18 @@
           "type": "paragraph",
           "text": "He dipped a tin spoon in, tasted thoughtfully, and offered Boof the clean back of the handle to sniff. Not a whiff of rented wind or tax ledgers clung to him; only cooked fruit and a single honest pinch of baneberry keeping the sweetness from turning cloying.",
           "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Mark my words,” Mr. BaneWAP announced from old habit, sitting up straighter on the stone. “Everything in this ward will be intolerably tart starting tomorrow morning!”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof tilted her head and watched him with calm dark eyes. Mr. BaneWAP hesitated, looked down at his tin spoon, and cleared his throat softly. “...Sometimes,” he added. “When the wind turns off the quince terrace. Unless someone brings warm bread.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Now that’s a forecast a man can eat with,” the lockkeeper called over from the sluice, slicing two heels off his own loaf and passing one across. Mr. BaneWAP accepted the crust with surprising care, spread a thin dark ribbon of jam across it, and took a quiet bite."
         },
         {
           "type": "paragraph",
@@ -256,7 +347,7 @@
       "content": [
         {
           "type": "paragraph",
-          "text": "Boof gave BaneWAP one polite tail-thump against the coping stone — neither forgiveness nor suspicion, simply the respect a working dog shows an instrument that has finally found its right measure.",
+          "text": "Boof gave Mr. BaneWAP one polite tail-thump against the coping stone — neither forgiveness nor suspicion, simply the respect a working dog shows an instrument that has finally found its right measure.",
           "lean": "bone"
         },
         {
@@ -267,7 +358,31 @@
         },
         {
           "type": "paragraph",
-          "text": "Below the lock, the purple-dark and pale-bitter streams ran side by side into the dusk, seam-otters rolling between them like stitches in a coat. On the sill, the figure stepped down onto the towpath, dry to the ankles, with his hat sailing smoothly above the mist."
+          "text": "Below the lock, the purple-dark and pale-bitter streams ran side by side into the dusk, seam-otters rolling between them like stitches in a coat. Up on the dry landing, the courtyard mime latched his invisible gate back shut with a courteous nod to the boatman and leaned his blank placard neatly under his elbow."
+        }
+      ]
+    },
+    {
+      "type": "custom-path",
+      "room": {
+        "spw": "~<grate_step>@boof",
+        "air": "Leaving the towpath behind, Boof drops her nose toward the wet cobblestones and warm kitchen steam."
+      },
+      "data-motif": "scent",
+      "climate": {
+        "tempo": "night",
+        "tint": "teal",
+        "hook": "grate-step"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "On the sill, the plain-line figure stepped down onto the towpath, dry to the ankles, with his hat sailing smoothly above the mist. Three steps ahead of him, the cobbled steps climbed back into Bonk City’s guild lanes, where iron cellar grates breathed warm clouds of cinnamon and yeast straight onto the paving stones."
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof shook canal mist from her shoulders, dropped her muzzle fourteen inches above the wet granite, and trotted up the steps after a bright wet scent no lantern could see.",
+          "lean": "bone"
         }
       ]
     }
@@ -275,19 +390,22 @@
   "lore": {
     "loreItems": [
       {
-        "description": "Where Boon.land's sweet canal meets bitter orchard runoff, swollen oak gates refuse to open at once until they alternate every third chime."
+        "description": "Where Boon.land's sweet canal meets bitter orchard runoff, swollen oak gates refuse to open at once under a perigee moon until they alternate every third chime."
       },
       {
-        "description": "Seam-otters knot rush reeds along the unblended water boundary while a mime paddles smoothly across without a boat."
+        "description": "A courteous mime from Mimes Against WAP keeps a dry landing behind an invisible seawall until Boof chalks an open bracket on the stone wide enough for one barge plank."
       },
       {
-        "description": "Having left his schemes behind in Book One, Mr. BaneWAP sits quietly on the lock wall sampling bitter orchard jam, noting that one pinch sets a jam while a whole bowl ruins supper."
+        "description": "Having left his schemes behind in Book One, Mr. BaneWAP sits quietly on the lock wall sampling bitter orchard jam, adding 'sometimes' to his forecasts and noting that one pinch sets a jam while a whole bowl ruins supper."
+      },
+      {
+        "description": "Boof never works for pay, yet gladly accepts an earned savory boneberry smelling of smoked oak and rib tips over sweet glaze."
       }
     ]
   },
   "table": {
     "place": "A stone canal lock chamber between the old kiln and the river meadows, where berry-sweet brine and bitter orchard runoff press against swollen oak gates pinned with brass rail-pins.",
-    "light": "Low winter amber shining across two unblended water colours, with matte-black heron reflections dried onto the clay banks.",
+    "light": "Low winter amber shining across two unblended water colours under a close winter moon, with matte-black heron reflections dried onto the clay banks.",
     "people": [
       {
         "name": "the canal lockkeeper",

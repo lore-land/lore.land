@@ -40,9 +40,9 @@
   c17: { title: "Ledger of Unasked Questions" book: 2 ring: 4 construct: "?" %words: 1424 %minutes: 6.2 shape: "██▇▆▃" status: "live" &ecology: ~"./17/ecology.spw" }
   c18: { title: "Flour in the Bell-Tower" book: 2 ring: 5 construct: "!" %words: 1209 %minutes: 5.3 shape: "███▆▃" status: "live" &ecology: ~"./18/ecology.spw" }
   c19: { title: "The Snails Who Ate the Prices" book: 2 ring: 6 construct: "*" %words: 1724 %minutes: 7.5 shape: "█▇█▇▆▃" status: "live" &ecology: ~"./19/ecology.spw" }
-  c20: { title: "Two Springs Under the Sill" book: 2 ring: 7 construct: "&" %words: 520 %minutes: 2.3 shape: "▇█▆▄" status: "live" &ecology: ~"./20/ecology.spw" }
-  c21: { title: "At the Nose of the Work" book: 2 ring: 8 construct: "@" %words: 519 %minutes: 2.3 shape: "▇█▇▅" status: "live" &ecology: ~"./21/ecology.spw" }
-  c22: { title: "Three Roofs Higher" book: 2 ring: 9 construct: "<>" %words: 548 %minutes: 2.4 shape: "█▇█▆" status: "live" &ecology: ~"./22/ecology.spw" }
+  c20: { title: "Two Springs Under the Sill" book: 2 ring: 7 construct: "&" %words: 1368 %minutes: 5.9 shape: "▆▇█▆▃▃" status: "live" &ecology: ~"./20/ecology.spw" }
+  c21: { title: "At the Nose of the Work" book: 2 ring: 8 construct: "@" %words: 1002 %minutes: 4.4 shape: "▆█▇▆▃▃" status: "live" &ecology: ~"./21/ecology.spw" }
+  c22: { title: "Three Roofs Higher" book: 2 ring: 9 construct: "<>" %words: 1063 %minutes: 4.6 shape: "▇█▆▆▃▃" status: "live" &ecology: ~"./22/ecology.spw" }
   c23: { title: "Pi at the Night School" book: 2 ring: 10 construct: "()" %words: 549 %minutes: 2.4 shape: "█▇█▆" status: "live" &ecology: ~"./23/ecology.spw" }
   c24: { title: "Four Windows in One Wall" book: 2 ring: 11 construct: "[]" %words: 529 %minutes: 2.3 shape: "▇██▅" status: "live" &ecology: ~"./24/ecology.spw" }
   c25: { title: "Before the Vault Opens Itself" book: 2 ring: 12 construct: "{}" %words: 529 %minutes: 2.3 shape: "▇██▅" status: "live" &ecology: ~"./25/ecology.spw" }

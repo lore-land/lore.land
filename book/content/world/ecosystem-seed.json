@@ -6,7 +6,7 @@
   "summary": {
     "books": 2,
     "chapters": 26,
-    "totalWords": 35399,
+    "totalWords": 37254,
     "cast": 17,
     "playableCarriers": 6,
     "wonders": 98,
@@ -5838,7 +5838,7 @@
       "epigraph": "Two waters need never pretend to be one in order to share a sill.",
       "mood": "path",
       "period": "winter",
-      "wordCount": 523,
+      "wordCount": 1373,
       "href": "/book/chapter/20/",
       "pieScene": "field",
       "pieDoor": "/pie/?scene=field&chapter=20",
@@ -5863,13 +5863,21 @@
         {
           "index": 2,
           "title": null,
+          "type": "custom-mirror",
+          "spw": "?[dry_bank]@mime",
+          "air": "A courteous mime keeps one stone patch completely dry, never refusing out loud and never letting a drop cross.",
+          "status": "set"
+        },
+        {
+          "index": 3,
+          "title": null,
           "type": "custom-path",
           "spw": "&<third_chime>@the_land",
           "air": "The otters knot reeds, a mime paddles without a boat, and the sill takes turns by threes.",
           "status": "set"
         },
         {
-          "index": 3,
+          "index": 4,
           "title": null,
           "type": "custom-boof",
           "spw": "@{bitter_jam}@boof",
@@ -5877,17 +5885,25 @@
           "status": "set"
         },
         {
-          "index": 4,
+          "index": 5,
           "title": null,
           "type": "custom-reflection",
           "spw": ".{tide_sill}@lockkeeper",
           "air": "The oak holds its grain, the rush rings float downstream, and neither current loses its taste.",
           "status": "set"
+        },
+        {
+          "index": 6,
+          "title": null,
+          "type": "custom-path",
+          "spw": "~<grate_step>@boof",
+          "air": "Leaving the towpath behind, Boof drops her nose toward the wet cobblestones and warm kitchen steam.",
+          "status": "set"
         }
       ],
       "table": {
         "place": "A stone canal lock chamber between the old kiln and the river meadows, where berry-sweet brine and bitter orchard runoff press against swollen oak gates pinned with brass rail-pins.",
-        "light": "Low winter amber shining across two unblended water colours, with matte-black heron reflections dried onto the clay banks.",
+        "light": "Low winter amber shining across two unblended water colours under a close winter moon, with matte-black heron reflections dried onto the clay banks.",
         "people": [
           {
             "name": "the canal lockkeeper",
@@ -5948,7 +5964,7 @@
       "epigraph": "Above the cloth they debate who leads the feast; below it, every crumb already points to the ovens.",
       "mood": "path",
       "period": "winter",
-      "wordCount": 522,
+      "wordCount": 1008,
       "href": "/book/chapter/21/",
       "pieScene": "lanes",
       "pieDoor": "/pie/?scene=lanes&chapter=21",
@@ -5980,6 +5996,14 @@
         },
         {
           "index": 3,
+          "title": null,
+          "type": "custom-echo",
+          "spw": "?[wet_ring]@boof",
+          "air": "A warm wet ring on an iron grate, a paused boot print, and nobody in sight when the clerks look round.",
+          "status": "set"
+        },
+        {
+          "index": 4,
           "title": "Under the Tall Tables",
           "type": "section",
           "spw": "@(under_table)@the_land",
@@ -5987,11 +6011,19 @@
           "status": "set"
         },
         {
-          "index": 4,
+          "index": 5,
           "title": null,
           "type": "custom-reflection",
           "spw": ".{drain_steam}@boof",
           "air": "She keeps it literal, never coy: noses trust what leaves a trail on real stone.",
+          "status": "set"
+        },
+        {
+          "index": 6,
+          "title": null,
+          "type": "custom-path",
+          "spw": "~<cellar_draught>@boof",
+          "air": "Cinnamon heat and copper static pull straight down the back steps behind the kitchens.",
           "status": "set"
         }
       ],
@@ -6058,7 +6090,7 @@
       "epigraph": "Never camp inside a chute; gravity takes the bundle, and the draft keeps the paper.",
       "mood": "labyrinth",
       "period": "winter",
-      "wordCount": 550,
+      "wordCount": 1069,
       "href": "/book/chapter/22/",
       "pieScene": "gate",
       "pieDoor": "/pie/?scene=gate&chapter=22",
@@ -6086,7 +6118,7 @@
           "title": null,
           "type": "custom-fool",
           "spw": "!<unmarked_hatch>@fool",
-          "air": "A brief passing streak of bells and ribbon ends: you go through a chute, you never camp in it.",
+          "air": "Bells, copper static, and dry irreverence: the Boonberry Fool drops out of the elbow to trade truth with Boof.",
           "status": "set"
         },
         {
@@ -6099,10 +6131,26 @@
         },
         {
           "index": 4,
+          "title": "Carried Three Flights by Hand",
+          "type": "section",
+          "spw": "&{hand_carry}@porter",
+          "air": "Up narrow plaster stairwells where kitchen voices edit recipes across landings, the warm tin keeps its weight.",
+          "status": "set"
+        },
+        {
+          "index": 5,
           "title": null,
           "type": "custom-reflection",
           "spw": ".{return_duct}@porter",
-          "air": "The porter stops chasing pink slips up the draft and carries the warm pie tin by hand.",
+          "air": "The porter stops chasing pink slips up the draft and keeps what survived the climb.",
+          "status": "set"
+        },
+        {
+          "index": 6,
+          "title": null,
+          "type": "custom-path",
+          "spw": "!<school_stair>@porter",
+          "air": "Across the dusk-lit lane, tallow candles blink on inside the adult night school.",
           "status": "set"
         }
       ],
@@ -6112,13 +6160,13 @@
         "people": [
           {
             "name": "the cellar porter",
-            "want": "a warm pie tin delivered to the bakehouse without turning into an inventory of lamp-wicks",
+            "want": "a warm pie tin delivered to the night school without turning into an inventory of lamp-wicks",
             "voice": "gruff, practical, deeply skeptical of pipes"
           },
           {
-            "name": "an unseen tinsmith upstairs",
-            "want": "the return duct unblocked so her lunch slip stops circling the third floor",
-            "voice": "echoes hollowly down the copper elbow"
+            "name": "the Boonberry Fool",
+            "want": "to keep clown lore honest and slip Boof a savory smoked boneberry before the clerks arrive",
+            "voice": "dry, irreverent, bells stilled the moment he crouches to dog-height"
           },
           {
             "name": "the cellar mice",

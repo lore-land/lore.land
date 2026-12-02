@@ -6,7 +6,7 @@
 
 ^[chapter/20]{
   title: "Two Springs Under the Sill"
-  description: "Chapter 20 of Lore.Land: Two Springs Under the Sill. Where Boon.land's sweet canal meets bitter orchard runoff, wet oak lock gates swell shut because one gate belongs to the commons and the other invoices tolls. Seam-otters knot rush ree..."
+  description: "Chapter 20 of Lore.Land: Two Springs Under the Sill. Where Boon.land's sweet canal meets bitter orchard runoff, wet oak lock gates swell shut under a close winter moon. A dry-bank mime guards a quiet yard, seam-otters knot rush reeds, an..."
   mood: "path"
   period: "winter"
   chapter_path: "/book/chapter/20/"
@@ -14,18 +14,18 @@
 
 $[chapter/20/made_of]{
   spell: ^chapter[20]{
-    .rooms[ &{canal_lock}@lockkeeper &<third_chime>@the_land @{bitter_jam}@boof
-      .{tide_sill}@lockkeeper ]
-    @told_by[narrator path boof reflection]
-    $oak $ink $brass
+    .rooms[ &{canal_lock}@lockkeeper ?[dry_bank]@mime &<third_chime>@the_land
+      @{bitter_jam}@boof .{tide_sill}@lockkeeper ~<grate_step>@boof ]
+    @told_by[narrator mirror path boof reflection]
+    $flour $ink $brass
     *wonders{ *bitter_orchard_jam }
     &met[lockkeeper]
     =palette[lock_sill]
     ~berries{ baneberry $boneberry[grilled_river_corn] }
   }
-  rooms: "Four rooms: three { } rooms and a < > passage; two kept by lockkeeper, the rest by the land and Boof."
-  told_by: "Told by the narrator, the path, Boof and the record."
-  made_of: "Made most of oak and frame, then ink and line, then brass and bronze."
+  rooms: "Six rooms: three { } rooms, two < > passages and a [ ] window; two kept by lockkeeper, the rest by Boof, mime and the land."
+  told_by: "Told by the narrator, the mirror, the path, Boof and the record."
+  made_of: "Made most of flour, then ink and line, then brass and bronze."
   wonders: "First met here: bitter orchard jam."
   met: "Met here for the first time: the canal lockkeeper."
   palette: "Its palette is the lock sill, earned a layer at a time: wet oak green, berry-dark brine, and bitter plum jam on dry canal stone."
@@ -41,8 +41,8 @@ $[chapter/20/made_of]{
 ^[chapter/20/spine]{
   =prev{ ~".spw/chapters/19.spw#chapter_19" }
   =next{ ~".spw/chapters/21.spw#chapter_21" }
-  weave: "{} [] <> <> <>"
-  reading: "the telling opens; the plate catches the light; the path unrolls itself, listening; Boof pads in on a thread of scent; the reflection reads back by candlelight"
+  weave: "{} [] <> <> <> <> <>"
+  reading: "the telling opens; the plate catches the light; the mirror turns its silver; the path unrolls itself, listening; Boof pads in on a thread of scent; the reflection reads back by candlelight; the path returns"
 }
 
 ^[chapter/20/sections][
@@ -52,7 +52,7 @@ $[chapter/20/made_of]{
     title: "The Swollen Lock"
     room: &{canal_lock}@lockkeeper
     air: "Sweetened brine on one beam, bitter orchard water on the other, and wet oak swelling shut between them."
-    excerpt: "Below the old kiln, where the town’s drainage meets the river meadows, sat a narrow stone canal lock that nobody liked to hurry through. Two waters pressed against its timber doors: sweetened river brine on the townwa..."
+    excerpt: "Below the old kiln, where Bonk City’s drainage met the river meadows, sat a narrow stone canal lock that nobody liked to hurry through. Two waters pressed hard against its timber doors: sweetened river brine on the to..."
     route: ^[chapter/20/s01]{open}
   }
   s02: [
@@ -62,58 +62,79 @@ $[chapter/20/made_of]{
     route: ^[chapter/20/s02]{open}
   ]
   s03: <
-    handle: "custom-path/03"
-    type: "custom-path"
-    room: &<third_chime>@the_land
-    air: "The otters knot reeds, a mime paddles without a boat, and the sill takes turns by threes."
-    excerpt: "In the center of the lock chamber, seam-otters rolled happily along the unblended boundary, one paw in sweet water and one in bitter, knotting green rush reeds into small floating rings. Directly above them, a serious..."
+    handle: "custom-mirror/03"
+    type: "custom-mirror"
+    room: ?[dry_bank]@mime
+    air: "A courteous mime keeps one stone patch completely dry, never refusing out loud and never letting a drop cross."
+    excerpt: "Ten paces from the lower bollard lay a tidy flagstone landing that belonged to three riverside cottages. Not a splash of canal spray had touched it all afternoon. A tall mime from Mimes Against WAP stood squarely on t..."
     route: ^[chapter/20/s03]{open}
   >
   s04: <
-    handle: "custom-boof/04"
+    handle: "custom-path/04"
+    type: "custom-path"
+    room: &<third_chime>@the_land
+    air: "The otters knot reeds, a mime paddles without a boat, and the sill takes turns by threes."
+    excerpt: "Out in the center of the lock chamber, seam-otters rolled happily along the unblended boundary, one paw in sweet water and one in bitter, knotting green rush reeds into small floating rings. Directly above them, a sec..."
+    route: ^[chapter/20/s04]{open}
+  >
+  s05: <
+    handle: "custom-boof/05"
     type: "custom-boof"
     room: @{bitter_jam}@boof
     air: "On the coping stone, Mr. BaneWAP sits without a single scheme, tasting jam from a tin spoon."
     excerpt: "On the dry coping wall beside the lower sluice sat Mr. BaneWAP — smaller, tidier, and far quieter than he had been back in Book One, before his schemes gave out at the confluence. Beside his crust rested a little ston..."
-    route: ^[chapter/20/s04]{open}
+    route: ^[chapter/20/s05]{open}
   >
-  s05: <
-    handle: "custom-reflection/05"
+  s06: <
+    handle: "custom-reflection/06"
     type: "custom-reflection"
     room: .{tide_sill}@lockkeeper
     air: "The oak holds its grain, the rush rings float downstream, and neither current loses its taste."
-    excerpt: "Boof gave BaneWAP one polite tail-thump against the coping stone — neither forgiveness nor suspicion, simply the respect a working dog shows an instrument that has finally found its right measure. Below the lock, the ..."
-    route: ^[chapter/20/s05]{open}
+    excerpt: "Boof gave Mr. BaneWAP one polite tail-thump against the coping stone — neither forgiveness nor suspicion, simply the respect a working dog shows an instrument that has finally found its right measure. Below the lock, ..."
+    route: ^[chapter/20/s06]{open}
+  >
+  s07: <
+    handle: "custom-path/07"
+    type: "custom-path"
+    room: ~<grate_step>@boof
+    air: "Leaving the towpath behind, Boof drops her nose toward the wet cobblestones and warm kitchen steam."
+    excerpt: "On the sill, the plain-line figure stepped down onto the towpath, dry to the ankles, with his hat sailing smoothly above the mist. Three steps ahead of him, the cobbled steps climbed back into Bonk City’s guild lanes,..."
+    route: ^[chapter/20/s07]{open}
   >
 ]
 
 &[chapter/20/cast]{
+  mirror: <
+    register: "a glass that returns the council’s procedure with the spell reversed"
+    .enters: "custom-mirror/03"
+  >
   path: <
     register: "a road conjured by walking; it unwalks itself behind you"
-    .enters: "custom-path/03"
+    .enters: "custom-path/04"
   >
   boof: <
     register: "working dog of Boon.land; works for the land, trusts an honest scent before a name, and keeps a map of what keeps what"
-    .enters: "custom-boof/04"
+    .enters: "custom-boof/05"
   >
   reflection: <
     register: "the book reading itself back by candlelight, tallying its own spells"
-    .enters: "custom-reflection/05"
+    .enters: "custom-reflection/06"
   >
 }
 
 %[chapter/20/measures]{
-  %sections: 5
+  %sections: 7
   %prose: 1
   %plates: 1
-  %voices: 3
+  %voices: 4
 }
 
 #[chapter/20/lore]{
   notes: [
-    "Where Boon.land's sweet canal meets bitter orchard runoff, swollen oak gates refuse to open at once until they alternate every third chime."
-    "Seam-otters knot rush reeds along the unblended water boundary while a mime paddles smoothly across without a boat."
-    "Having left his schemes behind in Book One, Mr. BaneWAP sits quietly on the lock wall sampling bitter orchard jam, noting that one pinch sets a jam while a whole bowl ruins supper."
+    "Where Boon.land's sweet canal meets bitter orchard runoff, swollen oak gates refuse to open at once under a perigee moon until they alternate every third chime."
+    "A courteous mime from Mimes Against WAP keeps a dry landing behind an invisible seawall until Boof chalks an open bracket on the stone wide enough for one barge plank."
+    "Having left his schemes behind in Book One, Mr. BaneWAP sits quietly on the lock wall sampling bitter orchard jam, adding 'sometimes' to his forecasts and noting that one pinch sets a jam..."
+    "Boof never works for pay, yet gladly accepts an earned savory boneberry smelling of smoked oak and rib tips over sweet glaze."
   ]
 }
 

@@ -17,7 +17,7 @@
   title: "At the Nose of the Work"
   mood: "path"
   period: "winter"
-  logline: "Read strictly from fourteen inches off the cobblestones, Bonk City's dropped berry crumbs, boot polish, and grate steam tell the whole civic plot tall tables hide."
+  logline: "Read strictly from fourteen inches off the cobblestones, Bonk City's warm wet rings, dropped berry crumbs, boot polish, and grate steam tell the whole civic plot tall tables hide."
   epigraph: "Above the cloth they debate who leads the feast; below it, every crumb already points to the ovens."
 }
 
@@ -30,9 +30,9 @@
   represents: "Standpoint and observer-relative truth"
   next_construct: "<> (capsule)"
   observed_open_room: "@{cobble_level}@boof"
-  observed_close_room: ".{drain_steam}@boof"
-  sigils_present: "@ & ."
-  sigils_absent: "~ # ? ! * ^ = % $"
+  observed_close_room: "~<cellar_draught>@boof"
+  sigils_present: "@ & ? . ~"
+  sigils_absent: "# ! * ^ = % $"
 }
 
 ^"biome"{
@@ -52,46 +52,48 @@
 }
 
 ^"stations"[
-  s01: { title: "The cobble level" .spw: "@{cobble_level}@boof" container: "room" $material: "steam" =lean: "boon" %words: 133 %sentences: 6 %paragraphs: 3 }
-  s02: { title: "The three scents" .spw: "&[three_scents]@boof" container: "window" $material: "flour" =lean: "boon" %words: 164 %sentences: 8 %paragraphs: 3 }
-  s03: { title: "Under the Tall Tables" .spw: "@(under_table)@the_land" container: "gathering" $material: "ink" =lean: "boon" %words: 139 %sentences: 8 %paragraphs: 3 }
-  s04: { title: "The drain steam" .spw: ".{drain_steam}@boof" container: "room" $material: "flour" =lean: "bone" %words: 83 %sentences: 4 %paragraphs: 2 }
+  s01: { title: "The cobble level" .spw: "@{cobble_level}@boof" container: "room" $material: "flour" =lean: "boon" %words: 183 %sentences: 10 %paragraphs: 5 }
+  s02: { title: "The three scents" .spw: "&[three_scents]@boof" container: "window" $material: "flour" =lean: "boon" %words: 258 %sentences: 14 %paragraphs: 5 }
+  s03: { title: "The wet ring" .spw: "?[wet_ring]@boof" container: "window" $material: "steam" =lean: "bone" %words: 228 %sentences: 12 %paragraphs: 5 }
+  s04: { title: "Under the Tall Tables" .spw: "@(under_table)@the_land" container: "gathering" $material: "ink" =lean: "boon" %words: 194 %sentences: 13 %paragraphs: 5 }
+  s05: { title: "The drain steam" .spw: ".{drain_steam}@boof" container: "room" $material: "ink" =lean: "bone" %words: 83 %sentences: 4 %paragraphs: 2 }
+  s06: { title: "The cellar draught" .spw: "~<cellar_draught>@boof" container: "passage" $material: "flour" =lean: "bone" %words: 56 %sentences: 2 %paragraphs: 1 }
 ]
 
 %"scale"{
-  %words: 519
-  %sentences: 26
-  %paragraphs: 11
-  %rooms: 4
-  %pages: 1.9
-  %reading_minutes: 2.3
-  %words_per_sentence: 20
+  %words: 1002
+  %sentences: 55
+  %paragraphs: 23
+  %rooms: 6
+  %pages: 3.6
+  %reading_minutes: 4.4
+  %words_per_sentence: 18.2
   %sentences_per_paragraph: 2.4
-  %paragraphs_per_minute: 4.9
+  %paragraphs_per_minute: 5.3
 }
 
 ~"flow"{
-  room_words: "133 164 139 83"
-  room_shape: "▇█▇▅"
-  %sentence_spread: 8
-  %longest_sentence: 41
-  %spoken_share: 0
+  room_words: "183 258 228 194 83 56"
+  room_shape: "▆█▇▆▃▃"
+  %sentence_spread: 9.6
+  %longest_sentence: 50
+  %spoken_share: 0.09
   lane_pace: "3 4 5 5 4"
-  %leg_cobbles: 200
-  %chars_per_cobble: 14.9
-  caption_load: "14 18 15 15 13"
-  %caption_strain: 0
+  %leg_cobbles: 262
+  %chars_per_cobble: 22
+  caption_load: "19 26 21 21 23"
+  %caption_strain: 0.08
 }
 
 ^"dimensions"{
-  lean: "boon 3, bone 1"
-  material: "flour 2, ink 1, steam 1"
-  container: "room 2, gathering 1, window 1"
-  cast: "boof 3"
+  lean: "bone 3, boon 3"
+  material: "flour 3, ink 2, steam 1"
+  container: "room 2, window 2, gathering 1, passage 1"
+  cast: "boof 5"
   tropes: "glimpse plain-lines right-angle-companion"
   wonders_echoed: "torch-ants chime-gutters build-where-it-leans found-line"
   %title_on_page: 1
-  %biome_on_page: 0.56
+  %biome_on_page: 0.62
 }
 
 ^"assets"{
@@ -106,7 +108,7 @@
 }
 
 %"gut_health"{
-  flora: { rooms: 4 sections: 5 wonders: 1 creatures: 0 lore_lines: 3 }
+  flora: { rooms: 6 sections: 7 wonders: 1 creatures: 0 lore_lines: 3 }
   wonder_ids: ["kitchen-drain-grates"]
   permeability: "live page + /pie/ voyage leg + ?/ doors"
 }

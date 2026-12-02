@@ -6,7 +6,7 @@
 
 ^[chapter/22]{
   title: "Three Roofs Higher"
-  description: "Chapter 22 of Lore.Land: Three Roofs Higher. Twisting behind Bonk City's kitchen walls and guild cellars runs a riveted copper parcel chute humming with brass static and warm cinnamon air. Cellar mice ride ribbon ends, the Fool makes a s..."
+  description: "Chapter 22 of Lore.Land: Three Roofs Higher. Twisting behind Bonk City's kitchen walls and guild cellars runs a riveted copper parcel chute humming with brass static and warm cinnamon air. Cellar mice ride ribbon ends, the Boonberry Fool..."
   mood: "labyrinth"
   period: "winter"
   chapter_path: "/book/chapter/22/"
@@ -15,16 +15,16 @@
 $[chapter/22/made_of]{
   spell: ^chapter[22]{
     .rooms[ ~<copper_chute>@porter !<unmarked_hatch>@fool *<parcel_bundle>@the_land
-      .{return_duct}@porter ]
-    @told_by[narrator fool labyrinth reflection]
-    $brass $steam $ink
+      &{hand_carry}@porter .{return_duct}@porter !<school_stair>@porter ]
+    @told_by[narrator fool labyrinth reflection path]
+    $brass $steam $oak
     *wonders{ $copper_parcel_chute @cellar_mice }
     =palette[copper_chute]
     ~berries{ boonberry $boneberry[falafel] }
   }
-  rooms: "Four rooms: three < > passages and a { } room; two kept by porter, the rest by fool and the land."
-  told_by: "Told by the narrator, the Fool, the labyrinth and the record."
-  made_of: "Made most of brass and bronze, then steam and warmth, then ink and line."
+  rooms: "Six rooms: four < > passages and two { } rooms; four kept by porter, the rest by fool and the land."
+  told_by: "Told by the narrator, the Fool, the labyrinth, the record and the path."
+  made_of: "Made most of brass and bronze, then steam and warmth, then oak and frame."
   wonders: "First met here: the copper parcel chute and the cellar mice."
   palette: "Its palette is copper chute, earned a layer at a time: warm riveted copper, cinnamon cellar air, and pink return slips rising in a draft."
   berries: "Here boonberries foresee; a boneberry in this chapter tastes of falafel."
@@ -39,8 +39,8 @@ $[chapter/22/made_of]{
 ^[chapter/22/spine]{
   =prev{ ~".spw/chapters/21.spw#chapter_21" }
   =next{ ~".spw/chapters/23.spw#chapter_23" }
-  weave: "{} [] <> <> <>"
-  reading: "the telling opens; the plate catches the light; the Fool sidles in through a painted door; the labyrinth grows a new corridor; the reflection reads back by candlelight"
+  weave: "{} [] <> <> {} <> <>"
+  reading: "the telling opens; the plate catches the light; the Fool sidles in through a painted door; the labyrinth grows a new corridor; the telling gathers; the reflection reads back by candlelight; the path unrolls itself, listening"
 }
 
 ^[chapter/22/sections][
@@ -63,8 +63,8 @@ $[chapter/22/made_of]{
     handle: "custom-fool/03"
     type: "custom-fool"
     room: !<unmarked_hatch>@fool
-    air: "A brief passing streak of bells and ribbon ends: you go through a chute, you never camp in it."
-    excerpt: "Halfway along the cellar wall, an unmarked brass inspection hatch clacked open on its own. For precisely two seconds the Boonberry Fool slid straight past inside the copper elbow, heels first, balancing a saucer on on..."
+    air: "Bells, copper static, and dry irreverence: the Boonberry Fool drops out of the elbow to trade truth with Boof."
+    excerpt: "Halfway along the cellar wall, an unmarked brass inspection hatch clacked open on its own. Out slid the Boonberry Fool, heels first and grinning crookedly, balancing an empty stoneware saucer on one boot while three c..."
     route: ^[chapter/22/s03]{open}
   >
   s04: <
@@ -75,13 +75,30 @@ $[chapter/22/made_of]{
     excerpt: "Then the feast supplies began to drop. A laundress two alleys up dropped a neatly tied bundle of clean table napkins into the copper throat. When it thumped into the cellar hamper, the twine still held, yet the butche..."
     route: ^[chapter/22/s04]{open}
   >
-  s05: <
-    handle: "custom-reflection/05"
+  s05: {
+    handle: "section/05"
+    type: "section"
+    title: "Carried Three Flights by Hand"
+    room: &{hand_carry}@porter
+    air: "Up narrow plaster stairwells where kitchen voices edit recipes across landings, the warm tin keeps its weight."
+    excerpt: "Rather than risk the last real pie tin to the copper elbow, the porter latched the chute door shut, tucked the warm sliver tin into a folded linen cloth, and started up the narrow service stairs on foot. Boof trotted ..."
+    route: ^[chapter/22/s05]{open}
+  }
+  s06: <
+    handle: "custom-reflection/06"
     type: "custom-reflection"
     room: .{return_duct}@porter
-    air: "The porter stops chasing pink slips up the draft and carries the warm pie tin by hand."
-    excerpt: "One last pink receipt fluttered out of the return duct, danced on the warm draft, and settled gently on Boof’s broad dark brow. She shook it off onto the stone beside the hamper. It had no sender, no weight, and {{sli..."
-    route: ^[chapter/22/s05]{open}
+    air: "The porter stops chasing pink slips up the draft and keeps what survived the climb."
+    excerpt: "One last pink receipt fluttered out of the upper return duct vent, danced on the warm draft, and settled gently on Boof’s broad dark brow. She shook it off onto the landing stone. It had no sender, no weight, and {{sl..."
+    route: ^[chapter/22/s06]{open}
+  >
+  s07: <
+    handle: "custom-path/07"
+    type: "custom-path"
+    room: !<school_stair>@porter
+    air: "Across the dusk-lit lane, tallow candles blink on inside the adult night school."
+    excerpt: "“Where does that tin go next?” a laundress called from the doorway, wiping steam from her spectacles. “Over to the night school,” the porter said, nodding toward the tallow-lit windows across the lane where grown work..."
+    route: ^[chapter/22/s07]{open}
   >
 ]
 
@@ -96,22 +113,27 @@ $[chapter/22/made_of]{
   >
   reflection: <
     register: "the book reading itself back by candlelight, tallying its own spells"
-    .enters: "custom-reflection/05"
+    .enters: "custom-reflection/06"
+  >
+  path: <
+    register: "a road conjured by walking; it unwalks itself behind you"
+    .enters: "custom-path/07"
   >
 }
 
 %[chapter/22/measures]{
-  %sections: 5
-  %prose: 1
+  %sections: 7
+  %prose: 2
   %plates: 1
-  %voices: 3
+  %voices: 4
 }
 
 #[chapter/22/lore]{
   notes: [
     "A sloped copper parcel chute winds behind Bonk City's kitchens; bundles dropped inside emerge as clean descriptions of what a neighbour packed at the same moment."
     "A parallel brass return duct blows receipts straight back upward into the roofs, defeating anyone who tries to paper the chute's deliveries."
-    "The Boonberry Fool makes his only brief cameo of Book Two sliding heels-first past an unmarked cellar hatch, reminding everyone never to camp inside a passage."
+    "The Boonberry Fool steps out of an unmarked cellar hatch to trade dry clown-lore truth and a smoked boneberry with Boof, reminding everyone never to camp inside a passage."
+    "Carrying a warm sliver tin up three flights of narrow hallway stairs preserves the weight and groove that automated pipes strip into pink slips."
   ]
 }
 

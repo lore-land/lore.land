@@ -29,13 +29,13 @@
   c17: { title: "Ledger of Unasked Questions" ring: 4 beat: "?" open: "?[blank_ledger]@clerk" close: "~<bell_hill_path>@boof" rooms: 5 wonders: 1 people: 0 lanes: 0 lore: 1 palette: 1 total: 3 so_far: 172 lanes_bring: "nothing new" &ecology: ~".spw/ecologies/17/ecology.spw" }
   c18: { title: "Flour in the Bell-Tower" ring: 5 beat: "!" open: "![belfry_stair]@porter" close: "~<kiln_alley_steps>@porter" rooms: 5 wonders: 1 people: 0 lanes: 0 lore: 1 palette: 1 total: 3 so_far: 175 lanes_bring: "nothing new" &ecology: ~".spw/ecologies/18/ecology.spw" }
   c19: { title: "The Snails Who Ate the Prices" ring: 6 beat: "*" open: "*[tariff_pane]@glazier" close: "~<towpath_bend>@boof" rooms: 6 wonders: 1 people: 1 lanes: 0 lore: 1 palette: 1 total: 4 so_far: 179 lanes_bring: "nothing new" &ecology: ~".spw/ecologies/19/ecology.spw" }
-  c20: { title: "Two Springs Under the Sill" ring: 7 beat: "&" open: "&{canal_lock}@lockkeeper" close: ".{tide_sill}@lockkeeper" rooms: 4 wonders: 1 people: 1 lanes: 0 lore: 1 palette: 1 total: 4 so_far: 183 lanes_bring: "nothing new" &ecology: ~".spw/ecologies/20/ecology.spw" }
-  c21: { title: "At the Nose of the Work" ring: 8 beat: "@" open: "@{cobble_level}@boof" close: ".{drain_steam}@boof" rooms: 4 wonders: 1 people: 0 lanes: 0 lore: 1 palette: 1 total: 3 so_far: 186 lanes_bring: "nothing new" &ecology: ~".spw/ecologies/21/ecology.spw" }
-  c22: { title: "Three Roofs Higher" ring: 9 beat: "<>" open: "~<copper_chute>@porter" close: ".{return_duct}@porter" rooms: 4 wonders: 2 people: 0 lanes: 0 lore: 1 palette: 1 total: 4 so_far: 190 lanes_bring: "nothing new" &ecology: ~".spw/ecologies/22/ecology.spw" }
-  c23: { title: "Pi at the Night School" ring: 10 beat: "()" open: ".(night_bench)@teacher" close: "^(sliver_left)@boof" rooms: 4 wonders: 1 people: 1 lanes: 0 lore: 1 palette: 1 total: 4 so_far: 194 lanes_bring: "nothing new" &ecology: ~".spw/ecologies/23/ecology.spw" }
-  c24: { title: "Four Windows in One Wall" ring: 11 beat: "[]" open: "=[shutter_wall]@judge" close: ".[open_courtyard]@judge" rooms: 4 wonders: 2 people: 0 lanes: 0 lore: 1 palette: 1 total: 4 so_far: 198 lanes_bring: "nothing new" &ecology: ~".spw/ecologies/24/ecology.spw" }
-  c25: { title: "Before the Vault Opens Itself" ring: 12 beat: "{}" open: "&{bakehouse_vault}@baker" close: ".{feast_eve}@the_land" rooms: 4 wonders: 1 people: 1 lanes: 0 lore: 1 palette: 1 total: 4 so_far: 202 lanes_bring: "nothing new" &ecology: ~".spw/ecologies/25/ecology.spw" }
-  c26: { title: "The Feast of the Uneven Slice" ring: 13 beat: "^" open: "^{great_table}@boonwap" close: "^{open_ring}@boof" rooms: 4 wonders: 2 people: 0 lanes: 0 lore: 1 palette: 1 total: 4 so_far: 206 lanes_bring: "nothing new" &ecology: ~".spw/ecologies/26/ecology.spw" }
+  c20: { title: "Two Springs Under the Sill" ring: 7 beat: "&" open: "&{canal_lock}@lockkeeper" close: "~<grate_step>@boof" rooms: 6 wonders: 1 people: 1 lanes: 0 lore: 3 palette: 1 total: 6 so_far: 185 lanes_bring: "nothing new" &ecology: ~".spw/ecologies/20/ecology.spw" }
+  c21: { title: "At the Nose of the Work" ring: 8 beat: "@" open: "@{cobble_level}@boof" close: "~<cellar_draught>@boof" rooms: 6 wonders: 1 people: 0 lanes: 0 lore: 1 palette: 1 total: 3 so_far: 188 lanes_bring: "nothing new" &ecology: ~".spw/ecologies/21/ecology.spw" }
+  c22: { title: "Three Roofs Higher" ring: 9 beat: "<>" open: "~<copper_chute>@porter" close: "!<school_stair>@porter" rooms: 6 wonders: 2 people: 0 lanes: 0 lore: 2 palette: 1 total: 5 so_far: 193 lanes_bring: "nothing new" &ecology: ~".spw/ecologies/22/ecology.spw" }
+  c23: { title: "Pi at the Night School" ring: 10 beat: "()" open: ".(night_bench)@teacher" close: "^(sliver_left)@boof" rooms: 4 wonders: 1 people: 1 lanes: 0 lore: 2 palette: 1 total: 5 so_far: 198 lanes_bring: "nothing new" &ecology: ~".spw/ecologies/23/ecology.spw" }
+  c24: { title: "Four Windows in One Wall" ring: 11 beat: "[]" open: "=[shutter_wall]@judge" close: ".[open_courtyard]@judge" rooms: 4 wonders: 2 people: 0 lanes: 0 lore: 1 palette: 1 total: 4 so_far: 202 lanes_bring: "nothing new" &ecology: ~".spw/ecologies/24/ecology.spw" }
+  c25: { title: "Before the Vault Opens Itself" ring: 12 beat: "{}" open: "&{bakehouse_vault}@baker" close: ".{feast_eve}@the_land" rooms: 4 wonders: 1 people: 1 lanes: 0 lore: 1 palette: 1 total: 4 so_far: 206 lanes_bring: "nothing new" &ecology: ~".spw/ecologies/25/ecology.spw" }
+  c26: { title: "The Feast of the Uneven Slice" ring: 13 beat: "^" open: "^{great_table}@boonwap" close: "^{open_ring}@boof" rooms: 4 wonders: 2 people: 0 lanes: 0 lore: 1 palette: 1 total: 4 so_far: 210 lanes_bring: "nothing new" &ecology: ~".spw/ecologies/26/ecology.spw" }
 }
 
 ?flags{
@@ -45,9 +45,13 @@
   c04_lane_load: "the lanes bring 9 new things in The Largest Key Ever Cut: a lot to learn in one chapter"
   c06_spike: "Lanterns of Bonk City offers 20: much to take in at once"
   c15_spike: "Pupil, Parcel, or Door offers 17: much to take in at once"
-  c17_lull: "Ledger of Unasked Questions offers 3 against an average of 7.9: a lull, unless it is a rest on purpose"
-  c18_lull: "Flour in the Bell-Tower offers 3 against an average of 7.9: a lull, unless it is a rest on purpose"
-  c21_lull: "At the Nose of the Work offers 3 against an average of 7.9: a lull, unless it is a rest on purpose"
+  c17_lull: "Ledger of Unasked Questions offers 3 against an average of 8.1: a lull, unless it is a rest on purpose"
+  c18_lull: "Flour in the Bell-Tower offers 3 against an average of 8.1: a lull, unless it is a rest on purpose"
+  c19_lull: "The Snails Who Ate the Prices offers 4 against an average of 8.1: a lull, unless it is a rest on purpose"
+  c21_lull: "At the Nose of the Work offers 3 against an average of 8.1: a lull, unless it is a rest on purpose"
+  c24_lull: "Four Windows in One Wall offers 4 against an average of 8.1: a lull, unless it is a rest on purpose"
+  c25_lull: "Before the Vault Opens Itself offers 4 against an average of 8.1: a lull, unless it is a rest on purpose"
+  c26_lull: "The Feast of the Uneven Slice offers 4 against an average of 8.1: a lull, unless it is a rest on purpose"
 }
 
 ^exchange{

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 import { colourPlan, harmonicBridgePlan, chapterArcPlan } from './harmony.mjs';
 import { jazzStyleFor, registerJazzStyle, registerJazzLean, jazzPhrasePlan, compVoicingPlan, walkingBassPlan } from './jazz.mjs';
-import { composePhraseVariation, themeFlourishPlan, characterArcPlan } from './story-plans.mjs';
+import { composePhraseVariation, themeFlourishPlan, characterArcPlan, temporalThemePlan, tropeChallengePlan, piApproximationPlan } from './story-plans.mjs';
 import { roomPlan, shelfColorParams, stingPlan, ambiencePlan, materialPlan } from './scored-plans.mjs';
 
 test('harmonicBridgePlan maps chapters onto the mod-13 ring and Pythagorean comma convergents', () => {
@@ -110,4 +110,30 @@ test('Book Two character motifs, characterArcPlan evolution, and worldbuilding a
     const m = materialPlan(mat);
     assert.ok(m.length >= 2 && m.every((n) => n.vol <= 0.03));
   }
+});
+
+test('temporalThemePlan, tropeChallengePlan, and piApproximationPlan preserve bounded musicality and challenge progression', () => {
+  const dawnGlass = temporalThemePlan({ hour: 6, theme: 'glass' });
+  const nightStar = temporalThemePlan({ hour: 23, theme: 'starfield', elapsed: 180 });
+  assert.equal(dawnGlass.period, 'dawn');
+  assert.equal(nightStar.period, 'night');
+  assert.equal(nightStar.style, 'gravy_hallway');
+  assert.ok(dawnGlass.brightness > nightStar.brightness);
+  assert.ok(nightStar.swingBoost > dawnGlass.swingBoost);
+
+  const seedWap = tropeChallengePlan('wap', 'seed');
+  const paidWap = tropeChallengePlan('wap', 'paid');
+  assert.ok(seedWap.beatWindowMs > paidWap.beatWindowMs);
+  assert.ok(paidWap.syncopation > seedWap.syncopation);
+  assert.ok(paidWap.paceScale > seedWap.paceScale);
+  assert.equal(paidWap.style, 'gravy_hallway');
+  assert.ok(seedWap.moral.length > 10 && seedWap.notes.length >= 3);
+
+  const pi0 = piApproximationPlan(0);
+  const pi4 = piApproximationPlan(4);
+  assert.equal(pi0.approx, '3');
+  assert.equal(pi4.approx, '3.1415');
+  assert.ok(pi4.remainder < pi0.remainder);
+  assert.ok(pi4.swingBoost > pi0.swingBoost);
+  assert.equal(pi4.notes.length, 5);
 });

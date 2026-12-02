@@ -23,6 +23,7 @@ import {
 import {
   TEXTURES, boardStepPlan, trickPlan, powerStoryPlan, obstacleStoryPlan,
   wonderSyntaxPlan, easterEggPlan, themeFlourishPlan, characterArcPlan, composePhraseVariation,
+  temporalThemePlan, tropeChallengePlan, piApproximationPlan,
   registerWonderSyntax, registerThemeFlourish
 } from './pie/audio/story-plans.mjs';
 import {
@@ -41,6 +42,7 @@ export {
   inflectGesture, compVoicingPlan, walkingBassPlan, densityDuckFactor, jazzPhrasePlan, beatPocketPlan,
   TEXTURES, boardStepPlan, trickPlan, powerStoryPlan, obstacleStoryPlan,
   wonderSyntaxPlan, easterEggPlan, themeFlourishPlan, characterArcPlan, composePhraseVariation,
+  temporalThemePlan, tropeChallengePlan, piApproximationPlan,
   registerWonderSyntax, registerThemeFlourish,
   roomPlan, SCORED_SHELVES, shelfColorParams, stingPlan, STING_GAP, admitSting,
   TROPE_STAGES, tropeShape, motifPlan, cadencePlan, ambiencePlan, placePlan, materialPlan,
@@ -385,7 +387,11 @@ export function setSoundPlace({ chapter = 1, held = false, level = null, after =
   sound.root = level?.root || ROOTS[(chapter - 1) % ROOTS.length] || 293.66;
   sound.pulse = level?.tempo || PULSES[(chapter - 1) % PULSES.length] || 96;
   sound.written = clamp((Number(level?.swing) || 50) / 100, 0.5, 0.67);
-  sound.swing = swingTarget();
+  const activeTheme = typeof document !== 'undefined'
+    ? (document.documentElement.dataset.binding || document.documentElement.dataset.theme || 'rag')
+    : 'rag';
+  const tt = temporalThemePlan({ hour: new Date().getHours(), theme: activeTheme });
+  sound.swing = clamp(swingTarget() + tt.swingBoost * 0.5, 0.5, 0.67);
   sound.motif = Array.isArray(level?.motif) && level.motif.length ? level.motif : null;
   sound.development = Array.isArray(level?.development) && level.development.length ? level.development : null;
   line.motifAt = 0;

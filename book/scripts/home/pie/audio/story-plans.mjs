@@ -696,3 +696,134 @@ export function composePhraseVariation(notes, form = 'prime', { steps = 2, delay
   }
   return list;
 }
+
+/** @type {Readonly<Record<string, Readonly<{ timbre: string, detuneCents: number, style: string, reverbBias: number }>>>} */
+const BINDING_THEMES = Object.freeze({
+  rag: Object.freeze({ timbre: 'marimba', detuneCents: 0, style: 'poised_69', reverbBias: 0 }),
+  paper: Object.freeze({ timbre: 'marimba', detuneCents: 0, style: 'poised_69', reverbBias: 0 }),
+  glass: Object.freeze({ timbre: 'celesta', detuneCents: 4, style: 'lydian_court', reverbBias: 0.14 }),
+  salt: Object.freeze({ timbre: 'kalimba', detuneCents: -2, style: 'open_quartal', reverbBias: -0.1 }),
+  ember: Object.freeze({ timbre: 'marimba', detuneCents: -5, style: 'backdoor_cadence', reverbBias: 0.06 }),
+  slate: Object.freeze({ timbre: 'vibes', detuneCents: 0, style: 'open_quartal', reverbBias: -0.04 }),
+  starfield: Object.freeze({ timbre: 'vibes', detuneCents: -3, style: 'gravy_hallway', reverbBias: 0.16 }),
+  night: Object.freeze({ timbre: 'vibes', detuneCents: -3, style: 'gravy_hallway', reverbBias: 0.16 })
+});
+
+/**
+ * Temporal & theming music plan: combines time-of-day (`dawn | day | dusk | night`) and active book
+ * binding (`rag | glass | salt | ember | slate | starfield`) into bounded acoustic & swing parameters.
+ * @param {{ hour?: number, theme?: string, elapsed?: number }} [opts]
+ * @returns {{ period: 'dawn' | 'day' | 'dusk' | 'night', theme: string, brightness: number, swingBoost: number, tempoScale: number, reverbScale: number, detuneCents: number, style: string, timbre: string }}
+ */
+export function temporalThemePlan({ hour = 12, theme = 'rag', elapsed = 0 } = {}) {
+  const h = ((Number(hour) || 0) % 24 + 24) % 24;
+  /** @type {'dawn' | 'day' | 'dusk' | 'night'} */
+  const period = h >= 5 && h < 9 ? 'dawn' : h >= 9 && h < 17 ? 'day' : h >= 17 && h < 21 ? 'dusk' : 'night';
+  const temporal = {
+    dawn: { brightness: 0.16, swingBoost: 0.0, tempoScale: 0.96, reverbScale: 1.15 },
+    day: { brightness: 0.0, swingBoost: 0.0, tempoScale: 1.0, reverbScale: 0.95 },
+    dusk: { brightness: -0.08, swingBoost: 0.04, tempoScale: 0.98, reverbScale: 1.12 },
+    night: { brightness: -0.18, swingBoost: 0.07, tempoScale: 0.94, reverbScale: 1.25 }
+  }[period];
+  const key = String(theme || 'rag').toLowerCase();
+  const skin = BINDING_THEMES[key] || BINDING_THEMES.rag;
+  // Longer carries gently loosen the swing pocket by up to +0.03 without speeding out of bounds.
+  const carryLoosen = clamp((Number(elapsed) || 0) / 240, 0, 1) * 0.03;
+  return {
+    period,
+    theme: key in BINDING_THEMES ? key : 'rag',
+    brightness: Number(clamp(temporal.brightness, -0.3, 0.3).toFixed(3)),
+    swingBoost: Number(clamp(temporal.swingBoost + carryLoosen, 0, 0.1).toFixed(3)),
+    tempoScale: Number(clamp(temporal.tempoScale, 0.9, 1.08).toFixed(3)),
+    reverbScale: Number(clamp(temporal.reverbScale + skin.reverbBias, 0.75, 1.45).toFixed(3)),
+    detuneCents: skin.detuneCents,
+    style: period === 'night' && (key === 'starfield' || key === 'night') ? 'gravy_hallway' : skin.style,
+    timbre: skin.timbre
+  };
+}
+
+/** @type {Readonly<Record<string, Readonly<{ moral: string, base: readonly number[], style: string }>>>} */
+const INTRO_TROPE_MORALS = Object.freeze({
+  wap: Object.freeze({ moral: 'Sharing a pie does not shrink it, though someone still dries the plates.', base: [0, 2, 4], style: 'upper_structure' }),
+  'never-smaller': Object.freeze({ moral: 'Zero-cost bounty still leaves honest work behind the curtain.', base: [0, 4, 2, 5], style: 'lydian_court' }),
+  'silent-protest': Object.freeze({ moral: 'Courtesy protects rest until an invisible wall blocks supper.', base: [3, 2, 0], style: 'altered_dominant' }),
+  'off-switch': Object.freeze({ moral: 'Every loud scheme carries the quiet clause that undoes it.', base: [4, 1, 0], style: 'bebop_bite' }),
+  'beyond-the-frame': Object.freeze({ moral: 'Count the stoneware stack as well as the applause.', base: [0, 3, 5], style: 'open_quartal' }),
+  'forgiving-glass': Object.freeze({ moral: 'Light passes cleanest where nobody chalked a price.', base: [2, 4, 6], style: 'lydian_court' }),
+  'slow-gift': Object.freeze({ moral: 'Alternating turns carries more water than hurrying both gates.', base: [0, 2, 3, 2], style: 'poised_69' }),
+  'plain-lines': Object.freeze({ moral: 'A simple mark at ninety degrees exposes what speeches hide.', base: [0, 5, 0], style: 'open_quartal' }),
+  'warm-question': Object.freeze({ moral: 'Leave one furrow open for what arrives without a receipt.', base: [0, 2, 4, 7], style: 'gravy_hallway' })
+});
+
+/**
+ * Musicality & rhythmic challenge plan across introductory tropes/morals and their 5 reveal stages.
+ * Early stages (`seed`/`hint`) offer open intervals and generous beat windows; deeper stages
+ * (`turned`/`paid`) tighten the rhythmic pocket and introduce swung syncopation & phrase variations.
+ * @param {string} tropeId
+ * @param {'seed' | 'hint' | 'named' | 'turned' | 'paid'} [stage]
+ * @returns {{ trope: string, stage: string, moral: string, style: string, beatWindowMs: number, syncopation: number, paceScale: number, notes: StoryNote[] }}
+ */
+export function tropeChallengePlan(tropeId, stage = 'seed') {
+  const id = String(tropeId || 'wap').trim().toLowerCase();
+  const spec = INTRO_TROPE_MORALS[id] || INTRO_TROPE_MORALS.wap;
+  const stages = ['seed', 'hint', 'named', 'turned', 'paid'];
+  const idx = Math.max(0, stages.indexOf(stage));
+  const st = stages[idx];
+  /** @type {StoryNote[]} */
+  const seedNotes = spec.base.map((deg, i) => ({
+    voice: idx >= 3 ? 'vibes' : 'kalimba',
+    deg,
+    octave: 12,
+    at: Number((i * 0.11).toFixed(3)),
+    dur: 0.24,
+    vol: Number((0.02 + idx * 0.002).toFixed(4)),
+    side: Number((((i % 2 === 0 ? -1 : 1) * 0.16)).toFixed(2))
+  }));
+  const notes = st === 'seed' ? seedNotes
+    : st === 'hint' ? composePhraseVariation(seedNotes, 'augment')
+      : st === 'named' ? composePhraseVariation(seedNotes, 'echo', { delay: 0.14, decay: 0.5 })
+        : st === 'turned' ? composePhraseVariation(seedNotes, 'invert')
+          : composePhraseVariation(seedNotes, 'transpose', { steps: 2 });
+  return {
+    trope: id,
+    stage: st,
+    moral: spec.moral,
+    style: st === 'paid' ? 'gravy_hallway' : spec.style,
+    beatWindowMs: Math.max(55, 115 - idx * 14),
+    syncopation: Number(clamp(idx * 0.18, 0, 0.72).toFixed(2)),
+    paceScale: Number(clamp(0.92 + idx * 0.05, 0.92, 1.12).toFixed(2)),
+    notes
+  };
+}
+
+const PI_DIGITS = Object.freeze([3, 1, 4, 1, 5, 9]);
+const PI_STRINGS = Object.freeze(['3', '3.1', '3.14', '3.141', '3.1415', '3.14159']);
+
+/**
+ * Digit-by-digit 1pi approximation plan (3 ~> 3.1 ~> 3.14 ~> 3.1415...):
+ * because pi never closes evenly, each digit adds a note and widens the Gravy Davis hallway swing.
+ * @param {number} [step] 0..5
+ * @returns {{ approx: string, digits: number, remainder: number, swingBoost: number, style: string, notes: StoryNote[] }}
+ */
+export function piApproximationPlan(step = 2) {
+  const idx = clamp(Math.floor(Number(step) || 0), 0, PI_STRINGS.length - 1);
+  const approx = PI_STRINGS[idx];
+  const remainder = Number(Math.abs(Math.PI - Number(approx)).toFixed(6));
+  const notes = PI_DIGITS.slice(0, idx + 1).map((d, i) => ({
+    voice: i === idx ? 'celesta' : 'vibes',
+    deg: d % 7,
+    octave: d >= 7 ? 24 : 12,
+    at: Number((i * 0.1).toFixed(3)),
+    dur: i === idx ? 0.36 : 0.2,
+    vol: 0.022,
+    side: Number((((i % 2 === 0 ? -1 : 1) * 0.18)).toFixed(2))
+  }));
+  return {
+    approx,
+    digits: idx + 1,
+    remainder,
+    swingBoost: Number(clamp(0.015 * (idx + 1), 0, 0.09).toFixed(3)),
+    style: 'gravy_hallway',
+    notes
+  };
+}

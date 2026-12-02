@@ -23,7 +23,8 @@ export const JAZZ_STYLES = Object.freeze({
   bebop_bite: Object.freeze({ voicing: [1, 6, 10, 13], enclosure: true, layback: 0.004, pass: 1, approach: 1 }),
   open_quartal: Object.freeze({ voicing: [5, 10, 14, 19], enclosure: false, layback: 0.009, pass: 7, approach: -2 }),
   backdoor_cadence: Object.freeze({ voicing: [3, 7, 10, 14], enclosure: false, layback: 0.012, pass: 10, approach: -2 }),
-  upper_structure: Object.freeze({ voicing: [6, 9, 11, 16], enclosure: true, layback: 0.008, pass: 6, approach: 2 })
+  upper_structure: Object.freeze({ voicing: [6, 9, 11, 16], enclosure: true, layback: 0.008, pass: 6, approach: 2 }),
+  gravy_hallway: Object.freeze({ voicing: [3, 7, 10, 14, 17], enclosure: true, layback: 0.018, pass: 6, approach: -1 })
 });
 
 /** @type {Readonly<Record<string, string>>} */
@@ -41,7 +42,8 @@ export const JAZZ_LEANS = Object.freeze({
   mimewall: 'altered_dominant', grudge: 'altered_dominant',
   echo: 'backdoor_cadence', rhythm: 'lydian_court',
   easter_egg: 'poised_69', theme_flourish: 'lydian_court', egg_warmth: 'lydian_court',
-  pi: 'poised_69', golden: 'lydian_court', shepard: 'open_quartal', boof_perk: 'poised_69', genie_wish: 'lydian_court'
+  pi: 'gravy_hallway', golden: 'lydian_court', shepard: 'open_quartal', boof_perk: 'poised_69', genie_wish: 'lydian_court',
+  gravy_hallway: 'gravy_hallway', moon_portal: 'lydian_court', dry_bank: 'altered_dominant', night_school: 'open_quartal'
 });
 
 /** @type {Map<string, Readonly<JazzStyleSpec>>} */

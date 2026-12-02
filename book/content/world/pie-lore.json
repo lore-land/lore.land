@@ -668,6 +668,62 @@
         "anchor": "exactly-one-spill",
         "label": "exactly one spill"
       }
+    },
+    {
+      "id": "boon-boneberry-reward",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "chapter",
+        "n": 20
+      },
+      "hint": "Read Chapter Twenty.",
+      "line": "I offered the dog my finest warm boonberry glaze and she stepped politely round it for a smoked boneberry smelling of oak ribs. No pay, mind you — only honest thanks.",
+      "ground": {
+        "chapter": 20,
+        "label": "a smoked boneberry over sweet glaze"
+      }
+    },
+    {
+      "id": "bane-moon-portal",
+      "speaker": "bane",
+      "unlock": {
+        "kind": "chapter",
+        "n": 20
+      },
+      "hint": "Read Chapter Twenty.",
+      "line": "Half the tavern swears there is a portal to Boon.land tucked on the winter moon. Every engineer who aimed for it landed where the beams hold load instead — and slept much better for it.",
+      "ground": {
+        "chapter": 20,
+        "label": "perigee tide and the moon portal myth"
+      }
+    },
+    {
+      "id": "boon-fool-chute",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "chapter",
+        "n": 22
+      },
+      "hint": "Read Chapter Twenty-Two.",
+      "line": "The Boonberry Fool says serious business is only clown lore with a stiff collar. Trust a copper pipe and your pie arrives as a memo; carry the tin up three flights and the whole hallway swings.",
+      "ground": {
+        "chapter": 22,
+        "label": "the Boonberry Fool at the unmarked hatch"
+      }
+    },
+    {
+      "id": "boon-gravy-hallway",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "waps",
+        "n": 22
+      },
+      "hint": "Give clowns WAP twenty-two times.",
+      "line": "At the late tables they say old Gravy Davis spilled infinitely many pies and never once mopped the warmth dry — which left just enough unclosed room for the hallway players to invent jazz.",
+      "ground": {
+        "chapter": 23,
+        "label": "the unclosed sliver and the hallway horns"
+      }
     }
   ]
 }

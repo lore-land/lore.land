@@ -1970,7 +1970,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
       case 'chair': thing.w = 30; thing.h = 26; break;
       case 'throne': thing.w = 34; thing.h = 36; break;
       case 'subject': thing.w = 24; thing.h = 32; thing.loaf = Math.random() < 0.6; break;
-      case 'clown': thing.w = 26; thing.h = 32; thing.fatal = false; thing.vx = 0; thing.honk = rand(0, 6); thing.want = 1; thing.fed = 0; break;
+      case 'clown': thing.w = 26; thing.h = 32; thing.fatal = false; thing.vx = 0; thing.honk = rand(0, 6); thing.want = 1; thing.fed = 0; thing.canWonder = rand(0, 1) < 0.28; thing.wonderT = 0; break;
       case 'switch': thing.w = 30; thing.h = 30; thing.fatal = false; break;
       case 'berry': thing.w = 24; thing.h = 22; thing.fatal = false; break;
       case 'boneberry': thing.w = 22; thing.h = 20; thing.fatal = false; break;
@@ -5526,8 +5526,23 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
         }
         if (thing.kind === 'clown') {
           if (thing.fedT > 0) thing.fedT -= dt;
+          // Quietly, without announcing why, a clown who lingers wondering in the direction of the pie can go home satisfied.
+          if (!thing.wapped && thing.canWonder && thing.y > 60 && thing.y < run.y + 12 && Math.abs(thing.x - run.x) < LANE_W * 2.1) {
+            thing.wonderT = (thing.wonderT || 0) + dt;
+            if (thing.wonderT >= 2.2) {
+              thing.wapped = true;
+              thing.wapT = 0;
+              thing.fed = thing.want || 1;
+              thing.spin = 0;
+              run.satisfied += 1;
+              tally('pie', 1, 'satisfied');
+              if (run.filling <= run.aura) run.filling = Math.min(1, run.filling + 0.12);
+              else run.aura = Math.min(1, run.aura + 0.12);
+              run.bursts.push({ x: thing.x, y: thing.y - 26, t: 0, size: 0.55 });
+            }
+          }
           // Past the pie still hungry: it goes off wanting.
-          if (!thing.passedBy && thing.y > run.y + 24) {
+          if (!thing.wapped && !thing.passedBy && thing.y > run.y + 24) {
             thing.passedBy = true;
             if (thing.fed > 0) run.tags.push({ x: thing.x, y: thing.y - 40, t: 0, text: 'WANTED MORE' });
           }

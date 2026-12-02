@@ -17,7 +17,7 @@
   title: "Two Springs Under the Sill"
   mood: "path"
   period: "winter"
-  logline: "At a swollen canal lock where sweetened brine meets bitter orchard runoff, the gates learn to share one chamber by taking turns every third chime — while Mr. BaneWAP sits on the wall tasting bitter jam."
+  logline: "At a swollen canal lock where sweetened brine meets bitter orchard runoff, the gates learn to share one chamber by taking turns every third chime — while a dry-bank mime and a re-sweetened Mr. BaneWAP test where courtesy ends."
   epigraph: "Two waters need never pretend to be one in order to share a sill."
 }
 
@@ -30,9 +30,9 @@
   represents: "Oaths, merges, and non-destructive composition"
   next_construct: "@ (perspective)"
   observed_open_room: "&{canal_lock}@lockkeeper"
-  observed_close_room: ".{tide_sill}@lockkeeper"
-  sigils_present: "& @ ."
-  sigils_absent: "~ # ? ! * ^ = % $"
+  observed_close_room: "~<grate_step>@boof"
+  sigils_present: "& ? @ . ~"
+  sigils_absent: "# ! * ^ = % $"
 }
 
 ^"biome"{
@@ -52,46 +52,48 @@
 }
 
 ^"stations"[
-  s01: { title: "The Swollen Lock" .spw: "&{canal_lock}@lockkeeper" container: "room" $material: "oak" =lean: "bone" %words: 140 %sentences: 6 %paragraphs: 3 }
-  s02: { title: "The third chime" .spw: "&<third_chime>@the_land" container: "passage" $material: "ink" =lean: "boon" %words: 173 %sentences: 8 %paragraphs: 3 }
-  s03: { title: "The bitter jam" .spw: "@{bitter_jam}@boof" container: "room" $material: "flour" =lean: "bane" %words: 131 %sentences: 9 %paragraphs: 3 }
-  s04: { title: "The tide sill" .spw: ".{tide_sill}@lockkeeper" container: "room" $material: "" =lean: "bone" %words: 76 %sentences: 3 %paragraphs: 2 }
+  s01: { title: "The Swollen Lock" .spw: "&{canal_lock}@lockkeeper" container: "room" $material: "oak" =lean: "bone" %words: 275 %sentences: 15 %paragraphs: 6 }
+  s02: { title: "The dry bank" .spw: "?[dry_bank]@mime" container: "window" $material: "flour" =lean: "bone" %words: 321 %sentences: 19 %paragraphs: 7 }
+  s03: { title: "The third chime" .spw: "&<third_chime>@the_land" container: "passage" $material: "ink" =lean: "bone" %words: 353 %sentences: 15 %paragraphs: 7 }
+  s04: { title: "The bitter jam" .spw: "@{bitter_jam}@boof" container: "room" $material: "flour" =lean: "bane" %words: 250 %sentences: 20 %paragraphs: 6 }
+  s05: { title: "The tide sill" .spw: ".{tide_sill}@lockkeeper" container: "room" $material: "" =lean: "bane" %words: 85 %sentences: 4 %paragraphs: 2 }
+  s06: { title: "The grate step" .spw: "~<grate_step>@boof" container: "passage" $material: "glass" =lean: "bone" %words: 84 %sentences: 3 %paragraphs: 2 }
 ]
 
 %"scale"{
-  %words: 520
-  %sentences: 26
-  %paragraphs: 11
-  %rooms: 4
-  %pages: 1.9
-  %reading_minutes: 2.3
-  %words_per_sentence: 20
-  %sentences_per_paragraph: 2.4
-  %paragraphs_per_minute: 4.9
+  %words: 1368
+  %sentences: 76
+  %paragraphs: 30
+  %rooms: 6
+  %pages: 5
+  %reading_minutes: 5.9
+  %words_per_sentence: 18
+  %sentences_per_paragraph: 2.5
+  %paragraphs_per_minute: 5
 }
 
 ~"flow"{
-  room_words: "140 173 131 76"
-  room_shape: "▇█▆▄"
-  %sentence_spread: 9.1
-  %longest_sentence: 42
-  %spoken_share: 0.07
+  room_words: "275 321 353 250 85 84"
+  room_shape: "▆▇█▆▃▃"
+  %sentence_spread: 9.7
+  %longest_sentence: 44
+  %spoken_share: 0.17
   lane_pace: "3 5 5 6 4"
-  %leg_cobbles: 200
-  %chars_per_cobble: 15.2
-  caption_load: "15 15 21 13 13"
-  %caption_strain: 0.02
+  %leg_cobbles: 360
+  %chars_per_cobble: 22
+  caption_load: "22 22 20 26 20"
+  %caption_strain: 0.18
 }
 
 ^"dimensions"{
-  lean: "bone 2, bane 1, boon 1"
-  material: "flour 1, ink 1, oak 1"
-  container: "room 3, passage 1"
-  cast: "boof 1"
+  lean: "bone 4, bane 2"
+  material: "flour 2, glass 1, ink 1, oak 1"
+  container: "room 3, passage 2, window 1"
+  cast: "boof 2"
   tropes: "silent-protest off-switch said-so plain-lines slow-gift"
   wonders_echoed: "seam-otters ink-herons rail-pins two-springs-one-bed"
-  %title_on_page: 0.67
-  %biome_on_page: 0.65
+  %title_on_page: 1
+  %biome_on_page: 0.82
 }
 
 ^"assets"{
@@ -106,7 +108,7 @@
 }
 
 %"gut_health"{
-  flora: { rooms: 4 sections: 5 wonders: 1 creatures: 0 lore_lines: 3 }
+  flora: { rooms: 6 sections: 7 wonders: 1 creatures: 0 lore_lines: 4 }
   wonder_ids: ["bitter-orchard-jam"]
   permeability: "live page + /pie/ voyage leg + ?/ doors"
 }

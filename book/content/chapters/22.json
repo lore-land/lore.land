@@ -1,10 +1,10 @@
 {
   "chapterNumber": 22,
   "title": "Three Roofs Higher",
-  "logline": "Behind the guild basements, a sloped copper parcel chute turns every bundle into a description of what someone else packed, while receipts blow backward up the return duct.",
+  "logline": "Behind the guild basements, a sloped copper parcel chute turns every bundle into a description of what someone else packed — so the Boonberry Fool shares a word with Boof and the porter carries the warm tin by hand.",
   "epigraph": "Never camp inside a chute; gravity takes the bundle, and the draft keeps the paper.",
   "inWhich": "parcels slide down a copper chute as descriptions of someone else’s bundle while receipts blow up the return duct",
-  "description": "Chapter 22 of Lore.Land: Three Roofs Higher. Twisting behind Bonk City's kitchen walls and guild cellars runs a riveted copper parcel chute humming with brass static and warm cinnamon air. Cellar mice ride ribbon ends, the Fool makes a single sideways cameo through an unmarked hatch, bundles emerge described as somebody else's packing, and pink receipts sail straight back up the parallel return duct.",
+  "description": "Chapter 22 of Lore.Land: Three Roofs Higher. Twisting behind Bonk City's kitchen walls and guild cellars runs a riveted copper parcel chute humming with brass static and warm cinnamon air. Cellar mice ride ribbon ends, the Boonberry Fool steps out of an unmarked hatch to trade irreverent clown lore and a roasted boneberry with Boof, bundles emerge described as somebody else's packing, and the porter chooses to carry the warm pie tin up three flights by hand.",
   "mood": "labyrinth",
   "period": "winter",
   "pillars": [
@@ -93,7 +93,8 @@
         "Boof",
         "ears",
         "paws",
-        "nose"
+        "nose",
+        "boneberry"
       ]
     },
     {
@@ -105,7 +106,8 @@
         "Fool",
         "bundle",
         "kitchen",
-        "hat"
+        "hat",
+        "clown"
       ]
     }
   ],
@@ -118,6 +120,7 @@
         "air": "Riveted copper humming with static, warm cinnamon air, and two gate-pigeons asleep on the upper latch."
       },
       "data-motif": "receipt",
+      "data-trope": "records",
       "climate": {
         "tempo": "day",
         "tint": "ember",
@@ -153,7 +156,15 @@
         },
         {
           "type": "paragraph",
+          "text": "Every riveted joint in that pipe had been stamped with steady, unglamorous precision — iron collars bolted true so a heavy hamper could ride three stories without rattling a brick loose. Yet down in the cellar, the narrow corridor caught every thump and threw it back a half-beat late, like a hallway horn section answering a drum."
+        },
+        {
+          "type": "paragraph",
           "text": "Up by the alley intake, two gate-pigeons had migrated off the parcel gate’s counterweight to nap on the warm copper latch, riding it lightly whenever a crate pushed through. Nobody woke them. Below in the cellar, the porter stood beside the woven landing hamper holding both receipts from the morning’s deliveries and looking deeply unconvinced."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Listen to that pipe,” the porter told Boof, tapping the brass elbow with his thumb. “Built to save a man three flights of oak, and it still makes twice the paper.”"
         },
         {
           "type": "paragraph",
@@ -177,9 +188,10 @@
       "type": "custom-fool",
       "room": {
         "spw": "!<unmarked_hatch>@fool",
-        "air": "A brief passing streak of bells and ribbon ends: you go through a chute, you never camp in it."
+        "air": "Bells, copper static, and dry irreverence: the Boonberry Fool drops out of the elbow to trade truth with Boof."
       },
       "data-motif": "chute",
+      "data-trope": "wap",
       "climate": {
         "tempo": "day",
         "tint": "gold",
@@ -188,17 +200,29 @@
       "content": [
         {
           "type": "paragraph",
-          "text": "Halfway along the cellar wall, an unmarked brass inspection hatch clacked open on its own. For precisely two seconds the Boonberry Fool slid straight past inside the copper elbow, heels first, balancing a saucer on one boot and tipping an invisible cap to three cellar mice who were riding a trailing ribbon end like a sled.",
+          "text": "Halfway along the cellar wall, an unmarked brass inspection hatch clacked open on its own. Out slid the Boonberry Fool, heels first and grinning crookedly, balancing an empty stoneware saucer on one boot while three cellar mice rode his trailing coat-ribbon like a winter sled.",
           "lean": "boon"
         },
         {
           "type": "paragraph",
-          "text": "“Never camp inside a passage!” the Fool called over his shoulder as copper static lifted his collar. Before the porter could reach the latch, the Fool had shot cleanly out the far bend toward the canal vaults, leaving only a stray bell-note ringing in the brass.",
-          "lean": "boon"
+          "text": "“Never camp inside a passage!” the Fool called, catching the iron stanchion with one hand and dropping lightly onto the flagstones beside Boof. “And never let a committee pipe your supper, Porter — pipes love summaries and hate crust.”"
         },
         {
           "type": "paragraph",
-          "text": "He did not come back, and nobody expected him to; this season belonged to heavier tables and plainer lines, and even the Fool knew when a cameo was enough."
+          "text": "The porter snorted. “I thought you were staying out of Book Two’s serious business.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Serious business is just clown lore with a stiff collar,” the Fool said cheerfully, crouching down to Boof’s eye level so his bells stopped jingling. “Every solemn clerk in Bonk City thinks WAP is a municipal nuisance, when half the town only stays warm because somebody knows how to take a pie in the eye without filing a grievance.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof bumped her cold nose once against his sleeve — the old grounded truce between a working dog who hated nonsense and the one fool who never lied about what a joke cost. He dug into his waistcoat pocket, bypassed a shiny cluster of sweet boonberries with a knowing wink, and rolled a dry, smoked boneberry across the flagstone."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Still no sweet tooth?” the Fool asked as Boof snapped it up cleanly. “Good. Keep the bones. Somebody’s got to remember what holds weight after the horns stop blowing.” He tipped his belled cap to the plain-line figure by the hatch, ducked back into the copper bend, and vanished toward the canal vaults leaving one bent brass note ringing in the elbow.",
+          "lean": "boon"
         }
       ]
     },
@@ -209,6 +233,7 @@
         "air": "Every bundle packed upstairs lands downstairs as a clean description of somebody else's parcel."
       },
       "data-motif": "receipt",
+      "data-trope": "never-smaller",
       "climate": {
         "tempo": "sunset",
         "tint": "teal",
@@ -226,8 +251,45 @@
         },
         {
           "type": "paragraph",
+          "text": "“Well, that’s charming,” the porter groaned, holding the pink slip up to the lantern. “You can’t bake a crust out of a description of a joiner’s pocket.”"
+        },
+        {
+          "type": "paragraph",
           "text": "The cellar mice hopped cheerfully off the ribbon ends and curled up inside the hamper while the porter turned the paper over twice. “Promise the next stone, not the road,” he muttered, eyeing the whistling return duct. “At least when you carry a tin by hand, it stays a tin.”",
           "lean": "bone"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "Carried Three Flights by Hand",
+      "room": {
+        "spw": "&{hand_carry}@porter",
+        "air": "Up narrow plaster stairwells where kitchen voices edit recipes across landings, the warm tin keeps its weight."
+      },
+      "data-motif": "chute",
+      "climate": {
+        "tempo": "sunset",
+        "tint": "hearth",
+        "hook": "hand-carry"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Rather than risk the last real pie tin to the copper elbow, the porter latched the chute door shut, tucked the warm sliver tin into a folded linen cloth, and started up the narrow service stairs on foot. Boof trotted ahead on the treads while the plain-line figure climbed one step behind, hat floating clear of the plaster ceiling."
+        },
+        {
+          "type": "paragraph",
+          "text": "Each landing had its own voice. On the first floor, scullery singers traded a two-bar clap off the tile corridor while a brass pot-lid answered a beat late. On the second, three bakers from three different wards argued warmly over crust salt, editing each other’s spice lists out loud until the mixture smelled right across the whole hallway."
+        },
+        {
+          "type": "paragraph",
+          "text": "Outside the third-floor landing door, a hungry clown in a patched coat stood leaning against the jamb. Nobody threw him a slice and nobody said a word. He simply tilted his painted face in the direction of the warm tin in the porter’s hands, stood wondering quietly for a long, unhurried minute, let out a deep content sigh, straightened his collar, and strolled off down the corridor looking completely fed.",
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "The porter glanced at Boof and did not bother trying to explain it. Up three roofs, the tin was still warm, still heavy, and still undeniably a tin."
         }
       ]
     },
@@ -235,7 +297,7 @@
       "type": "custom-reflection",
       "room": {
         "spw": ".{return_duct}@porter",
-        "air": "The porter stops chasing pink slips up the draft and carries the warm pie tin by hand."
+        "air": "The porter stops chasing pink slips up the draft and keeps what survived the climb."
       },
       "data-motif": "receipt",
       "climate": {
@@ -246,7 +308,7 @@
       "content": [
         {
           "type": "paragraph",
-          "text": "One last pink receipt fluttered out of the return duct, danced on the warm draft, and settled gently on Boof’s broad dark brow. She shook it off onto the stone beside the hamper. It had no sender, no weight, and {{slip-line}} written neatly across its face.",
+          "text": "One last pink receipt fluttered out of the upper return duct vent, danced on the warm draft, and settled gently on Boof’s broad dark brow. She shook it off onto the landing stone. It had no sender, no weight, and {{slip-line}} written neatly across its face.",
           "slots": {
             "slip-line": {
               "clock": "minute",
@@ -267,7 +329,31 @@
         },
         {
           "type": "paragraph",
-          "text": "The porter latched the copper hatch shut, picked up a warm pie tin in both calloused hands, and nodded toward the cellar stairs. Beside him, the figure caught a drifting loop of parcel twine on his shorter right arm, tied it in a single clean bow around the hamper handle, and stepped silently out into the dusk."
+          "text": "Beside the landing door, the plain-line figure caught a drifting loop of parcel twine on his shorter right arm, tied it in a single clean bow around the hamper handle, and stepped silently out into the dusk."
+        }
+      ]
+    },
+    {
+      "type": "custom-path",
+      "room": {
+        "spw": "!<school_stair>@porter",
+        "air": "Across the dusk-lit lane, tallow candles blink on inside the adult night school."
+      },
+      "data-motif": "receipt",
+      "climate": {
+        "tempo": "night",
+        "tint": "gold",
+        "hook": "school-stair"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "“Where does that tin go next?” a laundress called from the doorway, wiping steam from her spectacles."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Over to the night school,” the porter said, nodding toward the tallow-lit windows across the lane where grown workers were already setting waxed string and brass dividers on the oak benches. “Clem wants a real rim to measure — not a paper copy of one.”",
+          "lean": "bone"
         }
       ]
     }
@@ -281,7 +367,10 @@
         "description": "A parallel brass return duct blows receipts straight back upward into the roofs, defeating anyone who tries to paper the chute's deliveries."
       },
       {
-        "description": "The Boonberry Fool makes his only brief cameo of Book Two sliding heels-first past an unmarked cellar hatch, reminding everyone never to camp inside a passage."
+        "description": "The Boonberry Fool steps out of an unmarked cellar hatch to trade dry clown-lore truth and a smoked boneberry with Boof, reminding everyone never to camp inside a passage."
+      },
+      {
+        "description": "Carrying a warm sliver tin up three flights of narrow hallway stairs preserves the weight and groove that automated pipes strip into pink slips."
       }
     ]
   },
@@ -291,13 +380,13 @@
     "people": [
       {
         "name": "the cellar porter",
-        "want": "a warm pie tin delivered to the bakehouse without turning into an inventory of lamp-wicks",
+        "want": "a warm pie tin delivered to the night school without turning into an inventory of lamp-wicks",
         "voice": "gruff, practical, deeply skeptical of pipes"
       },
       {
-        "name": "an unseen tinsmith upstairs",
-        "want": "the return duct unblocked so her lunch slip stops circling the third floor",
-        "voice": "echoes hollowly down the copper elbow"
+        "name": "the Boonberry Fool",
+        "want": "to keep clown lore honest and slip Boof a savory smoked boneberry before the clerks arrive",
+        "voice": "dry, irreverent, bells stilled the moment he crouches to dog-height"
       },
       {
         "name": "the cellar mice",
