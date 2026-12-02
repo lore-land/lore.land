@@ -7,12 +7,12 @@
 #:status #!active
 
 ~<rationale>{
-  Between 2026-11-30 and 2026-12-02, lore.land grew across signature-keyed room state, cast ecology and the public game ecosystem seed, cross-book trope wiring and trail navigation, Book Two character-arc audio, pacing expansion through Chapter 19, and three tested pure modules for the Household Key and Late Table, formula-only Folio valuation, and client-side Spw margin note-passing. This cache holds exact current measurements, the synthesized thematic and architectural direction for Novel Writing Month and holiday preparation, and the next ready slices so any future session can resume without re-surveying.
+  Between 2026-11-30 and 2026-12-02, lore.land grew across signature-keyed room state, cast ecology and the public game ecosystem seed, cross-book trope wiring and trail navigation, Book Two character-arc and temporal/challenge audio, full Book Two pacing expansion through Chapter 26, gameplay visual-trope rebalancing, in-game story readability and layout presets, and three tested pure modules for the Household Key and Late Table, formula-only Folio valuation, and client-side Spw margin note-passing. This cache holds exact current measurements, the synthesized thematic and architectural direction for holiday preparation, and the next ready slices so any future session can resume without re-surveying.
 }
 
 ^"meta"{
   .updated: "2026-12-02"
-  .role: "Resume cache for Book Two pacing (ch20 to ch26), Household Key and Late Table wiring, holiday Folios and Broadside No. 2, Spw note-passing, and gameplay/audio interactivity"
+  .role: "Resume cache for Household Key and Late Table wiring, holiday Folios and Broadside No. 2, Spw margin note-passing UI, offline train caching, and canon surface updates"
   .consumer: "lore.land"
   .posture: "descriptive snapshot and open direction; prose source of truth remains book/content/chapters/*.json"
 }
@@ -39,9 +39,9 @@
 
 %"measured"{
   .note: "counted 2026-12-02 from book/content/chapters/*.json paragraphs (excluding titles, epigraphs, captions, alt text, lore, and tables)"
-  %book_one_words: 18693
-  %book_two_words: 16706
-  %total_words: 35399
+  %book_one_words: 18504
+  %book_two_words: 20232
+  %total_words: 38736
   %wonders: 98
   %characters: 17
   %playable_carriers: 6
@@ -54,15 +54,15 @@
   ch18_measure: "1213 words, 5 rooms, 16.0 words/sentence, 64 max paragraph, 13% spoken, closes on passage ~<kiln_alley_steps>@porter"
   ch19_measure: "1727 words, 6 rooms, 80 max paragraph, 28% spoken, closes on passage ~<towpath_bend>@boof; includes apprentice Toma choice, Boof savory kiln boneberries, and winter moon over unpriced glass"
   ch20_to_ch22_measure: "ch20 (6 rooms, dry-bank MAW mime + tidal moon perigee + BaneWAP sometimes jam, closes ~<grate_step>@boof), ch21 (6 rooms, 14-inch cobble wet-ring inference + boneberry reward, closes ~<cellar_draught>@boof), ch22 (6 rooms, grounded Boof + Boonberry Fool hatch scene + hand-carried sliver tin + quiet wondering clown, closes !<school_stair>@porter)"
-  ch23_to_ch26_measure: "522 to 685 words each, 4 rooms each; four still close on ground rooms"
+  ch23_to_ch26_measure: "ch23 (1015 words, 6 rooms, night-school brass dividers + Gravy Davis hallway-jazz rumour + lunar portal myth, closes ~<courtyard_lantern>@boof), ch24 (760 words, 6 rooms, clerk hesitation + double shutter + smoked boneberry trade, closes ~<bakehouse_arch>@boof), ch25 (1114 words, 6 rooms, bakehouse vault + Boonberry Fool boneberry reward + quiet wondering clown + brass damper unlatch, closes !<plaza_trestle>@baker), ch26 (1127 words, 6 rooms, Great Table + washer-up in honour + BaneWAP sometimes jam + uneven 1pi-approaching slice + hallway brass toast + unexplained warm Egg)"
 }
 
 ^"landed"{
   foundation: "signature-keyed room state (rooms-state.mjs), Cast and Ecology Hub (/characters/), 17 canonical characters with ECOLOGY_TIES, 15 native Book Two wonders (98 total), 6th playable carrier washer in /pie/, pure chapter rules for ch16 to ch26 (chapter-rules.mjs), Play This Chamber drawer (chamber-seed.mjs), and public ecosystem-seed.json"
-  tropes: "all 17 tropes mapped across Books One and Two in tropes.json with non-empty story/lanes track stations (0 zero-track tropes); trope-strip.mjs renders clickable cross-chapter trail links and story/lanes stations"
+  tropes: "all 17 tropes mapped across Books One and Two in tropes.json with non-empty story/lanes track stations (0 zero-track tropes); trope-strip.mjs renders clickable cross-chapter trail links and story/lanes stations; in-lane trope reveal pills rebalanced to clear HUD/captions with 1.9s readable fade, shelf rosette trimmed away from chapter track, active gift pill capped to 3+overflow, and foretold prophecy cards shifted clear of top pills"
   audio: "6 Book Two character motifs added to audio-tropes.spw (18 themes total); authored =develop arcs extended to ch16, ch17, ch18, ch19, ch21, ch23, ch24 (16 authored developments total); characterArcPlan(who, chapter, opts), temporalThemePlan({ hour, theme, elapsed }), tropeChallengePlan(tropeId, stage), and piApproximationPlan(step) added in story-plans.mjs with gravy_hallway style in jazz.mjs and wired in pie-sound.mjs; scullery, belfry, canal, bakehouse ambiences and stoneware, copper materials added in scored-plans.mjs"
-  gameplay: "quiet clown-wondering satisfaction added in pie-game.mjs (unannounced, never explicit); 4 new Book Two pie-lore.json lines (boneberry reward, moon portal myth, Boonberry Fool hatch, Gravy Davis hallway-jazz rumour)"
-  prose: "Book Two pacing expansion landed for ch16 through ch22 (The Second Place, Ledger of Unasked Questions, Flour in the Bell-Tower, The Snails Who Ate the Prices, Two Springs Under the Sill, At the Nose of the Work, Three Roofs Higher)"
+  gameplay: "quiet clown-wondering satisfaction added in pie-game.mjs (unannounced, never explicit); 4 new Book Two pie-lore.json lines (boneberry reward, moon portal myth, Boonberry Fool hatch, Gravy Davis hallway-jazz rumour); improved in-game story readability (paper-halo road words, 14.5px high-contrast lane captions, refined .pie-flow-para and .pie-caption typography) and expanded Setup layouts (Story & lanes, Quiet carry, plus active aria-pressed state)"
+  prose: "Book Two pacing expansion landed across all chapters ch16 through ch26"
   pure_modules: "three strict @ts-check modules with passing unit tests added and ready to wire: audience-gate.mjs (Household Key + Late Table + checkLateTwin validator), folio-value.mjs (formula-only Seeds ask within -25% to +15%, %fulfill, and reachability audit), and margin-notes.mjs (six-word hospitality grammar + #spw64= Spw note-passing with HELD and audience guards)"
 }
 
@@ -78,16 +78,14 @@
 
 ^"next_slices"{
   .note: "ordered resume slices; none is automatic until executed"
-  slice_ch20_to_ch22: "Expand ch20 (Two Springs Under the Sill: lockkeeper, toll-guild boatman, dry-bank MAW mime courtesy vs NIMBYism, tidal moon perigee, re-sweetened Mr. BaneWAP adding sometimes over bitter orchard jam, Boof answering a closed square in kind; close on ~<grate_step>@boof), ch21 (At the Nose of the Work: 14-inch cobble-height inference from wet rings and grate steam, Boof savory boneberry reward; close on ~<cellar_draught>@boof), and ch22 (Three Roofs Higher: grounded irreverent Boof + Boonberry Fool scene at unmarked_hatch, porter hand-carrying sliver tin against copper chute summarization, Boonhonk hallway-brass pipeline invariant; close on !<school_stair>@porter)"
-  slice_ch23_to_ch26: "Expand ch23 (Pi at the Night School: Clem/Ida/Noor adult bench refusing to fudge brass dividers past 3.14, Gravy Davis warm-overflow hallway-jazz table rumour, lunar angular-diameter portal myth, Boof unpriced chalk mark; close on ~<courtyard_lantern>@boof), ch24 (Four Windows in One Wall: docket clerk hesitation + Boof opening two masking shutters), ch25 (Before the Vault Opens Itself: baker + Boof unlatching brass vent lever early, polite clowns including one quietly satisfied by wondering toward a pie, MAW on invisible warming racks enacting threshold hospitality, Boonberry Fool cameo), and ch26 (The Feast of the Uneven Slice: 7 rooms, washer-up in honour while BoonWAP carries plates, BaneWAP sometimes jam, Boof + Fool dry fellowship + roasted boneberry reward, laughing clerk uneven 1pi-approaching spill, hallway brass toast, warm unexplained Egg)"
   slice_wire_audience_and_folios: "Wire audience-gate.mjs into projection.mjs, bindery.mjs + index.html (#bindery Household Key & Holiday Reading Aloud drawer), references.mjs + references.json (add PG + late twins for ch20, ch21, ch23, ch25, ch26 + Gravy Davis / moon portal / dry bank rumours), and book-check.mjs (enforce checkLateTwin); wire folio-value.mjs into folio-wall.mjs + folios/index.html + folios.json (holiday gift folios with %fulfill and transparent formula receipts); add Broadside No. 2 (The Night-School Tin holiday foldable sheet) to zine/index.html"
-  slice_wire_interactivity_and_offline: "Wire margin-notes.mjs into book/scripts/script.mjs + reading.css; add quiet clown-wondering satisfaction (no explicit toast/banner) and %pi_approx carry provenance in pie-game.mjs + gravy_hallway jazz style/lean in jazz.mjs/story-plans.mjs + new pie-lore.json lines; add /zine/, /folios/, and lazy vendor/spw-seed.mjs to keepChapters() in reading-switches.mjs for full offline train scripting"
+  slice_wire_interactivity_and_offline: "Wire margin-notes.mjs into book/scripts/script.mjs + reading.css; add %pi_approx carry provenance in pie-game.mjs; add /zine/, /folios/, and lazy vendor/spw-seed.mjs to keepChapters() in reading-switches.mjs for full offline train scripting"
   slice_canon_surfaces_and_grants: "Add .spw/surfaces/hospitality.spw (six-word protocol + three orthogonal planes), register in .spw/index.spw and .spw/surfaces/index.spw, promote PLAN.E ^root[audience_gate] and ^root[folio_value] to live, update characters.mjs (Boof boneberry preference + Fool tie), and record a grant in .spw/state/grants.spw"
 }
 
 ^"holds"{
   verified_mathematically: "audience-gate.test.mjs, folio-value.test.mjs, margin-notes.test.mjs, strict tsc types, book:check, pacing:check, and the 25-step CI suite"
-  not_yet_done: "prose expansion of chapters 20 through 26, UI wiring of the three new pure modules, Broadside No. 2, quiet clown-wondering in pie-game.mjs, human ear audition of Web Audio synthesis, and headless Chrome smoke tests (npm run smoke)"
+  not_yet_done: "UI wiring of the three new pure modules, Broadside No. 2, human ear audition of Web Audio synthesis, and headless Chrome smoke tests (npm run smoke)"
   guards: "unnamed figure stays plain black ink; WAPboy never appears in public copy, chapter prose, alt text, or titles; watcher/washer-up stays unnamed in prose; Egg stays warm and unexplained; no compass cardinals (dawnward/hearthward/duskward only); no wages; Spw fluency never raises =audience[pg13]"
 }
 
