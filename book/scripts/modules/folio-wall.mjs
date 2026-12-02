@@ -16,10 +16,38 @@
  * maker's hand (a scan, a line, a chamber).
  */
 
+import { computeFolioAsk } from './folio-value.mjs';
+
 const FOLIOS_URL = '/book/content/folios.json';
 const SHELF_URL = '/book/content/world/shelf-list.json';
 const CATALOG_URL = '/book/content/catalog.json';
 const STONE_DAYS = [13, 26];
+
+function readLocalMeasures() {
+  try {
+    const carries = JSON.parse(window.localStorage.getItem('lore.pie.carries.v1') || '{}') || {};
+    const deeds = JSON.parse(window.localStorage.getItem('lore.pie.deeds.v1') || '{}') || {};
+    const almanac = JSON.parse(window.localStorage.getItem('lore.almanac.v1') || '{}') || {};
+    const carryList = Object.values(carries);
+    const carried = carryList.filter((c) => (c?.carried || 0) > 0).length;
+    const held = carryList.filter((c) => c?.maw === 'won').length;
+    const won_back = carryList.filter((c) => c?.maw === 'back').length;
+    const deedList = Object.values(deeds);
+    const satisfied = deedList.reduce((s, d) => s + (Number(d?.waps) || 0), 0);
+    const foils = deedList.reduce((s, d) => s + (Number(d?.foils) || 0), 0);
+    const wonders = Object.keys(almanac?.kept || almanac || {}).length;
+    return {
+      carried: Math.min(26, carried),
+      satisfied: Math.min(carried * 250, satisfied),
+      wonders: Math.min(98, wonders),
+      held: Math.min(carried, held),
+      won_back,
+      foils: Math.min(carried * 60, foils)
+    };
+  } catch {
+    return {};
+  }
+}
 
 const pad = (n) => String(n).padStart(2, '0');
 
@@ -99,7 +127,7 @@ function ensureFilter() {
 
 /* ─── Cards ─────────────────────────────────────────────────────────── */
 
-function renderFolio(folio, { catalog, shelf, eager = false }) {
+function renderFolio(folio, { catalog, shelf, measures, eager = false }) {
   const layers = [...(folio.layers || [])].sort((a, b) => String(a.date).localeCompare(String(b.date)));
   const top = layers[layers.length - 1];
   const seasoned = isSeasoned(folio.glassed);
@@ -108,6 +136,13 @@ function renderFolio(folio, { catalog, shelf, eager = false }) {
   const shelfMate = folio.subject
     ? { subject: folio.subject, lc: folio.lc, dewey: folio.dewey }
     : (shelf?.chapters?.[String(folio.chamber)] || [])[0];
+  const valuation = computeFolioAsk({
+    id: folio.id,
+    baseAsk: folio.baseAsk,
+    fulfill: folio.fulfill,
+    digital: Boolean(folio.digital),
+    measures
+  });
 
   const glass = el('div', { className: 'folio-glass' },
     ...layers.slice(0, -1).map((layer, i) => el('img', {
@@ -139,7 +174,14 @@ function renderFolio(folio, { catalog, shelf, eager = false }) {
       el('div', {}, el('dt', {}, seasoned ? 'Seasoned' : 'Seasons'), el('dd', {}, seasoned ? 'clear' : (stone ? `on the ${stone.getDate()}th — still liquid` : 'still liquid'))),
       layers.length > 1 ? el('div', {}, el('dt', {}, 'Layers'), el('dd', {}, `${layers.length}, oldest ${fmt(layers[0].date)}`)) : null,
       chapter ? el('div', {}, el('dt', {}, 'Stands near'), el('dd', {}, el('a', { href: chapter.href }, `Chapter ${pad(chapter.number)} · ${chapter.title}`))) : null,
-      shelfMate ? el('div', {}, el('dt', {}, 'In the stacks'), el('dd', {}, `${shelfMate.subject}${shelfMate.lc ? ` · LC ${shelfMate.lc}` : ''}${shelfMate.dewey ? ` · Dewey ${shelfMate.dewey}` : ''}`)) : null
+      shelfMate ? el('div', {}, el('dt', {}, 'In the stacks'), el('dd', {}, `${shelfMate.subject}${shelfMate.lc ? ` · LC ${shelfMate.lc}` : ''}${shelfMate.dewey ? ` · Dewey ${shelfMate.dewey}` : ''}`)) : null,
+      el('div', {}, el('dt', {}, 'Seeds ask'), el('dd', {}, `$${valuation.ask} (base $${valuation.baseAsk}${valuation.deltaPercent ? `, ${valuation.deltaPercent > 0 ? '+' : ''}${valuation.deltaPercent}%` : ''})`)),
+      el('div', {}, el('dt', {}, '%fulfill'), el('dd', {}, `${Math.round(valuation.fulfill * 100)}% · ${valuation.fulfillMode}`))
+    ),
+    el('details', { className: 'folio-receipt' },
+      el('summary', {}, 'Formula receipt · Spw'),
+      el('p', { className: 'folio-receipt-terms' }, valuation.terms.length ? valuation.terms.join(' · ') : 'Base Seeds ask (bounded strictly within -25% to +15% by reachable reading & lane stewardship).'),
+      el('code', { className: 'folio-receipt-spw' }, valuation.spw)
     )
   );
 
@@ -169,9 +211,10 @@ export async function initFolioWall() {
   const status = el('p', { className: 'folio-status' },
     `${folios.length} folio${folios.length === 1 ? '' : 's'} on the wall · ${liquid} still liquid · new folios season on the 13th and the 26th.`);
 
+  const measures = readLocalMeasures();
   const section = (title, list) => list.length ? el('section', { className: 'folio-shelf', 'aria-label': title },
     el('h2', { className: 'folio-shelf-title' }, title),
-    el('div', { className: 'folio-grid' }, list.map((f, i) => renderFolio(f, { catalog, shelf, eager: i < 6 })))) : null;
+    el('div', { className: 'folio-grid' }, list.map((f, i) => renderFolio(f, { catalog, shelf, measures, eager: i < 6 })))) : null;
 
   mount.replaceChildren(status, section('The maker’s folios', makers), section('Readers’ folios', readers) || el('p', { className: 'folio-status' }, 'No readers’ folios yet. The first one will be glassed here.'));
   mount.dataset.ready = 'true';

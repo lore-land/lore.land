@@ -322,13 +322,14 @@
       "firstChapter": 1,
       "href": "/characters/boof.html",
       "material": "berry",
-      "line": "A working dog. Works for the land wherever the fences stand, and trusts an honest scent before a name.",
+      "line": "A working dog. Works for the land wherever the fences stand, prefers savoury smoked boneberries over sweet boonberries, and trusts an honest scent before a name.",
       "traits": [
         "nose first",
         "works for the land",
+        "savoury boneberry palate",
         "patient"
       ],
-      "temperament": "Unhurried until she is not; trusts a scent before a name.",
+      "temperament": "Unhurried until she is not; takes real reward in smoked boneberries and trusts a scent before a name.",
       "want": "To finish the rounds with nothing unaccounted for.",
       "limit": "Cannot read, and will not be told what a smell means.",
       "weight": {
@@ -385,6 +386,16 @@
             25
           ],
           "note": "Unlatches the bakehouse damper before the feast crust scorches."
+        },
+        {
+          "to": "clown",
+          "kind": "dry_fellowship",
+          "chapters": [
+            22,
+            25,
+            26
+          ],
+          "note": "Trades smoked boneberries with the Boonberry Fool at the unmarked hatch and Great Table, never as pay."
         }
       ],
       "playableCarrier": null,

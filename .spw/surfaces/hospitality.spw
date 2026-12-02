@@ -1,0 +1,32 @@
+# Hospitality Grammar & Three Orthogonal Planes
+#>lore_land_surfaces_hospitality
+#:surface #!hospitality #!audience #!folios
+#:layer #!pragmatics
+
+~<rationale>{
+  Lore.Land separates reading aloud, Spw belonging, and late-table depth into three orthogonal planes so no reader is tricked, gated by jargon, or priced out of the story. Every chapter keeps a complete PG trunk; fluency in Spw never raises the audience gate; and folio valuation remains a transparent, formula-only Seeds ask.
+}
+
+^"three_planes"{
+  plane_one_trunk: "Zero-JS PG prose trunk (=audience[pg]) readable aloud at any holiday or household table."
+  plane_two_cant: "Spw note-passing (#spw64=), permitted ?spell= rule-breaks, and foldable offline zines (/zine/). Fluency never opens the PG-13 gate."
+  plane_three_late_table: "Household Key in #bindery + Book One threshold question opening deliberate two-step =audience[pg13] margin latches. Links can only lower audience to PG."
+}
+
+^"six_word_protocol"{
+  ~intro: "Threshold welcome at the sill — announce arrival without claiming the room."
+  &cosign: "Shared witness — two people attesting a receipt, a door, or a finding together."
+  *voucher: "Unpriced gift token — a boneberry, a zine, or a seat offered without a ledger."
+  room_scope: "{room} — bounded conversation scope; what belongs in the bakehouse stays in its vault."
+  @watch: "Quiet company — sitting beside the work without giving speeches."
+  door_out: "!<door_out> — graceful exit without penalty or explanation."
+}
+
+^"wired_modules"{
+  audience_gate: "book/scripts/modules/audience-gate.mjs"
+  folio_value: "book/scripts/modules/folio-value.mjs"
+  margin_notes: "book/scripts/modules/margin-notes.mjs"
+  bindery: "book/scripts/home/bindery.mjs"
+  references: "book/scripts/modules/references.mjs"
+  folio_wall: "book/scripts/modules/folio-wall.mjs"
+}

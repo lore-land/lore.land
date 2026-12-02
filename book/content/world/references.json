@@ -715,6 +715,121 @@
           "says": "In the bloom garden they say Mr. BaneWAP has never once stopped to smell a thing he announced. Somebody carrying a pie has stopped him {{n}} time{{s}}: a thorned rose cleared, his own off switch thrown before it could fade, and he stood smelling it as if it might last."
         }
       }
+    },
+    {
+      "id": "rumour-dry-bank",
+      "kind": "rumour",
+      "title": "The dry-bank mime’s chalk square",
+      "note": "Along the canal lock, off-duty mimes trace dry squares on the stones. Most neighbours treat it as good courtesy toward wet hems; a few treat it as a fence against anyone else’s joy.",
+      "href": "/book/chapter/20/",
+      "terms": [
+        "dry-bank",
+        "chalk square",
+        "lockkeeper",
+        "mime"
+      ],
+      "chambers": [
+        20,
+        25
+      ],
+      "late": {
+        "notice": "late",
+        "door": "Step into the late-table margin · dry bank",
+        "text": "At the late table, neighbours admit how thin the line runs between asking for a dry coat and drafting a bylaw against laughter. Courtesy leaves a doorway in the chalk; fussiness locks the gate and calls it neatness."
+      }
+    },
+    {
+      "id": "rumour-moon-portal",
+      "kind": "rumour",
+      "title": "The silver door on the winter moon",
+      "note": "Towpath lore says the moon carries a quiet portal back to Boon.land whenever a town grows too tidy — a story that tracks the real winter perigee tide almost closely enough to fool an astronomer.",
+      "href": "/book/chapter/20/",
+      "terms": [
+        "winter moon",
+        "perigee",
+        "lunar",
+        "moon"
+      ],
+      "chambers": [
+        19,
+        20,
+        23,
+        26
+      ],
+      "late": {
+        "notice": "reread",
+        "door": "Step into the late-table margin · lunar myth",
+        "text": "Older readers notice the joke underneath the silver tide: every generation invents a distant door on the moon whenever the kitchen table feels too small, then discovers the warmth was sitting in the furrow at their feet all along."
+      }
+    },
+    {
+      "id": "rumour-boneberry-reward",
+      "kind": "rumour",
+      "title": "Smoked boneberries, never pay",
+      "note": "Boof leaves sweet boonberry jam to the singers and keeps her nose for savoury smoked boneberries from Bone.land — a real reward traded hand to paw, never a salary.",
+      "href": "/book/chapter/22/",
+      "terms": [
+        "boneberry",
+        "boneberries",
+        "smoked boneberry",
+        "Fool"
+      ],
+      "chambers": [
+        21,
+        22,
+        25,
+        26
+      ],
+      "late": {
+        "notice": "kept",
+        "door": "Step into the late-table margin · salt over sugar",
+        "text": "The Boonberry Fool knows why a working hound prefers salt and smoke over syrup: sweetness flatters the crowd, while savoury reward acknowledges the work without pretending to buy the worker."
+      }
+    },
+    {
+      "id": "rumour-gravy-davis",
+      "kind": "rumour",
+      "title": "Gravy Davis and the hallway players",
+      "note": "Night-school tables pass down the folk rumour of Gravy Davis — the warm overflow who spilled too many pies to count, leaving an open hallway that brass and rhythm players filled with Jazz.",
+      "href": "/book/chapter/23/",
+      "terms": [
+        "Gravy Davis",
+        "hallway",
+        "brass",
+        "overflow"
+      ],
+      "chambers": [
+        23,
+        26
+      ],
+      "late": {
+        "notice": "late",
+        "door": "Step into the late-table margin · warm overflow",
+        "text": "Nobody in Bonk City claims one legend invented Jazz alone; the rumour says Gravy Davis simply refused to halt the spill, and the players down the hallway turned an unclosed remainder into swing."
+      }
+    },
+    {
+      "id": "rumour-uneven-pi",
+      "kind": "rumour",
+      "title": "Three, then a tenth, then four hundredths",
+      "note": "At the night school, Clem Furrow refuses to fudge brass dividers past 3.14. An uneven slice keeps the Great Table turning without forcing the circle to reset.",
+      "href": "/book/chapter/26/",
+      "terms": [
+        "dividers",
+        "uneven slice",
+        "sliver",
+        "3.14"
+      ],
+      "chambers": [
+        23,
+        25,
+        26
+      ],
+      "late": {
+        "notice": "reread",
+        "door": "Step into the late-table margin · honest remainder",
+        "text": "Rounding a circle early makes the ledger tidy and the wheel stiff. Leaving the irrational sliver on the cobbles is how a town admits it does not own tomorrow’s arithmetic."
+      }
     }
   ]
 }

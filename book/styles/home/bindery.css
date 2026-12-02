@@ -357,3 +357,69 @@ body[data-surface='monument'] .bindery-copy h2 {
     transition: none;
   }
 }
+
+/* ─── Household Key & Reading Aloud (audience-gate.mjs) ─── */
+.bindery-household {
+  margin-top: 1.15rem;
+  padding: 0.7rem 0.95rem;
+  border: 1px solid var(--hub-line);
+  border-left: 3.5px solid var(--hub-gold);
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--hub-panel) 88%, transparent);
+}
+.bindery-household-summary {
+  cursor: pointer;
+  font-family: var(--font-family-heading, monospace);
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  color: var(--hub-ink);
+}
+.bindery-household-body {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.7rem;
+}
+.bindery-household-status,
+.bindery-household-feedback {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--hub-muted);
+}
+.bindery-household-feedback { color: var(--hub-ink); font-style: italic; }
+.bindery-household-controls,
+.bindery-household-late {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+.bindery-household-late label {
+  flex: 1 1 100%;
+  font-size: 0.86rem;
+  color: var(--hub-ink);
+}
+.bindery-hh-input {
+  min-width: 12rem;
+  padding: 0.36rem 0.6rem;
+  border: 1px solid var(--hub-line);
+  border-radius: 0.4rem;
+  background: var(--hub-paper);
+  color: var(--hub-ink);
+  font: inherit;
+  font-size: 0.86rem;
+}
+.bindery-hh-btn {
+  padding: 0.36rem 0.75rem;
+  border: 1px solid var(--hub-line);
+  border-radius: 999px;
+  background: var(--hub-paper);
+  color: var(--hub-ink);
+  font-family: var(--font-family-heading, monospace);
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+.bindery-hh-btn[aria-pressed='true'] {
+  border-color: var(--hub-gold);
+  background: color-mix(in srgb, var(--hub-gold) 18%, var(--hub-panel));
+}

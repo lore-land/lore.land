@@ -6,6 +6,7 @@
 
 import { isSighting, readSightings } from './sightings.mjs?v=2026_11_05.B';
 import { readCarries } from './pie-carries.mjs?v=2026_11_16.B';
+import { AUDIENCE_STORAGE_KEY, resolveAudienceState } from './audience-gate.mjs';
 
 /* The track (book/content/world/tropes.json): a rumour with a `track` winds between the book and the lanes.
  * Heard here, beside the prose, it is kept (lore.rumours.heard.v1) and said in the lanes when a carry
@@ -110,7 +111,18 @@ function pickEntries(refs, text, chapterNumber, limit = 3) {
   return picked;
 }
 
+function currentAudienceLevel() {
+  try {
+    const stored = JSON.parse(window.localStorage.getItem(AUDIENCE_STORAGE_KEY) || 'null');
+    const q = new URLSearchParams(window.location.search).get('audience');
+    return resolveAudienceState(stored, q === 'pg' ? { level: 'pg' } : null).level;
+  } catch {
+    return 'pg';
+  }
+}
+
 function paintList(list, entries) {
+  const allowLate = currentAudienceLevel() === 'pg13';
   list.replaceChildren(
     ...entries.map((entry) => {
       const item = document.createElement('li');
@@ -132,6 +144,16 @@ function paintList(list, entries) {
       note.className = 'reading-ref-note';
       note.textContent = told || entry.note;
       item.append(kicker, title, note);
+      if (allowLate && entry.late?.door && entry.late?.text) {
+        const late = document.createElement('details');
+        late.className = 'reading-ref-late';
+        const latch = document.createElement('summary');
+        latch.textContent = entry.late.door;
+        const text = document.createElement('p');
+        text.textContent = entry.late.text;
+        late.append(latch, text);
+        item.append(late);
+      }
       return item;
     })
   );

@@ -6,7 +6,7 @@
       "name": "Boof",
       "first": 1,
       "href": "/characters/boof.html",
-      "line": "A working dog. Works for the land wherever the fences stand, and trusts an honest scent before a name.",
+      "line": "A working dog. Works for the land wherever the fences stand, prefers savoury smoked boneberries over sweet boonberries, and trusts an honest scent before a name.",
       "material": "berry",
       "palette": {
         "ground": "#f3e3c8",
@@ -19,9 +19,10 @@
       "traits": [
         "nose first",
         "works for the land",
+        "savoury boneberry palate",
         "patient"
       ],
-      "temperament": "Unhurried until she is not; trusts a scent before a name.",
+      "temperament": "Unhurried until she is not; takes real reward in smoked boneberries and trusts a scent before a name.",
       "knack": null,
       "want": "To finish the rounds with nothing unaccounted for.",
       "limit": "Cannot read, and will not be told what a smell means.",
@@ -81,6 +82,16 @@
             25
           ],
           "note": "Unlatches the bakehouse damper before the feast crust scorches."
+        },
+        {
+          "to": "clown",
+          "kind": "dry_fellowship",
+          "chapters": [
+            22,
+            25,
+            26
+          ],
+          "note": "Trades smoked boneberries with the Boonberry Fool at the unmarked hatch and Great Table, never as pay."
         }
       ],
       "svg": "<svg class=\"lore-portrait-svg\" viewBox=\"0 0 100 100\" width=\"256\" height=\"256\" role=\"img\" aria-label=\"Boof\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"lore-portrait-clip-boof\"><circle cx=\"50\" cy=\"50\" r=\"46\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#f3e3c8\"/><g clip-path=\"url(#lore-portrait-clip-boof)\"><circle cx=\"72\" cy=\"30\" r=\"17\" fill=\"#c86d2c\" opacity=\"0.16\"/><path d=\"M0 84 h16 v-6 h14 v-5 h13 v5 h15 v6 h13 v-8 h12 v5 h17 V100 H0Z\" fill=\"#2f2018\" opacity=\"0.11\"/> <path d=\"M28 62 Q22 40 38 30 Q50 22 62 30 Q74 38 72 56 Q70 70 56 74 L44 74 Q30 72 28 62Z\" fill=\"#8a5a32\"/> <path d=\"M30 40 Q18 44 20 62 Q24 66 30 60Z\" fill=\"#8a5a32\" opacity=\"0.9\"/> <path d=\"M60 30 Q70 24 76 34 Q74 42 66 40Z\" fill=\"#8a5a32\"/> <path d=\"M52 52 Q66 50 78 56 Q80 64 70 66 Q58 66 52 60Z\" fill=\"#d9b48a\"/> <circle cx=\"78\" cy=\"57\" r=\"4\" fill=\"#2f2018\"/> <circle cx=\"56\" cy=\"44\" r=\"3\" fill=\"#2f2018\"/> <path d=\"M36 50 q-3 8 0 15 M42 40 q-4 2 -6 6\" stroke-width=\"1\" stroke=\"#2f2018\" fill=\"none\" opacity=\"0.35\"/> <path d=\"M40 74 Q50 80 60 74\" stroke-width=\"4\" stroke=\"#c86d2c\" fill=\"none\"/> <path d=\"M84 50 q4 -3 8 0 M84 44 q4 -3 8 0\" stroke-width=\"1.6\" stroke=\"#2f2018\" fill=\"none\" opacity=\"0.6\"/></g><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke-width=\"3\" stroke=\"#c86d2c\"/></svg>",

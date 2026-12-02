@@ -16,7 +16,7 @@
 export const CHARACTERS = Object.freeze({
   boof: {
     name: 'Boof', card: 'boof', first: 1, href: '/characters/boof.html',
-    line: 'A working dog. Works for the land wherever the fences stand, and trusts an honest scent before a name.',
+    line: 'A working dog. Works for the land wherever the fences stand, prefers savoury smoked boneberries over sweet boonberries, and trusts an honest scent before a name.',
     palette: { ground: '#f3e3c8', a: '#8a5a32', b: '#d9b48a', c: '#2f2018', accent: '#c86d2c' }, material: 'berry'
   },
   ants: {
@@ -106,7 +106,7 @@ export const CHARACTERS = Object.freeze({
  * the hat settles on in Exactly One Pie) their knack. The portrait wears five moods, drawn as the marks
  * comics have always used beside a head, so any portrait in the set can wear any of them. ─── */
 export const MODELS = Object.freeze({
-  boof: { traits: ['nose first', 'works for the land', 'patient'], temperament: 'Unhurried until she is not; trusts a scent before a name.' },
+  boof: { traits: ['nose first', 'works for the land', 'savoury boneberry palate', 'patient'], temperament: 'Unhurried until she is not; takes real reward in smoked boneberries and trusts a scent before a name.' },
   ants: { traits: ['businesslike', 'particular', 'many'], temperament: 'Keep the lights on; a detour is just a street nobody has lit yet.' },
   genie: { traits: ['glides', 'off-season', 'generous to a fault'], temperament: 'Settles a pie the way he settles a price.', knack: 'True after a WAP: each clown satisfied, the needle points true for two seconds.' },
   bane: { traits: ['announces', 'self-fulfilling', 'keeps an off switch'], temperament: 'Says what will happen, and so it does, the bad way.' },
@@ -178,7 +178,8 @@ export const ECOLOGY_TIES = Object.freeze({
     { to: 'genie', kind: 'paid_for', chapters: [3, 5, 12], note: 'Made a wish too small for his scales; he paid a Thursday for it.' },
     { to: 'figure', kind: 'first_witness', chapters: [14, 15, 16, 26], note: 'Finds him on the missing Thursday and leaves the chosen ribbon on a peg beside him.' },
     { to: 'washer', kind: 'keeps_company', chapters: [16, 26], note: 'Leaves the brass seat to sit on dry flagstones by the slate tub.' },
-    { to: 'baker', kind: 'opens_vent', chapters: [25], note: 'Unlatches the bakehouse damper before the feast crust scorches.' }
+    { to: 'baker', kind: 'opens_vent', chapters: [25], note: 'Unlatches the bakehouse damper before the feast crust scorches.' },
+    { to: 'clown', kind: 'dry_fellowship', chapters: [22, 25, 26], note: 'Trades smoked boneberries with the Boonberry Fool at the unmarked hatch and Great Table, never as pay.' }
   ],
   ants: [
     { to: 'boof', kind: 'shares_rounds', chapters: [1, 14, 21], note: 'Her mornings follow their root-warmth.' },

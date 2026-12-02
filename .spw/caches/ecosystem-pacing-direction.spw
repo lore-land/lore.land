@@ -78,14 +78,12 @@
 
 ^"next_slices"{
   .note: "ordered resume slices; none is automatic until executed"
-  slice_wire_audience_and_folios: "Wire audience-gate.mjs into projection.mjs, bindery.mjs + index.html (#bindery Household Key & Holiday Reading Aloud drawer), references.mjs + references.json (add PG + late twins for ch20, ch21, ch23, ch25, ch26 + Gravy Davis / moon portal / dry bank rumours), and book-check.mjs (enforce checkLateTwin); wire folio-value.mjs into folio-wall.mjs + folios/index.html + folios.json (holiday gift folios with %fulfill and transparent formula receipts); add Broadside No. 2 (The Night-School Tin holiday foldable sheet) to zine/index.html"
   slice_wire_interactivity_and_offline: "Wire margin-notes.mjs into book/scripts/script.mjs + reading.css; add %pi_approx carry provenance in pie-game.mjs; add /zine/, /folios/, and lazy vendor/spw-seed.mjs to keepChapters() in reading-switches.mjs for full offline train scripting"
-  slice_canon_surfaces_and_grants: "Add .spw/surfaces/hospitality.spw (six-word protocol + three orthogonal planes), register in .spw/index.spw and .spw/surfaces/index.spw, promote PLAN.E ^root[audience_gate] and ^root[folio_value] to live, update characters.mjs (Boof boneberry preference + Fool tie), and record a grant in .spw/state/grants.spw"
 }
 
 ^"holds"{
-  verified_mathematically: "audience-gate.test.mjs, folio-value.test.mjs, margin-notes.test.mjs, strict tsc types, book:check, pacing:check, and the 25-step CI suite"
-  not_yet_done: "UI wiring of the three new pure modules, Broadside No. 2, human ear audition of Web Audio synthesis, and headless Chrome smoke tests (npm run smoke)"
+  verified_mathematically: "audience-gate.test.mjs, folio-value.test.mjs, margin-notes.test.mjs, scene.test.mjs, strict tsc types, book:check (incl. checkLateTwin), pacing:check, and the 25-step CI suite"
+  not_yet_done: "margin-notes.mjs chapter UI wiring, offline /zine/ and /folios/ precache in reading-switches.mjs, human ear audition of Web Audio synthesis, and headless Chrome smoke tests (npm run smoke)"
   guards: "unnamed figure stays plain black ink; WAPboy never appears in public copy, chapter prose, alt text, or titles; watcher/washer-up stays unnamed in prose; Egg stays warm and unexplained; no compass cardinals (dawnward/hearthward/duskward only); no wages; Spw fluency never raises =audience[pg13]"
 }
 

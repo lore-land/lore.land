@@ -22,6 +22,7 @@
 import { access, readFile, readdir, stat } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkLateTwin } from '../modules/audience-gate.mjs';
 import {
   LEANS, CONTENT_TYPES, CANON_REFUSALS, ROOM_STATUSES, ROOM_AIR_MAX, canonicalText, termPattern, checkParagraphSlots, checkWonder, isCalendarDay
 } from '../../schema/book-types.mjs';
@@ -818,6 +819,9 @@ const ICON_SCALES = [
 ];
 try {
   const refs = await read('book/content/world/references.json');
+  for (const entry of refs.entries || []) {
+    for (const problem of checkLateTwin(entry)) error('references', problem);
+  }
   let cards = 0;
   for (let n = 1; n <= chapters.length; n += 1) {
     const slug = pad(n);

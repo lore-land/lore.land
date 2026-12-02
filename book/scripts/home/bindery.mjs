@@ -23,6 +23,7 @@
  */
 
 import { readStory, dropStory } from '../modules/story-directions.mjs?v=2026_11_16.B';
+import { AUDIENCE_STORAGE_KEY, LATE_TABLE_QUESTION, resolveAudienceState, mutateHouseholdKey } from '../modules/audience-gate.mjs';
 
 export const COVERS = Object.freeze([
   { theme: 'paper', binding: 'rag', words: 'rag', name: 'Rag paper', from: 'from the mill', says: 'Rag, then. It was a miller’s shirt once; it has heard worse than anything in here.' },
@@ -176,8 +177,116 @@ export function initBindery({ state, choose, announce } = {}) {
     });
   });
 
+  const initHouseholdKey = () => {
+    if (section.querySelector('.bindery-household')) return;
+    const readStored = () => {
+      try { return JSON.parse(window.localStorage.getItem(AUDIENCE_STORAGE_KEY) || 'null'); } catch { return null; }
+    };
+    const writeStored = (next) => {
+      try { window.localStorage.setItem(AUDIENCE_STORAGE_KEY, JSON.stringify(next)); } catch { /* private mode */ }
+    };
+    const visitParam = new URLSearchParams(window.location.search).get('audience');
+    const visit = visitParam === 'pg' ? { level: 'pg' } : null;
+
+    const details = document.createElement('details');
+    details.className = 'bindery-household';
+    const summary = document.createElement('summary');
+    summary.className = 'bindery-household-summary';
+    const body = document.createElement('div');
+    body.className = 'bindery-household-body';
+    const status = document.createElement('p');
+    status.className = 'bindery-household-status';
+    const feedback = document.createElement('p');
+    feedback.className = 'bindery-household-feedback';
+    feedback.setAttribute('aria-live', 'polite');
+
+    const controls = document.createElement('div');
+    controls.className = 'bindery-household-controls';
+
+    const pgBtn = document.createElement('button');
+    pgBtn.type = 'button';
+    pgBtn.className = 'bindery-hh-btn';
+    pgBtn.textContent = 'Keep on PG (reading aloud)';
+
+    const openBtn = document.createElement('button');
+    openBtn.type = 'button';
+    openBtn.className = 'bindery-hh-btn';
+    openBtn.textContent = 'Open household key';
+
+    const wordInput = document.createElement('input');
+    wordInput.type = 'password';
+    wordInput.className = 'bindery-hh-input';
+    wordInput.placeholder = 'Optional household word (3+ letters)';
+    wordInput.setAttribute('aria-label', 'Household lock word');
+
+    const lockBtn = document.createElement('button');
+    lockBtn.type = 'button';
+    lockBtn.className = 'bindery-hh-btn';
+
+    const lateWrap = document.createElement('div');
+    lateWrap.className = 'bindery-household-late';
+    const qLabel = document.createElement('label');
+    qLabel.textContent = `Late Table · ${LATE_TABLE_QUESTION}`;
+    const ansInput = document.createElement('input');
+    ansInput.type = 'text';
+    ansInput.className = 'bindery-hh-input';
+    ansInput.placeholder = 'Answer from Chapter One';
+    const ansBtn = document.createElement('button');
+    ansBtn.type = 'button';
+    ansBtn.className = 'bindery-hh-btn';
+    ansBtn.textContent = 'Answer for Late Table';
+    lateWrap.append(qLabel, ansInput, ansBtn);
+
+    controls.append(pgBtn, openBtn, wordInput, lockBtn);
+    body.append(status, controls, lateWrap, feedback);
+    details.append(summary, body);
+    section.append(details);
+
+    const paintHousehold = (note = '') => {
+      const stored = readStored();
+      const res = resolveAudienceState(stored, visit);
+      document.documentElement.dataset.audience = res.level;
+      summary.textContent = res.level === 'pg13'
+        ? 'Household Key & Reading Aloud · Late-table margin doors offered (=audience[pg13])'
+        : 'Household Key & Reading Aloud · Shared PG trunk (=audience[pg])';
+      status.textContent = res.level === 'pg13'
+        ? 'The shared PG trunk remains intact; marked late-table margin notes now offer a deliberate second latch.'
+        : res.household === 'open'
+          ? 'Household key is open. Answer the Book One question below whenever adults have the bench.'
+          : 'Reading on the shared PG trunk for reading aloud. Care, never commerce — links can only lower to PG.';
+      pgBtn.setAttribute('aria-pressed', res.level === 'pg' ? 'true' : 'false');
+      openBtn.setAttribute('aria-pressed', res.household === 'open' ? 'true' : 'false');
+      lockBtn.textContent = res.locked ? 'Clear lock word' : 'Set lock word';
+      lateWrap.hidden = res.lateTable;
+      if (note) {
+        feedback.textContent = note;
+        if (announce) announce(note);
+      }
+    };
+
+    const runAction = (action) => {
+      const result = mutateHouseholdKey(readStored(), action);
+      if (result.ok) writeStored(result.state);
+      paintHousehold(result.reason);
+    };
+
+    pgBtn.addEventListener('click', () => runAction({ type: 'set_pg' }));
+    openBtn.addEventListener('click', () => runAction({ type: 'open_household', word: wordInput.value }));
+    lockBtn.addEventListener('click', () => {
+      const res = resolveAudienceState(readStored(), visit);
+      runAction({ type: res.locked ? 'clear_lock' : 'set_lock', word: wordInput.value });
+      wordInput.value = '';
+    });
+    ansBtn.addEventListener('click', () => {
+      runAction({ type: 'answer_late_table', answer: ansInput.value });
+      ansInput.value = '';
+    });
+    paintHousehold();
+  };
+
   paint();
   says.textContent = coverForTheme(state.theme).says;
+  initHouseholdKey();
   section.classList.add('is-ready');
   return () => section.classList.remove('is-ready');
 }

@@ -99,3 +99,25 @@
     transition: none;
   }
 }
+
+/* ─── Late-table margin latch (=audience[pg13]) ─── */
+.reading-ref-late {
+  margin-top: 0.45rem;
+  padding: 0.4rem 0.6rem;
+  border-left: 2.5px solid var(--hub-gold, #c4922e);
+  border-radius: 0.35rem;
+  background: color-mix(in srgb, #181a24 10%, transparent);
+}
+.reading-ref-late summary {
+  cursor: pointer;
+  font-family: var(--font-family-heading, monospace);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--hub-accent-deep, #2a6063);
+}
+.reading-ref-late p {
+  margin: 0.35rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  font-style: italic;
+}

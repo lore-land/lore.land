@@ -2,6 +2,38 @@
   "note": "The folio wall (folio-wall.mjs). Hand-authored. A folio: id, title, maker ('maker' for the site's own, otherwise a reader's handle), made, glassed (ISO dates), digital (true for a flat image, false for a laminated scan), chamber (chapter it stands near), optional subject/lc/dewey (else the chapter's first shelf-mate is shown), note (what it is standing next to), alt, layers[] oldest→newest each { scan, date }. A folio seasons once a 13th or 26th passes after `glassed`.",
   "folios": [
     {
+      "id": "feast-uneven-slice",
+      "title": "The Feast of the Uneven Slice — Holiday Table Proof",
+      "maker": "maker",
+      "made": "2026-12-02",
+      "glassed": "2026-12-02",
+      "digital": false,
+      "baseAsk": 35,
+      "fulfill": 0.65,
+      "chamber": 26,
+      "note": "Bonk City’s lantern-lit Great Table stretched from the plaza past the parcel gate into river mist. Hand-glassed holiday proof; stands near the close of Book Two.",
+      "alt": "The Feast of the Uneven Slice: Bonk City's lantern-lit Great Table stretching into winter river mist beside one spilled amber slice.",
+      "layers": [
+        { "scan": "/book/images/26.png", "date": "2026-12-02" }
+      ]
+    },
+    {
+      "id": "night-school-tin",
+      "title": "Pi at the Night School — Brass Dividers Proof",
+      "maker": "maker",
+      "made": "2026-12-02",
+      "glassed": "2026-12-02",
+      "digital": false,
+      "baseAsk": 35,
+      "fulfill": 0.55,
+      "chamber": 23,
+      "note": "Clem Furrow’s brass dividers stopping honestly at 3.14 under winter lamplight. Laminated holiday proof; fulfilled as original or hand-interpreted study.",
+      "alt": "Pi at the Night School: warm chalkboard arcs, brass dividers, and adult learners around a wooden bench.",
+      "layers": [
+        { "scan": "/book/images/23.png", "date": "2026-12-02" }
+      ]
+    },
+    {
       "id": "cover-v2",
       "title": "LORE . LAND — the sapling on its island",
       "maker": "maker",
