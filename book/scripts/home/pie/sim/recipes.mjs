@@ -26,14 +26,31 @@
  */
 
 /**
+ * @typedef {object} RecipeHandling
+ * @property {number} laneSnap    lateral maneuverability multiplier (0.85..1.3)
+ * @property {number} wobbleDamp  tilt stability & knock resistance multiplier (0.8..1.4)
+ * @property {number} hopLift     vertical jump clearance multiplier (0.9..1.2)
+ * @property {number} sliceSpeed  thrown slice velocity multiplier (0.9..1.3)
+ */
+
+/**
  * @typedef {object} RecipeSpec
  * @property {string} id
  * @property {string} name
  * @property {string} short
  * @property {string} formula
  * @property {string} summary
+ * @property {RecipeHandling} handling
  * @property {RecipeVisual} visual
  */
+
+/** @type {RecipeHandling} */
+const DEFAULT_HANDLING = Object.freeze({
+  laneSnap: 1,
+  wobbleDamp: 1,
+  hopLift: 1,
+  sliceSpeed: 1
+});
 
 /** @type {RecipeVisual} */
 const DEFAULT_VISUAL = Object.freeze({
@@ -61,6 +78,7 @@ export const BUILTIN_RECIPES = Object.freeze({
     short: 'Warm pie',
     formula: 'crust + berries',
     summary: 'Balanced crust and sweet boonberry filling.',
+    handling: { ...DEFAULT_HANDLING },
     visual: { ...DEFAULT_VISUAL }
   },
   thin: {
@@ -68,7 +86,8 @@ export const BUILTIN_RECIPES = Object.freeze({
     name: 'Thin Crumble',
     short: 'Thin',
     formula: 'low crust or filling',
-    summary: 'Short on an ingredient: lighter slices, tips sooner.',
+    summary: 'Nimble lateral snap (+12%), lighter slices, tips sooner.',
+    handling: { laneSnap: 1.12, wobbleDamp: 0.84, hopLift: 1.05, sliceSpeed: 0.96 },
     visual: {
       ...DEFAULT_VISUAL,
       crustTop: '#d8b784',
@@ -82,7 +101,8 @@ export const BUILTIN_RECIPES = Object.freeze({
     name: 'Tempered Whipped Glaze',
     short: 'Tempered',
     formula: 'catch steep tilt (>=34%) while whole',
-    summary: '+20% slice speed, +1 wall bounce reach, throws ease tilt.',
+    summary: '+15% lane snap, +20% slice speed, +1 wall bounce reach, throws ease tilt.',
+    handling: { laneSnap: 1.15, wobbleDamp: 1.12, hopLift: 1.04, sliceSpeed: 1.2 },
     visual: {
       ...DEFAULT_VISUAL,
       sheen: true
@@ -93,7 +113,8 @@ export const BUILTIN_RECIPES = Object.freeze({
     name: 'Bane-Set Boon Jam',
     short: 'Set jam',
     formula: 'pinch of baneberry into rich filling (>=58%)',
-    summary: '+0.75 satisfaction, pierces one obstacle, -25% ingredient cost.',
+    summary: '+0.75 satisfaction, pierces one obstacle, +18% tilt steadiness.',
+    handling: { laneSnap: 0.96, wobbleDamp: 1.18, hopLift: 1.0, sliceSpeed: 1.04 },
     visual: {
       ...DEFAULT_VISUAL,
       ventStyle: 'lattice',
@@ -105,7 +126,8 @@ export const BUILTIN_RECIPES = Object.freeze({
     name: 'Hearth Boneberry Pie',
     short: 'Savoury',
     formula: 'boneberry at steady poise (<28% tilt)',
-    summary: '-25% knock tilt, heavier crust knockback, refunds +8% crust.',
+    summary: '-25% knock tilt, +32% wobble poise, heavier crust knockback, refunds +8% crust.',
+    handling: { laneSnap: 0.94, wobbleDamp: 1.32, hopLift: 0.96, sliceSpeed: 1.0 },
     visual: {
       ...DEFAULT_VISUAL,
       crustTop: '#c88d4e',
@@ -120,7 +142,8 @@ export const BUILTIN_RECIPES = Object.freeze({
     name: 'Furrow-Caramel Tart',
     short: 'Caramel',
     formula: 'warm furrow while tilting (>=26%)',
-    summary: 'Turns steep tilt into crust & filling, +22% catch reach.',
+    summary: '+14% hop lift, turns steep tilt into crust & filling, +22% catch reach.',
+    handling: { laneSnap: 1.08, wobbleDamp: 1.08, hopLift: 1.14, sliceSpeed: 1.08 },
     visual: {
       ...DEFAULT_VISUAL,
       crustTop: '#f0ba5a',
@@ -128,12 +151,29 @@ export const BUILTIN_RECIPES = Object.freeze({
       blisters: true
     }
   },
+  night_school_pi: {
+    id: 'night_school_pi',
+    name: '3.14 Uneven Sliver',
+    short: '3.14 sliver',
+    formula: 'three crisp near-miss recoveries without spilling',
+    summary: '+22% cornering snap, +12% hop clearance, unclosed brass rim keeps momentum.',
+    handling: { laneSnap: 1.22, wobbleDamp: 1.15, hopLift: 1.12, sliceSpeed: 1.12 },
+    visual: {
+      ...DEFAULT_VISUAL,
+      plateFill: '#f3ebd8',
+      plateRim: 'rgba(196, 146, 46, 0.85)',
+      crustTop: '#e8b454',
+      crustBottom: '#8f5222',
+      sheen: true
+    }
+  },
   royal: {
     id: 'royal',
     name: 'Sovereign Quinary',
     short: 'Quinary',
     formula: 'combine crafted recipes while rich (>=78%)',
-    summary: 'Full harmonic glaze: fast, wide, piercing & lightly magnetic.',
+    summary: 'Full harmonic glaze: fast cornering, steady poise, piercing & lightly magnetic.',
+    handling: { laneSnap: 1.18, wobbleDamp: 1.28, hopLift: 1.12, sliceSpeed: 1.22 },
     visual: {
       ...DEFAULT_VISUAL,
       plateFill: '#f7f0df',
@@ -156,9 +196,9 @@ export const RECIPES = { ...BUILTIN_RECIPES };
 
 /**
  * Register a custom recipe (e.g. from a creator pack, mod, or seasonal trial).
- * Merges visual defaults cleanly so partial visual overrides always render safely.
+ * Merges visual and handling defaults cleanly so partial overrides always work safely.
  * @param {string} id
- * @param {Omit<Partial<RecipeSpec>, 'visual'> & { name: string, visual?: Partial<RecipeVisual> }} spec
+ * @param {Omit<Partial<RecipeSpec>, 'visual' | 'handling'> & { name: string, visual?: Partial<RecipeVisual>, handling?: Partial<RecipeHandling> }} spec
  * @returns {RecipeSpec}
  */
 export function registerRecipe(id, spec) {
@@ -171,6 +211,7 @@ export function registerRecipe(id, spec) {
     short: spec.short || spec.name,
     formula: spec.formula || 'custom craft',
     summary: spec.summary || spec.name,
+    handling: { ...DEFAULT_HANDLING, ...(spec.handling || {}) },
     visual: { ...DEFAULT_VISUAL, ...(spec.visual || {}) }
   };
   RECIPES[key] = full;
@@ -198,6 +239,15 @@ export function listRecipes() {
  */
 export function recipeVisualFor(id) {
   return RECIPES[id]?.visual || BUILTIN_RECIPES.warm.visual;
+}
+
+/**
+ * Retrieve maneuverability and poise handling profile for a recipe id.
+ * @param {string} id
+ * @returns {RecipeHandling}
+ */
+export function recipeHandlingFor(id) {
+  return RECIPES[id]?.handling || DEFAULT_HANDLING;
 }
 
 /** Room sigils that act as ingredient pantries. */

@@ -11,7 +11,7 @@
     "playableCarriers": 6,
     "wonders": 98,
     "chapterRules": 11,
-    "recipes": 7,
+    "recipes": 8,
     "tropes": 17
   },
   "books": [
@@ -177,42 +177,49 @@
       "name": "Thin Crumble",
       "short": "Thin",
       "formula": "low crust or filling",
-      "summary": "Short on an ingredient: lighter slices, tips sooner."
+      "summary": "Nimble lateral snap (+12%), lighter slices, tips sooner."
     },
     {
       "id": "tempered",
       "name": "Tempered Whipped Glaze",
       "short": "Tempered",
       "formula": "catch steep tilt (>=34%) while whole",
-      "summary": "+20% slice speed, +1 wall bounce reach, throws ease tilt."
+      "summary": "+15% lane snap, +20% slice speed, +1 wall bounce reach, throws ease tilt."
     },
     {
       "id": "set_jam",
       "name": "Bane-Set Boon Jam",
       "short": "Set jam",
       "formula": "pinch of baneberry into rich filling (>=58%)",
-      "summary": "+0.75 satisfaction, pierces one obstacle, -25% ingredient cost."
+      "summary": "+0.75 satisfaction, pierces one obstacle, +18% tilt steadiness."
     },
     {
       "id": "savoury",
       "name": "Hearth Boneberry Pie",
       "short": "Savoury",
       "formula": "boneberry at steady poise (<28% tilt)",
-      "summary": "-25% knock tilt, heavier crust knockback, refunds +8% crust."
+      "summary": "-25% knock tilt, +32% wobble poise, heavier crust knockback, refunds +8% crust."
     },
     {
       "id": "blistered",
       "name": "Furrow-Caramel Tart",
       "short": "Caramel",
       "formula": "warm furrow while tilting (>=26%)",
-      "summary": "Turns steep tilt into crust & filling, +22% catch reach."
+      "summary": "+14% hop lift, turns steep tilt into crust & filling, +22% catch reach."
+    },
+    {
+      "id": "night_school_pi",
+      "name": "3.14 Uneven Sliver",
+      "short": "3.14 sliver",
+      "formula": "three crisp near-miss recoveries without spilling",
+      "summary": "+22% cornering snap, +12% hop clearance, unclosed brass rim keeps momentum."
     },
     {
       "id": "royal",
       "name": "Sovereign Quinary",
       "short": "Quinary",
       "formula": "combine crafted recipes while rich (>=78%)",
-      "summary": "Full harmonic glaze: fast, wide, piercing & lightly magnetic."
+      "summary": "Full harmonic glaze: fast cornering, steady poise, piercing & lightly magnetic."
     }
   ],
   "chapterRules": [

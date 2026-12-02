@@ -473,6 +473,45 @@ export function initCastRenderer({
     }
     ctx.restore();
     if (!spilled) drawPie(px, py, tilt);
+    // Uneven Slice 1π crust glint: marks unclosed remainder notches on crisp recoveries.
+    if (!spilled && (run?.piStep || 0) > 0) {
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.rotate(tilt);
+      ctx.strokeStyle = 'rgba(246, 209, 122, 0.92)';
+      ctx.lineWidth = 1.6;
+      const span = Math.min(Math.PI * 1.7, 0.7 + (run.piStep || 0) * 0.34);
+      ctx.beginPath();
+      ctx.ellipse(0, -1, 18.5, 7.6, 0, -Math.PI * 0.6, -Math.PI * 0.6 + span);
+      ctx.stroke();
+      ctx.restore();
+    }
+    // Carrier-specific high-wobble physical comedy (the unnamed plain-line Figure stays strictly ink-still).
+    if (!spilled && who !== 'figure' && (run?.wobble || 0) > 0.55) {
+      ctx.save();
+      const flutter = reduced?.matches ? 0 : Math.sin(run.t * 16);
+      if (who === 'clerk') {
+        ctx.translate(x + 15 + flutter * 2, y - 26 - Math.abs(flutter) * 4);
+        ctx.rotate(0.28 + flutter * 0.22);
+        ctx.fillStyle = '#fbf6ea';
+        ctx.strokeStyle = '#c0392b';
+        ctx.lineWidth = 0.9;
+        ctx.beginPath(); ctx.roundRect(-4.5, -3, 9, 6, 1); ctx.fill(); ctx.stroke();
+      } else if (who === 'genie') {
+        ctx.strokeStyle = '#c4922e';
+        ctx.fillStyle = '#f8f2e4';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.ellipse(x - 16, y - 34 + flutter * 1.5, 5.5, 2, -0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else if (who === 'porter') {
+        ctx.fillStyle = 'rgba(180, 165, 140, 0.55)';
+        ctx.beginPath(); ctx.arc(x - 11, y + 15, 2.4, 0, Math.PI * 2); ctx.arc(x + 11, y + 15, 2.4, 0, Math.PI * 2); ctx.fill();
+      } else if (who === 'washer') {
+        ctx.strokeStyle = 'rgba(235, 246, 245, 0.85)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(px + 12, py - 5, 4.5, -0.8 + flutter * 0.5, 0.9 + flutter * 0.5); ctx.stroke();
+      }
+      ctx.restore();
+    }
     if (run?.floured > 0) {
       ctx.save();
       ctx.globalAlpha = Math.min(0.55, run.floured * 0.4);
@@ -506,6 +545,16 @@ export function initCastRenderer({
         ctx.beginPath();
         ctx.ellipse(x + Math.cos(a) * 16, y + 12 + Math.sin(a) * 5, 5, 2.5, a, 0, Math.PI * 2);
         ctx.fill();
+      }
+      // Polite column of torch-ants hurrying out with tiny lifted embers to warm the fallen berries.
+      const antStep = Math.min(1, (t - 0.7) / 0.3);
+      for (let k = 0; k < 4; k += 1) {
+        const ax = x + 36 - antStep * (16 - k * 4.5);
+        const ay = y + 14 + (k % 2 ? 2.5 : -2);
+        ctx.fillStyle = '#2c221b';
+        ctx.beginPath(); ctx.ellipse(ax, ay, 2, 1.2, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#f6b24a';
+        ctx.beginPath(); ctx.arc(ax - 1.5, ay - 2.2, 1.3, 0, Math.PI * 2); ctx.fill();
       }
       ctx.globalAlpha = 1;
     }

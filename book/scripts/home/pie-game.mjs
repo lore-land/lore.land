@@ -240,7 +240,7 @@ import {
   laneX, clamp, rand, pick, palette, channels, mix
 } from './pie/sim/record.mjs';
 import {
-  RECIPES, INGREDIENT_ROOMS, resolveRecipeBake,
+  RECIPES, INGREDIENT_ROOMS, resolveRecipeBake, recipeHandlingFor,
   registerRecipe, unregisterRecipe, listRecipes
 } from './pie/sim/recipes.mjs';
 import { createAriaMirror } from './pie/sim/aria-mirror.mjs';
@@ -2866,6 +2866,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
         if ((thing.kind === 'march' || thing.kind === 'mime' || thing.kind === 'mimewall') && !shot.overMimes && Math.abs(thing.y - shot.y) < 16) {
           shot.overMimes = true;
           shot.ramped.add('mimes');
+          thing.nodT = 1.8;
           run.tags.push({ x: shot.x, y: shot.y - 18, t: 0, text: 'OVER THE MIMES' });
           tally('wap', 1, 'over_mimes');
           lean('over_mimes');
@@ -4194,7 +4195,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     if (thing.kind === 'pane' && run.legEvents) run.legEvents.pane_struck = (run.legEvents.pane_struck || 0) + 1;
     // How a carrier takes a knock: the porter barely, the clerk and the clown badly; a savoury pie cushions more.
     const chRule = chapterRuleFor(run.chapter);
-    let tilt = cost.tilt * clamp(run.carrier.wobble / 0.18, 0.7, 1.3) * (['savoury', 'royal'].includes(recipeIdNow()) ? 0.75 : 1) * chapterKnockScale(chRule, thing.kind);
+    const recHandling = recipeHandlingFor(recipeIdNow());
+    let tilt = cost.tilt * clamp(run.carrier.wobble / 0.18, 0.7, 1.3) * (1 / recHandling.wobbleDamp) * chapterKnockScale(chRule, thing.kind);
     const frilled = run.frill > 0;
     if (frilled) {
       // Frill-lichen: more edge than room, and a knock lands on the edge.
@@ -5387,6 +5389,13 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
         if (!vane.said) { vane.said = true; run.tags.push({ x: vane.x, y: vane.y - 40, t: 0, text: 'THE VANE TURNS YOU' }); }
       }
       if (run.escort) run.escort.t -= dt;
+      // Track crisp near-miss poise recoveries toward the 3.14 Uneven Sliver recipe.
+      if (run.wobble > 0.62) run.highWobbleSeen = true;
+      else if (run.highWobbleSeen && run.wobble < 0.22 && !run.spill) {
+        run.highWobbleSeen = false;
+        run.piStep = Math.min(4, (run.piStep || 0) + 1);
+        if (run.piStep === 3 && recipeIdNow() === 'warm') bakeRecipe('night_school_pi', 3);
+      }
     }
     setSoundMood({ muffled: state === 'running' && run.lag > 0, thin: state === 'running' && mawAhead() });
     // The tilt, heard (with the music on): past poise the pie drifts out of tune on the side it leans to.
@@ -5568,6 +5577,13 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
           // A march that gets past the pie unanswered has made its point.
           thing.passedBy = true;
           tally('maw', 1, 'march_past');
+        }
+        if (thing.kind === 'mime') {
+          if (thing.nodT > 0) thing.nodT = Math.max(0, thing.nodT - dt);
+          if (!thing.wapped && !thing.nodded && Math.abs(thing.y - run.y) < 18 && Math.abs(thing.x - run.x) > LANE_W * 0.65 && Math.abs(thing.x - run.x) < LANE_W * 1.45) {
+            thing.nodded = true;
+            thing.nodT = 1.5;
+          }
         }
         if (thing.kind === 'clown') {
           if (thing.fedT > 0) thing.fedT -= dt;

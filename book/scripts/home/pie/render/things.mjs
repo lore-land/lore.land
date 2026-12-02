@@ -322,7 +322,26 @@ export function initThingsRenderer({
     mime(ctx, thing, { run }) {
       const { x, y } = thing;
       if (thing.wapped) ctx.globalAlpha = Math.max(0, 1 - thing.wapT * 1.2);
-      drawMime(x, y - cadenceLift('mime', run.t + thing.born) * 2, thing.facing || 1, run.t + thing.born);
+      else {
+        // Dry-bank chalk square around the mime's feet (courtesy vs. invisible wall).
+        ctx.save();
+        ctx.strokeStyle = thing.nodT > 0 ? 'rgba(214, 158, 62, 0.52)' : 'rgba(120, 130, 148, 0.34)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 3]);
+        ctx.strokeRect(x - 16, y + 4, 32, 12);
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
+      const nodShift = thing.nodT > 0 && !reduced?.matches ? Math.sin(thing.nodT * 7) * 2.2 : 0;
+      drawMime(x, y - cadenceLift('mime', run.t + thing.born) * 2 + nodShift, thing.facing || 1, run.t + thing.born);
+      if (thing.nodT > 0) {
+        ctx.save();
+        ctx.fillStyle = '#fbfbfd';
+        ctx.strokeStyle = '#3c4555';
+        ctx.lineWidth = 0.9;
+        ctx.beginPath(); ctx.arc(x + 11, y - 16 + nodShift, 3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+      }
       if (thing.former?.bakes) {
         ctx.fillStyle = 'rgba(255, 252, 244, 0.95)';
         ctx.strokeStyle = 'rgba(40, 40, 46, 0.5)';
@@ -1117,7 +1136,22 @@ export function initThingsRenderer({
         drawClown(0, 0, true, 0, thing.missing);
       } else {
         const lift = cadenceLift('clown', run.t + thing.honk);
-        drawClown(x, y - lift * 3, Boolean(thing.pied), lift ? lift * 2 - 1 : Math.sin((run.t + thing.honk) * 6), thing.missing);
+        const wondering = (thing.wonderT || 0) > 0.25 && !thing.pied;
+        if (wondering) {
+          const tilt = Math.sign((run?.x ?? x) - x || 1) * 0.14;
+          ctx.save();
+          ctx.translate(x, y - lift * 2);
+          ctx.rotate(tilt);
+          drawClown(0, 0, false, 0, thing.missing);
+          // Quiet chin-rest hand dot while wondering in the direction of the pie (never announced in UI).
+          ctx.fillStyle = '#fbf7f0';
+          ctx.strokeStyle = '#2a2026';
+          ctx.lineWidth = 0.9;
+          ctx.beginPath(); ctx.arc(tilt > 0 ? 4 : -4, -9, 2.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.restore();
+        } else {
+          drawClown(x, y - lift * 3, Boolean(thing.pied), lift ? lift * 2 - 1 : Math.sin((run.t + thing.honk) * 6), thing.missing);
+        }
         const want = thing.want || 1;
         for (let i = 0; i < want; i += 1) {
           const px = x - (want - 1) * 6 + i * 12;

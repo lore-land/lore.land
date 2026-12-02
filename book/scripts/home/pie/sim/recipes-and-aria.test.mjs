@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 import {
   BUILTIN_RECIPES, RECIPES, registerRecipe, unregisterRecipe, listRecipes,
-  recipeVisualFor, resolveRecipeBake
+  recipeVisualFor, recipeHandlingFor, resolveRecipeBake
 } from './recipes.mjs';
 import { formatBoardReadout, createAriaMirror } from './aria-mirror.mjs';
 
@@ -38,6 +38,18 @@ test('resolveRecipeBake upgrades combining crafted recipes at high richness into
   assert.deepEqual(royal, { id: 'royal', charges: 5, royal: true });
 
   assert.equal(resolveRecipeBake({ id: 'missing_recipe', prevId: 'warm', richness: 0.9 }), null);
+});
+
+test('recipeHandlingFor differentiates maneuverability and poise across recipes', () => {
+  const warm = recipeHandlingFor('warm');
+  const pi = recipeHandlingFor('night_school_pi');
+  const savoury = recipeHandlingFor('savoury');
+  const thin = recipeHandlingFor('thin');
+  assert.equal(warm.laneSnap, 1);
+  assert.ok(pi.laneSnap > warm.laneSnap);
+  assert.ok(savoury.wobbleDamp > warm.wobbleDamp);
+  assert.ok(thin.wobbleDamp < warm.wobbleDamp);
+  assert.deepEqual(recipeHandlingFor('unknown_id'), warm);
 });
 
 test('formatBoardReadout produces concise screen-reader summaries across game states', () => {
