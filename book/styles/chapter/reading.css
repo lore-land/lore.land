@@ -5236,3 +5236,80 @@ main.chapter [data-ebook-section] p {
     display: none !important;
   }
 }
+
+/* ─── Boon / Bane / Bone mood reading branches at chapter end ─── */
+.chapter-mood-branches {
+  margin-top: 0.9rem;
+}
+.chapter-mood-branches-label {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-family-heading, monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted, #5c5449);
+}
+.chapter-mood-branch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.chapter-mood-branch {
+  display: grid;
+  align-content: start;
+  gap: 0.18rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border-subtle, rgba(30, 28, 24, 0.16));
+  border-top: 3px solid var(--accent-gold, #c4922e);
+  border-radius: 0.55rem;
+  background: color-mix(in srgb, var(--surface-elevated, #faf6ee) 84%, transparent);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 160ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+.chapter-mood-branch[data-mood='boon'] { border-top-color: #d99b32; }
+.chapter-mood-branch[data-mood='bane'] { border-top-color: #7a3f9a; }
+.chapter-mood-branch[data-mood='bone'] { border-top-color: #a8564a; }
+.chapter-mood-branch:hover,
+.chapter-mood-branch:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(18, 16, 22, 0.09);
+}
+.chapter-mood-branch-kicker {
+  font-family: var(--font-family-heading, monospace);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent-deep, #2a6063);
+}
+.chapter-mood-branch[data-mood='boon'] .chapter-mood-branch-kicker { color: #9a6510; }
+.chapter-mood-branch[data-mood='bane'] .chapter-mood-branch-kicker { color: #6c338c; }
+.chapter-mood-branch[data-mood='bone'] .chapter-mood-branch-kicker { color: #8c4136; }
+.chapter-mood-branch-title {
+  font-family: var(--font-family-body, Georgia, serif);
+  font-size: 0.94rem;
+  line-height: 1.3;
+}
+.chapter-mood-branch-gloss {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--text-muted, #5c5449);
+}
+@media (max-width: 40rem) {
+  .chapter-mood-branch-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.45rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chapter-mood-branch { transition: none; }
+  .chapter-mood-branch:hover,
+  .chapter-mood-branch:focus-visible { transform: none; }
+}
+html:is([data-nook-light="lamp"], [data-binding-tone="dark"]) .chapter-mood-branch {
+  background: color-mix(in srgb, #1c202a 78%, transparent);
+  border-color: rgba(255, 245, 225, 0.16);
+}
+html:is([data-nook-light="lamp"], [data-binding-tone="dark"]) .chapter-mood-branch[data-mood='boon'] .chapter-mood-branch-kicker { color: #f0bc5e; }
+html:is([data-nook-light="lamp"], [data-binding-tone="dark"]) .chapter-mood-branch[data-mood='bane'] .chapter-mood-branch-kicker { color: #c79be2; }
+html:is([data-nook-light="lamp"], [data-binding-tone="dark"]) .chapter-mood-branch[data-mood='bone'] .chapter-mood-branch-kicker { color: #e29b8e; }

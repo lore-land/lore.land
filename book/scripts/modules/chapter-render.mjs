@@ -820,15 +820,22 @@ function stoneDay(iso) {
   return `${weekday} ${day} ${monthName}`;
 }
 
+const MOOD_BRANCHES = Object.freeze([
+  { id: 'boon', sigil: '~boon', title: 'Warmth & fairy tale', gloss: 'Unfold the scenes; wonder leads the page.' },
+  { id: 'bane', sigil: '~bane', title: 'Salt & sharp edge', gloss: 'Read the ledgers and the irony underneath.' },
+  { id: 'bone', sigil: '~bone', title: 'Craft & bare joints', gloss: 'Bring forward Spw notation and low magic.' }
+]);
+
 function renderTurn(h, next, withBase) {
   // The newest chapter turns toward the next stone, then back to the first page.
   const stone = next.wraps && next.upcoming ? stoneDay(next.upcoming.date) : '';
   const kicker = stone
     ? `${chapterOrdinal(next.upcoming.chapter)} is set ${stone} · until then, begin again`
     : next.wraps ? 'Begin again · Book One' : 'Turn the page';
+  const nextHref = withBase(next.href);
   const link = h('a', {
     className: 'chapter-turn-link',
-    href: withBase(next.href),
+    href: nextHref,
     rel: next.wraps ? 'first' : 'next'
   },
     h('span', { className: 'chapter-turn-kicker' }, kicker),
@@ -841,7 +848,22 @@ function renderTurn(h, next, withBase) {
   if (next.inWhich) {
     link.append(h('span', { className: 'chapter-turn-in-which' }, `In which ${next.inWhich}.`));
   }
-  return h('nav', { className: 'chapter-turn', 'aria-label': 'Next chapter', dataset: { component: 'chapter-turn' } }, link);
+  const sep = nextHref.includes('?') ? '&' : '?';
+  const branches = h('div', { className: 'chapter-mood-branches', role: 'group', 'aria-label': `Branch into ${chapterOrdinal(next.number)} by mood` },
+    h('p', { className: 'chapter-mood-branches-label' }, `Or step into ${chapterOrdinal(next.number)} by mood`),
+    h('div', { className: 'chapter-mood-branch-grid' },
+      ...MOOD_BRANCHES.map((m) => h('a', {
+        className: 'chapter-mood-branch',
+        href: `${nextHref}${sep}lens=${m.id}`,
+        dataset: { mood: m.id }
+      },
+        h('span', { className: 'chapter-mood-branch-kicker' }, m.sigil),
+        h('strong', { className: 'chapter-mood-branch-title' }, m.title),
+        h('span', { className: 'chapter-mood-branch-gloss' }, m.gloss)
+      ))
+    )
+  );
+  return h('nav', { className: 'chapter-turn', 'aria-label': 'Next chapter', dataset: { component: 'chapter-turn' } }, link, branches);
 }
 
 function renderColophon(h, data, withBase, wonders = []) {

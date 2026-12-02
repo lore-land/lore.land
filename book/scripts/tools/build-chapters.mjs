@@ -200,7 +200,7 @@ await writeFile(resolve(ROOT, 'book/timeline.html'), `<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Every chapter, in order · Lore.Land</title>
+  <title>Twenty-Six Chambers · Book One &amp; Wonder About Pi(e) · Lore.Land</title>
   <meta name="description" content="Every chapter of Lore.Land in order, each with the line that says what happens in it. ${escHtml(catalog.cadence)}">
   <meta name="theme-color" content="#f3ede1">
   <link rel="canonical" href="https://lore.land/book/timeline.html">
@@ -428,7 +428,8 @@ for (const [index, filename] of filenames.entries()) {
     throw new Error(`${filename} does not satisfy the chapter content contract.`);
   }
 
-  const pageTitle = `${data.title} · Lore.Land`;
+  const bookTag = Number(data.chapterNumber) > 13 ? 'Wonder About Pi(e) · Lore.Land' : 'Lore.Land';
+  const pageTitle = `Ch. ${slug} · ${data.title} — ${bookTag}`;
   const canonicalUrl = `https://lore.land/book/chapter/${slug}/`;
   const logline = data.logline || data.description;
   const chapterDir = resolve(ROOT, `book/chapter/${slug}`);
