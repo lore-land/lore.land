@@ -117,9 +117,10 @@
   .hub-nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem 1rem;
+    align-items: center;
+    gap: 0.3rem 0.9rem;
     font-family: var(--font-family-heading, system-ui, sans-serif);
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     flex: 1 1 auto;
     min-width: min(100%, 12rem);
   }
@@ -128,6 +129,9 @@
     color: var(--hub-muted);
     text-decoration: none;
     letter-spacing: 0.02em;
+    white-space: nowrap;
+    padding: 0.18rem 0.14rem;
+    border-radius: 0.3rem;
   }
 
   .hub-nav a:hover,

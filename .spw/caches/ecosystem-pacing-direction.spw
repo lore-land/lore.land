@@ -78,12 +78,12 @@
 
 ^"next_slices"{
   .note: "ordered resume slices; none is automatic until executed"
-  slice_wire_interactivity_and_offline: "Wire margin-notes.mjs into book/scripts/script.mjs + reading.css; add %pi_approx carry provenance in pie-game.mjs; add /zine/, /folios/, and lazy vendor/spw-seed.mjs to keepChapters() in reading-switches.mjs for full offline train scripting"
+  slice_pi_provenance_and_smoke: "Surface %pi_approx carry provenance in pie-game.mjs, run headless Chrome smoke tests (npm run smoke), and audition Web Audio synthesis by human ear"
 }
 
 ^"holds"{
   verified_mathematically: "audience-gate.test.mjs, folio-value.test.mjs, margin-notes.test.mjs, scene.test.mjs, strict tsc types, book:check (incl. checkLateTwin), pacing:check, and the 25-step CI suite"
-  not_yet_done: "margin-notes.mjs chapter UI wiring, offline /zine/ and /folios/ precache in reading-switches.mjs, human ear audition of Web Audio synthesis, and headless Chrome smoke tests (npm run smoke)"
+  not_yet_done: "human ear audition of Web Audio synthesis and headless Chrome smoke tests (npm run smoke)"
   guards: "unnamed figure stays plain black ink; WAPboy never appears in public copy, chapter prose, alt text, or titles; watcher/washer-up stays unnamed in prose; Egg stays warm and unexplained; no compass cardinals (dawnward/hearthward/duskward only); no wages; Spw fluency never raises =audience[pg13]"
 }
 
