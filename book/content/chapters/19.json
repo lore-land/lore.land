@@ -1,10 +1,10 @@
 {
   "chapterNumber": 19,
   "title": "The Snails Who Ate the Prices",
-  "logline": "In Bonk City's glaziers' alley, chalk tariffs tick upward for every unbroken hour a pane survives — until pane-snails slowly graze the numbers back into clear glass.",
+  "logline": "In Bonk City's glaziers' alley, chalk tariffs tick upward for every unbroken hour a pane survives — until an apprentice risks his thumb on a clouded sash and pane-snails graze the rest back into clear glass.",
   "epigraph": "Light passes straight through unpriced glass, and snags on every corner of a chalk sticker.",
   "inWhich": "glaziers chalk rising tariffs onto every pane while pane-snails slowly graze the prices back to clear glass",
-  "description": "Chapter 19 of Lore.Land: The Snails Who Ate the Prices. Along the narrow glaziers' alley of Bonk City, framed panes smell of linseed putty and carry chalk tariffs ticking higher by the unbroken hour. Glaziers peer only through glass they can afford, light bends cleanly only where nothing is priced, and at dusk the pane-snails erase the chalk without scratching the sill.",
+  "description": "Chapter 19 of Lore.Land: The Snails Who Ate the Prices. Along Bonk City's narrow glaziers' alley, framed panes smell of linseed putty and carry chalk tariffs ticking higher by the unbroken hour. Apprentice Toma risks his breakage deposit to thumb a clear corner for a seamstress's lamp, Boof trades sweet glaze for savory kiln boneberries, and at dusk the pane-snails erase every price to reveal the winter moon.",
   "mood": "labyrinth",
   "period": "winter",
   "pillars": [
@@ -69,7 +69,7 @@
         "dent-lanterns",
         "light",
         "putty",
-        "frame"
+        "moon"
       ]
     },
     {
@@ -80,10 +80,10 @@
         "tariff",
         "chalk",
         "glazier",
-        "glaziers",
+        "Toma",
         "struck price tag",
         "coin",
-        "sticker"
+        "hourglass"
       ]
     },
     {
@@ -94,6 +94,7 @@
         "Boof",
         "nose",
         "paws",
+        "boneberries",
         "alley"
       ]
     },
@@ -106,7 +107,7 @@
         "unpriced",
         "silver",
         "trail",
-        "alley"
+        "sash"
       ]
     }
   ],
@@ -119,6 +120,7 @@
         "air": "Linseed putty, clinking small change, and chalk prices ticking upward by the unbroken hour."
       },
       "data-motif": "glass",
+      "data-trope": "forgiving-glass",
       "climate": {
         "tempo": "day",
         "tint": "teal",
@@ -139,7 +141,7 @@
       "content": [
         {
           "type": "paragraph",
-          "text": "Between the lantern market and the old kiln ran the glaziers’ alley, narrow enough that two umbrellas had to negotiate. Every shopfront leaned wooden easels into the lane, displaying framed panes fresh from cooling, smelling of linseed putty and {{alley-air}}.",
+          "text": "Between the lantern market and the old brick kiln ran the glaziers’ alley, narrow enough that two open umbrellas had to negotiate like barges. Every shopfront leaned pine easels into the wet lane, displaying framed panes fresh from cooling, smelling of linseed putty and {{alley-air}}.",
           "slots": {
             "alley-air": {
               "clock": "hour",
@@ -154,12 +156,32 @@
         },
         {
           "type": "paragraph",
-          "text": "Because Bonk glass is poured out of old knocks, an unbroken pane grows rarer every hour it survives in a busy street. Each glazier kept a chalk stub behind their ear and ticked the corner price upward on the chime: two coppers at noon, three at one, five if a cart went past without rattling the sash."
+          "text": "Because Bonk glass is poured out of old knocks, an unbroken pane grows rarer every hour it survives in a busy street. Each master kept a white chalk stub behind one ear, while the guild’s tariff clerk walked the cobbles with a brass pocket hourglass."
         },
         {
           "type": "paragraph",
-          "text": "In the eaves above, dent-lanterns swung on iron hooks, casting bright pools down the alley. Wherever a beam met unpriced glass, it passed clean through as if the frame held nothing at all. Wherever it met a chalked tariff or a gummed paper corner, the light caught, bent crooked, and left a smudged shadow across the cobbles.",
+          "text": "“Four o’clock by the belfry puff!” the tariff clerk called, tapping his hourglass against the nearest easel. “No iron wheel cracked a sash since three. Mark them up one copper down the whole row.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Toma, the youngest apprentice putty-knife on the lane, sighed and lifted his chalk to a tall ash-framed sash. Seven older numerals already crowded its upper glass like frost feathers, crossing out two coppers at noon, four at two, and eight after the dray cart squeezed past."
+        },
+        {
+          "type": "paragraph",
+          "text": "“If we chalk much lower, sir, nobody will tell whether they are buying a window or a slate board,” Toma said to the oldest glazier, rolling dry putty off his thumb."
+        },
+        {
+          "type": "paragraph",
+          "text": "“The ledger likes to see how bravely a pane stood in the draft,” the oldest glazier murmured, squinting at the bevel. “Though a window thick with its own survival makes poor company for a lamp.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Along the eaves overhead, dent-lanterns swung on iron hooks, throwing warm amber pools down the alley. Wherever a beam met clean glass, it passed straight through as if the oak held nothing at all. Wherever it met a chalked tariff or a gummed paper tally, the ray snagged, bent crooked, and dropped a blotched shadow onto the stones.",
           "lean": "bone"
+        },
+        {
+          "type": "paragraph",
+          "text": "Down at the mouth of the cut, where cinnamon steam curled out of a bakehouse cellar grate, a tall clown in scuffed diamond checks stood motionless on the kerb. It tilted its painted face toward the warm pie drift for one long, unhurried minute of pure wondering. Then it let out a quiet breath, smoothed its ruffled collar with both hands, and strolled homeward completely satisfied."
         }
       ]
     },
@@ -181,6 +203,7 @@
         "air": "Every glazier peers only through panes they can afford, so half the alley stays unseen."
       },
       "data-motif": "glass",
+      "data-trope": "plain-lines",
       "climate": {
         "tempo": "sunset",
         "tint": "gold",
@@ -189,16 +212,87 @@
       "content": [
         {
           "type": "paragraph",
-          "text": "By custom in that alley, nobody looked through a pane they could not afford to replace. Apprentices squinted down the cheap cloudy squares near the gutter; master glaziers inspected the street through tall clear rectangles priced beyond a baker’s winter earnings.",
+          "text": "By long custom in that alley, nobody looked through a pane they could not afford to replace if their breath cracked it. Apprentices crouched to squint through cloudy two-copper squares near the gutter; master glaziers studied the street through tall clear rectangles priced beyond a baker’s winter savings.",
           "lean": "bane"
         },
         {
           "type": "paragraph",
-          "text": "The result was peculiar. Two neighbours standing shoulder to shoulder saw completely different alleys — one saw mostly boots and puddles, the other saw roof tiles and lantern hooks — and both argued cheerfully about whether it was raining."
+          "text": "The result was peculiar. Two neighbours standing shoulder to shoulder saw two entirely different alleys. One saw wet boots, drain ruts, and stray turnip peels; the other saw slate gables and chimney pots, and both argued cheerfully all afternoon about whether sleet was falling."
         },
         {
           "type": "paragraph",
-          "text": "Near the center easel stood one tall frame whose corner carried no chalk at all, only a struck price tag dangling from a broken thread in the gutter below. Through that single unpriced square, the figure in plain lines looked straight down the alley, and the alley looked straight back without bending a single ray."
+          "text": "“Clear sky over the ridge,” a master glazier declared through an eleven-copper casement."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Ankle-deep drizzle by the boot-scraper,” Toma answered through his wavy green offcut near the cobbles. “At least down where feet live.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Directly across the narrow lane sat old Mara at her low ground-floor sill, mending torn blue bunting for the feast tables. She owned no lamp of her own; every winter afternoon she threaded her needle by the amber spill of the dent-lantern hanging behind the glaziers’ center rack."
+        },
+        {
+          "type": "paragraph",
+          "text": "Today, however, Toma’s nine-copper ash sash leaned directly across that lantern’s path. Nine layers of overlapping chalk tariffs and two curled inspection stickers caught the gold beam mid-flight and scattered it into dull grey milk before it reached her sill. Mara leaned closer to the cold stone, blinking hard and feeling for the needle’s eye with chapped fingertips."
+        },
+        {
+          "type": "paragraph",
+          "text": "Three paces down the rack stood one narrow frame whose corner carried no chalk at all, only a struck price tag dangling from a wet thread in the gutter below. Behind that single unpriced square stood the figure in plain lines — one circle, one rectangle, four lines, two dots, crisp black ink under a floating bowler hat. Through the bare glass, not a hair of his outline bent, and Boof sat calmly beside his heel watching Mara’s needle stall.",
+          "lean": "bone"
+        }
+      ]
+    },
+    {
+      "type": "custom-bonk",
+      "room": {
+        "spw": "!(chalk_thumb)@glazier",
+        "air": "Toma risks his copper deposit to thumb a warm circle through the chalk before the light dies."
+      },
+      "data-motif": "glass",
+      "data-trope": "forgiving-glass",
+      "climate": {
+        "tempo": "sunset",
+        "tint": "ember",
+        "hook": "chalk-thumb"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Toma looked from Mara’s bent shoulders to the tariff clerk’s brass hourglass. Twenty minutes remained until shuttering bell. By guild bylaw, any apprentice who wiped a live price off an unbroken sash before dusk forfeited three coppers from his bench deposit."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Could we tilt the easel half a foot hearthward?” Toma asked quietly."
+        },
+        {
+          "type": "paragraph",
+          "text": "The tariff clerk snapped his ledger open without looking up. “Move a clocked sash before five and it re-enters at zero, boy, plus two coppers handling fee. Leave the numbers where they sit. Dusk clears the board soon enough.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Across the lane, Mara pricked her knuckle in the dimness, sucked the drop of blood off her thumb, and held the dark thread high against the gloom. Toma counted the three dull coppers resting in his leather apron pocket. He had saved them since Martinmas for a brass bevel-rule."
+        },
+        {
+          "type": "paragraph",
+          "text": "He blew one warm breath onto the ball of his thumb instead of reaching for his iron putty-knife. Pressing firmly against the middle of the ash sash, he rubbed a round window the size of a saucer straight through the nine chalked numerals.",
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dry lime bit under his fingernail, and a pale ring of smudged dust clung around the edge where hurried skin could never polish quite clean. Yet through the center of that rubbed circle, a bright golden lance from the dent-lantern shot straight across the alley and landed warm on Mara’s lap. Across the cobbles, she looked up, caught Toma’s eye, and nodded once before drawing three swift stitches."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Irregular erasure!” the tariff clerk barked, striding back with his pencil poised. “You’ve voided four hours of survival marks! Did he use iron on the face?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "The oldest glazier stepped calmly between the clerk and the easel, running one weathered finger lightly across the saucer-sized gap. “Glass over, never scrape,” the old man recited evenly. “No iron touched this pane, clerk. Only warm skin, and skin leaves the temper whole.”",
+          "lean": "bone"
+        },
+        {
+          "type": "paragraph",
+          "text": "Toma set one copper piece squarely on the clerk’s ledger before the man could argue. “Dock the smudge from my tin,” Toma said, rubbing chalk off his knuckle onto his breeches. “She only needed ten minutes of honest light.”"
         }
       ]
     },
@@ -206,9 +300,10 @@
       "type": "custom-boof",
       "room": {
         "spw": "*{silver_trail}@boof",
-        "air": "At dusk the pane-snails come out, grazing chalk numerals off the glass without scratching an inch."
+        "air": "Boof declines sweet glaze for savory boneberries while pane-snails graze every price clean."
       },
       "data-motif": "glass",
+      "data-trope": "forgiving-glass",
       "climate": {
         "tempo": "night",
         "tint": "teal",
@@ -217,7 +312,25 @@
       "content": [
         {
           "type": "paragraph",
-          "text": "When the glaziers shuttered their lamps and went indoors for supper, Boof stayed in the lane with her nose an inch from the lowest frame. She heard it before she saw it: a faint, patient grazing sound, quieter than {{quiet-sound}}.",
+          "text": "When five o’clock sounded and the tariff clerk marched indoors for tea, Toma knelt on the wet setts beside Boof. Grateful for the silent company she had kept during the row, he broke the sugared purple corner off his supper bun — shiny with sweet boonberry glaze — and held it toward her muzzle."
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof sniffed the sticky glaze politely, sneezed once to clear the sugar from her whiskers, and sat back with her ears cocked toward the warm brick flank of the kiln wall. She never worked for coin or stipends, and nobody in Bonk City could hire her, yet a dog who keeps watch over good choices still appreciates a proper reward.",
+          "lean": "bone"
+        },
+        {
+          "type": "paragraph",
+          "text": "The oldest glazier chuckled from his doorway and untwisted a scorched paper cone kept warm behind his shutter hinge. “Wrong bush, Toma. Sweet glaze is for clerks who sit indoors. A working nose wants kiln fruit.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "He tossed down two blistered dark boneberries grown on the forgiving brick behind the glass furnaces. They smelled of smoky rib tips, salt crust, and seasoned oak. Boof caught the first cleanly out of the cold air, crunched the second with deep relish, and gave the wet cobbles two unmistakable thumps of her tail.",
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "As the shutters latched down the lane, Boof lowered her chin an inch from the nine-copper ash frame. She heard the arrival before Toma saw it: a patient, velvet grazing sound, quieter than {{quiet-sound}}.",
           "slots": {
             "quiet-sound": {
               "clock": "minute",
@@ -232,12 +345,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Out from the damp mortar joints slid the pane-snails, translucent shells glowing faint amber in the lantern-backwash. They ignored the putty and ignored the wood. Slowly, in unhurried silver loops, they climbed straight across the chalk tariffs and grazed every numeral clean off the glass.",
-          "lean": "boon"
-        },
-        {
-          "type": "paragraph",
-          "text": "Glass over, never scrape, the old guild rule said — and the snails did neither. They simply ate the soot and the price together, leaving behind a ribbon of glass so honest you could forget the window was even there."
+          "text": "Out from the damp lime mortar slid the pane-snails, their translucent shells glowing faint amber in the lantern backwash. Ignoring wood and linseed putty alike, six snails climbed in unhurried silver loops straight across the tall sash. Where Toma’s thumb had left a hurried grey halo, a single pane-snail glided through without effort, eating soot, gum, and chalked tariff together until the glass stood clear as spring air."
         }
       ]
     },
@@ -245,29 +353,67 @@
       "type": "custom-reflection",
       "room": {
         "spw": ".{unpriced_glass}@the_land",
-        "air": "By dawn the dearest pane in the alley is the clearest, worth nothing in coin and showing the whole street."
+        "air": "Through the unpriced sash, the winter moon shows its dark sea without promising an easy escape."
       },
       "data-motif": "glass",
+      "data-trope": "plain-lines",
       "climate": {
-        "tempo": "morning",
+        "tempo": "night",
         "tint": "archive",
         "hook": "unpriced-glass"
       },
       "content": [
         {
           "type": "paragraph",
-          "text": "When the oldest glazier opened his shutters at first light, his most expensive pane stood completely blank of chalk. Through it he could see a cat on a wet sill, a bread cart turning the bend, Boof sitting calmly by the drain, and the figure’s floating hat moving down the far cobbles without catching on a single reflection.",
+          "text": "Toma lingered beside the oldest glazier behind that newly cleared frame before lifting it indoors. High between the frost-rimed gables rode the winter moon, three nights off full and bright at perigee. Through the unpriced glass, every crater rim along the terminator stood razor-sharp, and the wide dark basalt oval on her upper shoulder looked deep enough to dip an oar into."
+        },
+        {
+          "type": "paragraph",
+          "text": "“The foundry draughtsmen down at the tavern swear that dark round sea is the portal to boon.land,” Toma murmured, tilting his chin up. “They say when the moon swings twelve thousand leagues closer on her winter arc, the libration tilts the doorway almost plumb with the belfry. Half of them sketch iron ladders in the margins of their ledgers, hoping one jump clears every toll in town.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Oh, their tables have the orbit right enough,” the oldest glazier said mildly, watching moonlight run silver along the snail trails. “She pulls the canal springs three fingers higher on a night like this. Only tired men always picture boon.land as a hole in the sky where supper needs no oven and roofs hold up without timber.”",
           "lean": "bone"
+        },
+        {
+          "type": "paragraph",
+          "text": "He tapped the sound ash mortise of the sash with one knuckle. “Even if a door stands open on that dark lunar plain, boy, somebody still had to square its sill so the lintel doesn’t pinch.”"
         },
         {
           "type": "bracework",
           "spw": "*{chalk_tariff & silver_trail}",
-          "gloss": "Value held beside what clears it: a window proves its worth only when nobody is standing in front of it counting.",
+          "gloss": "Value held beside what clears it: thumbing a corner costs your own copper, while dusk clears the whole pane the moment nobody stands counting.",
           "maker": "the glaziers' alley"
         },
         {
           "type": "paragraph",
-          "text": "The glazier reached behind his ear for his chalk stub, paused half a breath, and put the stub back in his apron pocket. He left the pane unpriced all morning, and three people stopped to look through it and remembered where they had left their keys."
+          "text": "When the oldest glazier opened his shutters again at first light, he left the tall ash pane out on the center easel without a single mark of chalk. He slipped Toma’s spent copper quietly back beside the boy’s putty-knife, and three neighbours who stopped to look through the unpriced glass before breakfast remembered where they had mislaid their house keys.",
+          "lean": "boon"
+        }
+      ]
+    },
+    {
+      "type": "custom-path",
+      "room": {
+        "spw": "~<towpath_bend>@boof",
+        "air": "Moonlight off the cleared sash points riverward toward swollen oak and two unblended waters."
+      },
+      "data-motif": "confluence",
+      "climate": {
+        "tempo": "morning",
+        "tint": "teal",
+        "hook": "towpath-bend"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "At the foot of the alley, where runoff from the cobbles met the sloped culvert toward the river meadows, Boof paused to lick the last savory trace of boneberry salt from her lip. Behind her, Toma waved his putty-knife once through the clear sash before setting to the morning frames."
+        },
+        {
+          "type": "paragraph",
+          "text": "Down the riverward bend came the low groan of wet oak swelling in stone grooves and the sharp tang of tart cider apples meeting sweet canal brine. Two crisp ink shoes stepped cleanly through the moonlight-pale puddle beside Boof without raising a ripple, and together they turned down the towpath toward the lock.",
+          "lean": "bone"
         }
       ]
     }
@@ -275,48 +421,51 @@
   "lore": {
     "loreItems": [
       {
-        "description": "In Bonk City's glaziers' alley, chalk tariffs rise every unbroken hour a pane survives, causing lantern light to catch and bend at every sticker corner."
+        "description": "In Bonk City's glaziers' alley, chalk tariffs rise every unbroken hour a pane survives, snagging lantern beams until apprentice Toma thumbs a clear circle early for a seamstress across the lane."
       },
       {
-        "description": "Glaziers peer only through glass within their purse, leaving neighbours standing side by side looking at different halves of the street."
+        "description": "Boof refuses stipends and politely passes over sweet boonberry glaze, preferring a genuine reward of kiln-grown dark boneberries that taste of smoky rib tips and oak."
       },
       {
-        "description": "At dusk, translucent pane-snails crawl out of the mortar and graze chalk prices back into clear, unpriced glass."
+        "description": "At dusk, translucent pane-snails crawl from the mortar to graze every chalk numeral clean, revealing the winter perigee moon where tired engineers rumour a portal to boon.land waits."
+      },
+      {
+        "description": "Outside the bakehouse grate at the alley's mouth, a hungry clown satisfies itself simply by tilting its face toward the scent of a warm pie and wondering quietly for a minute before strolling home."
       }
     ]
   },
   "table": {
-    "place": "The glaziers' alley between the lantern market and the old kiln: crooked timber easels lined with framed panes smelling of linseed putty, damp chalk, and rain-slick stone.",
-    "light": "Amber dent-lantern glow broken into prisms along chalked corners, running clean and silver wherever pane-snails have grazed.",
+    "place": "The glaziers' alley between the lantern market and the old brick kiln: crooked pine easels lined with framed panes smelling of linseed putty, damp chalk, kiln smoke, and rain-slick stone.",
+    "light": "Amber dent-lantern glow broken into crooked prisms along chalked corners, running clean and silver-clear toward the winter moon wherever pane-snails have grazed.",
     "people": [
       {
         "name": "the oldest glazier",
-        "want": "a pane that survives the whole feast week without earning a tariff too tall to lift",
-        "voice": "chalk behind one ear, soft-spoken, respects snails more than tariffs"
+        "want": "a pane that survives the whole feast week without earning a tariff too tall to see through",
+        "voice": "chalk behind one ear, soft-spoken, keeps warm boneberries behind the shutter hinge"
       },
       {
-        "name": "an apprentice putty-knife",
-        "want": "to look through the tall clear frame once without paying three silver pieces",
-        "voice": "quick eyes, always squinting sideways around corners"
+        "name": "Toma, an apprentice putty-knife",
+        "want": "enough clear lantern light across the alley for Mara to finish her stitching before dusk",
+        "voice": "chalk-smudged thumb, quick eyes, willing to risk a copper deposit for a neighbour"
       },
       {
-        "name": "a tariff clerk",
-        "want": "every pane clocked on the hour so the guild ledger balances",
-        "voice": "taps a pocket hourglass whenever someone lingers"
+        "name": "the guild tariff clerk",
+        "want": "every unbroken pane clocked on the chime so the survival ledger balances",
+        "voice": "taps a brass pocket hourglass whenever someone lingers near an easel"
       }
     ],
     "hooks": [
       "A chalk tariff ticked so high overnight that the pane has become too valuable to move out of the alley, blocking the baker's delivery cart.",
-      "Someone replaced the alley's chalk with wax grease so the pane-snails cannot graze it; find who is hoarding the clear view before dusk.",
-      "Looking through the unpriced frame shows a door at the far end of the lane that disappears the moment you step around the easel."
+      "Someone replaced the alley's chalk with wax grease so the pane-snails cannot graze it; find who is hoarding the clear view of the perigee moon before dusk.",
+      "Looking through Toma's unpriced sash at moonrise shows a stone sill reflected in the dark lunar basin that vanishes the moment someone quotes a fee."
     ],
     "encounters": [
       "A dent-lantern swings in the breeze, throwing two sharp beams that cross at a struck price tag in the gutter.",
-      "Two glaziers argue warmly over whether the sky is clear because one is looking through a two-copper pane and the other through a twelve-copper pane.",
-      "A trail of silver-shelled pane-snails slowly converts a posted fine into a polite blank rectangle.",
-      "A loose cartwheel rattles past; every chalked pane in the lane ticks up one copper in unison.",
-      "Fresh linseed putty holds the faint thumbprint of someone who carried a rectangular door through here last night.",
-      "Through an unpriced pane, the party sees exactly what someone across the lane dropped five minutes ago."
+      "Two glaziers argue warmly over whether sleet is falling because one peers through a two-copper offcut and the other through an eleven-copper casement.",
+      "A trail of silver-shelled pane-snails slowly converts a posted fine and a thumb-smudge into a spotless clear rectangle.",
+      "A tall clown pauses by the cellar grate, wonders quietly toward the smell of a cooling pie for sixty seconds, and walks away beaming without eating a crumb.",
+      "Boof politely steps past a sugared pastry crust, then gives two firm tail-thumps when offered a smoky dark boneberry from the kiln wall.",
+      "Through an unpriced pane, the party spots the exact doorstep where a neighbour mislaid their brass latchkey."
     ],
     "finds": [
       {
@@ -324,15 +473,15 @@
         "use": "Set one on any over-priced notice or clouded pane at dusk; by morning it leaves a clean silver loop straight through the clutter."
       },
       {
-        "wonder": "struck-price-tag",
-        "use": "Tie it to a tool or a window you mean to share; anyone trying to quote a fee on it finds their chalk will not bite."
+        "wonder": "dent-lanterns",
+        "use": "Hang one behind unpriced glass when fine work needs steady amber rays that will not scatter at the edges."
       }
     ],
     "bracework": {
       "spw": "*{chalk_tariff & silver_trail}",
-      "does": "Clears a single frame of every mark stuck onto it so light passes without bending.",
-      "costs": "Nobody in the guild can agree afterward what the frame ought to sell for."
+      "does": "Clears a single frame of every mark stuck onto it so lantern light and moonlight pass without bending.",
+      "costs": "Clearing it early by thumb smudges the edge and risks your deposit; waiting for dusk means nobody can price the glass afterward."
     },
-    "question": "What becomes visible the moment nobody puts a price on looking through it?"
+    "question": "Whose work sits in the dark across the street while your window wears its own price?"
   }
 }
