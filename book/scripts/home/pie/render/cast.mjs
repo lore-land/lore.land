@@ -818,21 +818,28 @@ export function initCastRenderer({
       }
       placed.push({ x: tag.x, y, half });
       ctx.save();
-      ctx.globalAlpha = Math.max(0, 1 - tag.t);
+      const alpha = tag.trope
+        ? (tag.t < 0.18 ? tag.t / 0.18 : tag.t > 1.35 ? Math.max(0, 1 - (tag.t - 1.35) / 0.55) : 1)
+        : Math.max(0, 1 - tag.t);
+      ctx.globalAlpha = alpha;
       ctx.fillStyle = tag.text === 'TAX' || tag.hurt ? '#c0392b' : '#b8860b';
       ctx.font = '800 11px "JetBrainsMono", ui-monospace, monospace';
       ctx.textAlign = 'center';
       if (tag.trope) {
-        const width = Math.min(W - 16, half * 2 + 14);
-        ctx.fillStyle = '#262034';
-        ctx.strokeStyle = '#e4b96c';
-        ctx.lineWidth = 1;
+        const width = Math.min(W - 20, half * 2 + 22);
+        ctx.fillStyle = 'rgba(28, 24, 38, 0.88)';
+        ctx.strokeStyle = 'rgba(228, 185, 108, 0.9)';
+        ctx.lineWidth = 1.1;
         ctx.beginPath();
-        ctx.roundRect(tag.x - width / 2, y - 13, width, 19, 5);
+        ctx.roundRect(tag.x - width / 2, y - 14, width, 20, 10);
         ctx.fill();
         ctx.stroke();
-        ctx.fillStyle = '#fff0d0';
-        ctx.fillText(tag.text, tag.x, y, width - 12);
+        ctx.fillStyle = '#e4b96c';
+        ctx.beginPath();
+        ctx.arc(tag.x - width / 2 + 9, y - 4, 2.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fff4da';
+        ctx.fillText(tag.text, tag.x + 4, y, width - 20);
       } else {
         ctx.fillText(tag.text, tag.x, y);
       }

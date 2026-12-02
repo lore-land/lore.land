@@ -1,10 +1,10 @@
 {
   "chapterNumber": 23,
   "title": "Pi at the Night School",
-  "logline": "After the day's work, grown-up porters, lamplighters, and laundresses gather by tallow light to measure a pie tin with string and dividers — finding a circle that closes only when their voices hold one steady chord.",
+  "logline": "After the day's work, grown-up porters, lamplighters, and laundresses gather by tallow light to measure a pie tin with string and dividers — refusing to fudge the stubborn sliver while hallway rumours of Gravy Davis steady their hands.",
   "epigraph": "Three widths and a stubborn sliver: a circle does not ask to be rounded off.",
   "inWhich": "grown-ups gather by tallow light to measure a circle with string and dividers that refuses to close evenly",
-  "description": "Chapter 23 of Lore.Land: Pi at the Night School. In Bonk City's after-hours adult classroom, Clem Furrow, Ida Bell, the Kettle twins, Noor of the mill, and the quiet new pupil drawn in plain lines sit at one oak bench with wooden pie-dividers, twine, and chalk. Measuring a pie tin proves pi refuses an integer, load-beetles click in the timber, and unison humming steadies shaky hands enough to meet at the center.",
+  "description": "Chapter 23 of Lore.Land: Pi at the Night School. In Bonk City's after-hours adult classroom, Clem Furrow, Ida Bell, the Kettle twins, Noor of the mill, and the quiet new pupil drawn in plain lines sit at one oak bench with wooden pie-dividers, twine, and chalk. Measuring a pie tin proves pi refuses an integer, load-beetles click in the timber, table talk recalls old Gravy Davis and the winter moon, and unison humming steadies shaky hands enough to meet at the center.",
   "mood": "reflection",
   "period": "winter",
   "pillars": [
@@ -68,7 +68,8 @@
         "circle",
         "sliver",
         "chord",
-        "tallow"
+        "tallow",
+        "Gravy Davis"
       ]
     },
     {
@@ -81,7 +82,8 @@
         "rosin",
         "remainder-moths",
         "load-beetles",
-        "ruler"
+        "ruler",
+        "moon"
       ]
     },
     {
@@ -105,7 +107,8 @@
         "Boof",
         "doorframe",
         "chin",
-        "ears"
+        "ears",
+        "boneberries"
       ]
     }
   ],
@@ -118,6 +121,7 @@
         "air": "Warm tallow smoke, tired adult hands, and wooden dividers shared across one long oak bench."
       },
       "data-motif": "chalk",
+      "data-trope": "records",
       "climate": {
         "tempo": "night",
         "tint": "hearth",
@@ -153,7 +157,11 @@
         },
         {
           "type": "paragraph",
-          "text": "At the far end of the bench sat the quiet new pupil drawn in plain black ink, his bowler hovering smoothly in the tallow warmth. The mistress set one round tin pie, two wooden geometry dividers dusted with rosin, and a spool of waxed twine in the center of the oak table."
+          "text": "The porter from the parcel gate had just set the warm sliver tin down in the middle of the oak bench, still humming faintly from its climb up three flights of stairs. Beside it the mistress laid two wooden geometry dividers dusted with rosin and a spool of waxed twine."
+        },
+        {
+          "type": "paragraph",
+          "text": "At the far end of the bench sat the quiet new pupil drawn in plain black ink, his bowler hovering smoothly in the tallow warmth. Through the tall frosted window behind him hung the winter moon, spanning half a degree of dark sky."
         },
         {
           "type": "paragraph",
@@ -179,6 +187,7 @@
         "air": "Three widths across and a stubborn sliver over: twine and chalk refuse a tidy integer."
       },
       "data-motif": "pie",
+      "data-trope": "never-smaller",
       "climate": {
         "tempo": "night",
         "tint": "gold",
@@ -192,11 +201,64 @@
         },
         {
           "type": "paragraph",
-          "text": "Clem Furrow tried with brass pie-dividers instead, stepping carefully round the paper circle on the bench. Every time he reached the starting dot, the final brass point overshot by the thickness of a knife blade. When one of the Kettle twins pressed the wooden ruler harder against the oak to force the chalk circle shut before dawn, tiny load-beetles inside the old bench grain began to click in dry protest."
+          "text": "“Three,” Clem called, squinting at the chalk notches. “Three and a tenth. Three and fourteen hundredths — and there’s still a hair’s breadth left laughing at my thumb.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "From the doorway, a visiting municipal proctor tapped his brass watch-chain. “Just pinch the twine a sixteenth, Furrow. The plaza carpenters need an even three so the feast benches lock flush before midnight.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Clem Furrow tried with brass pie-dividers instead, stepping carefully round the paper circle on the bench. Every time he reached the starting dot, the final brass point overshot by the thickness of a knife blade. When one of the Kettle twins pressed the wooden ruler harder against the oak to force the chalk circle shut for the proctor, tiny load-beetles inside the old bench grain began to click in dry protest."
+        },
+        {
+          "type": "paragraph",
+          "text": "Clem lifted both elbows off the ruler and shook his head at the proctor. “No pinching. If the bench clicks when you force a rim shut, the plaza trestle will split by supper. We leave the sliver open.”"
         },
         {
           "type": "paragraph",
           "text": "“Ease off, Kettle,” Ida Bell laughed softly. “Chalk is cheaper than oak, and you cannot bully a circumference into a whole number.”"
+        }
+      ]
+    },
+    {
+      "type": "custom-echo",
+      "room": {
+        "spw": "?[fourth_sliver]@teacher",
+        "air": "Over hot cider at the break, table talk turns to old Gravy Davis, hallway brass, and the winter moon."
+      },
+      "data-motif": "song",
+      "data-trope": "wap",
+      "climate": {
+        "tempo": "night",
+        "tint": "hearth",
+        "hook": "fourth-sliver"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "At the half-hour break, Ida poured tin mugs of hot spiced cider while Noor passed a bowl of roasted, smoked boneberries down the bench — pausing to toss two warm ones to Boof at the doorway, who caught them cleanly in mid-air with a thump of her tail."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Same stub of a sliver every time,” Clem mused, holding his brass dividers up against the frosted windowpane so the two points framed the bright winter moon. “Engineers up the hill measure that disc to six decimals trying to hit the portal to Boon.land they swear sits on the far mare. Think if they land there, nobody has to haul coal again.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“People look at the moon because a long road makes you wish for a short door,” Noor said quietly. “Only gravity keeps a tally too. Whatever you land on still has to hold your boots.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ida leaned her elbows on the chalk-dusted oak and grinned. “Down in the music hallways they tell a better story about the unclosed sliver. They say old Gravy Davis spilled infinitely many pies once — never tried to mop the warmth dry, just kept the stove low and let the remainder run between the floorboards.”",
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "“And that’s why jazz showed up in the stairwells?” one of the Kettle twins asked, chuckling."
+        },
+        {
+          "type": "paragraph",
+          "text": "“That’s the rumour at three different tables,” Ida said, raising her mug. “The spill made the room, and the horn players and drummers who were already waiting in the hallways stepped in and played what you play when exact is impossible.”"
         }
       ]
     },
@@ -234,7 +296,7 @@
       "title": "Roll Called Quietly",
       "room": {
         "spw": "^(sliver_left)@boof",
-        "air": "The roll closes with one blank line kept cleanly, and nobody rounds the sliver away."
+        "air": "The roll closes with one blank line kept cleanly, and Boof leaves an unpriced chalk mark on the slate."
       },
       "data-motif": "chalk",
       "climate": {
@@ -266,8 +328,27 @@
         },
         {
           "type": "paragraph",
-          "text": "Before snuffing the lamps, the mistress checked the attendance roll: Clem Furrow, Ida Bell, the Kettle twins, Noor of the mill, and one quiet blank line still kept honest at the bottom. Nobody filled it in. Out in the lane, dawn was still hours away, and the chalk circle on the slate kept its small open sliver intact.",
+          "text": "Before snuffing the lamps, the mistress checked the attendance roll: Clem Furrow, Ida Bell, the Kettle twins, Noor of the mill, and one quiet blank line still kept honest at the bottom. Down on a low fallen slate beside the bench leg, Boof nudged a stub of white chalk with her nose into one crisp, open curve that asked nothing of the Genie and carried no fee at all.",
           "lean": "bone"
+        }
+      ]
+    },
+    {
+      "type": "custom-path",
+      "room": {
+        "spw": "~<courtyard_lantern>@boof",
+        "air": "Out past the school porch, fresh paint thinner drifts across the lane from four narrow shutters."
+      },
+      "data-motif": "frame",
+      "climate": {
+        "tempo": "night",
+        "tint": "teal",
+        "hook": "courtyard-lantern"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Out in the lane, dawn was still hours away, and the chalk circle on the slate kept its small open sliver intact. From the direction of the feast courtyard came the sharp smell of turpentine and the squeak of four brand-new shutter hinges being tested before morning, and Boof trotted briskly toward the noise."
         }
       ]
     }
@@ -278,7 +359,10 @@
         "description": "Bonk City's night school is strictly an after-hours classroom for adult workers — carters, laundresses, dockers, and millers — sharing one oak bench by tallow light."
       },
       {
-        "description": "Measuring a pie tin with string and wooden dividers proves every circle carries a stubborn sliver past three widths that cannot be forced closed without making the oak's load-beetles click."
+        "description": "Measuring a pie tin with string and wooden dividers proves every circle carries a stubborn sliver past 3.14 that cannot be forced closed without making the oak's load-beetles click."
+      },
+      {
+        "description": "Over hot cider at the night school, table rumours recall old Gravy Davis spilling infinitely many pies, leaving an unclosed remainder that hallway players turned into jazz."
       },
       {
         "description": "When the adult pupils hum an open fourth in unison, tired hands steady enough for every ruler to meet cleanly at the circle's center."

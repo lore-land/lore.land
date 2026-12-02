@@ -14,18 +14,18 @@
 
 $[chapter/23/made_of]{
   spell: ^chapter[23]{
-    .rooms[ .(night_bench)@teacher %(chalk_circle)@the_land &(night_choir)@teacher
-      ^(sliver_left)@boof ]
-    @told_by[narrator song reflection]
-    $ink $brass $oak
+    .rooms[ .(night_bench)@teacher %(chalk_circle)@the_land ?[fourth_sliver]@teacher
+      &(night_choir)@teacher ^(sliver_left)@boof ~<courtyard_lantern>@boof ]
+    @told_by[narrator song echo reflection path]
+    $ink $brass $steam
     *wonders{ #sliver_saying }
     &met[clem]
     =palette[night_chalk]
     ~berries{ $boneberry[rib_tips] }
   }
-  rooms: "Four rooms: four ( ) gatherings; two kept by teacher, the rest by the land and Boof."
-  told_by: "Told by the narrator, a song and the record."
-  made_of: "Made most of ink and line, then brass and bronze, then oak and frame."
+  rooms: "Six rooms: four ( ) gatherings, a [ ] window and a < > passage; three kept by teacher, the rest by Boof and the land."
+  told_by: "Told by the narrator, a song, an echo, the record and the path."
+  made_of: "Made most of ink and line, then brass and bronze, then steam and warmth."
   wonders: "First met here: a saying, “You cannot bully a circumference”."
   met: "Met here for the first time: Clem Furrow."
   palette: "Its palette is night chalk, earned a layer at a time: slate blue evening, tallow gold, and an unclosed chalk circle on a bench."
@@ -41,8 +41,8 @@ $[chapter/23/made_of]{
 ^[chapter/23/spine]{
   =prev{ ~".spw/chapters/22.spw#chapter_22" }
   =next{ ~".spw/chapters/24.spw#chapter_24" }
-  weave: "{} [] <> <> {}"
-  reading: "the telling opens; the plate catches the light; a song slips through the wards; the reflection reads back by candlelight; the telling settles"
+  weave: "{} [] <> <> <> {} <>"
+  reading: "the telling opens; the plate catches the light; a song slips through the wards; an echo answers in a borrowed voice; the reflection reads back by candlelight; the telling gathers; the path unrolls itself, listening"
 }
 
 ^[chapter/23/sections][
@@ -70,22 +70,38 @@ $[chapter/23/made_of]{
     route: ^[chapter/23/s03]{open}
   >
   s04: <
-    handle: "custom-reflection/04"
+    handle: "custom-echo/04"
+    type: "custom-echo"
+    room: ?[fourth_sliver]@teacher
+    air: "Over hot cider at the break, table talk turns to old Gravy Davis, hallway brass, and the winter moon."
+    excerpt: "At the half-hour break, Ida poured tin mugs of hot spiced cider while Noor passed a bowl of roasted, smoked boneberries down the bench — pausing to toss two warm ones to Boof at the doorway, who caught them cleanly in..."
+    route: ^[chapter/23/s04]{open}
+  >
+  s05: <
+    handle: "custom-reflection/05"
     type: "custom-reflection"
     room: &(night_choir)@teacher
     air: "Unison humming holds one open fourth steady enough for tired hands to meet at the center."
     excerpt: "Hands that have hauled sacks and wrung wet sheets all day shake slightly when asked to draw fine lines by tallow light. Seeing the dividers tremble on the slate, the mistress did not correct anyone’s grip. Instead she..."
-    route: ^[chapter/23/s04]{open}
+    route: ^[chapter/23/s05]{open}
   >
-  s05: {
-    handle: "section/05"
+  s06: {
+    handle: "section/06"
     type: "section"
     title: "Roll Called Quietly"
     room: ^(sliver_left)@boof
-    air: "The roll closes with one blank line kept cleanly, and nobody rounds the sliver away."
+    air: "The roll closes with one blank line kept cleanly, and Boof leaves an unpriced chalk mark on the slate."
     excerpt: "At the doorframe, Boof rested her chin on her front paws, listening to the low humming fade into {{quiet-room}}. She had watched councils argue over straight lines for weeks; watching six grown neighbours steady one s..."
-    route: ^[chapter/23/s05]{open}
+    route: ^[chapter/23/s06]{open}
   }
+  s07: <
+    handle: "custom-path/07"
+    type: "custom-path"
+    room: ~<courtyard_lantern>@boof
+    air: "Out past the school porch, fresh paint thinner drifts across the lane from four narrow shutters."
+    excerpt: "Out in the lane, dawn was still hours away, and the chalk circle on the slate kept its small open sliver intact. From the direction of the feast courtyard came the sharp smell of turpentine and the squeak of four bran..."
+    route: ^[chapter/23/s07]{open}
+  >
 ]
 
 &[chapter/23/cast]{
@@ -93,23 +109,32 @@ $[chapter/23/made_of]{
     register: "a melody that pockets what the minutes leave out and hums it elsewhere"
     .enters: "custom-song/03"
   >
+  echo: <
+    register: "an old scent re-lit; a summons wearing a borrowed voice, never proof"
+    .enters: "custom-echo/04"
+  >
   reflection: <
     register: "the book reading itself back by candlelight, tallying its own spells"
-    .enters: "custom-reflection/04"
+    .enters: "custom-reflection/05"
+  >
+  path: <
+    register: "a road conjured by walking; it unwalks itself behind you"
+    .enters: "custom-path/07"
   >
 }
 
 %[chapter/23/measures]{
-  %sections: 5
+  %sections: 7
   %prose: 2
   %plates: 1
-  %voices: 2
+  %voices: 4
 }
 
 #[chapter/23/lore]{
   notes: [
     "Bonk City's night school is strictly an after-hours classroom for adult workers — carters, laundresses, dockers, and millers — sharing one oak bench by tallow light."
-    "Measuring a pie tin with string and wooden dividers proves every circle carries a stubborn sliver past three widths that cannot be forced closed without making the oak's load-beetles click."
+    "Measuring a pie tin with string and wooden dividers proves every circle carries a stubborn sliver past 3.14 that cannot be forced closed without making the oak's load-beetles click."
+    "Over hot cider at the night school, table rumours recall old Gravy Davis spilling infinitely many pies, leaving an unclosed remainder that hallway players turned into jazz."
     "When the adult pupils hum an open fourth in unison, tired hands steady enough for every ruler to meet cleanly at the circle's center."
   ]
 }

@@ -31,8 +31,8 @@
   next_construct: "~ (potential)"
   observed_open_room: "^{great_table}@boonwap"
   observed_close_room: "^{open_ring}@boof"
-  sigils_present: "^ @ !"
-  sigils_absent: "~ # . ? * & = % $"
+  sigils_present: "^ & @ ! ~"
+  sigils_absent: "# . ? * = % $"
 }
 
 ^"biome"{
@@ -52,41 +52,43 @@
 }
 
 ^"stations"[
-  s01: { title: "The Great Table" .spw: "^{great_table}@boonwap" container: "room" $material: "glass" =lean: "boon" %words: 175 %sentences: 8 %paragraphs: 3 }
-  s02: { title: "The seating plan" .spw: "@(seating_plan)@boof" container: "gathering" $material: "ink" =lean: "bone" %words: 167 %sentences: 8 %paragraphs: 3 }
-  s03: { title: "The uneven slice" .spw: "!{uneven_slice}@the_land" container: "room" $material: "steam" =lean: "boon" %words: 209 %sentences: 9 %paragraphs: 4 }
-  s04: { title: "The open ring" .spw: "^{open_ring}@boof" container: "room" $material: "steam" =lean: "boon" %words: 124 %sentences: 5 %paragraphs: 2 }
+  s01: { title: "The Great Table" .spw: "^{great_table}@boonwap" container: "room" $material: "glass" =lean: "bane" %words: 171 %sentences: 7 %paragraphs: 3 }
+  s02: { title: "The washer honour" .spw: "&{washer_honour}@washer" container: "room" $material: "steam" =lean: "boon" %words: 215 %sentences: 12 %paragraphs: 4 }
+  s03: { title: "The seating plan" .spw: "@(seating_plan)@boof" container: "gathering" $material: "ink" =lean: "boon" %words: 199 %sentences: 9 %paragraphs: 4 }
+  s04: { title: "The uneven slice" .spw: "!{uneven_slice}@the_land" container: "room" $material: "steam" =lean: "boon" %words: 238 %sentences: 10 %paragraphs: 4 }
+  s05: { title: "The hallway brass" .spw: "~(hallway_brass)@the_city" container: "gathering" $material: "glass" =lean: "boon" %words: 168 %sentences: 5 %paragraphs: 3 }
+  s06: { title: "The open ring" .spw: "^{open_ring}@boof" container: "room" $material: "steam" =lean: "boon" %words: 124 %sentences: 5 %paragraphs: 2 }
 ]
 
 %"scale"{
-  %words: 675
-  %sentences: 30
-  %paragraphs: 12
-  %rooms: 4
-  %pages: 2.5
-  %reading_minutes: 2.9
-  %words_per_sentence: 22.5
-  %sentences_per_paragraph: 2.5
+  %words: 1115
+  %sentences: 48
+  %paragraphs: 20
+  %rooms: 6
+  %pages: 4.1
+  %reading_minutes: 4.8
+  %words_per_sentence: 23.2
+  %sentences_per_paragraph: 2.4
   %paragraphs_per_minute: 4.1
 }
 
 ~"flow"{
-  room_words: "175 167 209 124"
-  room_shape: "▇▇█▅"
-  %sentence_spread: 9.5
-  %longest_sentence: 43
-  %spoken_share: 0
+  room_words: "171 215 199 238 168 124"
+  room_shape: "▆▇▇█▆▅"
+  %sentence_spread: 11.1
+  %longest_sentence: 48
+  %spoken_share: 0.01
   lane_pace: "4 5 7 5 3"
-  %leg_cobbles: 200
-  %chars_per_cobble: 19.6
-  caption_load: "21 19 18 19 21"
-  %caption_strain: 0
+  %leg_cobbles: 291
+  %chars_per_cobble: 22
+  caption_load: "22 22 19 24 22"
+  %caption_strain: 0.13
 }
 
 ^"dimensions"{
-  lean: "boon 3, bone 1"
-  material: "steam 2, glass 1, ink 1"
-  container: "room 3, gathering 1"
+  lean: "boon 5, bane 1"
+  material: "steam 3, glass 2, ink 1"
+  container: "room 4, gathering 2"
   cast: "boof 2, boon 1"
   tropes: "exactly-one floating-title never-smaller wap off-switch said-so plain-lines warm-question missing-day beyond-the-frame right-angle-companion torch-arm"
   wonders_echoed: "torch-ants jazz-geese open-brace leave-room-for-the-path brass-place-marker bitter-orchard-jam"
@@ -106,7 +108,7 @@
 }
 
 %"gut_health"{
-  flora: { rooms: 4 sections: 5 wonders: 2 creatures: 0 lore_lines: 4 }
+  flora: { rooms: 6 sections: 7 wonders: 2 creatures: 0 lore_lines: 4 }
   wonder_ids: ["voided-thursday-confetti", "uneven-slice-saying"]
   permeability: "live page + /pie/ voyage leg + ?/ doors"
 }

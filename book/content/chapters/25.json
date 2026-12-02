@@ -159,7 +159,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Steam curled up into the brickwork faster than the high iron vents could carry it away, dusting the rafters with warm hearth-drift that smelled like summer remembered through a thick coat.",
+          "text": "The head baker had written no timetable on the brickwork. He worked by ear and wrist, listening to the hiss of oak sap in the shared flue and judging by the weight of a wooden peel whether a crust had set enough to carry its own filling across a cold yard."
+        },
+        {
+          "type": "paragraph",
+          "text": "Steam curled up into the brickwork faster than the high iron vents could carry it away, dusting the rafters with warm hearth-drift that smelled like summer remembered through a thick coat. Every pan in the room sat one degree short of readiness, holding its own heat in trust for the hour ahead.",
           "lean": "boon"
         }
       ]
@@ -195,11 +199,52 @@
         },
         {
           "type": "paragraph",
-          "text": "Inside along the warm brick wall, six off-duty mimes leaned comfortably with crossed ankles against completely invisible warming racks, warming their white-gloved palms in front of imaginary dampers while real bakers hurried past carrying genuine loaves."
+          "text": "Inside along the warm brick wall, six off-duty mimes from the dry-bank guild leaned comfortably with crossed ankles against completely invisible warming racks, warming their white-gloved palms in front of imaginary dampers while real bakers hurried past carrying genuine loaves."
+        },
+        {
+          "type": "paragraph",
+          "text": "Whenever a baker wheeled a genuine cooling cart straight through an invisible shelf, the mime beside it lifted his imaginary elbows two inches with spotless courtesy and set them back down once the iron wheels cleared. Neither party wasted a syllable on who owned the air."
         },
         {
           "type": "paragraph",
           "text": "In the middle of the commotion stood Mr. BoonWAP, directing three oven doors at once like a choirmaster while the washer-up from the scullery sat on an upturned flour tub drinking hot cider nobody had asked her to pour. Along the sunlit window ledge, early bees woken by the kiln warmth sat humming patiently against the glass."
+        }
+      ]
+    },
+    {
+      "type": "custom-boof",
+      "room": {
+        "spw": "*(arch_courtesy)@clown",
+        "air": "The Boonberry Fool trades a smoked boneberry by the sill while one clown goes home full of wonder."
+      },
+      "data-motif": "clown",
+      "climate": {
+        "tempo": "sunset",
+        "tint": "amber",
+        "hook": "arch-courtesy"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Near the stone cheek of the archway, the Boonberry Fool stood with his tin cup turned upside down on a post so nobody could mistake him for a collector. He wore the same damp wool cuffs from the school cellar, and he had brought a folded twist of brown paper from the Bone.land road."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Brought your sort, not mine,” he muttered to Boof without bending a knee, dropping three dark smoked boneberries onto the dry brick beside her nose. “Sweet berries are for songs. Salt berries are for the work before the singing starts.”",
+          "lean": "bone"
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof ate the first boneberry slowly and nudged the paper twist back toward his heel with a small, approving huff. It was not payment and it was not charity; it was the exact sort of reward a hound remembers all winter."
+        },
+        {
+          "type": "paragraph",
+          "text": "Two paces outside the arch, a thin clown in patched yellow sleeves stood staring through the amber steam toward a lattice-topped pie cooling on the far bench. He did not reach for it, nor ask when the bell would ring. He simply leaned his chin on his knuckles and wondered in its direction for two long minutes, then smiled to himself, tipped his cap to the baker’s shadow, and wandered cheerfully home toward the lane with his hands in his pockets.",
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "Nobody in the queue called him back or asked why he had left before the forks chimed. The Fool watched the yellow sleeves turn the corner and nodded once, as though a ledger nobody kept had just balanced itself."
         }
       ]
     },
@@ -223,7 +268,11 @@
         },
         {
           "type": "paragraph",
-          "text": "The ambient charge inside the domed vault rose beat by beat — yeast pushing against lids, oak embers ticking louder, berry juice bubbling over crust edges in amber beads. Every wall hummed like a kettle two seconds before its whistle."
+          "text": "Clem Furrow stood by the flour bins rubbing chalk dust off his thumbs, while the young docket clerk from Judge Four’s bench balanced a stack of folded linen napkins like a fragile brief. Every craft in Bonk City had brought its own patience and set it down beside the ovens."
+        },
+        {
+          "type": "paragraph",
+          "text": "The ambient charge inside the domed vault rose beat by beat — yeast pushing against lids, oak embers ticking louder, berry juice bubbling over crust edges in amber beads. Every wall hummed like a kettle two seconds before its whistle, proving what any careful builder learns the hard way: a closed vessel that will not vent does not keep its warmth, it breaks its seal."
         },
         {
           "type": "paragraph",
@@ -261,6 +310,10 @@
           }
         },
         {
+          "type": "paragraph",
+          "text": "The head baker let out a laugh that shook flour from his collar and reached for the long birch peel. “Good nose,” he told the hound. “Two breaths later and the glaze would have turned to glass.”"
+        },
+        {
           "type": "bracework",
           "spw": "{yeast_rise & open_vent}",
           "gloss": "A body held at full charge: keep the warmth inside until the crust sets, then unlatch the vent before anything scorches.",
@@ -270,6 +323,30 @@
           "type": "paragraph",
           "text": "Out in the twilight plaza, somebody tapped a brass fork three times against a water glass. The waiting clowns beamed, the mimes stepped off their invisible racks, and the bakers hoisted the long peels onto their shoulders. The feast was ready to walk outside.",
           "lean": "boon"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "Through the Arch to the Trestles",
+      "room": {
+        "spw": "!<plaza_trestle>@baker",
+        "air": "The oven peels swing out beneath the lintel, and winter air meets the warmth of forty crusts."
+      },
+      "data-motif": "feast",
+      "climate": {
+        "tempo": "night",
+        "tint": "gold",
+        "hook": "plaza-trestle"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "First through the doorway went the plain tin pies for the outer benches, then the spiced cider kettles, and last the great ceremonial crust brushed with one thin spoon of Mr. BaneWAP’s bitter orchard jam so the sweetness would hold its edge in the cold air."
+        },
+        {
+          "type": "paragraph",
+          "text": "Above the rooftops, the winter moon stood clear and high over the river mist, pale as a coin pressed into wet chalk. Boof trotted past the flour tub, checked once that the washer-up had set down her empty mug with dry hands, and stepped out into the lantern light where the Great Table waited."
         }
       ]
     }

@@ -14,18 +14,18 @@
 
 $[chapter/25/made_of]{
   spell: ^chapter[25]{
-    .rooms[ &{bakehouse_vault}@baker ~{warming_rack}@boonwap %{ember_pressure}@boof
-      .{feast_eve}@the_land ]
+    .rooms[ &{bakehouse_vault}@baker ~{warming_rack}@boonwap *(arch_courtesy)@clown
+      %{ember_pressure}@boof .{feast_eve}@the_land !<plaza_trestle>@baker ]
     @told_by[narrator boonberry boof reflection]
-    $steam $flour $oak
+    $flour $steam $oak
     *wonders{ $brass_vent_lever }
     &met[baker]
     =palette[hearth_vault]
     ~berries{ boonberry $boneberry[roast_chestnut_and_sage] }
   }
-  rooms: "Four rooms: four { } rooms; one kept by baker, the rest by Mr. BoonWAP, Boof and the land."
+  rooms: "Six rooms: four { } rooms, a ( ) gathering and a < > passage; two kept by baker, the rest by Mr. BoonWAP, clown, Boof and the land."
   told_by: "Told by the narrator, the boonberries, Boof and the record."
-  made_of: "Made most of steam and warmth, then flour, then oak and frame."
+  made_of: "Made most of flour, then steam and warmth, then oak and frame."
   wonders: "First met here: the brass vent lever."
   met: "Met here for the first time: the head baker."
   palette: "Its palette is hearth vault, earned a layer at a time: warm brick glow, rising yeast cream, and oak ember red before the latch opens."
@@ -41,8 +41,8 @@ $[chapter/25/made_of]{
 ^[chapter/25/spine]{
   =prev{ ~".spw/chapters/24.spw#chapter_24" }
   =next{ ~".spw/chapters/26.spw#chapter_26" }
-  weave: "{} [] <> <> <>"
-  reading: "the telling opens; the plate catches the light; the boonberries kindle; Boof pads in on a thread of scent; the reflection reads back by candlelight"
+  weave: "{} [] <> <> <> <> {}"
+  reading: "the telling opens; the plate catches the light; the boonberries kindle; Boof pads in on a thread of scent; Boof doubles back along the scent-thread; the reflection reads back by candlelight; the telling settles"
 }
 
 ^[chapter/25/sections][
@@ -72,19 +72,36 @@ $[chapter/25/made_of]{
   s04: <
     handle: "custom-boof/04"
     type: "custom-boof"
-    room: %{ember_pressure}@boof
-    air: "The room's charge climbs faster than the flues can pull, and the hat still hovers untouched."
-    excerpt: "Boof paced a slow circle around the center brick pier, reading the room’s temperature through the pads of her paws. Every neighbour from the last eleven chambers seemed to have wandered in for a moment’s warmth: the p..."
+    room: *(arch_courtesy)@clown
+    air: "The Boonberry Fool trades a smoked boneberry by the sill while one clown goes home full of wonder."
+    excerpt: "Near the stone cheek of the archway, the Boonberry Fool stood with his tin cup turned upside down on a post so nobody could mistake him for a collector. He wore the same damp wool cuffs from the school cellar, and he ..."
     route: ^[chapter/25/s04]{open}
   >
   s05: <
-    handle: "custom-reflection/05"
+    handle: "custom-boof/05"
+    type: "custom-boof"
+    room: %{ember_pressure}@boof
+    air: "The room's charge climbs faster than the flues can pull, and the hat still hovers untouched."
+    excerpt: "Boof paced a slow circle around the center brick pier, reading the room’s temperature through the pads of her paws. Every neighbour from the last eleven chambers seemed to have wandered in for a moment’s warmth: the p..."
+    route: ^[chapter/25/s05]{open}
+  >
+  s06: <
+    handle: "custom-reflection/06"
     type: "custom-reflection"
     room: .{feast_eve}@the_land
     air: "Boof nudges the damper latch before a crust can scorch, and the first fork rings out in the plaza."
     excerpt: "Two heartbeats before the great central pie could catch along its rim, Boof stepped calmly forward and nudged the brass vent lever with her nose. The high damper swung open with {{damper-sound}}, sending a bright ribb..."
-    route: ^[chapter/25/s05]{open}
+    route: ^[chapter/25/s06]{open}
   >
+  s07: {
+    handle: "section/07"
+    type: "section"
+    title: "Through the Arch to the Trestles"
+    room: !<plaza_trestle>@baker
+    air: "The oven peels swing out beneath the lintel, and winter air meets the warmth of forty crusts."
+    excerpt: "First through the doorway went the plain tin pies for the outer benches, then the spiced cider kettles, and last the great ceremonial crust brushed with one thin spoon of Mr. BaneWAP’s bitter orchard jam so the sweetn..."
+    route: ^[chapter/25/s07]{open}
+  }
 ]
 
 &[chapter/25/cast]{
@@ -98,13 +115,13 @@ $[chapter/25/made_of]{
   >
   reflection: <
     register: "the book reading itself back by candlelight, tallying its own spells"
-    .enters: "custom-reflection/05"
+    .enters: "custom-reflection/06"
   >
 }
 
 %[chapter/25/measures]{
-  %sections: 5
-  %prose: 1
+  %sections: 7
+  %prose: 2
   %plates: 1
   %voices: 3
 }

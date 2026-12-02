@@ -6,7 +6,7 @@
   "summary": {
     "books": 2,
     "chapters": 26,
-    "totalWords": 37254,
+    "totalWords": 38979,
     "cast": 17,
     "playableCarriers": 6,
     "wonders": 98,
@@ -6217,7 +6217,7 @@
       "epigraph": "Three widths and a stubborn sliver: a circle does not ask to be rounded off.",
       "mood": "reflection",
       "period": "winter",
-      "wordCount": 554,
+      "wordCount": 1017,
       "href": "/book/chapter/23/",
       "pieScene": "table",
       "pieDoor": "/pie/?scene=table&chapter=23",
@@ -6250,17 +6250,33 @@
         {
           "index": 3,
           "title": null,
+          "type": "custom-echo",
+          "spw": "?[fourth_sliver]@teacher",
+          "air": "Over hot cider at the break, table talk turns to old Gravy Davis, hallway brass, and the winter moon.",
+          "status": "set"
+        },
+        {
+          "index": 4,
+          "title": null,
           "type": "custom-reflection",
           "spw": "&(night_choir)@teacher",
           "air": "Unison humming holds one open fourth steady enough for tired hands to meet at the center.",
           "status": "set"
         },
         {
-          "index": 4,
+          "index": 5,
           "title": "Roll Called Quietly",
           "type": "section",
           "spw": "^(sliver_left)@boof",
-          "air": "The roll closes with one blank line kept cleanly, and nobody rounds the sliver away.",
+          "air": "The roll closes with one blank line kept cleanly, and Boof leaves an unpriced chalk mark on the slate.",
+          "status": "set"
+        },
+        {
+          "index": 6,
+          "title": null,
+          "type": "custom-path",
+          "spw": "~<courtyard_lantern>@boof",
+          "air": "Out past the school porch, fresh paint thinner drifts across the lane from four narrow shutters.",
           "status": "set"
         }
       ],
@@ -6332,7 +6348,7 @@
       "epigraph": "Each shutter proved a flawless law and missed three quarters of the courtyard.",
       "mood": "labyrinth",
       "period": "winter",
-      "wordCount": 534,
+      "wordCount": 763,
       "href": "/book/chapter/24/",
       "pieScene": "court",
       "pieDoor": "/pie/?scene=court&chapter=24",
@@ -6366,17 +6382,33 @@
         {
           "index": 3,
           "title": null,
+          "type": "custom-echo",
+          "spw": "&(clerk_hesitation)@clerk",
+          "air": "Four airtight fines land on one stool, and stamping all four makes walking across the yard illegal.",
+          "status": "set"
+        },
+        {
+          "index": 4,
+          "title": null,
           "type": "custom-game",
           "spw": "![double_shutter]@boof",
           "air": "Boof leans her shoulder against two latches, and crossing shadows put the courtyard back in one piece.",
           "status": "set"
         },
         {
-          "index": 4,
+          "index": 5,
           "title": null,
           "type": "custom-reflection",
           "spw": ".[open_courtyard]@judge",
           "air": "Every quarter happened, none of them was the lane, and all four scorecards go into one honest stack.",
+          "status": "set"
+        },
+        {
+          "index": 6,
+          "title": null,
+          "type": "custom-path",
+          "spw": "~<bakehouse_arch>@boof",
+          "air": "Warm yeast and simmering berry steam drift across the open courtyard from the bakehouse vault.",
           "status": "set"
         }
       ],
@@ -6395,14 +6427,14 @@
             "voice": "peering sideways, suspicious of ruffled sleeves"
           },
           {
-            "name": "Judge Three (Maintenance)",
-            "want": "credit assigned properly for a spotless kerb",
-            "voice": "measures broom handles with a folding door-rule"
+            "name": "the docket clerk",
+            "want": "not to stamp four contradictory fines that lock the whole courtyard shut",
+            "voice": "quiet, observant, holds his brass stamp an inch above the pad"
           },
           {
             "name": "Judge Four (Quorum)",
             "want": "Boof's signature on the courtyard clearance sheet",
-            "voice": "solemn, keeps biscuits in her coat pocket just in case"
+            "voice": "solemn, keeps smoked boneberries in her coat pocket just in case"
           }
         ],
         "hooks": [
@@ -6448,7 +6480,7 @@
       "epigraph": "Open nothing before it has filled; wait one breath too long, and the vault opens itself.",
       "mood": "boon",
       "period": "winter",
-      "wordCount": 530,
+      "wordCount": 1119,
       "href": "/book/chapter/25/",
       "pieScene": "plaza",
       "pieDoor": "/pie/?scene=plaza&chapter=25",
@@ -6482,16 +6514,32 @@
           "index": 3,
           "title": null,
           "type": "custom-boof",
-          "spw": "%{ember_pressure}@boof",
-          "air": "The room's charge climbs faster than the flues can pull, and the hat still hovers untouched.",
+          "spw": "*(arch_courtesy)@clown",
+          "air": "The Boonberry Fool trades a smoked boneberry by the sill while one clown goes home full of wonder.",
           "status": "set"
         },
         {
           "index": 4,
           "title": null,
+          "type": "custom-boof",
+          "spw": "%{ember_pressure}@boof",
+          "air": "The room's charge climbs faster than the flues can pull, and the hat still hovers untouched.",
+          "status": "set"
+        },
+        {
+          "index": 5,
+          "title": null,
           "type": "custom-reflection",
           "spw": ".{feast_eve}@the_land",
           "air": "Boof nudges the damper latch before a crust can scorch, and the first fork rings out in the plaza.",
+          "status": "set"
+        },
+        {
+          "index": 6,
+          "title": "Through the Arch to the Trestles",
+          "type": "section",
+          "spw": "!<plaza_trestle>@baker",
+          "air": "The oven peels swing out beneath the lintel, and winter air meets the warmth of forty crusts.",
           "status": "set"
         }
       ],
@@ -6558,7 +6606,7 @@
       "epigraph": "Exactly one pie spills, the sliver stays unrounded, and the ring turns cleanly on.",
       "mood": "reflection",
       "period": "turning",
-      "wordCount": 685,
+      "wordCount": 1129,
       "href": "/book/chapter/26/",
       "pieScene": "table",
       "pieDoor": "/pie/?scene=table&chapter=26",
@@ -6584,13 +6632,21 @@
         {
           "index": 2,
           "title": null,
+          "type": "custom-boonberry",
+          "spw": "&{washer_honour}@washer",
+          "air": "The washer-up sits with dry hands while Mr. BoonWAP learns the honest weight of stoneware.",
+          "status": "set"
+        },
+        {
+          "index": 3,
+          "title": null,
           "type": "custom-boof",
           "spw": "@(seating_plan)@boof",
           "air": "Everyone takes a chair except one ink silhouette standing cleanly at ninety degrees to the cloth.",
           "status": "set"
         },
         {
-          "index": 3,
+          "index": 4,
           "title": null,
           "type": "custom-awakening",
           "spw": "!{uneven_slice}@the_land",
@@ -6598,7 +6654,15 @@
           "status": "set"
         },
         {
-          "index": 4,
+          "index": 5,
+          "title": null,
+          "type": "custom-boonberry",
+          "spw": "~(hallway_brass)@the_city",
+          "air": "Brass horns answer from the river mist while the winter moon keeps its silver gate overhead.",
+          "status": "set"
+        },
+        {
+          "index": 6,
           "title": null,
           "type": "custom-reflection",
           "spw": "^{open_ring}@boof",

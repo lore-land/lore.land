@@ -162,8 +162,7 @@
         },
         {
           "type": "paragraph",
-          "text": "At the head of the linen, sitting comfortably with dry hands and a clean napkin in her lap, sat the washer-up from behind the curtain. Beside her stood Mr. BoonWAP — beaming wider than anyone had ever seen him — carrying a stack of warm stoneware plates out from the bakehouse himself.",
-          "lean": "boon"
+          "text": "Benches had been hauled in from river locks, foundry yards, prairie kitchens, and brick hallways alike, none of them matching in height and all of them level enough to hold a saucer. The cloth draped over the gaps turned twenty different neighborhoods into one continuous supper."
         }
       ]
     },
@@ -177,6 +176,39 @@
         "height": 720
       },
       "figcaption": "The Feast of the Uneven Slice: one spill kept honestly, so the circle turns onward without resetting."
+    },
+    {
+      "type": "custom-boonberry",
+      "room": {
+        "spw": "&{washer_honour}@washer",
+        "air": "The washer-up sits with dry hands while Mr. BoonWAP learns the honest weight of stoneware."
+      },
+      "data-motif": "feast",
+      "climate": {
+        "tempo": "sunset",
+        "tint": "gold",
+        "hook": "washer-honour"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "At the head of the linen, sitting comfortably with dry hands and a clean napkin in her lap, sat the washer-up from behind the curtain. Beside her stood Mr. BoonWAP — beaming wider than anyone had ever seen him — carrying a stack of warm stoneware plates out from the bakehouse himself.",
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Heavy, aren’t they?” she asked lightly, resting her elbows on the starched cloth while he set six bowls down without chipping a rim. Mr. BoonWAP shifted his grip, wiped his forehead on his new linen apron, and admitted for the first time in print that wet crockery weighed twice as much as a speech."
+        },
+        {
+          "type": "paragraph",
+          "text": "Halfway down the benches, Mr. BaneWAP passed a little stone pot of sharp orchard jam — the same bitter orchard jam he had once kept strictly for winter warnings — to a delighted clown, who spread a careful pinch across a warm wedge and declared it the finest supper of the decade. Mr. BaneWAP murmured “sometimes” into his cuff and did not take the jar back."
+        },
+        {
+          "type": "paragraph",
+          "text": "Across from them sat the Genie off-season, balancing a teacup on one palm and refusing to price a single laugh within earshot. Even Judge Four had left his brass stamp indoors, trading salt across the bread basket with the young clerk who had hesitated over the docket.",
+          "lean": "boon"
+        }
+      ]
     },
     {
       "type": "custom-boof",
@@ -194,12 +226,15 @@
       "content": [
         {
           "type": "paragraph",
-          "text": "Halfway down the benches, Mr. BaneWAP passed a little stone pot of sharp orchard jam to a delighted clown, who spread a careful pinch across a warm wedge and declared it the finest supper of the decade. Across from them sat the Genie off-season, balancing a teacup on one palm and refusing to price a single laugh within earshot.",
-          "lean": "boon"
+          "text": "Boof sat calmly beside the trestle leg with a marrow bone and a small saucer of roasted boneberries set honestly beside her paws — no ribbon, no chosen title, no speeches asked of her. The Boonberry Fool leaned his heels against the next bench leg with a plain wooden spoon tucked in his belt, eating tart berries off a tin lid without trying to look solemn."
         },
         {
           "type": "paragraph",
-          "text": "Boof sat calmly beside the trestle leg with a marrow bone set honestly beside her paws — no ribbon, no chosen title, no speeches asked of her. From fourteen inches up she could see every boot settled comfortably under the cloth, and one pair of crisp black ink shoes standing just past the end of the table."
+          "text": "“We kept the porch dry,” the Fool said softly to the hound, tossing one last smoked boneberry onto the clean stone between her front paws. “And nobody had to sign a receipt for it.” Boof thumped her tail once against the cobbles, well paid in the only coin she cared to carry."
+        },
+        {
+          "type": "paragraph",
+          "text": "From fourteen inches up she could see every boot settled comfortably under the cloth, and one pair of crisp black ink shoes standing just past the end of the table."
         },
         {
           "type": "paragraph",
@@ -224,12 +259,12 @@
       "content": [
         {
           "type": "paragraph",
-          "text": "Then the great ceremonial pie came down the line — the uneven slice cut slightly wider than its neighbours by the night school’s brass dividers, steaming teal and amber on a flat stoneware dish. The carrier was neither a hero nor a herald: merely a laughing feast clerk stepping backward out of a clown’s enthusiastic bow.",
+          "text": "Then the great ceremonial pie came down the line — the uneven slice cut slightly wider than its neighbours by the night school’s brass dividers, steaming teal and amber on a flat stoneware dish. Ida Bell had marked it out in chalk before baking: three whole measures, then a tenth, then four hundredths more, stopping right where honest brass gave way to patience.",
           "lean": "boon"
         },
         {
           "type": "paragraph",
-          "text": "His left boot caught a single curled scrap of voided Thursday confetti on the damp stones. The stoneware saucer tilted two degrees past saving, and exactly one warm slice slid cleanly off the rim and landed crust-up on the cobblestones right between the table leg and the figure’s ink shoes."
+          "text": "The carrier was neither a hero nor a herald: merely a laughing feast clerk stepping backward out of a clown’s enthusiastic bow. His left boot caught a single curled scrap of voided Thursday confetti on the damp stones. The stoneware saucer tilted two degrees past saving, and exactly one warm slice slid cleanly off the rim and landed crust-up on the cobblestones right between the table leg and the figure’s ink shoes."
         },
         {
           "type": "paragraph",
@@ -240,6 +275,34 @@
           "type": "paragraph",
           "text": "Nobody could say afterward whether the spill had been prophecy, clumsy boots, arithmetic, or simple manners toward the street — and nobody tried to force the question into a yes-or-no tray. A circle closed too tight can only repeat itself; an uneven slice lets the ring turn onward without resetting.",
           "lean": "bone"
+        }
+      ]
+    },
+    {
+      "type": "custom-boonberry",
+      "room": {
+        "spw": "~(hallway_brass)@the_city",
+        "air": "Brass horns answer from the river mist while the winter moon keeps its silver gate overhead."
+      },
+      "data-motif": "lantern",
+      "climate": {
+        "tempo": "night",
+        "tint": "amber",
+        "hook": "hallway-brass"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Down near the parcel gate, two brass players from the warm-overflow hallways lifted a pocket cornet and a battered slide horn, answering the nine geese in a loose, laughing swing. Clem Furrow raised his cider mug toward the lantern smoke and toasted Gravy Davis — whoever he had been, and whichever hallway had first taught a locked room to keep time."
+        },
+        {
+          "type": "paragraph",
+          "text": "A ripple of clinking cups ran from the bakery cobbles all the way out to the misty bank: rhythm traded hand to hand across the long linen, part street brass, part foundry pulse, part prairie wind turning a wide corner without hurrying."
+        },
+        {
+          "type": "paragraph",
+          "text": "High above the river mist, the winter moon stood bright enough to silver the rim of every saucer. Old stories along the towpath said a quiet door to Boon.land waited up in that white dust whenever a town grew too tidy for its own good — and tonight, with one warm slice on the stones and laughter rising through the lanterns, nobody needed to climb for it.",
+          "lean": "boon"
         }
       ]
     },

@@ -21,7 +21,7 @@
 
 %"books"{
   b1: { %words: 19276 %pages: 70.1 %minutes: 83.8 %title_words: 3.8 shape: "█▇▆▇▆▇▆▆▅▆▆▇▇" lean: "boon 31, bone 18, bane 11" material: "glass 10, ink 10, brass 9, flour 9, oak 9, steam 8, berry 7" container: "passage 28, room 20, gathering 10, window 9" }
-  b2: { %words: 18483 %pages: 67.2 %minutes: 80.4 %title_words: 4.6 shape: "█▇█▄▄▅▄▃▃▂▂▂▃" lean: "boon 32, bone 26, bane 12" material: "ink 16, brass 11, flour 11, glass 11, oak 9, steam 9, frost 2, berry 1" container: "room 26, window 18, passage 16, gathering 11" }
+  b2: { %words: 20201 %pages: 73.5 %minutes: 87.8 %title_words: 4.6 shape: "█▇█▄▄▅▄▃▃▃▃▄▄" lean: "boon 38, bone 26, bane 15" material: "ink 19, flour 13, brass 12, glass 12, steam 10, oak 7, frost 3, berry 2" container: "room 27, passage 19, window 19, gathering 14" }
 }
 
 &"chapters"[
@@ -47,10 +47,10 @@
   c20: { title: "Two Springs Under the Sill" ring: 7 construct: "&" %words: 1368 %sentences: 76 %paragraphs: 30 %rooms: 6 %pages: 5 %minutes: 5.9 %words_per_sentence: 18 %sentences_per_paragraph: 2.5 shape: "▆▇█▆▃▃" %spoken: 0.17 lane_pace: "3 5 5 6 4" %leg_cobbles: 360 %caption_strain: 0.18 lean: "bone 4, bane 2" material: "flour 2, glass 1, ink 1, oak 1" sigils_absent: "# ! * ^ = % $" tropes: "silent-protest off-switch said-so plain-lines slow-gift" %title_on_page: 1 &ecology: ~"../ecologies/20/ecology.spw" }
   c21: { title: "At the Nose of the Work" ring: 8 construct: "@" %words: 1002 %sentences: 55 %paragraphs: 23 %rooms: 6 %pages: 3.6 %minutes: 4.4 %words_per_sentence: 18.2 %sentences_per_paragraph: 2.4 shape: "▆█▇▆▃▃" %spoken: 0.09 lane_pace: "3 4 5 5 4" %leg_cobbles: 262 %caption_strain: 0.08 lean: "bone 3, boon 3" material: "flour 3, ink 2, steam 1" sigils_absent: "# ! * ^ = % $" tropes: "glimpse plain-lines right-angle-companion" %title_on_page: 1 &ecology: ~"../ecologies/21/ecology.spw" }
   c22: { title: "Three Roofs Higher" ring: 9 construct: "<>" %words: 1063 %sentences: 53 %paragraphs: 23 %rooms: 6 %pages: 3.9 %minutes: 4.6 %words_per_sentence: 20.1 %sentences_per_paragraph: 2.3 shape: "▇█▆▆▃▃" %spoken: 0.15 lane_pace: "5 7 7 5 4" %leg_cobbles: 279 %caption_strain: 0.49 lean: "bane 2, bone 2, boon 2" material: "brass 3, glass 1, ink 1, steam 1" sigils_absent: "# ? @ ^ = % $" tropes: "plain-lines records torch-arm" %title_on_page: 1 &ecology: ~"../ecologies/22/ecology.spw" }
-  c23: { title: "Pi at the Night School" ring: 10 construct: "()" %words: 549 %sentences: 27 %paragraphs: 11 %rooms: 4 %pages: 2 %minutes: 2.4 %words_per_sentence: 20.3 %sentences_per_paragraph: 2.5 shape: "█▇█▆" %spoken: 0.09 lane_pace: "2 3 5 4 3" %leg_cobbles: 200 %caption_strain: 0 lean: "bone 3, boon 1" material: "ink 2, brass 1, oak 1" sigils_absent: "~ # ? ! * @ = $" tropes: "exactly-one plain-lines slow-gift torch-arm" %title_on_page: 1 &ecology: ~"../ecologies/23/ecology.spw" }
-  c24: { title: "Four Windows in One Wall" ring: 11 construct: "[]" %words: 529 %sentences: 24 %paragraphs: 11 %rooms: 4 %pages: 1.9 %minutes: 2.3 %words_per_sentence: 22 %sentences_per_paragraph: 2.2 shape: "▇██▅" %spoken: 0.02 lane_pace: "4 6 7 6 4" %leg_cobbles: 200 %caption_strain: 0 lean: "boon 2, bane 1" material: "brass 1, glass 1, ink 1, oak 1" sigils_absent: "~ # * & @ ^ % $" tropes: "plain-lines records right-angle-companion" %title_on_page: 1 &ecology: ~"../ecologies/24/ecology.spw" }
-  c25: { title: "Before the Vault Opens Itself" ring: 12 construct: "{}" %words: 529 %sentences: 23 %paragraphs: 11 %rooms: 4 %pages: 1.9 %minutes: 2.3 %words_per_sentence: 23 %sentences_per_paragraph: 2.1 shape: "▇██▅" %spoken: 0 lane_pace: "5 6 8 7 5" %leg_cobbles: 200 %caption_strain: 0 lean: "boon 3, bone 1" material: "flour 2, brass 1, steam 1" sigils_absent: "# ? ! * @ ^ = $" tropes: "never-smaller wap silent-protest said-so glimpse plain-lines forgiving-glass beyond-the-frame right-angle-companion" %title_on_page: 1 &ecology: ~"../ecologies/25/ecology.spw" }
-  c26: { title: "The Feast of the Uneven Slice" ring: 13 construct: "^" %words: 675 %sentences: 30 %paragraphs: 12 %rooms: 4 %pages: 2.5 %minutes: 2.9 %words_per_sentence: 22.5 %sentences_per_paragraph: 2.5 shape: "▇▇█▅" %spoken: 0 lane_pace: "4 5 7 5 3" %leg_cobbles: 200 %caption_strain: 0 lean: "boon 3, bone 1" material: "steam 2, glass 1, ink 1" sigils_absent: "~ # . ? * & = % $" tropes: "exactly-one floating-title never-smaller wap off-switch said-so plain-lines warm-question missing-day beyond-the-frame right-angle-companion torch-arm" %title_on_page: 1 &ecology: ~"../ecologies/26/ecology.spw" }
+  c23: { title: "Pi at the Night School" ring: 10 construct: "()" %words: 1009 %sentences: 53 %paragraphs: 22 %rooms: 6 %pages: 3.7 %minutes: 4.4 %words_per_sentence: 19 %sentences_per_paragraph: 2.4 shape: "▆▇█▅▄▂" %spoken: 0.27 lane_pace: "2 3 5 4 3" %leg_cobbles: 259 %caption_strain: 0.02 lean: "bone 3, boon 3" material: "ink 4, brass 1, frost 1" sigils_absent: "# ! * @ = $" tropes: "exactly-one plain-lines slow-gift torch-arm" %title_on_page: 1 &ecology: ~"../ecologies/23/ecology.spw" }
+  c24: { title: "Four Windows in One Wall" ring: 11 construct: "[]" %words: 758 %sentences: 40 %paragraphs: 17 %rooms: 6 %pages: 2.8 %minutes: 3.3 %words_per_sentence: 18.9 %sentences_per_paragraph: 2.4 shape: "█▇▆▇▄▃" %spoken: 0.12 lane_pace: "4 6 7 6 4" %leg_cobbles: 206 %caption_strain: 0.35 lean: "bane 3, boon 3" material: "brass 2, ink 2, flour 1, glass 1" sigils_absent: "# * @ ^ % $" tropes: "plain-lines records right-angle-companion" %title_on_page: 1 &ecology: ~"../ecologies/24/ecology.spw" }
+  c25: { title: "Before the Vault Opens Itself" ring: 12 construct: "{}" %words: 1118 %sentences: 49 %paragraphs: 22 %rooms: 6 %pages: 4.1 %minutes: 4.9 %words_per_sentence: 22.8 %sentences_per_paragraph: 2.2 shape: "▇▆█▇▅▄" %spoken: 0.03 lane_pace: "5 6 8 7 5" %leg_cobbles: 289 %caption_strain: 0.48 lean: "boon 4, bone 2" material: "flour 3, berry 1, brass 1, steam 1" sigils_absent: "# ? @ ^ = $" tropes: "never-smaller wap silent-protest said-so glimpse plain-lines forgiving-glass beyond-the-frame right-angle-companion" %title_on_page: 1 &ecology: ~"../ecologies/25/ecology.spw" }
+  c26: { title: "The Feast of the Uneven Slice" ring: 13 construct: "^" %words: 1115 %sentences: 48 %paragraphs: 20 %rooms: 6 %pages: 4.1 %minutes: 4.8 %words_per_sentence: 23.2 %sentences_per_paragraph: 2.4 shape: "▆▇▇█▆▅" %spoken: 0.01 lane_pace: "4 5 7 5 3" %leg_cobbles: 291 %caption_strain: 0.13 lean: "boon 5, bane 1" material: "steam 3, glass 2, ink 1" sigils_absent: "# . ? * = % $" tropes: "exactly-one floating-title never-smaller wap off-switch said-so plain-lines warm-question missing-day beyond-the-frame right-angle-companion torch-arm" %title_on_page: 1 &ecology: ~"../ecologies/26/ecology.spw" }
 ]
 
 &"octave_twins"[
@@ -63,10 +63,10 @@
   t07_20: { construct: "&" a: "Blueberry Oath" b: "Two Springs Under the Sill" %weight_ratio: 1.07 shared_material: "ink" shared_cast: "boof" }
   t08_21: { construct: "@" a: "Songs of the Watering Eye" b: "At the Nose of the Work" %weight_ratio: 0.7 shared_material: "ink" shared_cast: "boof" }
   t09_22: { construct: "<>" a: "Shards of Nine Honks" b: "Three Roofs Higher" %weight_ratio: 0.91 shared_material: "glass steam" shared_cast: "" }
-  t10_23: { construct: "()" a: "Bone.land Answers in Oak" b: "Pi at the Night School" %weight_ratio: 0.38 shared_material: "oak" shared_cast: "boof" }
-  t11_24: { construct: "[]" a: "The Crown Was Wasps" b: "Four Windows in One Wall" %weight_ratio: 0.38 shared_material: "oak" shared_cast: "boof" }
-  t12_25: { construct: "{}" a: "One Furrow Kept Open" b: "Before the Vault Opens Itself" %weight_ratio: 0.35 shared_material: "steam brass flour" shared_cast: "boof" }
-  t13_26: { construct: "^" a: "The Shell-Shaped Door" b: "The Feast of the Uneven Slice" %weight_ratio: 0.42 shared_material: "ink glass steam" shared_cast: "boof" }
+  t10_23: { construct: "()" a: "Bone.land Answers in Oak" b: "Pi at the Night School" %weight_ratio: 0.7 shared_material: "" shared_cast: "boof" }
+  t11_24: { construct: "[]" a: "The Crown Was Wasps" b: "Four Windows in One Wall" %weight_ratio: 0.55 shared_material: "flour" shared_cast: "boof" }
+  t12_25: { construct: "{}" a: "One Furrow Kept Open" b: "Before the Vault Opens Itself" %weight_ratio: 0.74 shared_material: "steam brass flour" shared_cast: "boof" }
+  t13_26: { construct: "^" a: "The Shell-Shaped Door" b: "The Feast of the Uneven Slice" %weight_ratio: 0.7 shared_material: "ink glass steam" shared_cast: "boof" }
 ]
 
 ?probes[
@@ -78,7 +78,9 @@
   c16_cap: "the leg is held at 480 cobbles, so its captions run at 34.9 characters a cobble against 22"
   c18_lane: "long paragraphs are captioned where the leg is taut (caption strain 0.41); ease ~pace there, or let the paragraph be read off the road"
   c22_lane: "long paragraphs are captioned where the leg is taut (caption strain 0.49); ease ~pace there, or let the paragraph be read off the road"
-  twins_weight: "5 of 13 octave twins differ in weight by more than half: 16 at 2.03 of 3, 23 at 0.38 of 10, 24 at 0.38 of 11, 25 at 0.35 of 12, 26 at 0.42 of 13"
+  c24_lane: "long paragraphs are captioned where the leg is taut (caption strain 0.35); ease ~pace there, or let the paragraph be read off the road"
+  c25_lane: "long paragraphs are captioned where the leg is taut (caption strain 0.48); ease ~pace there, or let the paragraph be read off the road"
+  twins_weight: "2 of 13 octave twins differ in weight by more than half: 16 at 2.03 of 3, 24 at 0.55 of 11"
 ]
 
 ^"prints"{

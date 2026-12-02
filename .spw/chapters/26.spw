@@ -14,20 +14,20 @@
 
 $[chapter/26/made_of]{
   spell: ^chapter[26]{
-    .rooms[ ^{great_table}@boonwap @(seating_plan)@boof !{uneven_slice}@the_land
-      ^{open_ring}@boof ]
-    @told_by[narrator boof awakening reflection]
-    $steam $ink $oak
+    .rooms[ ^{great_table}@boonwap &{washer_honour}@washer @(seating_plan)@boof
+      !{uneven_slice}@the_land ~(hallway_brass)@the_city ^{open_ring}@boof ]
+    @told_by[narrator boonberry boof awakening reflection]
+    $steam $brass $ink
     *wonders{ *voided_thursday_confetti #uneven_slice_saying }
     =palette[uneven_feast]
-    ~berries{ $boneberry[burnt_ends] }
+    ~berries{ boonberry $boneberry[burnt_ends] }
   }
-  rooms: "Four rooms: three { } rooms and a ( ) gathering; two kept by Boof, the rest by Mr. BoonWAP and the land."
-  told_by: "Told by the narrator, Boof, the bloom and the record."
-  made_of: "Made most of steam and warmth, then ink and line, then oak and frame."
+  rooms: "Six rooms: four { } rooms and two ( ) gatherings; two kept by Boof, the rest by Mr. BoonWAP, washer, the land and the city."
+  told_by: "Told by the narrator, the boonberries, Boof, the bloom and the record."
+  made_of: "Made most of steam and warmth, then brass and bronze, then ink and line."
   wonders: "First met here: voided Thursday confetti and a saying, “An uneven slice lets the ring turn”."
   palette: "Its palette is the uneven slice, earned a layer at a time: parchment linen, lantern gold, and deep feast teal at the Turning of the Year."
-  berries: "A boneberry in this chapter tastes of burnt ends."
+  berries: "Here boonberries foresee; a boneberry in this chapter tastes of burnt ends."
 }
 
 &[chapter/26/routes]{
@@ -38,8 +38,8 @@ $[chapter/26/made_of]{
 
 ^[chapter/26/spine]{
   =prev{ ~".spw/chapters/25.spw#chapter_25" }
-  weave: "{} [] <> <> <>"
-  reading: "the telling opens; the plate catches the light; Boof pads in on a thread of scent; something old stirs awake; the reflection reads back by candlelight"
+  weave: "{} [] <> <> <> <> <>"
+  reading: "the telling opens; the plate catches the light; the boonberries kindle; Boof pads in on a thread of scent; something old stirs awake; the boonberry returns; the reflection reads back by candlelight"
 }
 
 ^[chapter/26/sections][
@@ -59,51 +59,71 @@ $[chapter/26/made_of]{
     route: ^[chapter/26/s02]{open}
   ]
   s03: <
-    handle: "custom-boof/03"
-    type: "custom-boof"
-    room: @(seating_plan)@boof
-    air: "Everyone takes a chair except one ink silhouette standing cleanly at ninety degrees to the cloth."
-    excerpt: "Halfway down the benches, Mr. BaneWAP passed a little stone pot of sharp orchard jam to a delighted clown, who spread a careful pinch across a warm wedge and declared it the finest supper of the decade. Across from th..."
+    handle: "custom-boonberry/03"
+    type: "custom-boonberry"
+    room: &{washer_honour}@washer
+    air: "The washer-up sits with dry hands while Mr. BoonWAP learns the honest weight of stoneware."
+    excerpt: "At the head of the linen, sitting comfortably with dry hands and a clean napkin in her lap, sat the washer-up from behind the curtain. Beside her stood Mr. BoonWAP — beaming wider than anyone had ever seen him — carry..."
     route: ^[chapter/26/s03]{open}
   >
   s04: <
-    handle: "custom-awakening/04"
-    type: "custom-awakening"
-    room: !{uneven_slice}@the_land
-    air: "One heel catches a voided Thursday slip, and exactly one warm slice meets the winter cobbles."
-    excerpt: "Then the great ceremonial pie came down the line — the uneven slice cut slightly wider than its neighbours by the night school’s brass dividers, steaming teal and amber on a flat stoneware dish. The carrier was neithe..."
+    handle: "custom-boof/04"
+    type: "custom-boof"
+    room: @(seating_plan)@boof
+    air: "Everyone takes a chair except one ink silhouette standing cleanly at ninety degrees to the cloth."
+    excerpt: "Boof sat calmly beside the trestle leg with a marrow bone and a small saucer of roasted boneberries set honestly beside her paws — no ribbon, no chosen title, no speeches asked of her. The Boonberry Fool leaned his he..."
     route: ^[chapter/26/s04]{open}
   >
   s05: <
-    handle: "custom-reflection/05"
+    handle: "custom-awakening/05"
+    type: "custom-awakening"
+    room: !{uneven_slice}@the_land
+    air: "One heel catches a voided Thursday slip, and exactly one warm slice meets the winter cobbles."
+    excerpt: "Then the great ceremonial pie came down the line — the uneven slice cut slightly wider than its neighbours by the night school’s brass dividers, steaming teal and amber on a flat stoneware dish. Ida Bell had marked it..."
+    route: ^[chapter/26/s05]{open}
+  >
+  s06: <
+    handle: "custom-boonberry/06"
+    type: "custom-boonberry"
+    room: ~(hallway_brass)@the_city
+    air: "Brass horns answer from the river mist while the winter moon keeps its silver gate overhead."
+    excerpt: "Down near the parcel gate, two brass players from the warm-overflow hallways lifted a pocket cornet and a battered slide horn, answering the nine geese in a loose, laughing swing. Clem Furrow raised his cider mug towa..."
+    route: ^[chapter/26/s06]{open}
+  >
+  s07: <
+    handle: "custom-reflection/07"
     type: "custom-reflection"
     room: ^{open_ring}@boof
     air: "Beyond the lanterns, the Round Archive keeps its open brace, and the warm furrow stays unexplained."
     excerpt: "Fork brass rang again along the linen, laughter rose warm into the river mist, and the figure lifted his shorter right arm once — a brief, quiet turn of one line — before stepping smoothly along the open lane where th..."
-    route: ^[chapter/26/s05]{open}
+    route: ^[chapter/26/s07]{open}
   >
 ]
 
 &[chapter/26/cast]{
+  boonberry: <
+    register: "lantern-fruit of the grove; kindles wherever a phrase is repeated until it hardens into law"
+    .enters: "custom-boonberry/03"
+  >
   boof: <
     register: "working dog of Boon.land; works for the land, trusts an honest scent before a name, and keeps a map of what keeps what"
-    .enters: "custom-boof/03"
+    .enters: "custom-boof/04"
   >
   awakening: <
     register: "the hour the archive opens one eye and finds itself being read"
-    .enters: "custom-awakening/04"
+    .enters: "custom-awakening/05"
   >
   reflection: <
     register: "the book reading itself back by candlelight, tallying its own spells"
-    .enters: "custom-reflection/05"
+    .enters: "custom-reflection/07"
   >
 }
 
 %[chapter/26/measures]{
-  %sections: 5
+  %sections: 7
   %prose: 1
   %plates: 1
-  %voices: 3
+  %voices: 4
 }
 
 #[chapter/26/lore]{

@@ -1,10 +1,10 @@
 {
   "chapterNumber": 24,
   "title": "Four Windows in One Wall",
-  "logline": "Four judges peer through four masking shutters cut in the same wall and prove four cleanly opposite laws while the unnamed figure strolls unbroken behind all of them.",
+  "logline": "Four judges peer through four masking shutters cut in the same wall and prove four cleanly opposite laws — until a hesitating clerk and Boof's shoulder open two shutters at once.",
   "epigraph": "Each shutter proved a flawless law and missed three quarters of the courtyard.",
   "inWhich": "four masking shutters prove four opposite laws until two open at once and show the unbroken courtyard",
-  "description": "Chapter 24 of Lore.Land: Four Windows in One Wall. Inside a partitioned judging booth smelling of paint thinner and squeaking hinges, four municipal judges watch four separate masking shutters overlooking one courtyard. Each proves an airtight contradictory ruling as a basket, a clown's sleeve, Boof's tail, and a floating bowler pass behind the wall — until Boof nudges two shutters open at once and crossing shadows reveal the single lane.",
+  "description": "Chapter 24 of Lore.Land: Four Windows in One Wall. Inside a partitioned judging booth smelling of paint thinner and squeaking hinges, four municipal judges watch four separate masking shutters overlooking one courtyard. Each proves an airtight contradictory ruling while a docket clerk hesitates with four fines in hand — until Boof nudges two shutters open at once and crossing shadows reveal the single lane.",
   "mood": "labyrinth",
   "period": "winter",
   "pillars": [
@@ -69,7 +69,8 @@
         "scorecards",
         "door-rule",
         "law",
-        "laws"
+        "laws",
+        "clerk"
       ]
     },
     {
@@ -118,6 +119,7 @@
         "air": "Four wooden partitions, four hinged masking shutters, and fresh paint thinner stinging every nose."
       },
       "data-motif": "frame",
+      "data-trope": "records",
       "climate": {
         "tempo": "day",
         "tint": "archive",
@@ -157,6 +159,10 @@
         },
         {
           "type": "paragraph",
+          "text": "Behind the four stalls sat the young docket clerk on a three-legged stool, holding a brass stamp and four fresh stacks of pink summons slips. “Remember the charter,” Judge One called through the pine slats. “No leaning over the dividers. Independent eyes make airtight law.”"
+        },
+        {
+          "type": "paragraph",
           "text": "The hinges squeaked in four different keys as all four shutters swung open onto the exact same quiet winter courtyard.",
           "lean": "bane"
         }
@@ -180,6 +186,7 @@
         "air": "One lane crosses behind the wall; four boxes invent four completely incompatible universes."
       },
       "data-motif": "frame",
+      "data-trope": "plain-lines",
       "climate": {
         "tempo": "day",
         "tint": "gold",
@@ -203,6 +210,38 @@
       ]
     },
     {
+      "type": "custom-echo",
+      "room": {
+        "spw": "&(clerk_hesitation)@clerk",
+        "air": "Four airtight fines land on one stool, and stamping all four makes walking across the yard illegal."
+      },
+      "data-motif": "frame",
+      "data-trope": "off-switch",
+      "climate": {
+        "tempo": "day",
+        "tint": "archive",
+        "hook": "clerk-hesitation"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Down behind the stalls, the young docket clerk gathered all four scorecards onto his knees and stared at the crimson ink. His brass stamp hovered two inches above the pad."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Stall One says the yard is unsafe for anyone tall,” he called softly through the slats. “Stall Two says no cleaning is happening. Stall Three says nobody is in the yard at all, and Stall Four says a dog holds quorum alone.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Then stamp all four!” Judge Two snapped back. “Each window is sworn true to its own frame!”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“If I stamp all four,” the clerk murmured, lowering his arm without touching the ink pad, “nobody can carry a pie across these stones before midnight without breaking three opposite bylaws at once.” He set the brass stamp gently down beside the fogged brace-boxes and waited."
+        }
+      ]
+    },
+    {
       "type": "custom-game",
       "room": {
         "spw": "![double_shutter]@boof",
@@ -217,7 +256,7 @@
       "content": [
         {
           "type": "paragraph",
-          "text": "Hearing the squeak of four furious quills and smelling four flavours of municipal panic through the cracks, Boof trotted round the side step of the gallery, slipped inside the open back door, and leaned her sturdy dark shoulder cleanly against the latch between Stall Two and Stall Three.",
+          "text": "Hearing the squeak of four furious quills and smelling four flavours of municipal panic through the cracks, Boof trotted round the side step of the gallery, slipped inside the open back door past the relieved clerk, and leaned her sturdy dark shoulder cleanly against the latch between Stall Two and Stall Three.",
           "lean": "boon"
         },
         {
@@ -267,7 +306,27 @@
         },
         {
           "type": "paragraph",
-          "text": "None of the judges tore up their scorecards. They pinned all four together with a single brass clip, propped every masking shutter wide open on its hook, and walked out together toward the smell of rising yeast drifting down from the bakehouse vault."
+          "text": "None of the judges tore up their scorecards. They thanked the clerk for holding his stamp, pinned all four sheets together with a single brass clip, and propped every masking shutter wide open on its hook."
+        }
+      ]
+    },
+    {
+      "type": "custom-path",
+      "room": {
+        "spw": "~<bakehouse_arch>@boof",
+        "air": "Warm yeast and simmering berry steam drift across the open courtyard from the bakehouse vault."
+      },
+      "data-motif": "hearth",
+      "climate": {
+        "tempo": "sunset",
+        "tint": "ember",
+        "hook": "bakehouse-arch"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Judge Four reached into her heavy wool coat and offered Boof a dry biscuit, then laughed and traded it for a savory smoked boneberry when the dog sniffed politely past the flour. Together, judges, clerk, and dog walked out across the unbroken stones toward the glowing brick arch of the bakehouse vault.",
+          "lean": "boon"
         }
       ]
     }
@@ -278,7 +337,7 @@
         "description": "Bonk City's partitioned judging booth cuts one courtyard into four separate masking windows so no judge is distracted by another's square."
       },
       {
-        "description": "Watching one quarter each, four judges prove four cleanly opposite laws about the same quiet walk across the cobblestones."
+        "description": "Watching one quarter each, four judges prove four cleanly opposite laws about the same quiet walk across the cobblestones, until the docket clerk refuses to stamp all four fines."
       },
       {
         "description": "Opening two masking shutters together throws crossing shadows across the scorecards and reveals the single unbroken courtyard."
@@ -300,14 +359,14 @@
         "voice": "peering sideways, suspicious of ruffled sleeves"
       },
       {
-        "name": "Judge Three (Maintenance)",
-        "want": "credit assigned properly for a spotless kerb",
-        "voice": "measures broom handles with a folding door-rule"
+        "name": "the docket clerk",
+        "want": "not to stamp four contradictory fines that lock the whole courtyard shut",
+        "voice": "quiet, observant, holds his brass stamp an inch above the pad"
       },
       {
         "name": "Judge Four (Quorum)",
         "want": "Boof's signature on the courtyard clearance sheet",
-        "voice": "solemn, keeps biscuits in her coat pocket just in case"
+        "voice": "solemn, keeps smoked boneberries in her coat pocket just in case"
       }
     ],
     "hooks": [

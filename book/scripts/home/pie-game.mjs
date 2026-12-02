@@ -497,7 +497,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     run.lastTropeStage = reveal.stage;
     writeRecord(record);
     if (was < 0 && reveal.index === 0) return;   // a seed is planted quietly; the hint is the first thing said
-    run.tags.push({ x: W / 2, y: 96, t: 0, trope: true, text: `${trope.name} · ${reveal.stage}` });
+    run.tags.push({ x: W / 2, y: 148, t: 0, trope: true, text: `${trope.name} · ${reveal.stage}` });
     // One trope a room is said aloud and heard; the rest rise quietly (their tag, and the carry's sheet).
     if (run.tropeSaidRoom === roomShown) return;
     run.tropeSaidRoom = roomShown;
@@ -5981,7 +5981,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     run.trails.forEach((tr) => { tr.t += dt; });
     run.trails = run.trails.filter((tr) => tr.t < 0.28);
     run.tags.forEach((tag) => { tag.t += dt; });
-    run.tags = run.tags.filter((tag) => tag.t < 1);
+    run.tags = run.tags.filter((tag) => (tag.trope ? tag.t < 1.9 : tag.t < 1));
     if (scene().rain && !reduced?.matches) {
       while (run.drops.length < 70) run.drops.push({ x: rand(0, W), y: rand(-H, 0), v: rand(420, 620) });
       run.drops.forEach((drop) => {

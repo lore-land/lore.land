@@ -227,10 +227,12 @@ export function initStoryLane({
     if (!run?.roadWords?.length) return;
     const ctx = getCtx();
     const colors = getColors();
+    const halo = mix(colors.paper, 'rgb(255, 255, 255)', 0.45);
     ctx.save();
-    ctx.font = '600 13px Georgia, serif';
+    ctx.font = '600 13.5px Georgia, serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
+    ctx.lineJoin = 'round';
     run.roadWords.forEach((rw) => {
       if (rw.y < -20) return;
       const live = rw.glow && !rw.read;
@@ -243,11 +245,14 @@ export function initStoryLane({
       } else if (rw.kept) {
         // Kept: read in gold, marked in a box of ink, fed with a berry's stain beside it.
         ctx.fillStyle = rw.kept === 'fed' ? mix(colors.berry, colors.ink, 0.2) : mix(colors.gold, colors.ink, 0.3);
-        ctx.globalAlpha = 0.95;
+        ctx.globalAlpha = 0.96;
       } else {
         ctx.fillStyle = colors.ink;
-        ctx.globalAlpha = rw.trod ? 0.28 : 0.55;
+        ctx.globalAlpha = rw.trod ? 0.36 : 0.74;
       }
+      ctx.strokeStyle = halo;
+      ctx.lineWidth = live ? 3.4 : 2.8;
+      ctx.strokeText(rw.word, rw.x, rw.y);
       ctx.fillText(rw.word, rw.x, rw.y);
       ctx.shadowBlur = 0;
       if (live) ctx.fillRect(rw.x - rw.w / 2, rw.y + 8, rw.w, 1.5);
@@ -285,8 +290,8 @@ export function initStoryLane({
     const ctx = getCtx();
     const colors = getColors();
     ctx.save();
-    ctx.font = '500 13.5px Georgia, serif';
-    const maxW = W - 34;
+    ctx.font = '500 14.5px Georgia, serif';
+    const maxW = W - 38;
     const lines = [];
     let line = '';
     text.split(/\s+/).forEach((word) => {
@@ -298,18 +303,24 @@ export function initStoryLane({
     if (lines.length > 3) shown[2] = `${shown[2].replace(/[,;:]?$/, '')}…`;
     const age = run.t - laneStory.shownAt;
     const y0 = Math.max(92, getGlassFoot() + 6);
-    const h = shown.length * 17 + 12;
-    ctx.globalAlpha = reduced?.matches ? 1 : Math.min(1, age / 0.25);
-    ctx.fillStyle = mix(colors.paper, 'rgb(255, 255, 255)', 0.25).replace('rgb(', 'rgba(').replace(')', ', 0.88)');
-    ctx.strokeStyle = mix(colors.ink, colors.paper, 0.7);
-    ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.roundRect(10, y0, W - 20, h, 6); ctx.fill(); ctx.stroke();
+    const lineH = 19.5;
+    const h = shown.length * lineH + 14;
+    ctx.globalAlpha = reduced?.matches ? 1 : Math.min(1, age / 0.22);
+    ctx.shadowColor = 'rgba(18, 16, 22, 0.14)';
+    ctx.shadowBlur = 10;
+    ctx.shadowOffsetY = 2;
+    ctx.fillStyle = mix(colors.paper, 'rgb(255, 255, 255)', 0.38).replace('rgb(', 'rgba(').replace(')', ', 0.94)');
+    ctx.strokeStyle = mix(colors.ink, colors.paper, 0.62);
+    ctx.lineWidth = 1.1;
+    ctx.beginPath(); ctx.roundRect(10, y0, W - 20, h, 7); ctx.fill(); ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetY = 0;
     ctx.fillStyle = colors.gold;
-    ctx.fillRect(10, y0 + 4, 2.5, h - 8);
+    ctx.fillRect(10, y0 + 5, 3.5, h - 10);
     ctx.fillStyle = colors.ink;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
-    shown.forEach((l, k) => ctx.fillText(l, 19, y0 + 7 + k * 17));
+    shown.forEach((l, k) => ctx.fillText(l, 21, y0 + 7 + k * lineH));
     ctx.restore();
   };
 

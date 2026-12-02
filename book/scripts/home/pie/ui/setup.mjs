@@ -6,7 +6,9 @@
 
 const LAYOUTS = Object.freeze([
   ['lanes', 'Lanes first', 'The screen as large as the window allows; the story as a caption in the lanes; nothing else in the way.'],
+  ['story_focus', 'Story & lanes', 'Generous, high-contrast prose beside the lanes (or a roomy reading strip under on phones), with narrator captions and zero side clutter.'],
   ['reader', 'Reader', 'The story beside the screen (under it on a phone), large, a passage at a time; the caption box kept.'],
+  ['quiet_carry', 'Quiet carry', 'Centered lanes with crisp in-lane subtitles only — no side panels, no heights strip, pure flow through the chapter.'],
   ['tactician', 'Tactician', 'Heights shown with every part, the show in its window, the story on the road where you can step on its words.'],
   ['comic', 'Comic page', 'Every panel: the caption, heights and its meanwhile, the show window, the story as a caption.'],
   ['arranged', 'Arranged for this screen', 'Every panel in view, each where this screen holds it best: beside the lanes on a tablet or a phone on its side, under them on a phone held up (the caption riding the lanes), spread either side on a desk.']
@@ -23,7 +25,9 @@ const VIEWS = Object.freeze([
 
 const LAYOUT_MINIS = Object.freeze({
   lanes: [['lanes', 34, 3, 32, 50]],
+  story_focus: [['words', 4, 4, 38, 48], ['lanes', 46, 3, 32, 50], ['caption', 80, 4, 16, 16]],
   reader: [['words', 4, 6, 26, 48], ['lanes', 34, 3, 32, 50], ['caption', 70, 6, 26, 14]],
+  quiet_carry: [['lanes', 32, 3, 36, 50], ['caption', 36, 9, 28, 9]],
   tactician: [['lanes', 20, 3, 32, 50], ['heights', 56, 6, 40, 22], ['show', 56, 32, 24, 18]],
   comic: [['caption', 56, 4, 40, 12], ['heights', 56, 19, 40, 18], ['show', 56, 40, 24, 13], ['lanes', 20, 3, 32, 50]],
   arranged: [['words', 4, 6, 24, 30], ['lanes', 32, 3, 32, 50], ['caption', 68, 6, 28, 12], ['heights', 68, 21, 28, 18]]
@@ -351,13 +355,15 @@ export function initPieSetup({
     const v = record.view;
     const set = {
       lanes: { panels: 'manual', size: 'fit', controls: 'icons', controlsAt: 'top', panelsAt: 'beside', storyIn: 'caption', caption: false, heightsShown: false, show: 'off', story: wide },
+      story_focus: { panels: 'manual', size: 'fit', storyAt: wide ? 'beside' : 'under', storyIn: wide ? 'off' : 'caption', storyMotion: 'passage', flowSize: 1.24, stripH: 8.2, caption: true, heightsShown: false, show: 'off', story: true },
       reader: { panels: 'manual', size: 'fit', storyAt: wide ? 'beside' : 'under', storyIn: 'off', storyMotion: 'passage', flowSize: 1.18, caption: true, heightsShown: false, story: true },
+      quiet_carry: { panels: 'manual', size: 'fit', controls: 'icons', controlsAt: 'top', storyIn: 'caption', caption: false, heightsShown: false, show: 'off', story: false },
       tactician: { panels: 'manual', size: 'fit', heightsShown: true, heights: true, show: 'inset', storyIn: 'road', caption: true, heightsCfg: { ...HEIGHTS_DEFAULTS } },
       comic: { panels: 'manual', size: 'fit', panelsAt: 'beside', caption: true, heightsShown: true, heights: true, show: 'inset', storyIn: 'caption', heightsCfg: { ...HEIGHTS_DEFAULTS, meanwhile: true } },
       arranged: { panels: 'auto', size: 'fit', story: true, caption: true, heightsShown: true, heights: true, storyIn: undefined }
     }[id];
     if (!set) return;
-    Object.assign(v, set);
+    Object.assign(v, set, { layoutId: id });
     writeRecord(record);
     if (heightsPanel && set.heights) heightsPanel.open = true;
     applyView();
@@ -621,11 +627,13 @@ export function initPieSetup({
       const list = nodeOf('div', 'pie-setup-layouts');
       list.setAttribute('role', 'group');
       list.setAttribute('aria-label', 'Layouts');
+      const activeLayout = record.view.layoutId || (setting('panels') === 'auto' ? 'arranged' : '');
       LAYOUTS.forEach(([id, label, says]) => {
         const b = nodeOf('button', 'pie-setup-layout');
         b.type = 'button';
         b.dataset.key = 'layout';
         b.dataset.value = id;
+        b.setAttribute('aria-pressed', activeLayout === id ? 'true' : 'false');
         b.title = says;
         const art = nodeOf('span', 'pie-setup-layout-art');
         art.innerHTML = miniBlocks(LAYOUT_MINIS[id] || []);

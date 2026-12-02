@@ -387,11 +387,11 @@ export function initHudRenderer({
     const colors = getColors();
     if (!run?.rules.length) return;
     ctx.save();
-    ctx.globalAlpha = 0.6;
+    ctx.globalAlpha = 0.48;
     ctx.strokeStyle = colors.gold;
     ctx.fillStyle = colors.gold;
-    ctx.lineWidth = 1.5;
-    ctx.font = '700 13px Georgia, serif';
+    ctx.lineWidth = 1.25;
+    ctx.font = '700 12.5px Georgia, serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     run.rules.forEach((rule) => {
@@ -449,28 +449,28 @@ export function initHudRenderer({
     const run = getRun();
     const colors = getColors();
     if (!run?.shelfV || !shelvesOn()) return;
-    const cx = W - 26;
-    const cy = 58;
+    const cx = W - 24;
+    const cy = 60;
     ctx.save();
     SHELVES.forEach((shelf, i) => {
       const a = -Math.PI / 2 + (i * 2 * Math.PI) / SHELVES.length;
-      const len = 5 + (run.shelfV[shelf] || 0) * 26;
+      const len = 4.5 + (run.shelfV[shelf] || 0) * 20;
       const done = (run.chains?.at?.[shelf] || 0) / Math.max(1, CHAINS[shelf]?.length || 1);
       ctx.save();
       ctx.translate(cx, cy);
       ctx.rotate(a);
-      ctx.beginPath(); ctx.ellipse(len / 2, 0, len / 2, 3.2, 0, 0, Math.PI * 2);
+      ctx.beginPath(); ctx.ellipse(len / 2, 0, len / 2, 2.8, 0, 0, Math.PI * 2);
       ctx.fillStyle = SHELF_INK[shelf];
-      ctx.globalAlpha = run.chains?.complete?.includes(shelf) ? 0.95 : 0.35 + done * 0.4;
+      ctx.globalAlpha = run.chains?.complete?.includes(shelf) ? 0.9 : 0.26 + done * 0.42;
       ctx.fill();
-      ctx.globalAlpha = 0.9;
-      ctx.lineWidth = 0.8 + done * 1.6;
+      ctx.globalAlpha = 0.85;
+      ctx.lineWidth = 0.8 + done * 1.4;
       ctx.strokeStyle = SHELF_INK[shelf];
       ctx.stroke();
       ctx.restore();
     });
     ctx.fillStyle = colors.paper;
-    ctx.beginPath(); ctx.arc(cx, cy, 2.2, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx, cy, 2, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   };
 
@@ -525,7 +525,10 @@ export function initHudRenderer({
       run.dust > 0.25 && 'flour in the air',
       (run.warm > 0 || run.shield) && 'warm'
     ].filter(Boolean);
-    if (gifts.length) pill(gifts.join(' · '), W / 2, 76, 'center', colors.accent);
+    if (gifts.length) {
+      const shown = gifts.length > 3 ? [...gifts.slice(0, 3), `+${gifts.length - 3}`] : gifts;
+      pill(shown.join(' · '), W / 2, 76, 'center', colors.accent);
+    }
     if (run.tally?.mawSeen) pill(`pie ${fmtPts(run.tally.wap)} · mimes ${fmtPts(run.tally.maw)}${run.tally.held ? ' · theirs' : ''}`, 8, 62, 'left', mawAhead() ? '#7a3f9a' : colors.accent);
     ctx.save();
     ctx.strokeStyle = run.sliceReady >= 1 ? colors.gold : mix(colors.ink, colors.paper, 0.6);
@@ -553,20 +556,20 @@ export function initHudRenderer({
       ctx.fillStyle = p.kindly ? 'rgba(244, 178, 92, 0.18)' : 'rgba(96, 48, 128, 0.16)';
       ctx.fillRect(x - LANE_W / 2 + 3, 0, LANE_W - 6, H);
       ctx.globalAlpha = 1;
-      ctx.fillStyle = p.kindly ? 'rgba(255, 246, 228, 0.95)' : 'rgba(34, 20, 44, 0.92)';
+      ctx.fillStyle = p.kindly ? 'rgba(255, 248, 232, 0.96)' : 'rgba(34, 20, 44, 0.94)';
       ctx.strokeStyle = ink;
       ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.roundRect(x - LANE_W / 2 + 4, 26, LANE_W - 8, 30, 5); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = p.kindly ? '#6a4416' : '#e9dcf2';
-      ctx.font = '700 7px ui-monospace, monospace';
+      ctx.beginPath(); ctx.roundRect(x - LANE_W / 2 + 4, 62, LANE_W - 8, 32, 6); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = p.kindly ? '#6a4416' : '#f1e6f8';
+      ctx.font = '700 8.5px ui-monospace, monospace';
       ctx.textAlign = 'center';
       const words = FORETOLD[p.what].split(' ');
       const half = Math.ceil(words.length / 2);
-      ctx.fillText(words.slice(0, half).join(' '), x, 38);
-      ctx.fillText(words.slice(half).join(' '), x, 48);
+      ctx.fillText(words.slice(0, half).join(' '), x, 75);
+      ctx.fillText(words.slice(half).join(' '), x, 86);
       ctx.strokeStyle = ink;
       ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(x, 64, 4.5, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - k)); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x, 102, 4.5, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - k)); ctx.stroke();
     });
     ctx.restore();
   };

@@ -14,17 +14,17 @@
 
 $[chapter/24/made_of]{
   spell: ^chapter[24]{
-    .rooms[ =[shutter_wall]@judge ?[four_shutters]@the_land ![double_shutter]@boof
-      .[open_courtyard]@judge ]
-    @told_by[narrator paradox game reflection]
-    $brass $oak $ink
+    .rooms[ =[shutter_wall]@judge ?[four_shutters]@the_land &(clerk_hesitation)@clerk
+      ![double_shutter]@boof .[open_courtyard]@judge ~<bakehouse_arch>@boof ]
+    @told_by[narrator paradox echo game reflection path]
+    $brass $ink $oak
     *wonders{ $masking_shutters .bakehouse_vault }
     =palette[four_shutters]
     ~berries{ $boneberry[salted_flatbread] }
   }
-  rooms: "Four rooms: four [ ] windows; two kept by judge, the rest by the land and Boof."
-  told_by: "Told by the narrator, a paradox, the fold and the record."
-  made_of: "Made most of brass and bronze, then oak and frame, then ink and line."
+  rooms: "Six rooms: four [ ] windows, a ( ) gathering and a < > passage; two kept by judge, the rest by Boof, the land and clerk."
+  told_by: "Told by the narrator, a paradox, an echo, the fold, the record and the path."
+  made_of: "Made most of brass and bronze, then ink and line, then oak and frame."
   wonders: "First met here: the four masking shutters and the great bakehouse vault."
   palette: "Its palette is four shutters, earned a layer at a time: partitioned booth stone, crimson judge wax, and four quarters of one courtyard."
   berries: "A boneberry in this chapter tastes of salted flatbread."
@@ -39,8 +39,8 @@ $[chapter/24/made_of]{
 ^[chapter/24/spine]{
   =prev{ ~".spw/chapters/23.spw#chapter_23" }
   =next{ ~".spw/chapters/25.spw#chapter_25" }
-  weave: "{} [] <> <> <>"
-  reading: "the telling opens; the plate catches the light; a paradox braids the path; the game declares its enchanted rules; the reflection reads back by candlelight"
+  weave: "{} [] <> <> <> <> <>"
+  reading: "the telling opens; the plate catches the light; a paradox braids the path; an echo answers in a borrowed voice; the game declares its enchanted rules; the reflection reads back by candlelight; the path unrolls itself, listening"
 }
 
 ^[chapter/24/sections][
@@ -68,20 +68,36 @@ $[chapter/24/made_of]{
     route: ^[chapter/24/s03]{open}
   >
   s04: <
-    handle: "custom-game/04"
-    type: "custom-game"
-    room: ![double_shutter]@boof
-    air: "Boof leans her shoulder against two latches, and crossing shadows put the courtyard back in one piece."
-    excerpt: "Hearing the squeak of four furious quills and smelling four flavours of municipal panic through the cracks, Boof trotted round the side step of the gallery, slipped inside the open back door, and leaned her sturdy dar..."
+    handle: "custom-echo/04"
+    type: "custom-echo"
+    room: &(clerk_hesitation)@clerk
+    air: "Four airtight fines land on one stool, and stamping all four makes walking across the yard illegal."
+    excerpt: "Down behind the stalls, the young docket clerk gathered all four scorecards onto his knees and stared at the crimson ink. His brass stamp hovered two inches above the pad. “Stall One says the yard is unsafe for anyone..."
     route: ^[chapter/24/s04]{open}
   >
   s05: <
-    handle: "custom-reflection/05"
+    handle: "custom-game/05"
+    type: "custom-game"
+    room: ![double_shutter]@boof
+    air: "Boof leans her shoulder against two latches, and crossing shadows put the courtyard back in one piece."
+    excerpt: "Hearing the squeak of four furious quills and smelling four flavours of municipal panic through the cracks, Boof trotted round the side step of the gallery, slipped inside the open back door past the relieved clerk, a..."
+    route: ^[chapter/24/s05]{open}
+  >
+  s06: <
+    handle: "custom-reflection/06"
     type: "custom-reflection"
     room: .[open_courtyard]@judge
     air: "Every quarter happened, none of them was the lane, and all four scorecards go into one honest stack."
     excerpt: "Judge One picked up her scorecard, looked out across the double opening, and set her pen down beside {{ink-pot}}. “Every word I wrote happened,” she admitted, rubbing a smudge of turpentine off her thumb. “And every w..."
-    route: ^[chapter/24/s05]{open}
+    route: ^[chapter/24/s06]{open}
+  >
+  s07: <
+    handle: "custom-path/07"
+    type: "custom-path"
+    room: ~<bakehouse_arch>@boof
+    air: "Warm yeast and simmering berry steam drift across the open courtyard from the bakehouse vault."
+    excerpt: "Judge Four reached into her heavy wool coat and offered Boof a dry biscuit, then laughed and traded it for a savory smoked boneberry when the dog sniffed politely past the flour. Together, judges, clerk, and dog walke..."
+    route: ^[chapter/24/s07]{open}
   >
 ]
 
@@ -90,27 +106,35 @@ $[chapter/24/made_of]{
     register: "twin truths braided into one rope, pulling opposite ways"
     .enters: "custom-paradox/03"
   >
+  echo: <
+    register: "an old scent re-lit; a summons wearing a borrowed voice, never proof"
+    .enters: "custom-echo/04"
+  >
   game: <
     register: "rules that enchant only the players who notice them"
-    .enters: "custom-game/04"
+    .enters: "custom-game/05"
   >
   reflection: <
     register: "the book reading itself back by candlelight, tallying its own spells"
-    .enters: "custom-reflection/05"
+    .enters: "custom-reflection/06"
+  >
+  path: <
+    register: "a road conjured by walking; it unwalks itself behind you"
+    .enters: "custom-path/07"
   >
 }
 
 %[chapter/24/measures]{
-  %sections: 5
+  %sections: 7
   %prose: 1
   %plates: 1
-  %voices: 3
+  %voices: 5
 }
 
 #[chapter/24/lore]{
   notes: [
     "Bonk City's partitioned judging booth cuts one courtyard into four separate masking windows so no judge is distracted by another's square."
-    "Watching one quarter each, four judges prove four cleanly opposite laws about the same quiet walk across the cobblestones."
+    "Watching one quarter each, four judges prove four cleanly opposite laws about the same quiet walk across the cobblestones, until the docket clerk refuses to stamp all four fines."
     "Opening two masking shutters together throws crossing shadows across the scorecards and reveals the single unbroken courtyard."
   ]
 }

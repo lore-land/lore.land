@@ -139,25 +139,25 @@
     title: "Pi at the Night School"
     &file: ~".spw/chapters/23.spw"
     &ecology: ~".spw/ecologies/23/ecology.spw"
-    sections: 5
+    sections: 7
   }
   c24: {
     title: "Four Windows in One Wall"
     &file: ~".spw/chapters/24.spw"
     &ecology: ~".spw/ecologies/24/ecology.spw"
-    sections: 5
+    sections: 7
   }
   c25: {
     title: "Before the Vault Opens Itself"
     &file: ~".spw/chapters/25.spw"
     &ecology: ~".spw/ecologies/25/ecology.spw"
-    sections: 5
+    sections: 7
   }
   c26: {
     title: "The Feast of the Uneven Slice"
     &file: ~".spw/chapters/26.spw"
     &ecology: ~".spw/ecologies/26/ecology.spw"
-    sections: 5
+    sections: 7
   }
 ]
 

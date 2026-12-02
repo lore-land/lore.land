@@ -17,7 +17,7 @@
   title: "Four Windows in One Wall"
   mood: "labyrinth"
   period: "winter"
-  logline: "Four judges peer through four masking shutters cut in the same wall and prove four cleanly opposite laws while the unnamed figure strolls unbroken behind all of them."
+  logline: "Four judges peer through four masking shutters cut in the same wall and prove four cleanly opposite laws — until a hesitating clerk and Boof's shoulder open two shutters at once."
   epigraph: "Each shutter proved a flawless law and missed three quarters of the courtyard."
 }
 
@@ -30,9 +30,9 @@
   represents: "Indexing, filtering, and borderline paradox"
   next_construct: "{} (body)"
   observed_open_room: "=[shutter_wall]@judge"
-  observed_close_room: ".[open_courtyard]@judge"
-  sigils_present: "= ? ! ."
-  sigils_absent: "~ # * & @ ^ % $"
+  observed_close_room: "~<bakehouse_arch>@boof"
+  sigils_present: "= ? & ! . ~"
+  sigils_absent: "# * @ ^ % $"
 }
 
 ^"biome"{
@@ -52,46 +52,48 @@
 }
 
 ^"stations"[
-  s01: { title: "The Partitioned Booth" .spw: "=[shutter_wall]@judge" container: "window" $material: "oak" =lean: "bane" %words: 132 %sentences: 5 %paragraphs: 3 }
+  s01: { title: "The Partitioned Booth" .spw: "=[shutter_wall]@judge" container: "window" $material: "brass" =lean: "bane" %words: 177 %sentences: 9 %paragraphs: 4 }
   s02: { title: "The four shutters" .spw: "?[four_shutters]@the_land" container: "window" $material: "ink" =lean: "boon" %words: 160 %sentences: 7 %paragraphs: 3 }
-  s03: { title: "The double shutter" .spw: "![double_shutter]@boof" container: "window" $material: "glass" =lean: "boon" %words: 150 %sentences: 7 %paragraphs: 3 }
-  s04: { title: "The open courtyard" .spw: ".[open_courtyard]@judge" container: "window" $material: "brass" =lean: "" %words: 87 %sentences: 5 %paragraphs: 2 }
+  s03: { title: "The clerk hesitation" .spw: "&(clerk_hesitation)@clerk" container: "gathering" $material: "ink" =lean: "bane" %words: 135 %sentences: 10 %paragraphs: 4 }
+  s04: { title: "The double shutter" .spw: "![double_shutter]@boof" container: "window" $material: "glass" =lean: "boon" %words: 154 %sentences: 7 %paragraphs: 3 }
+  s05: { title: "The open courtyard" .spw: ".[open_courtyard]@judge" container: "window" $material: "brass" =lean: "bane" %words: 80 %sentences: 5 %paragraphs: 2 }
+  s06: { title: "The bakehouse arch" .spw: "~<bakehouse_arch>@boof" container: "passage" $material: "flour" =lean: "boon" %words: 52 %sentences: 2 %paragraphs: 1 }
 ]
 
 %"scale"{
-  %words: 529
-  %sentences: 24
-  %paragraphs: 11
-  %rooms: 4
-  %pages: 1.9
-  %reading_minutes: 2.3
-  %words_per_sentence: 22
-  %sentences_per_paragraph: 2.2
-  %paragraphs_per_minute: 4.8
+  %words: 758
+  %sentences: 40
+  %paragraphs: 17
+  %rooms: 6
+  %pages: 2.8
+  %reading_minutes: 3.3
+  %words_per_sentence: 18.9
+  %sentences_per_paragraph: 2.4
+  %paragraphs_per_minute: 5.2
 }
 
 ~"flow"{
-  room_words: "132 160 150 87"
-  room_shape: "▇██▅"
-  %sentence_spread: 12
-  %longest_sentence: 51
-  %spoken_share: 0.02
+  room_words: "177 160 135 154 80 52"
+  room_shape: "█▇▆▇▄▃"
+  %sentence_spread: 11.7
+  %longest_sentence: 52
+  %spoken_share: 0.12
   lane_pace: "4 6 7 6 4"
-  %leg_cobbles: 200
-  %chars_per_cobble: 16.1
-  caption_load: "14 18 18 17 14"
-  %caption_strain: 0
+  %leg_cobbles: 206
+  %chars_per_cobble: 22
+  caption_load: "22 28 16 26 21"
+  %caption_strain: 0.35
 }
 
 ^"dimensions"{
-  lean: "boon 2, bane 1"
-  material: "brass 1, glass 1, ink 1, oak 1"
-  container: "window 4"
-  cast: "boof 1"
+  lean: "bane 3, boon 3"
+  material: "brass 2, ink 2, flour 1, glass 1"
+  container: "window 4, gathering 1, passage 1"
+  cast: "boof 2"
   tropes: "plain-lines records right-angle-companion"
   wonders_echoed: "brace-boxes door-rule council-slab write-it-before-you-argue-it"
   %title_on_page: 1
-  %biome_on_page: 0.65
+  %biome_on_page: 0.71
 }
 
 ^"assets"{
@@ -106,7 +108,7 @@
 }
 
 %"gut_health"{
-  flora: { rooms: 4 sections: 5 wonders: 2 creatures: 0 lore_lines: 3 }
+  flora: { rooms: 6 sections: 7 wonders: 2 creatures: 0 lore_lines: 3 }
   wonder_ids: ["masking-shutters", "bakehouse-vault"]
   permeability: "live page + /pie/ voyage leg + ?/ doors"
 }

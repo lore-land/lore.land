@@ -30,9 +30,9 @@
   represents: "Containment, state accumulation, and release"
   next_construct: "^ (integration)"
   observed_open_room: "&{bakehouse_vault}@baker"
-  observed_close_room: ".{feast_eve}@the_land"
-  sigils_present: "& ~ % ."
-  sigils_absent: "# ? ! * @ ^ = $"
+  observed_close_room: "!<plaza_trestle>@baker"
+  sigils_present: "& ~ * % . !"
+  sigils_absent: "# ? @ ^ = $"
 }
 
 ^"biome"{
@@ -52,46 +52,48 @@
 }
 
 ^"stations"[
-  s01: { title: "Under One Vault" .spw: "&{bakehouse_vault}@baker" container: "room" $material: "steam" =lean: "boon" %words: 137 %sentences: 5 %paragraphs: 3 }
-  s02: { title: "The warming rack" .spw: "~{warming_rack}@boonwap" container: "room" $material: "flour" =lean: "boon" %words: 144 %sentences: 6 %paragraphs: 3 }
-  s03: { title: "The ember pressure" .spw: "%{ember_pressure}@boof" container: "room" $material: "flour" =lean: "bone" %words: 154 %sentences: 7 %paragraphs: 3 }
-  s04: { title: "The feast eve" .spw: ".{feast_eve}@the_land" container: "room" $material: "brass" =lean: "boon" %words: 94 %sentences: 5 %paragraphs: 2 }
+  s01: { title: "Under One Vault" .spw: "&{bakehouse_vault}@baker" container: "room" $material: "steam" =lean: "boon" %words: 209 %sentences: 8 %paragraphs: 4 }
+  s02: { title: "The warming rack" .spw: "~{warming_rack}@boonwap" container: "room" $material: "flour" =lean: "boon" %words: 194 %sentences: 8 %paragraphs: 4 }
+  s03: { title: "The arch courtesy" .spw: "*(arch_courtesy)@clown" container: "gathering" $material: "berry" =lean: "bone" %words: 255 %sentences: 12 %paragraphs: 5 }
+  s04: { title: "The ember pressure" .spw: "%{ember_pressure}@boof" container: "room" $material: "flour" =lean: "bone" %words: 229 %sentences: 9 %paragraphs: 4 }
+  s05: { title: "The feast eve" .spw: ".{feast_eve}@the_land" container: "room" $material: "brass" =lean: "boon" %words: 131 %sentences: 8 %paragraphs: 3 }
+  s06: { title: "Through the Arch to the Trestles" .spw: "!<plaza_trestle>@baker" container: "passage" $material: "flour" =lean: "boon" %words: 100 %sentences: 4 %paragraphs: 2 }
 ]
 
 %"scale"{
-  %words: 529
-  %sentences: 23
-  %paragraphs: 11
-  %rooms: 4
-  %pages: 1.9
-  %reading_minutes: 2.3
-  %words_per_sentence: 23
-  %sentences_per_paragraph: 2.1
-  %paragraphs_per_minute: 4.8
+  %words: 1118
+  %sentences: 49
+  %paragraphs: 22
+  %rooms: 6
+  %pages: 4.1
+  %reading_minutes: 4.9
+  %words_per_sentence: 22.8
+  %sentences_per_paragraph: 2.2
+  %paragraphs_per_minute: 4.5
 }
 
 ~"flow"{
-  room_words: "137 144 154 94"
-  room_shape: "▇██▅"
-  %sentence_spread: 10
+  room_words: "209 194 255 229 131 100"
+  room_shape: "▇▆█▇▅▄"
+  %sentence_spread: 10.2
   %longest_sentence: 47
-  %spoken_share: 0
+  %spoken_share: 0.03
   lane_pace: "5 6 8 7 5"
-  %leg_cobbles: 200
-  %chars_per_cobble: 15.8
-  caption_load: "15 15 20 14 15"
-  %caption_strain: 0
+  %leg_cobbles: 289
+  %chars_per_cobble: 22
+  caption_load: "23 22 23 23 19"
+  %caption_strain: 0.48
 }
 
 ^"dimensions"{
-  lean: "boon 3, bone 1"
-  material: "flour 2, brass 1, steam 1"
-  container: "room 4"
+  lean: "boon 4, bone 2"
+  material: "flour 3, berry 1, brass 1, steam 1"
+  container: "room 4, gathering 1, passage 1"
   cast: "boof 1, boon 1"
   tropes: "never-smaller wap silent-protest said-so glimpse plain-lines forgiving-glass beyond-the-frame right-angle-companion"
   wonders_echoed: "early-bees bonk-kiln hearth-drift open-nothing-before-it-has-filled bitter-orchard-jam bakehouse-vault"
   %title_on_page: 1
-  %biome_on_page: 0.6
+  %biome_on_page: 0.67
 }
 
 ^"assets"{
@@ -106,7 +108,7 @@
 }
 
 %"gut_health"{
-  flora: { rooms: 4 sections: 5 wonders: 1 creatures: 0 lore_lines: 3 }
+  flora: { rooms: 6 sections: 7 wonders: 1 creatures: 0 lore_lines: 3 }
   wonder_ids: ["brass-vent-lever"]
   permeability: "live page + /pie/ voyage leg + ?/ doors"
 }
