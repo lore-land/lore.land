@@ -238,7 +238,7 @@ export function initPieInput({
 
   const resize = new ResizeObserver(fit);
   resize.observe(canvas);
-  const recolor = new MutationObserver(() => { setColors(palette()); draw(); paintLegend(); });
+  const recolor = new MutationObserver(() => { setColors(palette(voyage)); draw(); paintLegend(); });
   recolor.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
   soundToggle?.addEventListener('click', () => {

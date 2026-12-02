@@ -11,6 +11,6 @@
     "types": ["node"],
     "lib": ["ES2023", "DOM", "DOM.Iterable"]
   },
-  "include": ["book/schema/*.mjs", "book/scripts/tools/**/*.mjs", ".spw/tools/*.mjs", "tools/**/*.mjs"],
+  "include": ["book/schema/*.mjs", "book/scripts/tools/**/*.mjs", "book/scripts/home/pie/ui/setup-tabs.mjs", ".spw/tools/*.mjs", "tools/**/*.mjs"],
   "exclude": ["book/scripts/vendor/**", "tools/audio_synthesis/**", ".spw/_workbench/**", "node_modules/**"]
 }

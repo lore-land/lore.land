@@ -5,6 +5,7 @@
  */
 
 import { narrativeBoardSummary, SECTION_NARRATIVE } from '../menu/teach.mjs';
+import { initSetupTabs, LIVE_DIALS } from './setup-tabs.mjs';
 
 const LAYOUTS = Object.freeze([
   ['lanes', 'Lanes first', 'The screen as large as the window allows; the story as a caption in the lanes; nothing else in the way.'],
@@ -13,6 +14,8 @@ const LAYOUTS = Object.freeze([
   ['quiet_carry', 'Quiet carry', 'Centered lanes with crisp in-lane subtitles only — no side panels, no heights strip, pure flow through the chapter.'],
   ['tactician', 'Tactician', 'Heights shown with every part, the show in its window, the story on the road where you can step on its words.'],
   ['comic', 'Comic page', 'Every panel: the caption, heights and its meanwhile, the show window, the story as a caption.'],
+  ['book_first', 'Book first', 'The story has the larger share: a wide column beside the lanes (a tall strip under them on a phone), set large. For reading the chapter while a carry goes by.'],
+  ['large_print', 'Large print', 'Everything that is read, larger and held longer: plain wide-set letters, airy lines, a large slow caption, big buttons with their words.'],
   ['arranged', 'Arranged for this screen', 'Every panel in view, each where this screen holds it best: beside the lanes on a tablet or a phone on its side, under them on a phone held up (the caption riding the lanes), spread either side on a desk.']
 ]);
 
@@ -32,6 +35,8 @@ const LAYOUT_MINIS = Object.freeze({
   quiet_carry: [['lanes', 32, 3, 36, 50], ['caption', 36, 9, 28, 9]],
   tactician: [['lanes', 20, 3, 32, 50], ['heights', 56, 6, 40, 22], ['show', 56, 32, 24, 18]],
   comic: [['caption', 56, 4, 40, 12], ['heights', 56, 19, 40, 18], ['show', 56, 40, 24, 13], ['lanes', 20, 3, 32, 50]],
+  book_first: [['words', 4, 4, 52, 48], ['lanes', 62, 8, 26, 40], ['caption', 62, 50, 26, 4]],
+  large_print: [['words', 4, 6, 30, 44], ['lanes', 38, 3, 32, 50], ['caption', 74, 6, 22, 22], ['tools', 74, 40, 22, 10]],
   arranged: [['words', 4, 6, 24, 30], ['lanes', 32, 3, 32, 50], ['caption', 68, 6, 28, 12], ['heights', 68, 21, 28, 18]]
 });
 
@@ -50,6 +55,27 @@ const SOUND_CLUSTERS = Object.freeze([
   ['hushed', 'Hushed', 'Close room, straight time', { music: 'quiet', themes: 'calls', glow: 'off', cues: 'one', feel: 'written', swing: 'straight', voicing: 'velvet', motifCues: 'off', songSpace: 'close', mix: 'balanced', ear: 'hush' }]
 ]);
 
+/* Setup's sections that are drawn rather than listed: [title, icon, the word on its tab]. The listed ones take theirs
+ * from SETUP_GROUPS. SETUP_CHAPTERS (pie-frame.mjs) says which chapter each belongs to, and the order they are walked. */
+const DRAWN = Object.freeze({
+  layouts: ['Layouts and holds', 'screen', 'Layouts'],
+  tuning: ['Game feel', 'setup', 'Feel'],
+  tropes: ['Tropes', 'labels', 'Tropes'],
+  trials: ['Trials', 'ask', 'Trials'],
+  yours: ['What you changed', 'begin', 'Yours'],
+  guide: ['Guide', 'book', 'Guide']
+});
+const TAB_WORDS = Object.freeze({ screen: 'Screen', controls: 'Buttons', touch: 'Touch', story: 'Story', reading: 'Reading', cards: 'Cards', board: 'Board', music: 'Sound', cast: 'Cast' });
+/* Words a drawn section answers to in the find field, beside its own title. */
+const FIND_WORDS = Object.freeze({
+  layouts: 'layout hold thumb desk tablet phone reader comic tactician arranged large print book first board line link share',
+  tuning: 'feel dial contrast squash recovery grace minigame energy tuning desk',
+  tropes: 'trope follow track crossing stage seed hint named',
+  trials: 'trial switch try places reactions anthills seasons shelves mimes callbacks',
+  yours: 'changed customised reset default undo board line link',
+  guide: 'guide help views matrix pinch'
+});
+
 const PINCH_LIMITS = { size: [0.8, 1.45], flowSize: [0.8, 1.6] };
 const miniBlocks = (blocks, w = 100, h = 56) => `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true" class="pie-mini"><rect class="pie-mini-window" x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="2.5"/>${blocks.map(([kind, x, y, bw, bh]) => `<rect class="pie-mini-${kind}" x="${x}" y="${y}" width="${bw}" height="${bh}" rx="1.2"/>`).join('')}</svg>`;
 
@@ -59,7 +85,10 @@ const miniBlocks = (blocks, w = 100, h = 56) => `<svg viewBox="0 0 ${w} ${h}" ar
  */
 export function initPieSetup({
   root, record, W, H, LANES, clamp, nodeOf,
-  SETUP, SETUP_GROUPS, HOLDS, HEIGHTS_DEFAULTS, TUNING_DOMAINS, TUNING_KEY,
+  SETUP, SETUP_GROUPS, SETUP_CHAPTERS, HOLDS, HEIGHTS_DEFAULTS, TUNING_DOMAINS, TUNING_KEY,
+  CARRIERS, carrierStats, CHARACTERS, MODELS, portraitSVG, hasMet,
+  STAGES, getTropes, tropeStage, tropeRevealOn, drawSprite, SPRITE_KINDS,
+  loadSwitches, refreshSwitches, getState, passing, boardHourSays, chapterWords, setStill, refreshColors,
   planPanels, settlePlan, suggestHold, holdMini, boardLine, readBoardLine,
   icon, iconForGlyph, teachLine, handsLine, leanSentence, jokeOf,
   loadParser, foundRhythms, unlockMechanics, standing, parseTuningDomains, effectiveDomain, visitSpells,
@@ -82,6 +111,23 @@ export function initPieSetup({
   let activeGroup = record.view?.setupTab || 'layouts';
   let boardExchangeOpen = false;
   let soundPresetsOpen = true;
+  let findQuery = '';
+  let inkShown = 'cover';
+  // Every section, in the order a hand walks them: its chapter, its names, and the rows it lists (none if drawn).
+  const SECTIONS = SETUP_CHAPTERS.flatMap(([chapter, , , ids]) => ids.map((id) => {
+    const group = SETUP_GROUPS.find(([gid]) => gid === id);
+    return group
+      ? { id, chapter, title: group[1], icon: group[2], words: TAB_WORDS[id] || group[1], keys: group[3] }
+      : { id, chapter, title: DRAWN[id][0], icon: DRAWN[id][1], words: DRAWN[id][2], keys: null };
+  }));
+  const sectionOfKey = (key) => (key === 'hold' ? 'layouts' : SECTIONS.find((section) => section.keys?.includes(key))?.id || 'layouts');
+  const tabs = initSetupTabs({
+    record, nodeOf, setting, say, cabinetVoyage,
+    repaint: () => { paintSetup(); requestAnimationFrame(placeSetup); },
+    CARRIERS, carrierStats, CHARACTERS, MODELS, portraitSVG, hasMet,
+    STAGES, getTropes, tropeStage, tropeRevealOn, drawSprite, SPRITE_KINDS,
+    loadSwitches, refreshSwitches, getRun, getState, passing, boardHourSays, chapterWords
+  });
 
   const coarseQuery = window.matchMedia('(pointer: coarse)');
   function shortWindow() { return window.innerHeight < 36 * 16 && window.innerWidth > window.innerHeight * 1.15; }
@@ -255,6 +301,10 @@ export function initPieSetup({
     root.classList.toggle('is-buttons-swap', setting('buttonsSwap') === true);
     root.style.setProperty('--controls-scale', String(setting('controlsSize')));
     cabinetVoyage?.style.setProperty('--flow-scale', String(setting('flowSize')));
+    // How it reads and what the board is painted with (setup-tabs.mjs applyLook); a new palette is read back for the canvas.
+    tabs.applyLook();
+    setStill(setting('motion') === 'still');
+    if (setting('boardInk') !== inkShown) { inkShown = setting('boardInk'); refreshColors(); }
     placeControls(place);
     const side = document.querySelector('.pie-flow-wonders');
     const at = record.view.story === false ? 'off'
@@ -363,7 +413,9 @@ export function initPieSetup({
       quiet_carry: { panels: 'manual', size: 'fit', controls: 'icons', controlsAt: 'top', storyIn: 'caption', caption: false, heightsShown: false, show: 'off', story: false },
       tactician: { panels: 'manual', size: 'fit', heightsShown: true, heights: true, show: 'inset', storyIn: 'road', caption: true, heightsCfg: { ...HEIGHTS_DEFAULTS } },
       comic: { panels: 'manual', size: 'fit', panelsAt: 'beside', caption: true, heightsShown: true, heights: true, show: 'inset', storyIn: 'caption', heightsCfg: { ...HEIGHTS_DEFAULTS, meanwhile: true } },
-      arranged: { panels: 'auto', size: 'fit', story: true, caption: true, heightsShown: true, heights: true, storyIn: undefined }
+      arranged: { panels: 'auto', size: 'fit', story: true, caption: true, heightsShown: true, heights: true, storyIn: undefined },
+      book_first: { panels: 'manual', size: wide ? 0.86 : 'fit', wide: 'window', storyAt: wide ? 'beside' : 'under', storyIn: 'off', storyMotion: 'passage', flowSize: wide ? 1.36 : 1.18, flowMeasure: 'wide', flowInk: 'even', stripH: 13, caption: true, heightsShown: false, show: 'off', story: true },
+      large_print: { panels: 'manual', size: 'fit', storyAt: wide ? 'beside' : 'under', storyIn: 'caption', storyMotion: 'passage', flowSize: 1.36, flowFace: 'spaced', flowLead: 1.95, flowInk: 'strong', captionSize: 1.4, captionHold: 1.35, controls: 'words', controlsSize: 1.2, stripH: 10, caption: true, heightsShown: false, show: 'off', story: true }
     }[id];
     if (!set) return;
     Object.assign(v, set, { layoutId: id });
@@ -547,22 +599,108 @@ export function initPieSetup({
     return wrap;
   };
 
+  /* One choice made, by whatever drew it (a row's option, a palette card, the hat given): kept, applied, heard where
+   * it has a sound, and the sheet painted again where it stood. */
+  function setChoice(key, value) {
+    const run = getRun();
+    if (['panelsAt', 'storyAt'].includes(key) && value !== 'off' && setting('panels') === 'auto') record.view.panels = 'manual';
+    if (key === 'storyAt') {
+      record.view.story = value !== 'off';
+      if (value !== 'off') record.view.storyAt = value;
+      applyView();
+    } else record.view[key] = value;
+    const vb = getVisitBoard();
+    if (vb) { delete vb.before[key]; if (key === 'storyAt') delete vb.before.story; }
+    lastTerm = key;
+    writeRecord(record);
+    applySetup();
+    if (record.sound && ['wap', 'steps', 'hopSound', 'cues', 'feel', 'swing', 'voicing', 'motifCues', 'songSpace', 'mix'].includes(key)) {
+      try {
+        primeAudio();
+        if (key === 'wap') wapSound(1, 0, 0);
+        if (key === 'feel') feelSample(value);
+        if (key === 'steps') { playTone('step', -1); setTimeout(() => playTone('step', 1), 180); }
+        if (key === 'hopSound' && value !== 'off') playTone('hop', 0);
+        if (key === 'cues' && value !== 'off') { laneWarning(0, 0.8, value === 'one' ? 'one' : 'low'); if (value === 'shaped') setTimeout(() => laneWarning(0, 0.8, 'tall'), 420); }
+        if (key === 'swing') {
+          const chapter = run?.chapter || getChosenStartChapter();
+          const level = levelData.levels[chapter];
+          auditionChapterProgression(setting('feel'), { chapter, level, swing: conductor.beatState().swing, tempo: (level?.tempo || 96) * setting('pace') });
+        }
+        if (key === 'voicing' || key === 'songSpace' || key === 'mix') { playBoardMotifCue({ action: 'pantry', pan: 0, depth: value === 'hall' ? 0.55 : value === 'close' ? 0.05 : 0.25, kind: 'berry' }); }
+        if (key === 'motifCues' && value !== 'off') { playBoardMotifCue({ action: 'tension', tension: '#11', pan: 0.25, depth: 0.2 }); setTimeout(() => playBoardMotifCue({ action: 'resolve', pan: 0 }), 260); }
+      } catch { /* chosen, if not heard */ }
+    }
+    paintSetup();
+    requestAnimationFrame(placeSetup);
+    if (teachOn()) {
+      const joke = jokeOf(key, value);
+      if (joke) say(joke.teach);
+    }
+  }
+
   function paintSetup() {
     if (!setupOut) return;
     const run = getRun();
     const savedSetupScroll = setupOut.scrollTop;
     const savedPanelScroll = setupOut.querySelector('.pie-setup-panel')?.scrollTop ?? 0;
     const focused = document.activeElement && setupOut.contains(document.activeElement) ? document.activeElement : null;
-    const refocus = focused?.dataset?.key ? `[data-key="${focused.dataset.key}"][data-value="${focused.dataset.value}"]` : focused?.dataset?.tab ? `[data-tab="${focused.dataset.tab}"]` : '';
+    const refocus = focused?.dataset?.key ? `[data-key="${focused.dataset.key}"][data-value="${focused.dataset.value}"]`
+      : focused?.dataset?.tab ? `[data-tab="${focused.dataset.tab}"]`
+        : focused?.dataset?.chapter ? `[data-chapter="${focused.dataset.chapter}"]`
+          : focused?.dataset?.switch ? `[data-switch="${focused.dataset.switch}"]`
+            : focused?.dataset?.follow ? `[data-follow="${focused.dataset.follow}"]`
+              : focused?.classList?.contains('pie-setup-find') ? '.pie-setup-find' : '';
+    const caret = focused?.classList?.contains('pie-setup-find') ? focused.selectionStart : null;
     const currentOf = (key) => (key === 'storyAt' && record.view.story === false ? 'off' : key === 'storyIn' ? storyInMode() : key === 'controlsPlace' ? placeNow() : setting(key));
+    const defOf = (key) => SETUP.find(([k]) => k === key)?.[3];
+    // Two rows are left to the screen until chosen (the story in the lanes, where the pad sits): theirs is a choice
+    // only once the reader has made it, whatever the screen resolved it to.
+    const BY_SCREEN = ['storyIn', 'controlsPlace'];
+    const isCustomized = (key) => {
+      const def = defOf(key);
+      if (BY_SCREEN.includes(key)) return record.view[key] != null && (key === 'storyIn' || String(record.view[key]) !== String(def));
+      return def !== undefined && String(currentOf(key)) !== String(def);
+    };
+    const wordsOf = (key, value) => SETUP.find(([k]) => k === key)?.[2].find(([v]) => String(v) === String(value))?.[1] ?? (BY_SCREEN.includes(key) ? 'as the screen suggests' : String(value));
+    const resetKey = (key) => {
+      const row = SETUP.find(([k]) => k === key);
+      if (!row) return;
+      if (key === 'storyAt') { record.view.story = true; record.view.storyAt = row[3]; applyView(); }
+      else if (BY_SCREEN.includes(key)) record.view[key] = undefined;
+      else record.view[key] = row[3];
+      const vb = getVisitBoard();
+      if (vb) delete vb.before[key];
+      lastTerm = '';
+      writeRecord(record);
+      applyView();
+      applySetup();
+      paintSetup();
+      requestAnimationFrame(placeSetup);
+      say(`${row[1]}: back to the book’s (${wordsOf(key, BY_SCREEN.includes(key) ? 'auto' : row[3])}).`);
+    };
+    const undoButton = (key, label) => {
+      const undo = nodeOf('button', 'pie-setup-undo', '↺');
+      undo.type = 'button';
+      undo.dataset.undo = key;
+      const back = wordsOf(key, BY_SCREEN.includes(key) ? 'auto' : defOf(key));
+      undo.title = `Back to the book’s: ${back}`;
+      undo.setAttribute('aria-label', `${label}: back to the book’s, ${back}`);
+      undo.addEventListener('click', () => resetKey(key));
+      return undo;
+    };
     const rows = SETUP.map(([key, label, options]) => {
       const row = nodeOf('div', 'pie-setup-row');
       row.setAttribute('role', 'group');
       row.setAttribute('aria-label', label);
-      row.append(nodeOf('span', 'pie-setup-label', label));
+      row.dataset.row = key;
+      const name = nodeOf('span', 'pie-setup-label', label);
+      row.append(name);
       const current = currentOf(key);
-      const defVal = SETUP.find(([k]) => k === key)?.[3];
-      if (defVal !== undefined && String(current) !== String(defVal)) row.classList.add('is-customized');
+      if (isCustomized(key)) {
+        row.classList.add('is-customized');
+        name.append(undoButton(key, label));
+      }
       if (getPanelPlan() && key === 'storyAt') {
         row.classList.add('is-overridden');
         row.title = 'The panels are arranged for this screen: choosing here sets them by hand instead.';
@@ -579,42 +717,7 @@ export function initPieSetup({
           b.setAttribute('aria-description', about);
         }
         b.setAttribute('aria-pressed', String(current) === String(value) ? 'true' : 'false');
-        b.addEventListener('click', () => {
-          if (['panelsAt', 'storyAt'].includes(key) && value !== 'off' && setting('panels') === 'auto') record.view.panels = 'manual';
-          if (key === 'storyAt') {
-            record.view.story = value !== 'off';
-            if (value !== 'off') record.view.storyAt = value;
-            applyView();
-          } else record.view[key] = value;
-          const vb = getVisitBoard();
-          if (vb) { delete vb.before[key]; if (key === 'storyAt') delete vb.before.story; }
-          lastTerm = key;
-          writeRecord(record);
-          applySetup();
-          if (record.sound && ['wap', 'steps', 'hopSound', 'cues', 'feel', 'swing', 'voicing', 'motifCues', 'songSpace', 'mix'].includes(key)) {
-            try {
-              primeAudio();
-              if (key === 'wap') wapSound(1, 0, 0);
-              if (key === 'feel') feelSample(value);
-              if (key === 'steps') { playTone('step', -1); setTimeout(() => playTone('step', 1), 180); }
-              if (key === 'hopSound' && value !== 'off') playTone('hop', 0);
-              if (key === 'cues' && value !== 'off') { laneWarning(0, 0.8, value === 'one' ? 'one' : 'low'); if (value === 'shaped') setTimeout(() => laneWarning(0, 0.8, 'tall'), 420); }
-              if (key === 'swing') {
-                const chapter = run?.chapter || getChosenStartChapter();
-                const level = levelData.levels[chapter];
-                auditionChapterProgression(setting('feel'), { chapter, level, swing: conductor.beatState().swing, tempo: (level?.tempo || 96) * setting('pace') });
-              }
-              if (key === 'voicing' || key === 'songSpace' || key === 'mix') { playBoardMotifCue({ action: 'pantry', pan: 0, depth: value === 'hall' ? 0.55 : value === 'close' ? 0.05 : 0.25, kind: 'berry' }); }
-              if (key === 'motifCues' && value !== 'off') { playBoardMotifCue({ action: 'tension', tension: '#11', pan: 0.25, depth: 0.2 }); setTimeout(() => playBoardMotifCue({ action: 'resolve', pan: 0 }), 260); }
-            } catch { /* chosen, if not heard */ }
-          }
-          paintSetup();
-          requestAnimationFrame(placeSetup);
-          if (teachOn()) {
-            const joke = jokeOf(key, value);
-            if (joke) say(joke.teach);
-          }
-        });
+        b.addEventListener('click', () => setChoice(key, value));
         opts.append(b);
       });
       row.append(opts);
@@ -622,16 +725,16 @@ export function initPieSetup({
         const lesson = teachLine(key, current);
         if (lesson) row.append(nodeOf('p', 'pie-setup-teach', lesson));
       }
+      // What the find field reads: the row's name, its options' words, and what each option is said to do.
+      row.dataset.find = [label, key, ...options.flatMap(([value, words]) => [words, teachLine(key, value)])].join(' ').toLowerCase();
       return row;
     });
     const rowOf = new Map(SETUP.map(([key], i) => [key, rows[i]]));
-    const placed = new Set([...SETUP_GROUPS.flatMap(([, , , keys]) => keys), 'hold']);
-    const groups = [...SETUP_GROUPS, ...(SETUP.some(([key]) => !placed.has(key)) ? [['more', 'More', 'setup', SETUP.map(([key]) => key).filter((key) => !placed.has(key))]] : [])];
+    const activeLayout = record.view.layoutId || (setting('panels') === 'auto' ? 'arranged' : '');
     const layoutsBody = () => {
       const list = nodeOf('div', 'pie-setup-layouts');
       list.setAttribute('role', 'group');
       list.setAttribute('aria-label', 'Layouts');
-      const activeLayout = record.view.layoutId || (setting('panels') === 'auto' ? 'arranged' : '');
       LAYOUTS.forEach(([id, label, says]) => {
         const b = nodeOf('button', 'pie-setup-layout');
         b.type = 'button';
@@ -650,7 +753,9 @@ export function initPieSetup({
       exchange.open = boardExchangeOpen || Boolean(getVisitBoard());
       exchange.addEventListener('toggle', () => { boardExchangeOpen = exchange.open; });
       exchange.append(nodeOf('summary', '', 'Share or read a board line · Spw'), boardBlock());
-      return [holdsList(), nodeOf('p', 'pie-setup-subhead', 'What you see'), list, exchange, ...(plan ? [nodeOf('p', 'pie-setup-plan', `${plan.arrangement === 'fill' ? '' : 'Arranged for this screen. '}${plan.why}`)] : [])];
+      const map = nodeOf('div', 'pie-setup-map');
+      map.dataset.pieSetupMap = '';
+      return [nodeOf('p', 'pie-setup-subhead', 'What you see'), list, map, ...(plan ? [nodeOf('p', 'pie-setup-plan', `${plan.arrangement === 'fill' ? '' : 'Arranged for this screen. '}${plan.why}`)] : []), holdsList(), exchange];
     };
     const applyCluster = (values, label) => {
       applyBoardView(values);
@@ -667,16 +772,10 @@ export function initPieSetup({
       requestAnimationFrame(placeSetup);
       say(`${label}: sound cluster set.`);
     };
-    const isCustomized = (key) => {
-      const def = SETUP.find(([k]) => k === key)?.[3];
-      return def !== undefined && String(currentOf(key)) !== String(def);
-    };
+    /* Dials: only the ones something in the game reads (setup-tabs.mjs LIVE_DIALS). */
     const tuningGrid = (kind, onChange) => {
-      const dials = kind === 'game'
-        ? [['characters', 'obstacle_contrast'], ['characters', 'bounce_scale'], ['arcs', 'recovery_grace'], ['minis', 'mini_tempo']]
-        : [['characters', 'voice_presence'], ['characters', 'jazz_lean'], ['scenes', 'sky_warmth'], ['scenes', 'room_air'], ['storylines', 'chord_bloom'], ['arcs', 'tension_depth'], ['minis', 'banner_flourish'], ['unlocks', 'groove_level'], ['unlocks', 'pocket_sparkle'], ['unlocks', 'sympathetic_gain']];
       const grid = nodeOf('div', 'pie-setup-domains-grid');
-      dials.forEach(([domId, dialKey]) => {
+      (LIVE_DIALS[kind] || []).forEach(([domId, dialKey]) => {
         const spec = TUNING_DOMAINS[domId]?.dials?.[dialKey];
         if (!spec) return;
         const wrap = nodeOf('label', 'pie-setup-dial');
@@ -710,151 +809,257 @@ export function initPieSetup({
       });
       return grid;
     };
+    const dialFold = (title, kind, onChange) => {
+      const fold = nodeOf('details', 'pie-setup-domains-fold');
+      fold.append(nodeOf('summary', '', title), tuningGrid(kind, onChange));
+      return fold;
+    };
     const tuningBody = () => [
       nodeOf('p', 'pie-setup-note', 'Tune legibility, movement, recovery and minigame energy independently. These dials take effect as you move them and stay on this device.'),
       tuningGrid('game'),
       Object.assign(nodeOf('a', 'pie-setup-desk-link', 'Open the Spw tuning desk'), { href: '#pie-tuning-desk', onclick: () => closeSetup() })
     ];
-    const groupBody = (id, keys) => {
+    /* A listed section's rows: the ones in use, then (folded) the ones that are not just now, each saying why. */
+    const listed = (keys) => {
       const live = keys.filter((key) => !notInUse(key));
       const resting = keys.filter((key) => notInUse(key));
-      const parts = [];
-      let presets;
-      let updateRhythm;
-      if (id === 'music') {
-        const ch = run?.chapter || getChosenStartChapter();
-        const lv = levelData.levels[ch] || {};
-        const bar = nodeOf('div', 'pie-setup-cluster-bar');
-        bar.setAttribute('role', 'group');
-        bar.setAttribute('aria-label', 'Sound clusters');
-        SOUND_CLUSTERS.forEach(([cid, label, says, vals]) => {
-          const btn = nodeOf('button', 'pie-setup-cluster-chip');
-          btn.type = 'button';
-          btn.dataset.cluster = cid;
-          const match = Object.entries(vals).every(([k, v]) => String(currentOf(k)) === String(v));
-          btn.setAttribute('aria-pressed', match ? 'true' : 'false');
-          btn.append(nodeOf('b', '', label), nodeOf('small', '', says));
-          btn.addEventListener('click', () => applyCluster(vals, label));
-          bar.append(btn);
+      const parts = live.map((key) => rowOf.get(key)).filter(Boolean);
+      if (resting.length) {
+        const fold = nodeOf('details', 'pie-setup-resting');
+        fold.append(nodeOf('summary', '', `Not in use just now (${resting.length})`));
+        resting.forEach((key) => {
+          const row = rowOf.get(key);
+          if (!row) return;
+          row.querySelector(':scope > .pie-setup-why')?.remove();
+          row.append(nodeOf('p', 'pie-setup-why', notInUse(key)));
+          fold.append(row);
         });
-        presets = nodeOf('details', 'pie-setup-exchange');
-        presets.open = soundPresetsOpen;
-        presets.addEventListener('toggle', () => { soundPresetsOpen = presets.open; });
-        presets.append(nodeOf('summary', '', 'Sound presets'), bar);
-        const snap = conductor.beatState();
-        const tempo = (lv.tempo || snap.tempo) * Number(setting('pace') || 1);
-        const swing = configuredSwing(ch) ?? clamp((lv.swing || 50) / 100, 0.5, 0.67);
-        const glow = setting('glow');
-        const rhythm = nodeOf('div', 'pie-setup-rhythm');
-        const rhythmHead = nodeOf('div', 'pie-setup-rhythm-head');
-        const hNow = new Date().getHours();
-        const periodNow = hNow >= 5 && hNow < 9 ? 'dawn' : hNow >= 9 && hNow < 17 ? 'day' : hNow >= 17 && hNow < 21 ? 'dusk' : 'night';
-        const coverNow = document.documentElement.dataset.binding || document.documentElement.dataset.theme || 'rag';
-        rhythmHead.append(nodeOf('strong', '', `${Math.round(tempo)} BPM · ${Math.round(swing * 100)}% swing · ${periodNow} · ${coverNow}`));
-        rhythm.append(rhythmHead);
-        const measure = nodeOf('div', 'pie-setup-measure');
-        measure.setAttribute('aria-hidden', 'true');
-        measure.style.setProperty('--pickup', `${swing * 50}%`);
-        Array.from({ length: 4 }, (_, beat) => {
-          const cell = nodeOf('span', 'pie-setup-beat', String(beat + 1));
-          cell.dataset.glow = glow === 'beat' || (glow === 'bar' && beat === 0) ? 'on' : 'off';
-          cell.append(nodeOf('i', ''));
-          measure.append(cell);
-        });
-        const effects = nodeOf('small', '');
-        updateRhythm = () => {
-          const offbeat = setting('feel') === 'jazz' && swing > 0.5 && glow === 'beat'
-            && Number(domainTune('characters').jazz_lean) > 0;
-          measure.querySelectorAll('i').forEach((dot) => dot.classList.toggle('is-lit', offbeat));
-          effects.textContent = `${glow === 'off' ? 'Lane glow off' : glow === 'bar' ? 'Gold on the first beat' : 'Gold on every beat'}${offbeat ? ' · teal on swung pickups' : ''}. Swing shifts the timing of the jazz pocket.${record.view.zen ? ' Zen keeps the lanes still.' : ''}`;
-        };
-        rhythm.append(measure, effects);
-        updateRhythm();
-        parts.push(rhythm);
-        const motifText = Array.isArray(lv.motif) && lv.motif.length ? lv.motif.join(' ') : '0 4 7';
-        const progNow = run ? progress() : 0;
-        const arcMove = progNow < 0.25 ? 'I · Opening' : progNow < 0.55 ? 'II · Rising' : progNow < 0.82 ? 'III · Bridge' : 'IV · Turnaround';
-        const stateTag = run?.motifState?.tension
-          ? `tension ${run.motifState.tension}`
-          : (run?.jazzPocketT || 0) > 0
-            ? 'pocket open'
-            : setting('feel') === 'jazz'
-              ? (run?.wobble >= 0.58 ? 'altered b9' : run?.wobble >= 0.22 ? 'enclosure' : '6/9 poise')
-              : 'at rest';
-        const readout = nodeOf('div', 'pie-setup-motif-readout');
-        const readoutText = nodeOf('span', 'pie-setup-motif-text', `Ch. ${ch} (${arcMove}) · motif [${motifText}] · ${stateTag}`);
-        const auditionBtn = nodeOf('button', 'pie-setup-audition-btn', '▶ Hear it');
-        auditionBtn.type = 'button';
-        auditionBtn.title = 'Hear this chapter’s four-movement progression in the active feel';
-        auditionBtn.addEventListener('click', () => {
-          try { primeAudio(); auditionChapterProgression(setting('feel'), { chapter: ch, level: lv, swing, tempo }); } catch { /* silent fallback */ }
-        });
-        rhythmHead.append(auditionBtn);
-        readout.append(readoutText);
-        parts.push(readout);
+        parts.push(fold);
       }
-      if (teachOn() && id === 'music') {
+      return parts;
+    };
+    const musicBody = (keys) => {
+      const live = keys.filter((key) => !notInUse(key));
+      const parts = [];
+      const ch = run?.chapter || getChosenStartChapter();
+      const lv = levelData.levels[ch] || {};
+      const bar = nodeOf('div', 'pie-setup-cluster-bar');
+      bar.setAttribute('role', 'group');
+      bar.setAttribute('aria-label', 'Sound clusters');
+      SOUND_CLUSTERS.forEach(([cid, label, says, vals]) => {
+        const btn = nodeOf('button', 'pie-setup-cluster-chip');
+        btn.type = 'button';
+        btn.dataset.cluster = cid;
+        const match = Object.entries(vals).every(([k, v]) => String(currentOf(k)) === String(v));
+        btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+        btn.append(nodeOf('b', '', label), nodeOf('small', '', says));
+        btn.addEventListener('click', () => applyCluster(vals, label));
+        bar.append(btn);
+      });
+      const presets = nodeOf('details', 'pie-setup-exchange');
+      presets.open = soundPresetsOpen;
+      presets.addEventListener('toggle', () => { soundPresetsOpen = presets.open; });
+      presets.append(nodeOf('summary', '', 'Sound presets'), bar);
+      const snap = conductor.beatState();
+      const tempo = (lv.tempo || snap.tempo) * Number(setting('pace') || 1);
+      const swing = configuredSwing(ch) ?? clamp((lv.swing || 50) / 100, 0.5, 0.67);
+      const glow = setting('glow');
+      const rhythm = nodeOf('div', 'pie-setup-rhythm');
+      const rhythmHead = nodeOf('div', 'pie-setup-rhythm-head');
+      const hNow = new Date().getHours();
+      const periodNow = hNow >= 5 && hNow < 9 ? 'dawn' : hNow >= 9 && hNow < 17 ? 'day' : hNow >= 17 && hNow < 21 ? 'dusk' : 'night';
+      const coverNow = document.documentElement.dataset.binding || document.documentElement.dataset.theme || 'rag';
+      rhythmHead.append(nodeOf('strong', '', `${Math.round(tempo)} BPM · ${Math.round(swing * 100)}% swing · ${periodNow} · ${coverNow}`));
+      rhythm.append(rhythmHead);
+      const measure = nodeOf('div', 'pie-setup-measure');
+      measure.setAttribute('aria-hidden', 'true');
+      measure.style.setProperty('--pickup', `${swing * 50}%`);
+      Array.from({ length: 4 }, (_, beat) => {
+        const cell = nodeOf('span', 'pie-setup-beat', String(beat + 1));
+        cell.dataset.glow = glow === 'beat' || (glow === 'bar' && beat === 0) ? 'on' : 'off';
+        cell.append(nodeOf('i', ''));
+        measure.append(cell);
+      });
+      const effects = nodeOf('small', '');
+      const updateRhythm = () => {
+        const offbeat = setting('feel') === 'jazz' && swing > 0.5 && glow === 'beat'
+          && Number(domainTune('characters').jazz_lean) > 0;
+        measure.querySelectorAll('i').forEach((dot) => dot.classList.toggle('is-lit', offbeat));
+        effects.textContent = `${glow === 'off' ? 'Lane glow off' : glow === 'bar' ? 'Gold on the first beat' : 'Gold on every beat'}${offbeat ? ' · teal on swung pickups' : ''}. Swing shifts the timing of the jazz pocket.${record.view.zen ? ' Zen keeps the lanes still.' : ''}`;
+      };
+      rhythm.append(measure, effects);
+      updateRhythm();
+      parts.push(rhythm);
+      const motifText = Array.isArray(lv.motif) && lv.motif.length ? lv.motif.join(' ') : '0 4 7';
+      const progNow = run ? progress() : 0;
+      const arcMove = progNow < 0.25 ? 'I · Opening' : progNow < 0.55 ? 'II · Rising' : progNow < 0.82 ? 'III · Bridge' : 'IV · Turnaround';
+      const stateTag = run?.motifState?.tension
+        ? `tension ${run.motifState.tension}`
+        : (run?.jazzPocketT || 0) > 0
+          ? 'pocket open'
+          : setting('feel') === 'jazz'
+            ? (run?.wobble >= 0.58 ? 'altered b9' : run?.wobble >= 0.22 ? 'enclosure' : '6/9 poise')
+            : 'at rest';
+      const readout = nodeOf('div', 'pie-setup-motif-readout');
+      const auditionBtn = nodeOf('button', 'pie-setup-audition-btn', '▶ Hear it');
+      auditionBtn.type = 'button';
+      auditionBtn.title = 'Hear this chapter’s four-movement progression in the active feel';
+      auditionBtn.addEventListener('click', () => {
+        try { primeAudio(); auditionChapterProgression(setting('feel'), { chapter: ch, level: lv, swing, tempo }); } catch { /* silent fallback */ }
+      });
+      rhythmHead.append(auditionBtn);
+      readout.append(nodeOf('span', 'pie-setup-motif-text', `Ch. ${ch} (${arcMove}) · motif [${motifText}] · ${stateTag}`));
+      parts.push(readout);
+      if (teachOn()) {
         let genre = {};
         try { genre = JSON.parse(localStorage.getItem('lore.nook.v1') || 'null')?.genre || {}; } catch { genre = {}; }
         parts.push(nodeOf('p', 'pie-setup-teach', leanSentence(record.view || {}, genre)));
       }
-      if (teachOn() && id === 'touch') {
-        parts.push(nodeOf('p', 'pie-setup-teach', handsLine({
-          tap: currentOf('tap'),
-          doubleTap: currentOf('doubleTap'),
-          swipeUp: currentOf('swipeUp')
-        })));
-      }
-      if (id === 'music') {
-        const pairs = [
-          ['Timing & lane light', ['feel', 'swing', 'glow']],
-          ['Harmony & space', ['music', 'themes', 'voicing', 'songSpace']],
-          ['Signals & touch', ['motifCues', 'cues', 'wap', 'steps', 'hopSound', 'mix', 'ear']]
-        ];
-        pairs.forEach(([label, members]) => {
-          const rows = members.filter((key) => live.includes(key)).map((key) => rowOf.get(key));
-          if (rows.length) parts.push(nodeOf('p', 'pie-setup-subhead', label), ...rows);
+      [
+        ['Timing & lane light', ['feel', 'swing', 'glow']],
+        ['Harmony & space', ['music', 'themes', 'voicing', 'songSpace']],
+        ['Signals & touch', ['motifCues', 'cues', 'wap', 'steps', 'hopSound', 'mix', 'ear']]
+      ].forEach(([label, members]) => {
+        const found = members.filter((key) => live.includes(key)).map((key) => rowOf.get(key));
+        if (found.length) parts.push(nodeOf('p', 'pie-setup-subhead', label), ...found);
+      });
+      parts.push(dialFold('Fine-tune sound and lane light', 'music', updateRhythm), presets);
+      const found = Object.keys(foundRhythms()).map((rid) => levelData.rhythms[rid]?.name).filter(Boolean);
+      const total = Object.keys(levelData.rhythms).length;
+      parts.push(nodeOf('p', 'pie-setup-rhythms', found.length
+        ? `Rhythms you have found: ${found.length}${total ? ` of ${total}` : ''} — ${found.join(', ')}. Each chapter keeps one in a room; play along with it to find it.`
+        : `No rhythms found yet${total ? ` (there are ${total})` : ''}. Each chapter keeps one in a room: when the lanes say something here keeps time, step, hop or throw along with it.`));
+      parts.push(nodeOf('p', 'pie-setup-rhythms', 'With the music on (either setting past the first), a room says its chord once as it opens, and a pie tilting past poise is a low tone drifting out of tune on the side it leans to. Swung jazz maneuvers open a pocket window and resolve motif tension (b9, #11, sus4).'));
+      const said = ['groove', 'in_the_pocket'].map((uid) => [unlockMechanics()[uid], standing(uid)]).filter(([m]) => m);
+      if (said.length) {
+        const line = nodeOf('p', 'pie-setup-rhythms');
+        said.forEach(([m, st], i) => {
+          const a = nodeOf('a', '', m.name);
+          a.href = `/pie/unlocks/${m.page}/`;
+          line.append(i ? ' · ' : 'Unlocks: ', a, st.open ? ' (open)' : ` (${st.have} of ${st.need})`);
         });
-      } else {
-        parts.push(...live.map((key) => rowOf.get(key)).filter(Boolean));
-      }
-      if (id === 'music') {
-        const domainFold = nodeOf('details', 'pie-setup-domains-fold');
-        domainFold.append(nodeOf('summary', '', 'Fine-tune sound and lane light'), tuningGrid('music', updateRhythm));
-        parts.push(domainFold);
-      }
-      if (resting.length) {
-        const fold = nodeOf('details', 'pie-setup-resting');
-        fold.append(nodeOf('summary', '', `Not in use just now (${resting.length})`));
-        resting.forEach((key) => { const row = rowOf.get(key); if (row) { row.append(nodeOf('p', 'pie-setup-why', notInUse(key))); fold.append(row); } });
-        parts.push(fold);
-      }
-      if (id === 'music') {
-        parts.push(presets);
-        const found = Object.keys(foundRhythms()).map((rid) => levelData.rhythms[rid]?.name).filter(Boolean);
-        const total = Object.keys(levelData.rhythms).length;
-        parts.push(nodeOf('p', 'pie-setup-rhythms', found.length
-          ? `Rhythms you have found: ${found.length}${total ? ` of ${total}` : ''} — ${found.join(', ')}. Each chapter keeps one in a room; play along with it to find it.`
-          : `No rhythms found yet${total ? ` (there are ${total})` : ''}. Each chapter keeps one in a room: when the lanes say something here keeps time, step, hop or throw along with it.`));
-        parts.push(nodeOf('p', 'pie-setup-rhythms', 'With the music on (either setting past the first), a room says its chord once as it opens, and a pie tilting past poise is a low tone drifting out of tune on the side it leans to. Swung jazz maneuvers open a pocket window and resolve motif tension (b9, #11, sus4).'));
-        const said = ['groove', 'in_the_pocket'].map((uid) => [unlockMechanics()[uid], standing(uid)]).filter(([m]) => m);
-        if (said.length) {
-          const line = nodeOf('p', 'pie-setup-rhythms');
-          said.forEach(([m, st], i) => {
-            const a = nodeOf('a', '', m.name);
-            a.href = `/pie/unlocks/${m.page}/`;
-            line.append(i ? ' · ' : 'Unlocks: ', a, st.open ? ' (open)' : ` (${st.have} of ${st.need})`);
-          });
-          parts.push(line);
-        }
+        parts.push(line);
       }
       return parts;
     };
+    const touchBody = (keys) => [
+      ...(teachOn() ? [nodeOf('p', 'pie-setup-teach', handsLine({ tap: currentOf('tap'), doubleTap: currentOf('doubleTap'), swipeUp: currentOf('swipeUp') }))] : []),
+      ...listed(keys)
+    ];
+    const readingBody = (keys) => [
+      tabs.specimen(),
+      ...listed(keys),
+      nodeOf('p', 'pie-setup-note', 'By hand: pinch the story (or ctrl and scroll over it) to size its words. These choices set the page the book’s words are on; the words are the book’s.')
+    ];
+    const boardBody = (keys) => [
+      nodeOf('p', 'pie-setup-subhead', 'Palette'),
+      tabs.inkCards((id) => setChoice('boardInk', id)),
+      ...(isCustomized('boardInk') ? [nodeOf('p', 'pie-setup-teach', teachLine('boardInk', setting('boardInk')))] : []),
+      nodeOf('p', 'pie-setup-subhead', 'Along the story'),
+      tabs.hourLine(),
+      ...listed(keys.filter((key) => key !== 'boardInk')),
+      dialFold('Fine-tune the board’s drawing', 'board')
+    ];
+    const castBody = (keys) => [
+      nodeOf('p', 'pie-setup-subhead', 'Under the hat'),
+      tabs.castBody((id) => setChoice('carrier', id)),
+      nodeOf('p', 'pie-setup-subhead', 'The road they carry on'),
+      ...listed(keys.filter((key) => key !== 'carrier')),
+      dialFold('Fine-tune how the company moves', 'cast'),
+      nodeOf('p', 'pie-setup-subhead', 'Also on the road'),
+      tabs.othersBody(),
+      Object.assign(nodeOf('a', 'pie-setup-desk-link', 'Everyone and everything you have met, as cards'), { href: '#pie-deck', onclick: () => closeSetup() })
+    ];
+    const followTrope = (id, name) => {
+      record.view.tropeFollow = id || undefined;
+      writeRecord(record);
+      paintSetup();
+      requestAnimationFrame(placeSetup);
+      say(id ? `Following ${name}: its things come up the lanes a little more often.` : `No longer following ${name}.`);
+    };
+    /* The ledger: every choice that is not the book's, where it lives, and its own way back. */
+    const yoursBody = () => {
+      const changed = SETUP.filter(([key]) => isCustomized(key));
+      const list = nodeOf('ul', 'pie-setup-ledger');
+      changed.forEach(([key, label]) => {
+        const li = nodeOf('li', '');
+        li.dataset.ledger = key;
+        const words = nodeOf('span', '');
+        words.append(nodeOf('b', '', label), ` ${wordsOf(key, currentOf(key))} `, nodeOf('small', '', `the book’s: ${wordsOf(key, BY_SCREEN.includes(key) ? 'auto' : defOf(key))}`));
+        const section = SECTIONS.find((entry) => entry.id === sectionOfKey(key));
+        const go = nodeOf('button', 'pie-setup-ledger-go', `${section.words} ›`);
+        go.type = 'button';
+        go.addEventListener('click', () => choose(section.id, { focus: true }));
+        li.append(words, go, undoButton(key, label));
+        list.append(li);
+      });
+      Object.entries(LIVE_DIALS).flatMap(([, dials]) => dials).filter(([dom, dial], i, all) => all.findIndex(([d, k]) => d === dom && k === dial) === i).forEach(([dom, dial]) => {
+        const spec = TUNING_DOMAINS[dom]?.dials?.[dial];
+        const value = Number(domainTune(dom)[dial] ?? 1);
+        const def = Number(TUNING_DOMAINS[dom]?.defaults?.[dial] ?? 1);
+        if (!spec || Math.abs(value - def) < 0.001) return;
+        const li = nodeOf('li', '');
+        const words = nodeOf('span', '');
+        words.append(nodeOf('b', '', spec.label), ` ${Math.round(value * 100)}% `, nodeOf('small', '', `the book’s: ${Math.round(def * 100)}%`));
+        const undo = nodeOf('button', 'pie-setup-undo', '↺');
+        undo.type = 'button';
+        undo.setAttribute('aria-label', `${spec.label}: back to ${Math.round(def * 100)} percent`);
+        undo.addEventListener('click', () => {
+          const next = { ...effectiveDomain(dom, getSavedTuningDomains()), [dial]: def };
+          setSavedTuningDomains({ ...getSavedTuningDomains(), [dom]: next });
+          setTuningDomains({ ...getTuningDomains(), [dom]: next });
+          keepTuningDomains();
+          applySetup({ replan: false });
+          paintSetup();
+        });
+        li.append(words, nodeOf('span', ''), undo);
+        list.append(li);
+      });
+      const follows = getTropes().find((trope) => trope.id === record.view.tropeFollow);
+      if (follows) {
+        const li = nodeOf('li', '');
+        const words = nodeOf('span', '');
+        words.append(nodeOf('b', '', 'Following'), ` ${follows.name}`);
+        const go = nodeOf('button', 'pie-setup-ledger-go', 'Tropes ›');
+        go.type = 'button';
+        go.addEventListener('click', () => choose('tropes', { focus: true }));
+        const undo = nodeOf('button', 'pie-setup-undo', '↺');
+        undo.type = 'button';
+        undo.setAttribute('aria-label', `Stop following ${follows.name}`);
+        undo.addEventListener('click', () => followTrope('', follows.name));
+        li.append(words, go, undo);
+        list.append(li);
+      }
+      const count = list.childElementCount;
+      return [
+        nodeOf('p', 'pie-setup-note', count
+          ? `${count} choice${count === 1 ? '' : 's'} here ${count === 1 ? 'is' : 'are'} yours and not the book’s. Each has its own way back (↺); Reset, at the top, takes them all.`
+          : 'Nothing here differs from the book’s own board. Every choice you make is listed here, with its own way back.'),
+        ...(count ? [list] : []),
+        nodeOf('p', 'pie-setup-subhead', 'The board as a line'),
+        boardBlock()
+      ];
+    };
     const guideBody = () => [viewsMatrix(), nodeOf('p', 'pie-setup-note', 'By hand: pinch the story to size its words; pinch the cabinet’s frame (not the lanes), or drag its corner ◢, to size the cabinet. On a trackpad, ctrl and scroll does the same.')];
-    const sections = [['layouts', 'Layouts', 'screen', null], ...groups.map(([id, title, iconName, keys]) => [id, title, iconName, keys]), ['tuning', 'Game tuning', 'setup', null], ['guide', 'Guide', 'book', null]];
-    if (!sections.some(([id]) => id === activeGroup)) activeGroup = 'layouts';
+    const bodyOf = (section) => ({
+      layouts: layoutsBody, tuning: tuningBody, guide: guideBody, yours: yoursBody,
+      tropes: () => tabs.tropesBody(followTrope), trials: () => tabs.trialsBody(),
+      music: () => musicBody(section.keys), touch: () => touchBody(section.keys), reading: () => readingBody(section.keys),
+      board: () => boardBody(section.keys), cast: () => castBody(section.keys)
+    }[section.id] || (() => listed(section.keys)))();
+    if (!SECTIONS.some((section) => section.id === activeGroup)) activeGroup = 'layouts';
+
+    /* ── The head: the name, the find field, Reset and Done ── */
     const head = nodeOf('div', 'pie-setup-head');
     head.append(nodeOf('h2', 'pie-setup-title', 'Setup'));
+    const find = nodeOf('input', 'pie-setup-find');
+    find.type = 'search';
+    find.value = findQuery;
+    find.placeholder = 'Find a choice…';
+    find.spellcheck = false;
+    find.autocapitalize = 'off';
+    find.setAttribute('aria-label', 'Find a choice in Setup by any word in it');
+    find.setAttribute('aria-controls', 'pie-setup-panel');
     const headActs = nodeOf('div', 'pie-setup-head-actions');
     const resetBtn = nodeOf('button', 'pie-setup-reset', 'Reset');
     resetBtn.type = 'button';
@@ -862,8 +1067,11 @@ export function initPieSetup({
     resetBtn.addEventListener('click', () => {
       SETUP.forEach(([key, , , def]) => {
         if (key === 'storyAt') { record.view.story = true; record.view.storyAt = def; }
+        else if (BY_SCREEN.includes(key)) record.view[key] = undefined;
         else record.view[key] = def;
       });
+      record.view.tropeFollow = undefined;
+      record.view.layoutId = undefined;
       setSavedTuningDomains({});
       setTuningDomains(parseTuningDomains(visitSpells()));
       try { localStorage.removeItem(TUNING_KEY); } catch { /* this visit only */ }
@@ -880,45 +1088,121 @@ export function initPieSetup({
     close.type = 'button';
     close.addEventListener('click', () => { closeSetup(); setupBtn?.focus({ preventScroll: true }); });
     headActs.append(resetBtn, close);
-    head.append(headActs);
-    const map = nodeOf('div', 'pie-setup-map');
-    map.dataset.pieSetupMap = '';
-    const tabs = nodeOf('div', 'pie-setup-tabs');
-    tabs.setAttribute('role', 'tablist');
-    tabs.setAttribute('aria-label', 'Sections');
+    head.append(find, headActs);
+
+    /* ── The chapters, and the open chapter's sections ── */
+    const chapters = nodeOf('div', 'pie-setup-chapters');
+    chapters.setAttribute('role', 'group');
+    chapters.setAttribute('aria-label', 'Setup, in chapters');
+    const tabsRow = nodeOf('div', 'pie-setup-tabs');
+    tabsRow.setAttribute('role', 'tablist');
     const panel = nodeOf('div', 'pie-setup-panel');
     panel.setAttribute('role', 'tabpanel');
     panel.id = 'pie-setup-panel';
-    const choose = (id, { focus = false, keepScroll = false } = {}) => {
-      activeGroup = id;
-      tabs.querySelectorAll('[role="tab"]').forEach((t) => {
-        const on = t.dataset.tab === id;
+    const customIn = (section) => (section.keys || []).some(isCustomized) || (section.id === 'tropes' && Boolean(record.view.tropeFollow));
+    SETUP_CHAPTERS.forEach(([cid, name, says]) => {
+      const b = nodeOf('button', 'pie-setup-chapter', name);
+      b.type = 'button';
+      b.dataset.chapter = cid;
+      b.title = says;
+      b.setAttribute('aria-label', `${name}: ${says}`);
+      if (SECTIONS.some((section) => section.chapter === cid && customIn(section))) b.classList.add('is-custom');
+      b.addEventListener('click', () => {
+        const mine = SECTIONS.filter((section) => section.chapter === cid);
+        // Back to where this chapter was last open, if it is the one standing; else to its first section.
+        choose((mine.find((section) => section.id === activeGroup) || mine[0]).id);
+      });
+      chapters.append(b);
+    });
+    const paintTabs = (chapterId) => {
+      chapters.querySelectorAll('[data-chapter]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.chapter === chapterId ? 'true' : 'false'));
+      tabsRow.setAttribute('aria-label', `${SETUP_CHAPTERS.find(([cid]) => cid === chapterId)?.[1] || 'Setup'}: sections`);
+      tabsRow.replaceChildren(...SECTIONS.filter((section) => section.chapter === chapterId).map((section) => {
+        const t = nodeOf('button', 'pie-setup-tab');
+        t.type = 'button';
+        t.setAttribute('role', 'tab');
+        t.dataset.tab = section.id;
+        t.id = `pie-setup-tab-${section.id}`;
+        t.setAttribute('aria-controls', panel.id);
+        t.setAttribute('aria-label', section.title);
+        t.title = section.title;
+        if (customIn(section)) t.classList.add('is-custom');
+        const mark = nodeOf('span', 'pie-setup-tab-icon');
+        mark.innerHTML = icon(section.icon, { size: 16 });
+        t.append(mark, nodeOf('span', 'pie-setup-tab-words', section.words));
+        t.addEventListener('click', () => choose(section.id));
+        t.addEventListener('keydown', (event) => {
+          const at = SECTIONS.findIndex((entry) => entry.id === activeGroup);
+          const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+          const index = event.key === 'Home' ? 0 : event.key === 'End' ? SECTIONS.length - 1
+            : step ? (at + step + SECTIONS.length) % SECTIONS.length : null;
+          if (index == null) return;
+          event.preventDefault();
+          // The arrows walk every section, through one chapter and into the next.
+          choose(SECTIONS[index].id, { focus: true });
+        });
+        return t;
+      }));
+    };
+    const stepper = (id) => {
+      const at = SECTIONS.findIndex((section) => section.id === id);
+      const nav = nodeOf('nav', 'pie-setup-steps');
+      nav.setAttribute('aria-label', 'Sections in order');
+      const go = (delta, cls) => {
+        const next = SECTIONS[at + delta];
+        if (!next) return nodeOf('span', cls);
+        const b = nodeOf('button', `pie-setup-step ${cls}`, delta < 0 ? `‹ ${next.words}` : `${next.words} ›`);
+        b.type = 'button';
+        b.addEventListener('click', () => choose(next.id, { focus: true }));
+        return b;
+      };
+      nav.append(go(-1, 'is-back'), nodeOf('span', 'pie-setup-step-at', `${at + 1} of ${SECTIONS.length}`), go(1, 'is-on'));
+      return nav;
+    };
+    /* What the find field found: rows from every section under their section's name, and the drawn sections that
+     * answer to the words. Rows are the sheet's own, moved here while the field has words in it. */
+    const paintFound = () => {
+      const words = findQuery.toLowerCase().split(/\s+/).filter(Boolean);
+      const has = (text) => words.every((word) => text.includes(word));
+      const out = [];
+      SECTIONS.forEach((section) => {
+        const named = has(`${section.title} ${section.words} ${FIND_WORDS[section.id] || ''}`.toLowerCase());
+        const found = (section.keys || []).filter((key) => has(rowOf.get(key)?.dataset.find || ''));
+        if (!named && !found.length) return;
+        const go = nodeOf('button', 'pie-setup-ledger-go pie-setup-from', `${section.title} ›`);
+        go.type = 'button';
+        go.addEventListener('click', () => { findQuery = ''; find.value = ''; choose(section.id, { focus: true }); });
+        out.push(go, ...found.map((key) => rowOf.get(key)));
+      });
+      panel.setAttribute('aria-label', `Choices matching ${findQuery}`);
+      panel.replaceChildren(...(out.length ? out : [nodeOf('p', 'pie-setup-found-none', `Nothing in Setup answers to “${findQuery}”. Try a plainer word: size, sound, hat, story, night.`)]));
+      panel.scrollTop = 0;
+    };
+    function choose(id, { focus = false, keepScroll = false } = {}) {
+      const section = SECTIONS.find((entry) => entry.id === id) || SECTIONS[0];
+      activeGroup = section.id;
+      paintTabs(section.chapter);
+      tabsRow.querySelectorAll('[role="tab"]').forEach((t) => {
+        const on = t.dataset.tab === section.id;
         t.setAttribute('aria-selected', on ? 'true' : 'false');
         t.tabIndex = on ? 0 : -1;
         if (on && focus) t.focus({ preventScroll: true });
         if (on) panel.setAttribute('aria-labelledby', t.id);
       });
-      const [, , , keys] = sections.find(([sid]) => sid === id);
-      const epigraph = SECTION_NARRATIVE[id] ? [nodeOf('p', 'pie-setup-epigraph', SECTION_NARRATIVE[id])] : [];
-      panel.replaceChildren(...epigraph, ...(id === 'layouts' ? layoutsBody() : id === 'tuning' ? tuningBody() : id === 'guide' ? guideBody() : groupBody(id, keys)), stepper(id));
+      panel.removeAttribute('aria-label');
+      const epigraph = SECTION_NARRATIVE[section.id] ? [nodeOf('p', 'pie-setup-epigraph', SECTION_NARRATIVE[section.id])] : [];
+      panel.replaceChildren(...epigraph, ...bodyOf(section), stepper(section.id));
       panel.scrollTop = keepScroll ? savedPanelScroll : 0;
-      if (record.view.setupTab !== id) { record.view.setupTab = id; writeRecord(record); }
-    };
-    const stepper = (id) => {
-      const at = sections.findIndex(([sid]) => sid === id);
-      const nav = nodeOf('nav', 'pie-setup-steps');
-      nav.setAttribute('aria-label', 'Sections in order');
-      const go = (delta, cls) => {
-        const next = sections[at + delta];
-        if (!next) return nodeOf('span', cls);
-        const b = nodeOf('button', `pie-setup-step ${cls}`, delta < 0 ? `‹ ${next[1]}` : `${next[1]} ›`);
-        b.type = 'button';
-        b.addEventListener('click', () => choose(next[0], { focus: true }));
-        return b;
-      };
-      nav.append(go(-1, 'is-back'), nodeOf('span', 'pie-setup-step-at', `${at + 1} of ${sections.length}`), go(1, 'is-on'));
-      return nav;
-    };
+      if (record.view.setupTab !== section.id) { record.view.setupTab = section.id; writeRecord(record); }
+      paintSetupMap();
+    }
+    find.addEventListener('input', () => {
+      findQuery = find.value.trim();
+      if (findQuery) paintFound(); else choose(activeGroup);
+    });
+    find.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && find.value) { event.stopPropagation(); find.value = ''; findQuery = ''; choose(activeGroup); }
+    });
     let swipe = null;
     panel.addEventListener('pointerdown', (event) => {
       if (event.pointerType === 'mouse' || event.target.closest?.('input, select, textarea, [contenteditable], .pie-setup-board')) { swipe = null; return; }
@@ -930,37 +1214,12 @@ export function initPieSetup({
       const dy = event.clientY - swipe.y;
       const quick = performance.now() - swipe.t < 700;
       swipe = null;
-      if (!quick || Math.abs(dx) < 64 || Math.abs(dx) < Math.abs(dy) * 2) return;
-      const at = sections.findIndex(([sid]) => sid === activeGroup);
-      const next = sections[at + (dx < 0 ? 1 : -1)];
-      if (next) choose(next[0]);
+      if (findQuery || !quick || Math.abs(dx) < 64 || Math.abs(dx) < Math.abs(dy) * 2) return;
+      const at = SECTIONS.findIndex((section) => section.id === activeGroup);
+      const next = SECTIONS[at + (dx < 0 ? 1 : -1)];
+      if (next) choose(next.id);
     });
     panel.addEventListener('pointercancel', () => { swipe = null; });
-    sections.forEach(([id, title, iconName, keys]) => {
-      const t = nodeOf('button', 'pie-setup-tab');
-      t.type = 'button';
-      t.setAttribute('role', 'tab');
-      t.dataset.tab = id;
-      t.id = `pie-setup-tab-${id}`;
-      t.setAttribute('aria-controls', panel.id);
-      t.setAttribute('aria-label', title);
-      if (keys?.some(isCustomized)) t.classList.add('is-custom');
-      const mark = nodeOf('span', 'pie-setup-tab-icon');
-      mark.innerHTML = icon(iconName, { size: 18 });
-      t.title = title;
-      t.append(mark, nodeOf('span', 'pie-setup-tab-words', { screen: 'Screen', controls: 'Buttons', touch: 'Touch', story: 'Story', cards: 'Cards', music: 'Sound', tuning: 'Tuning' }[id] || title));
-      t.addEventListener('click', () => choose(id));
-      t.addEventListener('keydown', (event) => {
-        const at = sections.findIndex(([sid]) => sid === activeGroup);
-        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
-        const index = event.key === 'Home' ? 0 : event.key === 'End' ? sections.length - 1
-          : step ? (at + step + sections.length) % sections.length : null;
-        if (index == null) return;
-        event.preventDefault();
-        choose(sections[index][0], { focus: true });
-      });
-      tabs.append(t);
-    });
     const handle = nodeOf('button', 'pie-setup-handle');
     handle.type = 'button';
     handle.setAttribute('aria-label', 'Sheet height: drag, or tap to see more of the lanes or more of Setup');
@@ -987,26 +1246,31 @@ export function initPieSetup({
     handle.addEventListener('pointerup', letGo);
     handle.addEventListener('pointercancel', letGo);
     const nav = nodeOf('div', 'pie-setup-nav');
-    nav.append(tabs);
+    nav.append(chapters, tabsRow);
     let genreNow = {};
     try { genreNow = JSON.parse(localStorage.getItem('lore.nook.v1') || 'null')?.genre || {}; } catch { genreNow = {}; }
-    const activeLayoutId = record.view.layoutId || (setting('panels') === 'auto' ? 'arranged' : '');
-    const activeLayoutLabel = LAYOUTS.find(([lid]) => lid === activeLayoutId)?.[1] || '';
     const narrative = narrativeBoardSummary({
       view: record.view || {},
       chapter: run?.chapter || getChosenStartChapter(),
-      layoutLabel: activeLayoutLabel,
+      layoutLabel: LAYOUTS.find(([lid]) => lid === activeLayout)?.[1] || '',
       genre: genreNow,
       lastKey: lastTerm,
       lastValue: lastTerm ? currentOf(lastTerm) : undefined
     });
     const narrativeCard = nodeOf('div', 'pie-setup-narrative');
     narrativeCard.append(nodeOf('strong', '', narrative.headline), nodeOf('p', '', narrative.detail));
-    setupOut.replaceChildren(handle, head, narrativeCard, map, nav, panel);
+    // On a sheet it is shown only as an answer: once a choice has been made, saying what that choice does.
+    if (lastTerm) narrativeCard.dataset.fresh = '';
+    setupOut.replaceChildren(handle, head, narrativeCard, nav, panel);
     choose(activeGroup, { keepScroll: true });
+    if (findQuery) paintFound();
     setupOut.scrollTop = savedSetupScroll;
     paintSetupMap();
-    if (refocus) setupOut.querySelector(refocus)?.focus({ preventScroll: true });
+    if (refocus) {
+      const again = setupOut.querySelector(refocus);
+      again?.focus({ preventScroll: true });
+      if (caret != null && again?.setSelectionRange) { try { again.setSelectionRange(caret, caret); } catch { /* a field that keeps no caret */ } }
+    }
   }
   requestAnimationFrame(applySetup);
 

@@ -11,7 +11,7 @@ import { HAGGLE_BEATS } from './pie-finds.mjs?v=2026_11_13.B';
  */
 export function initPieDraw({
   getCtx, W, LANES, LANE_W, getBoard, record, reduced, getColors, mix, clamp,
-  getRun, getState, jumpLift, poiseNeed, poised
+  getRun, getState, jumpLift, poiseNeed, poised, groundGrain = () => 1
 }) {
   /* A place's light: the paper, tinted. Between places, one crosses into the next. */
   const skyFor = (s) => {
@@ -30,8 +30,11 @@ export function initPieDraw({
     const board = getBoard();
     const colors = getColors();
     ctx.save();
-    ctx.globalAlpha = alpha;
-    const stroke = mix(colors.muted, colors.paper, 0.84);
+    // Ground texture (the scenes domain's ground_grain dial): below 1 the paving fades toward bare paper, above it the
+    // lines darken. 1 is the ground as drawn.
+    const grain = clamp(Number(groundGrain()) || 1, 0.3, 1.6);
+    ctx.globalAlpha = alpha * Math.min(1, 0.25 + grain * 0.75);
+    const stroke = mix(colors.muted, colors.paper, clamp(0.84 - (grain - 1) * 0.4, 0.55, 0.95));
     ctx.strokeStyle = stroke;
     ctx.lineWidth = 1;
     if (sceneId === 'field') {
@@ -179,6 +182,133 @@ export function initPieDraw({
         }
       }
     }
+    ctx.restore();
+  };
+
+  /* ─── The roadside (⚙ Setup › The board › Roadside: dressed) ───
+   * Each place dresses the two edges of its road, scrolling with the ground: grass and a fence at the field, a
+   * riveted rail at the parcel gate, lamp posts in the lanes, bunting on the plaza, swags in the rented court,
+   * a place set at the long table. On a screen with verges the dressing stands on them; otherwise it keeps to the
+   * road's outer few pixels, drawn thin and pale, so nothing at the side reads as something in a lane.
+   * `lamps` (0 to 1) is how lit the lights are: the hour's (pie/render/hour.mjs), so they come on at dusk. */
+  const drawRoadside = (sceneId, scroll, alpha = 1, lamps = 0) => {
+    if (alpha <= 0.01) return;
+    const ctx = getCtx();
+    const board = getBoard();
+    const colors = getColors();
+    const onVerge = board.x0 < -18;
+    const inset = onVerge ? -11 : 5;
+    const foot = board.y0 + board.h + 40;
+    const pale = (c, k = 0.5) => mix(c, colors.paper, k);
+    const glow = (x, y, r, a) => {
+      if (a <= 0.01) return;
+      const g = ctx.createRadialGradient(x, y, 1, x, y, r);
+      g.addColorStop(0, mix(colors.gold, 'rgb(255, 236, 190)', 0.45).replace('rgb(', 'rgba(').replace(')', `, ${a})`));
+      g.addColorStop(1, mix(colors.gold, 'rgb(255, 236, 190)', 0.45).replace('rgb(', 'rgba(').replace(')', ', 0)'));
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    };
+    ctx.save();
+    ctx.globalAlpha = alpha * (onVerge ? 0.9 : 0.72);
+    ctx.lineWidth = 1.1;
+    ctx.lineCap = 'round';
+    [-1, 1].forEach((side) => {
+      const x = side < 0 ? inset : W - inset;
+      const inward = -side;   // toward the road
+      if (sceneId === 'field') {
+        const step = 36;
+        const off = scroll % step;
+        for (let y = roadFrom(step, off); y < foot; y += step) {
+          const row = Math.floor((y - off) / step);
+          ctx.strokeStyle = pale(colors.accent, 0.35);
+          ctx.beginPath();
+          for (let k = -1; k <= 1; k += 1) { ctx.moveTo(x, y); ctx.lineTo(x + k * 2.6 + inward * 1.2, y - 7 - ((row + k) % 2) * 2); }
+          ctx.stroke();
+          if (((row % 3) + 3) % 3 === 0) {
+            // A fence post, and the wire to the next one.
+            ctx.strokeStyle = pale(colors.muted, 0.25);
+            ctx.beginPath(); ctx.moveTo(x - inward * 1.5, y + 8); ctx.lineTo(x - inward * 1.5, y - 6); ctx.stroke();
+            ctx.strokeStyle = pale(colors.muted, 0.6);
+            ctx.beginPath(); ctx.moveTo(x - inward * 1.5, y - 3); ctx.lineTo(x - inward * 1.5, y - 3 - step * 3); ctx.stroke();
+          }
+        }
+      } else if (sceneId === 'gate') {
+        const step = 38;
+        const off = scroll % step;
+        ctx.strokeStyle = pale(colors.muted, 0.35);
+        ctx.beginPath(); ctx.moveTo(x, board.y0); ctx.lineTo(x, foot); ctx.stroke();
+        for (let y = roadFrom(step, off); y < foot; y += step) {
+          const row = Math.floor((y - off) / step);
+          ctx.fillStyle = pale(colors.gold, 0.3);
+          ctx.beginPath(); ctx.arc(x, y, 1.6, 0, Math.PI * 2); ctx.arc(x, y + step / 2, 1.1, 0, Math.PI * 2); ctx.fill();
+          if (((row % 4) + 4) % 4 === 0) {
+            // A storm lantern on the rail.
+            glow(x, y - 3, 13, 0.1 + lamps * 0.34);
+            ctx.strokeStyle = pale(colors.ink, 0.35);
+            ctx.strokeRect(x - 2.6, y - 6.5, 5.2, 7);
+            ctx.fillStyle = pale(colors.gold, 0.15);
+            ctx.fillRect(x - 1.4, y - 5, 2.8, 4);
+          }
+        }
+      } else if (sceneId === 'plaza') {
+        // Bunting: a slack line along the edge, pennants hanging toward the road.
+        const step = 20;
+        const off = scroll % (step * 4);
+        const flags = [colors.hearth, colors.gold, colors.accent, colors.berry];
+        ctx.strokeStyle = pale(colors.muted, 0.45);
+        ctx.beginPath(); ctx.moveTo(x, board.y0); ctx.lineTo(x, foot); ctx.stroke();
+        for (let y = roadFrom(step * 4, off), n = 0; y < foot; y += step, n += 1) {
+          ctx.fillStyle = pale(flags[((n % 4) + 4) % 4], 0.3);
+          ctx.beginPath(); ctx.moveTo(x, y - 5); ctx.lineTo(x + inward * 7.5, y); ctx.lineTo(x, y + 5); ctx.closePath(); ctx.fill();
+        }
+      } else if (sceneId === 'court') {
+        // Rented drapery: a swag from peg to peg, a tassel at each.
+        const step = 54;
+        const off = scroll % step;
+        for (let y = roadFrom(step, off); y < foot; y += step) {
+          ctx.strokeStyle = pale(colors.berry, 0.3);
+          ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + inward * 9, y + step / 2, x, y + step); ctx.stroke();
+          ctx.strokeStyle = pale(colors.gold, 0.25);
+          ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + inward * 1.5, y + 7); ctx.stroke();
+          ctx.fillStyle = pale(colors.gold, 0.2);
+          ctx.beginPath(); ctx.arc(x, y, 1.8, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (sceneId === 'table') {
+        // A place set, and now and then a candle.
+        const step = 44;
+        const off = scroll % step;
+        for (let y = roadFrom(step, off); y < foot; y += step) {
+          const row = Math.floor((y - off) / step);
+          ctx.strokeStyle = pale(colors.muted, 0.3);
+          ctx.beginPath(); ctx.arc(x, y, 3.6, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(x - 1, y + 7); ctx.lineTo(x - 1, y + 13); ctx.moveTo(x + 1, y + 7); ctx.lineTo(x + 1, y + 13); ctx.stroke();
+          if (((row % 3) + 3) % 3 === 1) {
+            glow(x, y + step / 2 - 4, 11, 0.12 + lamps * 0.3);
+            ctx.strokeStyle = pale(colors.ink, 0.4);
+            ctx.beginPath(); ctx.moveTo(x, y + step / 2 + 4); ctx.lineTo(x, y + step / 2 - 2); ctx.stroke();
+            ctx.fillStyle = pale(colors.gold, 0.1);
+            ctx.beginPath(); ctx.ellipse(x, y + step / 2 - 4.5, 1.3, 2.4, 0, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      } else {
+        // The lanes: a kerb, and a bronze lamp post every fourth course, each lit as the hour asks.
+        const step = 32;
+        const off = scroll % (step * 4);
+        ctx.strokeStyle = pale(colors.muted, 0.55);
+        ctx.setLineDash([3, 5]);
+        ctx.beginPath(); ctx.moveTo(x, board.y0); ctx.lineTo(x, foot); ctx.stroke();
+        ctx.setLineDash([]);
+        for (let y = roadFrom(step * 4, off); y < foot; y += step * 4) {
+          glow(x + inward * 2, y - 12, 15, 0.1 + lamps * 0.36);
+          ctx.strokeStyle = pale(colors.gold, 0.2);
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(x, y + 6); ctx.lineTo(x, y - 9); ctx.lineTo(x + inward * 2.2, y - 12); ctx.stroke();
+          ctx.lineWidth = 1.1;
+          ctx.fillStyle = pale(colors.gold, 0.05 + (1 - lamps) * 0.3);
+          ctx.beginPath(); ctx.arc(x + inward * 2.2, y - 12.5, 2.3, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    });
     ctx.restore();
   };
 
@@ -546,6 +676,7 @@ export function initPieDraw({
     skyFor,
     roadFrom,
     drawGroundFor,
+    drawRoadside,
     moodOf,
     drawFace,
     GIFT_BADGES,

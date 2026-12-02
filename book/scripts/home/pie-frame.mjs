@@ -20,7 +20,10 @@
  * A line goes in a link (?board=) to carry a pair of hands to another screen.
  */
 
+import { HOUR_MODES } from './pie/render/hour.mjs';
+
 /** @typedef {string | number | boolean} Choice */
+/** @typedef {import('./pie/render/hour.mjs').HourMode} HourMode */
 /** @typedef {[string, string, Array<[Choice, string]>, Choice]} SetupRow */
 /** @typedef {{ above: number, below: number, left: number, right: number }} Bands */
 /** @typedef {{ x0: number, y0: number, w: number, h: number, s: number, bands: Bands, shape: string, filled: boolean }} Frame */
@@ -90,6 +93,22 @@ export const toScreen = (frame, x, y) => ({ x: (x - frame.x0) * frame.s, y: (y -
 /** @type {(frame: Frame, px: number, py: number) => { x: number, y: number }} */
 export const toWorld = (frame, px, py) => ({ x: frame.x0 + px / frame.s, y: frame.y0 + py / frame.s });
 
+/* The Hour row's words. The keys are HourMode, so a mode with no words does not type-check. The order of the
+ * row is HOUR_MODES, which is also the order hourFor understands. */
+/** @type {Readonly<Record<HourMode, string>>} */
+const HOUR_WORDS = Object.freeze({
+  place: 'By place',
+  passage: 'By the passage',
+  arc: 'Dawn to night',
+  dawn: 'Dawn',
+  noon: 'Noon',
+  dusk: 'Dusk',
+  night: 'Night',
+  clock: 'Your clock'
+});
+/** @type {Array<[Choice, string]>} */
+const HOUR_CHOICES = HOUR_MODES.map((mode) => [mode, HOUR_WORDS[mode]]);
+
 /* ─── ⚙ Setup: every choice, its words, and its default (one table; the game and the line both read it) ─── */
 /** @type {ReadonlyArray<SetupRow>} */
 export const SETUP = Object.freeze([
@@ -133,7 +152,27 @@ export const SETUP = Object.freeze([
   ['flowSize', 'Story size', [[0.88, 'Small'], [1, 'Medium'], [1.18, 'Large'], [1.36, 'Larger']], 1],
   ['caption', 'Narrator box', [[true, 'Shown'], [false, 'Hidden']], true],
   ['heightsShown', '⤒ Heights', [[true, 'Shown'], [false, 'Hidden']], true],
-  ['focusOnPlay', 'On Play', [[true, 'Scroll in'], [false, 'Stay put']], true]
+  ['focusOnPlay', 'On Play', [[true, 'Scroll in'], [false, 'Stay put']], true],
+  // How the story reads beside the lanes, and in them.
+  ['flowFace', 'Typeface', [['book', 'Book serif'], ['plain', 'Plain sans'], ['spaced', 'Wide-spaced']], 'book'],
+  ['flowLead', 'Line spacing', [[1.45, 'Snug'], [1.7, 'Book'], [1.95, 'Airy']], 1.7],
+  ['flowMeasure', 'Column', [['narrow', 'Narrow'], ['book', 'Book'], ['wide', 'Wide']], 'book'],
+  ['flowInk', 'Other passages', [['soft', 'Faded'], ['even', 'Even ink'], ['strong', 'Strong']], 'soft'],
+  ['flowMark', 'Passing mark', [['band', 'Gold band'], ['rule', 'Rule only'], ['none', 'None']], 'band'],
+  ['captionSize', 'Caption size', [[0.9, 'Small'], [1, 'Medium'], [1.2, 'Large'], [1.4, 'Larger']], 1],
+  ['captionHold', 'Caption time', [[0.8, 'Brisk'], [1, 'As written'], [1.35, 'Lingering'], [1.8, 'Unhurried']], 1],
+  // The board itself: its palette, its hour, and what the road wears as the book goes by.
+  ['boardInk', 'Palette', [['cover', 'As the cover'], ['dawn', 'Dawn field'], ['lantern', 'Lantern night'], ['ember', 'Hearth ember'], ['frost', 'Salt frost'], ['ink', 'Plain ink']], 'cover'],
+  ['boardHour', 'Hour', HOUR_CHOICES, 'place'],
+  ['boardEdge', 'Roadside', [['plain', 'Plain'], ['dressed', 'Dressed by place']], 'plain'],
+  ['boardTrack', 'Chapter track', [['line', 'Whole book'], ['ring', 'This thirteen']], 'line'],
+  ['boardSill', 'Sills', [['rule', 'A rule'], ['named', 'Named']], 'rule'],
+  ['motion', 'Motion', [['full', 'As drawn'], ['still', 'Still']], 'full'],
+  // The company on the road: who is under the hat, and how crowded the way is.
+  ['carrier', 'Under the hat', [['lot', 'By lot'], ['figure', 'The figure'], ['porter', 'Porter'], ['clerk', 'Clerk'], ['genie', 'Genie'], ['clown', 'Clown'], ['washer', 'Washer-up']], 'lot'],
+  ['hat', 'The hat', [['moves', 'May move on'], ['stays', 'Stays put'], ['turns', 'Every chapter']], 'moves'],
+  ['road', 'The road', [['gentle', 'Gentle'], ['written', 'As written'], ['busy', 'Busy']], 'written'],
+  ['clowns', 'Clowns', [['few', 'A few'], ['written', 'As written'], ['many', 'A crowd']], 'written']
 ]);
 
 /* The sheet in sections, each with its icon (icons.mjs). Every SETUP row belongs to one section. */
@@ -142,9 +181,23 @@ export const SETUP_GROUPS = Object.freeze([
   ['screen', 'Screen and pace', 'screen', ['fill', 'share', 'size', 'wide', 'pace', 'panels', 'panelsAt', 'heightsShown', 'focusOnPlay']],
   ['controls', 'Buttons and arrows', 'controls', ['controls', 'controlsAt', 'arrows', 'controlsPlace', 'buttons', 'buttonsSwap', 'controlsSize']],
   ['touch', 'Taps and swipes', 'touch', ['tap', 'doubleTap', 'swipeUp']],
-  ['story', 'The story', 'book', ['storyAt', 'storyIn', 'storyMotion', 'storyLine', 'flowSize']],
+  ['story', 'Where the story runs', 'book', ['storyAt', 'storyIn', 'storyMotion', 'storyLine']],
+  ['reading', 'How it reads', 'story', ['flowSize', 'flowFace', 'flowLead', 'flowMeasure', 'flowInk', 'flowMark', 'captionSize', 'captionHold']],
   ['cards', 'Cards and captions', 'cards', ['cardPace', 'caption']],
-  ['music', 'Music and rhythm', 'sound', ['music', 'themes', 'glow', 'feel', 'swing', 'voicing', 'motifCues', 'songSpace', 'mix', 'ear', 'cues', 'wap', 'steps', 'hopSound']]
+  ['board', 'The board', 'panels', ['boardInk', 'boardHour', 'boardEdge', 'boardTrack', 'boardSill', 'motion']],
+  ['music', 'Music and rhythm', 'sound', ['music', 'themes', 'glow', 'feel', 'swing', 'voicing', 'motifCues', 'songSpace', 'mix', 'ear', 'cues', 'wap', 'steps', 'hopSound']],
+  ['cast', 'The company', 'hands', ['carrier', 'hat', 'road', 'clowns']]
+]);
+
+/* Setup's chapters: the sections above and the drawn ones (layouts, tuning, tropes, trials, yours, guide), in the
+ * order a hand walks them. A chapter is what a section is for; the sheet shows one chapter's sections at a time. */
+/** @type {ReadonlyArray<[string, string, string, string[]]>} */
+export const SETUP_CHAPTERS = Object.freeze([
+  ['seat', 'Seat', 'How you sit at it', ['layouts', 'screen', 'controls', 'touch']],
+  ['telling', 'Telling', 'How the book reads', ['story', 'reading', 'cards']],
+  ['room', 'Room', 'How the board looks and sounds', ['board', 'music', 'tuning']],
+  ['company', 'Company', 'Who and what is on the road', ['cast', 'tropes', 'trials']],
+  ['ledger', 'Ledger', 'What you changed, and the guide', ['yours', 'guide']]
 ]);
 
 /* ─── How a screen is held: each a set of choices made at once, drawn, and said as Spw ───

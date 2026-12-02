@@ -15,6 +15,8 @@
  * The numbers are estimates of where overlays stand, not measurements: a browser has the last word (npm run smoke).
  */
 import { WORLD, frameFor, SETUP, SETUP_GROUPS, HOLDS, ALLOWED, suggestHold, boardLine, readBoardLine } from '../home/pie-frame.mjs';
+import { HOUR_MODES, hourFor, hourModeOf } from '../home/pie/render/hour.mjs';
+import { HANDLES } from '../home/pie/tune/scene.mjs';
 import { planPanels } from '../home/pie-panels.mjs';
 
 const { W, H, PLAYER_Y } = WORLD;
@@ -105,6 +107,21 @@ for (const [name, w, h, touch, safeTop, safeBottom, safeSide] of SCREENS) {
   Object.entries(HOLDS).forEach(([id, hold]) => Object.entries(hold.view).forEach(([key, value]) => {
     if (!ALLOWED[key]?.some((v) => v === value)) fail(`hold ${id} sets ${key} to ${value}, which its row does not have`);
   }));
+}
+
+// Hour is one closed set: the sheet, the teaching lines, and hourFor. A name of the day is not a mode.
+{
+  const row = SETUP.find(([key]) => key === 'boardHour');
+  const offered = (row?.[2] || []).map(([value]) => String(value));
+  if (offered.join() !== HOUR_MODES.join()) fail(`Hour offers ${offered.join('|')} and the modes are ${HOUR_MODES.join('|')}`);
+  HOUR_MODES.forEach((mode) => {
+    if (!HANDLES.boardHour?.[mode]?.teach) fail(`Hour mode ${mode} has no teaching line`);
+    const lit = hourFor(mode, { progress: 0.5, light: { at: 0.7, storm: false, word: 'dusk' }, last: 0.2, now: new Date(2026, 11, 2, 12, 0) });
+    if (mode === 'place') { if (lit) fail('place lit an hour'); return; }
+    if (!lit || lit.at < 0 || lit.at > 1) fail(`${mode} did not light an hour in range`);
+  });
+  if (hourModeOf('morning') !== 'place' || hourModeOf('twilight') !== 'place' || hourModeOf(null) !== 'place') fail('a name of the day was taken as a mode');
+  if (hourFor(hourModeOf('not-an-hour')) !== null) fail('an unknown hour was lit');
 }
 
 // The line: every choice out and back, by both readers.

@@ -4,6 +4,9 @@
  * hop gauge, minigame overlays, and long-view perspective warp for Exactly One Pie.
  */
 
+import { hourWash } from './hour.mjs';
+
+const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII'];
 const SHELF_INK = Object.freeze({ boon: '#e0a23a', bane: '#7a3f9a', bone: '#a8564a', bonk: '#4f9a98', honk: '#c86d2c' });
 
 /**
@@ -18,13 +21,75 @@ export function initHudRenderer({
   SHELVES, CHAINS, CARRIER_TUNES, RECIPES,
   getChosenStartChapter, getTune, domainTune, setting,
   laneX, rowY, clamp, mix, channels, fillFrame,
-  scene, skyFor, drawGroundFor, placesOn, shelvesOn, voiceOn,
+  scene, skyFor, drawGroundFor, drawRoadside, boardHour, placesOn, shelvesOn, voiceOn,
   conductor, throwFrom, sighted, traceTrajectory, poised,
   cobbles, progress, recipeIdNow, mawAhead, fmtPts,
   jumpLift, inHang, longK, viewScale, landQuality
 }) {
   let skyTop = 'rgb(243, 237, 225)';
   let warpCanvas = null;
+  // The hour as shown: it follows the hour asked for at a walking pace, so a passage turning to dusk is a dusk falling.
+  let hourShown = null;
+  let hourStorm = 0;
+  let hourSeen = 0;
+  const STARS = Array.from({ length: 26 }, (_, i) => ({ x: ((i * 137.5) % 360) / 360, y: ((i * 61.8) % 100) / 100, r: 0.6 + ((i * 7) % 5) * 0.16, tw: i * 1.7 }));
+  const easedHour = () => {
+    const want = boardHour();
+    const now = typeof performance !== 'undefined' ? performance.now() / 1000 : 0;
+    const dt = Math.min(0.1, Math.max(0, now - hourSeen));
+    hourSeen = now;
+    if (!want) { hourShown = null; hourStorm = 0; return null; }
+    if (hourShown == null || reduced?.matches) hourShown = want.at;
+    else hourShown += clamp(want.at - hourShown, -dt * 0.22, dt * 0.22);
+    hourStorm += clamp((want.storm ? 1 : 0) - hourStorm, -dt * 0.5, dt * 0.5);
+    return hourWash(hourShown, { storm: hourStorm > 0.5 });
+  };
+  /* The sky's lights, behind everything: stars by night, and the sun or the moon on its arc over the far end of
+   * the road (left at dawn, high at noon, low again by night), where the HUD's pills stand in front of it. */
+  const drawSkyLights = (wash) => {
+    const ctx = getCtx();
+    const colors = getColors();
+    const board = getBoard();
+    if (wash.stars > 0.03) {
+      const t = getRun()?.t || 0;
+      ctx.save();
+      ctx.fillStyle = mix(colors.paper, 'rgb(255, 255, 255)', 0.6);
+      STARS.forEach((star) => {
+        const twinkle = reduced?.matches ? 1 : 0.72 + 0.28 * Math.sin(t * 1.3 + star.tw);
+        ctx.globalAlpha = wash.stars * 0.62 * twinkle * (1 - star.y * 0.7);
+        ctx.beginPath(); ctx.arc(star.x * W, board.y0 + 14 + star.y * (190 - board.y0), star.r, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.restore();
+    }
+    const cx = 34 + (W - 68) * wash.disc.x;
+    const cy = 58 + wash.disc.y * 84;
+    if (wash.disc.sun > 0.02) {
+      const sun = mix(colors.gold, 'rgb(255, 244, 214)', 0.45);
+      const halo = ctx.createRadialGradient(cx, cy, 4, cx, cy, 46);
+      halo.addColorStop(0, rgba(sun, 0.34 * wash.disc.sun));
+      halo.addColorStop(1, rgba(sun, 0));
+      ctx.fillStyle = halo;
+      ctx.beginPath(); ctx.arc(cx, cy, 46, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = rgba(sun, 0.5 * wash.disc.sun);
+      ctx.beginPath(); ctx.arc(cx, cy, 11, 0, Math.PI * 2); ctx.fill();
+    }
+    if (wash.disc.moon > 0.02) {
+      const moon = mix(colors.paper, 'rgb(255, 255, 255)', 0.7);
+      const halo = ctx.createRadialGradient(cx, cy, 4, cx, cy, 34);
+      halo.addColorStop(0, rgba(moon, 0.22 * wash.disc.moon));
+      halo.addColorStop(1, rgba(moon, 0));
+      ctx.fillStyle = halo;
+      ctx.beginPath(); ctx.arc(cx, cy, 34, 0, Math.PI * 2); ctx.fill();
+      ctx.save();
+      ctx.beginPath(); ctx.arc(cx, cy, 9.5, 0, Math.PI * 2); ctx.clip();
+      ctx.fillStyle = rgba(moon, 0.62 * wash.disc.moon);
+      ctx.fillRect(cx - 10, cy - 10, 20, 20);
+      // The crescent: the sky's own colour laid back over most of the disc.
+      ctx.fillStyle = rgba(skyTop, 0.9 * wash.disc.moon);
+      ctx.beginPath(); ctx.arc(cx + 4.6, cy - 2.2, 8.6, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+  };
 
   const rgba = (c, a) => {
     const [r, g, b] = channels(c);
@@ -156,12 +221,19 @@ export function initHudRenderer({
       top = mix(fromTop, top, run.sceneT);
       bottom = mix(fromBottom, bottom, run.sceneT);
     }
+    // The hour, over the place's own light (pie/render/hour.mjs): weights toward the page's own colours.
+    const wash = easedHour();
+    if (wash) {
+      wash.top.forEach(([tone, k]) => { top = mix(top, colors[tone], k); });
+      wash.bottom.forEach(([tone, k]) => { bottom = mix(bottom, colors[tone], k); });
+    }
     const sky = ctx.createLinearGradient(0, 0, 0, H);
     sky.addColorStop(0, top);
     sky.addColorStop(1, bottom);
     skyTop = top;
     ctx.fillStyle = sky;
     fillFrame();
+    if (wash) drawSkyLights(wash);
     if (placesOn()) {
       const turning = run && run.prevScene != null && run.prevScene !== s.id && run.sceneT < 1;
       if (turning) drawPlaceLights(run.prevScene, 1 - run.sceneT);
@@ -185,6 +257,13 @@ export function initHudRenderer({
       drawGroundFor(s.id, scroll, run.sceneT);
     } else {
       drawGroundFor(s.id, scroll, 1);
+    }
+    if (setting('boardEdge') === 'dressed') {
+      const lamps = wash ? wash.lamps : s.tint === 'night' ? 0.8 : 0.25;
+      if (run && run.prevScene && run.prevScene !== s.id && run.sceneT < 1) {
+        drawRoadside(run.prevScene, scroll, 1 - run.sceneT, lamps);
+        drawRoadside(s.id, scroll, run.sceneT, lamps);
+      } else drawRoadside(s.id, scroll, 1, lamps);
     }
     // Tint the road edges with the scene's own light before drawing the lane and traffic cues.
     const edge = ctx.createLinearGradient(0, 0, W, 0);
@@ -381,27 +460,52 @@ export function initHudRenderer({
     ctx.restore();
   };
 
+  /* A section's rule across the road, and (Sills: named) what it is the sill of: the section's name on the rule, and
+   * a chapter's number in its book's thirteen and its title laid across the road like a doorstep. */
   const drawRules = () => {
     const ctx = getCtx();
     const run = getRun();
     const colors = getColors();
     if (!run?.rules.length) return;
+    const named = setting('boardSill') === 'named';
     ctx.save();
-    ctx.globalAlpha = 0.48;
-    ctx.strokeStyle = colors.gold;
-    ctx.fillStyle = colors.gold;
-    ctx.lineWidth = 1.25;
-    ctx.font = '700 12.5px Georgia, serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     run.rules.forEach((rule) => {
+      if (rule.chapter && !named) return;   // the doorstep is the named sill's own; a plain board has none
+      const title = named ? String(rule.title || '').trim() : '';
+      const label = rule.chapter
+        ? `${ROMAN[((rule.chapter - 1) % 13) + 1]} · ${title.length > 30 ? `${title.slice(0, 29).trimEnd()}…` : title}`
+        : title ? `§ ${title.length > 34 ? `${title.slice(0, 33).trimEnd()}…` : title}` : '§';
+      ctx.font = rule.chapter ? '700 13px Georgia, serif' : title ? 'italic 600 11.5px Georgia, serif' : '700 12.5px Georgia, serif';
+      const half = Math.min(W / 2 - 16, ctx.measureText(label).width / 2 + (title ? 9 : 6));
+      if (rule.chapter) {
+        // The doorstep: a band of the page's paper, ruled above and below in gold.
+        ctx.globalAlpha = 0.8;
+        ctx.fillStyle = rgba(mix(colors.paper, 'rgb(255, 255, 255)', 0.25), 0.86);
+        ctx.fillRect(0, rule.y - 11, W, 22);
+        ctx.strokeStyle = colors.gold;
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.moveTo(0, rule.y - 11); ctx.lineTo(W, rule.y - 11);
+        ctx.moveTo(0, rule.y + 11); ctx.lineTo(W, rule.y + 11);
+        ctx.stroke();
+        ctx.fillStyle = colors.ink;
+        ctx.fillText(label, W / 2, rule.y + 1);
+        return;
+      }
+      ctx.globalAlpha = title ? 0.62 : 0.48;
+      ctx.strokeStyle = colors.gold;
+      ctx.fillStyle = title ? mix(colors.gold, colors.ink, 0.35) : colors.gold;
+      ctx.lineWidth = 1.25;
       ctx.setLineDash([2, 6]);
       ctx.beginPath();
-      ctx.moveTo(8, rule.y); ctx.lineTo(W / 2 - 14, rule.y);
-      ctx.moveTo(W / 2 + 14, rule.y); ctx.lineTo(W - 8, rule.y);
+      ctx.moveTo(8, rule.y); ctx.lineTo(W / 2 - half, rule.y);
+      ctx.moveTo(W / 2 + half, rule.y); ctx.lineTo(W - 8, rule.y);
       ctx.stroke();
       ctx.setLineDash([]);
-      ctx.fillText('§', W / 2, rule.y + 1);
+      ctx.fillText(label, W / 2, rule.y + 1);
     });
     ctx.restore();
   };
@@ -484,12 +588,17 @@ export function initHudRenderer({
     pill(`${cobbles()} cobbles`, 8, 20, 'left');
     pill(`best ${Math.max(record.best, 0)}`, W - 8, 20, 'right', colors.muted);
     if (run.waps) pill(`WAP ×${run.waps}`, W / 2, 20, 'center', '#c0392b');
-    const n = TOTAL_CHAPTERS;
-    const span = 236;
-    const x0 = W / 2 - span / 2;
+    // The track: every chapter of the book on one line, or (Chapter track: this thirteen) only the ring of thirteen
+    // this chapter belongs to, large enough to count, its book's numeral at the head and the ring's close at its end.
+    const ring = setting('boardTrack') === 'ring';
+    const book = Math.ceil(run.chapter / 13);
+    const first = ring ? (book - 1) * 13 + 1 : 1;
+    const n = ring ? Math.min(13, TOTAL_CHAPTERS - first + 1) : TOTAL_CHAPTERS;
+    const span = ring ? 212 : 236;
+    const x0 = W / 2 - span / 2 + (ring ? 8 : 0);
     const y = 42;
-    const at = run.chapter - 1;
-    const step = span / (n - 1);
+    const at = run.chapter - first;
+    const step = span / Math.max(1, n - 1);
     ctx.save();
     ctx.strokeStyle = mix(colors.ink, colors.paper, 0.6);
     ctx.lineWidth = 2;
@@ -498,13 +607,25 @@ export function initHudRenderer({
     ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + step * Math.min(n - 1, at + progress()), y); ctx.stroke();
     for (let i = 0; i < n; i += 1) {
+      const closes = ring && i === n - 1 && n === 13;
       ctx.fillStyle = i < at ? colors.gold : i === at ? colors.ink : mix(colors.ink, colors.paper, 0.6);
-      ctx.beginPath(); ctx.arc(x0 + step * i, y, i === at ? 4.5 : 2.6, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(x0 + step * i, y, i === at ? (ring ? 5.2 : 4.5) : ring ? 3.3 : 2.6, 0, Math.PI * 2); ctx.fill();
+      if (closes && i !== at) {
+        // The thirteenth closes the ring: an open mark, where the others are full.
+        ctx.fillStyle = mix(colors.paper, 'rgb(255, 255, 255)', 0.3);
+        ctx.beginPath(); ctx.arc(x0 + step * i, y, 1.7, 0, Math.PI * 2); ctx.fill();
+      }
     }
     ctx.font = '700 9px "JetBrainsMono", ui-monospace, monospace';
     ctx.textAlign = 'center';
     ctx.fillStyle = colors.ink;
     ctx.fillText(`${run.chapter}${run.lap ? ` · lap ${run.lap + 1}` : ''}`, x0 + step * at, y + 15);
+    if (ring) {
+      ctx.font = '700 11px Georgia, serif';
+      ctx.textAlign = 'right';
+      ctx.fillStyle = mix(colors.ink, colors.paper, 0.25);
+      ctx.fillText(ROMAN[book] || String(book), x0 - 9, y + 4);
+    }
     ctx.restore();
     const activeRecipe = recipeIdNow();
     const gifts = [

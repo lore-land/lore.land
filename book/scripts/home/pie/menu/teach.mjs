@@ -56,6 +56,12 @@ export function jokeOf(key, value) {
 export const SECTION_NARRATIVE = Object.freeze({
   layouts: 'Choose your seat at the table: how wide the road runs, and where the book sits beside the carry.',
   story: 'Decide how the chapter walks with you — beside the lanes, painted onto the cobbles, or whispered overhead.',
+  reading: 'Set the page the book’s words are on: the face, the air between lines, how long a caption waits for you.',
+  board: 'Paint the road and choose its hour. Left to the book, the light comes from the passage you are carrying through.',
+  cast: 'Nobody has said who carries it. Here is everyone the hat may settle on, and how crowded they will find the road.',
+  tropes: 'One track winds through the story and the lanes. These are its crossings, as far as you have come along it.',
+  trials: 'Things still being tried in the lanes. Each is yours to turn on, and says what it changes before you do.',
+  yours: 'Every choice here that is yours and not the book’s, each with its own way back.',
   music: 'Every sound handle tips one of the five shelves. Play loud, hushed, or swung — the room listens back.',
   screen: 'Frame the glass for this window so nothing crowds the carrier or hides an incoming sill.',
   controls: 'Place the keys where your hands rest naturally; poise is easier when the reach is honest.',

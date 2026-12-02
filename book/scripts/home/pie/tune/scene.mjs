@@ -12,6 +12,7 @@
 
 /** @typedef {'boon' | 'bane' | 'bone' | 'bonk' | 'honk'} Shelf */
 /** @typedef {{ shelf: Shelf, teach: string, joke?: string, nudge?: string }} Handle */
+/** @typedef {import('../render/hour.mjs').HourMode} HourMode */
 
 /** @type {ReadonlyArray<Shelf>} */
 export const SHELVES = Object.freeze(['boon', 'bane', 'bone', 'bonk', 'honk']);
@@ -23,6 +24,18 @@ export const SHELF_GENRE = Object.freeze({
   bone: 'low magic',
   bonk: 'the knock that enters bane',
   honk: 'the echo that enters boon'
+});
+
+/** Every hour mode has a teaching line. A mode with no line does not type-check. @type {Readonly<Record<HourMode, Handle>>} */
+const HOUR_HANDLES = Object.freeze({
+  place: { shelf: 'bone', teach: 'Each place keeps the one light it always had.' },
+  passage: { shelf: 'boon', teach: 'The road takes its hour from the passage beside it: dawn where the page says dawn, lanterns where it says lamplight.' },
+  arc: { shelf: 'honk', teach: 'Every chapter is a day: the sun comes up at its first line and the lamps are lit by its last.' },
+  dawn: { shelf: 'boon', teach: 'Always first light. The frost never quite leaves.' },
+  noon: { shelf: 'bone', teach: 'Always noon. Hard, honest, and no shadow to hide a puddle in.' },
+  dusk: { shelf: 'honk', teach: 'Always the last level amber. Every ridge throws a long shadow.' },
+  night: { shelf: 'bane', teach: 'Always night. The road is what the lanterns say it is.' },
+  clock: { shelf: 'bone', teach: 'The hour on your own clock. Carry at midnight and the lanes know.' }
 });
 
 /** @type {Readonly<Record<string, Readonly<Record<string, Handle>>>>} */
@@ -122,6 +135,95 @@ export const HANDLES = Object.freeze({
     under: { shelf: 'bone', teach: 'Under the screen, on the ground the buttons stand on.' },
     edges: { shelf: 'bonk', teach: 'At the edges, where the thumbs rest when the phone is turned on its side.' },
     over: { shelf: 'honk', teach: 'Over the lanes, see-through. The road shows through the hands.' }
+  },
+  // How the story reads. The words are the book's either way; these are the page they are set on.
+  flowFace: {
+    book: { shelf: 'boon', teach: 'The book’s own serif. It reads the way the chapter page does.' },
+    plain: { shelf: 'bone', teach: 'A plain sans. Fewer hooks for the eye to catch on at speed.' },
+    spaced: { shelf: 'bone', teach: 'Plain letters with room between them and between words. Slower to crowd, easier to find your place in.' }
+  },
+  flowLead: {
+    1.45: { shelf: 'bonk', teach: 'Lines set close. More of the chapter in view, less air to find the next line by.' },
+    1.7: { shelf: 'bone', teach: 'The book’s own leading.' },
+    1.95: { shelf: 'boon', teach: 'Lines set wide apart. A glance away to the lanes comes back to the right one.' }
+  },
+  flowMeasure: {
+    narrow: { shelf: 'bonk', teach: 'A short line, like a newspaper column. The eye barely travels.' },
+    book: { shelf: 'bone', teach: 'A book’s measure: about ten words to the line.' },
+    wide: { shelf: 'honk', teach: 'A long line. Fewer turns, and each one further to come back from.' }
+  },
+  flowInk: {
+    soft: { shelf: 'boon', teach: 'Passages you are not in sit back, and the page’s edges fade. The one you are passing is the dark one.' },
+    even: { shelf: 'bone', teach: 'Every passage in the same ink. Nothing recedes; the mark alone says where you are.' },
+    strong: { shelf: 'bonk', teach: 'Full ink, no fade at the edges, and the passing one boxed. For bright rooms and tired eyes.' }
+  },
+  flowMark: {
+    band: { shelf: 'boon', teach: 'A gold band behind the passage the carry is in.' },
+    rule: { shelf: 'bone', teach: 'A rule down its margin and nothing behind the words.' },
+    none: { shelf: 'bane', teach: 'No mark. The page scrolls, and you are trusted to know where you are.' }
+  },
+  captionSize: {
+    0.9: { shelf: 'bonk', teach: 'A small caption. More road shows under it.' },
+    1: { shelf: 'bone', teach: 'The caption at the size it was drawn.' },
+    1.2: { shelf: 'boon', teach: 'A larger caption. It takes a little of the far road to say it.' },
+    1.4: { shelf: 'boon', teach: 'The largest caption: read from an arm’s length, or across a room.' }
+  },
+  captionHold: {
+    0.8: { shelf: 'bonk', teach: 'Captions pass a little sooner. More of the chapter is said; each line has less time.' },
+    1: { shelf: 'bone', teach: 'A caption stays about as long as its words take to read.' },
+    1.35: { shelf: 'boon', teach: 'A caption lingers. Fewer are shown, and the ones that are can be read twice.' },
+    1.8: { shelf: 'boon', teach: 'A caption stays nearly twice as long. The carry outruns the page; the lanes pick up where the newest sentence opens.' }
+  },
+  // The board: what the road is painted with, and what it wears as the book goes by.
+  boardInk: {
+    cover: { shelf: 'bone', teach: 'The board takes the colours of the cover this copy is bound in.' },
+    dawn: { shelf: 'boon', teach: 'Frost paper and first light, whatever the cover. Chapter One’s field, kept.' },
+    lantern: { shelf: 'bonk', teach: 'Night cloth and lantern gold. Bonk City after the lamplighter’s bell.' },
+    ember: { shelf: 'honk', teach: 'Hearth-warm paper and brick red. The kiln doors, left open.' },
+    frost: { shelf: 'bane', teach: 'Salt white and cold teal. Nothing on this road is warm unless it is alive.' },
+    ink: { shelf: 'bone', teach: 'Black line on white. The road as the figure under the hat is drawn: plain lines, most contrast.' }
+  },
+  boardHour: HOUR_HANDLES,
+  boardEdge: {
+    plain: { shelf: 'bone', teach: 'The road’s edges are bare. Nothing at the side to look at.' },
+    dressed: { shelf: 'boon', teach: 'Each place dresses its roadside: grass at the field, lamps in the lanes, bunting on the plaza, a place set at the table.' }
+  },
+  boardTrack: {
+    line: { shelf: 'bone', teach: 'Every chapter of the book on one line across the top.' },
+    ring: { shelf: 'boon', teach: 'Only this book’s thirteen, large enough to count. Books are rings of thirteen; the next ring begins where this one closes.' }
+  },
+  boardSill: {
+    rule: { shelf: 'bone', teach: 'A new section is a dotted rule across the road, and a breath.' },
+    named: { shelf: 'honk', teach: 'The rule carries the section’s name, and a new chapter lays its title across the road like a doorstep.' }
+  },
+  motion: {
+    full: { shelf: 'honk', teach: 'Everything bobs, squashes and shakes as it was drawn to.' },
+    still: { shelf: 'bone', teach: 'No bob, no shake, no pulse. Things move only as far as the game needs them to.' }
+  },
+  // The company: who is under the hat, and how crowded the way is.
+  carrier: {
+    lot: { shelf: 'honk', teach: 'The hat settles on whoever it settles on. Nobody has said who.' },
+    figure: { shelf: 'bone', teach: 'The figure in plain lines starts under the hat. Fine hands; the needle turns a finer notch.' },
+    porter: { shelf: 'bone', teach: 'The porter starts under the hat. Steady as a sack of flour, and as quick.' },
+    clerk: { shelf: 'bonk', teach: 'A feast clerk starts under the hat. Quick, narrow, and nervous about the paperwork.' },
+    genie: { shelf: 'boon', teach: 'The Genie, off-season, starts under the hat. Settles a pie the way he settles a price.' },
+    clown: { shelf: 'honk', teach: 'A clown starts under the hat. Everyone is nervous. Everything lands bigger.' },
+    washer: { shelf: 'bane', teach: 'The washer-up starts under the hat. Puddles wipe clean, and nobody thanks her.' }
+  },
+  hat: {
+    moves: { shelf: 'honk', teach: 'At a new chapter the hat may move on, about one time in two.' },
+    stays: { shelf: 'bone', teach: 'The hat stays where it settled, from the first chapter to the spill.' },
+    turns: { shelf: 'bonk', teach: 'Every chapter, somebody new. The title floats; so does the job.' }
+  },
+  road: {
+    gentle: { shelf: 'boon', teach: 'Fewer things in a row, and the way through a little wider. The book goes by at the same speed.' },
+    written: { shelf: 'bone', teach: 'The road as crowded as each chapter makes it.' },
+    busy: { shelf: 'bane', teach: 'More in every row, sooner. The land has opinions and shares them.' }
+  },
+  clowns: {
+    few: { shelf: 'bane', teach: 'Clowns are rare. A quieter road, and fewer faces that want what you are carrying.' },
+    written: { shelf: 'bone', teach: 'Clowns come as the chapter sends them, and flock when Mr. BoonWAP holds court.' },
+    many: { shelf: 'honk', teach: 'A crowd of clowns. Every one of them wants pie, and says so with its whole face.' }
   }
 });
 

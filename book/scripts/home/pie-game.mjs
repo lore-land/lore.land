@@ -186,7 +186,7 @@ import { turnCard as shelveCard, cardsTurned } from '../modules/collection.mjs?v
 import { POWER_SPELLS, WORDS, powersInPlay, takePowersFromAddress, readSpells, describePower, visitSpells, setVisitSpells, powersLink, carryProvenance } from './pie-powers.mjs?v=2026_11_09.F';
 import { loadRules, readRules, writePower, loadParser, RULES_URL } from './pie-spw.mjs?v=2026_11_16.B';
 import { onSurface } from '../modules/spw-live.mjs?v=2026_11_16.B';
-import { CHARACTERS, REASONS, remembers, portraitSVG, identitySpell as characterSpell } from '../modules/characters.mjs?v=2026_11_16.B';
+import { CHARACTERS, MODELS, REASONS, remembers, portraitSVG, hasMet, identitySpell as characterSpell } from '../modules/characters.mjs?v=2026_11_16.B';
 import { placeSVG, tropeEmblemSVG, PLACES, COLORS as PLACE_COLORS } from '../modules/panel-art.mjs?v=2026_11_16.B';
 import { renderSpell } from '../modules/spw-spell.mjs?v=2026_11_16.B';
 import { createShow, LEGEND } from './pie-show.mjs?v=2026_11_11.A';
@@ -202,7 +202,7 @@ import { loadMotifs, readMotifs, TROPES_URL as MOTIFS_URL } from './pie-tropes.m
 import { loadWay, readWay, asideNow, pairFor, takeWayFromAddress } from '../modules/way-through.mjs?v=2026_11_16.B';
 import { loadMechanics, open as unlockOpen, earn, standing, unlockWords, mechanics as unlockMechanics, UNLOCK_EVENT } from '../modules/unlocks.mjs?v=2026_11_16.B';
 import { planPanels, settlePlan, beatOf } from './pie-panels.mjs?v=2026_11_11.A';
-import { IDENTITY, frameFor, shapeOf, SETUP, SETUP_GROUPS, HOLDS, suggestHold, holdMini, boardLine, readBoardLine, ALLOWED } from './pie-frame.mjs?v=2026_11_16.B';
+import { IDENTITY, frameFor, shapeOf, SETUP, SETUP_GROUPS, SETUP_CHAPTERS, HOLDS, suggestHold, holdMini, boardLine, readBoardLine, ALLOWED } from './pie-frame.mjs?v=2026_11_16.B';
 import { sceneVector, handleOf } from './pie/tune/scene.mjs';
 import { voicePlan, CARRIER_TUNES } from './pie/tune/personality.mjs';
 import { warmthMark, hushMark, hushToast, voiceMark } from './pie/story/eggs.mjs';
@@ -247,6 +247,7 @@ import { createAriaMirror } from './pie/sim/aria-mirror.mjs';
 import { initThingsRenderer, registerThingRenderer, unregisterThingRenderer } from './pie/render/things.mjs';
 import { initCastRenderer, registerCarrierRenderer, unregisterCarrierRenderer } from './pie/render/cast.mjs';
 import { initHudRenderer } from './pie/render/hud.mjs';
+import { hourOfLight, hourFor, hourModeOf, hourName } from './pie/render/hour.mjs';
 import { initPieSetup } from './pie/ui/setup.mjs';
 import { initPieCards, SPRITES } from './pie/ui/cards.mjs';
 import { initPieWorkbench } from './pie/ui/workbench.mjs';
@@ -260,7 +261,10 @@ export {
   chapterRuleFor, listChapterRules
 };
 
-const reduced = typeof window !== 'undefined' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+const reducedQuery = typeof window !== 'undefined' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+/* Motion held still: the system's own setting, or ⚙ Setup › The board › Motion. Everything that draws asks this. */
+let stillBoard = false;
+const reduced = reducedQuery ? { get matches() { return reducedQuery.matches || stillBoard; } } : null;
 const readRecord = () => readStoredRecord({ TEXTURES, ALLOWED });
 let visitBoard = null;
 const writeRecord = (record) => writeRecordWithVisit(record, visitBoard);
@@ -508,6 +512,15 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     try { refrain = (refrainsFor(trope.id) || [])[0] || null; } catch { refrain = null; }
     tropeMotif(trope.id, reveal.index, { refrain });
   }
+  /* How far this reader has come with a trope, for ⚙ Setup › Tropes: the stage reached (trope-reveal.mjs) and how
+   * often it was crossed in the lanes and in the reading (lore.tropes.v1). */
+  const tropeStage = (trope) => {
+    let crossed = {};
+    try { crossed = JSON.parse(localStorage.getItem('lore.tropes.v1') || '{}')?.[trope.id]?.crossed || {}; } catch { crossed = {}; }
+    let reveal = null;
+    try { reveal = revealStage(trope, tropeSignals(trope.id, { trope, lean: run?.shelfV || null })); } catch { reveal = null; }
+    return { index: reveal?.index ?? 0, stage: reveal?.stage || STAGES[0], lanes: Number(crossed.lanes) || 0, read: Number(crossed.read) || 0 };
+  };
   /* Characters keep their own time in the lanes (spw-cadence.mjs): each one's own signature read as a loop, a lift on
    * an accent, held still on a rest; the mime mostly still, the figure not at all. Cached; nothing under reduced motion. */
   const cadenceCache = new Map();
@@ -546,7 +559,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
   let lore = null;
   const returnLink = document.querySelector('[data-pie-return]');
 
-  let colors = palette();
+  let colors = palette(voyage);
   let record = readRecord();
   /* A board line written into choices (pie-frame.mjs): the hold first (it sets several), then each term, so a term
    * the line names after its hold wins. With before, what each key held is noted, so a link's line can be held
@@ -800,7 +813,11 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
   let chosenIntention = '';
   let creatorStyle = activeCreatorStyle();
   const wantedCarrierId = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('carrier') : null;
-  const startCarrier = () => (wantedCarrierId && CARRIERS.some((c) => c.id === wantedCarrierId) ? carrierById(wantedCarrierId) : drawCarrierLot());
+  // Who starts under the hat: a link's ?carrier= for the visit, else ⚙ Setup › The company, else by lot.
+  const startCarrier = () => {
+    const chosen = wantedCarrierId || (setting('carrier') !== 'lot' ? setting('carrier') : '');
+    return chosen && CARRIERS.some((c) => c.id === chosen) ? carrierById(chosen) : drawCarrierLot();
+  };
   const domainTune = (domainId) => effectiveDomain(domainId, tuningDomains);
   const fresh = (carrier = startCarrier(), startChap = chosenStartChapter) => ({
     heardThemes: [],
@@ -1755,6 +1772,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     W,
     H,
     record,
+    setting,
     getPanelPlan: () => panelPlan,
     reduced,
     getColors: () => colors,
@@ -2000,8 +2018,12 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
   const spawnRow = () => {
     // Each chapter builds toward its end; a section break in the words is a breath in the lanes.
     // (With the chapter-tuned trial, the leg's own ~pace: a chapter that peaks early is busiest early.)
-    const d = clamp(difficulty() * (0.8 + legTension() * 0.4), 0, 1);
+    const roadIs = setting('road');
+    const d = clamp(difficulty() * (0.8 + legTension() * 0.4) * (roadIs === 'gentle' ? 0.7 : roadIs === 'busy' ? 1.25 : 1) + (roadIs === 'busy' ? 0.08 : 0), 0, 1);
     const calm = run.breath > 0;
+    // A trope the carry follows (⚙ Setup › Tropes): its own things come up the lanes a little more often.
+    const followed = tropeById.get(record.view.tropeFollow)?.faces?.lanes?.kinds || [];
+    const follows = (kind) => (followed.includes(kind) ? 1.7 : 1);
     const s = scene();
     // A tuned leg in its own place keeps the mix its line names (&kinds); a door to another place brings that place's.
     const own = tunedLeg()?.kinds && run.sceneId === (CHAPTER_SCENE[run.chapter] || 'lanes') ? tunedLeg().kinds : s.kinds;
@@ -2033,7 +2055,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
       run.rows += 1;
       return;
     }
-    const most = run.rows < 4 ? 1 : d < 0.3 ? 1 : d < 0.65 ? 2 : 3;
+    const most = run.rows < 4 ? 1 : d < 0.3 ? 1 : d < 0.65 ? 2 : roadIs === 'gentle' ? 2 : 3;
     const count = calm ? 0 : 1 + Math.floor(Math.random() * most);
     const open = lanes.filter((lane) => lane !== run.safe).sort(() => Math.random() - 0.5);
     const blocked = new Set();
@@ -2041,6 +2063,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
       if (blocked.size >= count) break;
       if (blocked.has(lane)) continue;
       let kind = pick(solids);
+      const own = solids.filter((solid) => followed.includes(solid));
+      if (own.length && Math.random() < 0.3) kind = pick(own);
       // A grudge the land holds turns a few more of a mime-keeping room's solid things into mimes, later on.
       if (mimesOn() && kind !== 'mime' && solids.includes('mime') && mimeInstead(mimeGrudge(), Math.random())) kind = 'mime';
       if (kind === 'dividers' || kind === 'mime') {
@@ -2105,14 +2129,14 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
       run.things.push(egg);
     }
     // Piles of flour: a little crust underfoot, and a ramp for a thrown slice.
-    if (Math.random() < (0.16 + d * 0.06) * inKind('bone')) {
+    if (Math.random() < (0.16 + d * 0.06) * inKind('bone') * follows('pile')) {
       const pile = makeThing('pile', pick(free));
       pile.y -= 20;
       run.things.push(pile);
     }
     // Baneberries: what Mr. BaneWAP is made of. Thicker on the ground while he is about, and where mimes are.
     const mimesAbout = run.things.some((other) => !other.wapped && (other.kind === 'mime' || other.kind === 'march'));
-    if (allowed('baneberry') && Math.random() < (0.05 + (run.bane ? 0.16 : 0) + (mimesAbout ? 0.14 : 0)) * inKind('bane')) {
+    if (allowed('baneberry') && Math.random() < (0.05 + (run.bane ? 0.16 : 0) + (mimesAbout ? 0.14 : 0)) * inKind('bane') * follows('baneberry')) {
       const bane = makeThing('baneberry', pick(free));
       bane.y -= 50;
       run.things.push(bane);
@@ -2160,13 +2184,13 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
       run.things.push(makeThing(pick(run.season.season.extras), pick(free)));
     }
     // A slow beaver, now and then: they keep their own time, and lend it.
-    if (allowed('beaver') && Math.random() < 0.06 + d * 0.04) {
+    if (allowed('beaver') && Math.random() < (0.06 + d * 0.04) * follows('beaver')) {
       const beaver = makeThing('beaver', pick(free));
       beaver.y -= 40;
       run.things.push(beaver);
     }
     // Boonberries, the filling: more often when the filling runs low.
-    if (Math.random() < (run.filling < 0.3 ? 0.34 : 0.2) * inKind('boon')) {
+    if (Math.random() < (run.filling < 0.3 ? 0.34 : 0.2) * inKind('boon') * follows('berry')) {
       const berry = makeThing('berry', pick(free));
       berry.y -= 60;
       run.things.push(berry);
@@ -2194,7 +2218,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
       horn.y -= 40;
       run.things.push(horn);
     }
-    const clowns = (run.boon ? 0.62 : 0.14) * (s.id === 'plaza' ? 1.4 : 1);
+    const clowns = (run.boon ? 0.62 : 0.14) * (s.id === 'plaza' ? 1.4 : 1) * ({ few: 0.45, many: 1.9 }[setting('clowns')] ?? 1) * follows('clown');
     if (allowed('clown') && Math.random() < clowns) {
       const lane = pick(free);
       const clown = makeThing('clown', lane);
@@ -3673,7 +3697,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
           // Variant zero: the book's own words; slots stay ready to turn with the carry's lean.
           const rawText = String(item.text);
           const text = rawText.replace(/\{\{([a-z0-9-]+)\}\}/gi, (_, name) => item.slots?.[name]?.variants?.[0] ?? '');
-          paras.push({ text, rawText, slots: item.slots || null, id: section.id || null, sec, roomNo: roomNoOf.get(sec) || null, voice: voiceName(section.type), room: section.room?.spw || null, title: section.title || null, foreshadow: section['data-foreshadow'] || '' });
+          paras.push({ text, rawText, slots: item.slots || null, id: section.id || null, sec, roomNo: roomNoOf.get(sec) || null, voice: voiceName(section.type), room: section.room?.spw || null, title: section.title || null, foreshadow: section['data-foreshadow'] || '', light: hourOfLight(section.scene?.light), lightSays: section.scene?.light || '' });
         } else if (Array.isArray(item.content)) {
           walk(item);
         }
@@ -3747,6 +3771,22 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     if (!leg?.paras.length) return null;
     const i = clamp(Math.floor(progress() * leg.paras.length), 0, leg.paras.length - 1);
     return { leg, i, para: leg.paras[i] };
+  };
+  /* The hour the board is lit for (pie/render/hour.mjs), from where ⚙ Setup › The board › Hour says: the passage's own
+   * light, the chapter as a day, an hour held, the reader's clock; or none, and each place keeps its one light. */
+  const boardHour = () => {
+    const mode = hourModeOf(setting('boardHour'));
+    if (!run || state === 'title') return mode === 'passage' ? null : hourFor(mode, { progress: 0 });
+    return hourFor(mode, { progress: progress(), light: passing()?.para.light || null, last: run.lastHour ?? null });
+  };
+  /* The hour and where it came from, in words, for Setup. */
+  const boardHourSays = () => {
+    const mode = hourModeOf(setting('boardHour'));
+    const hour = boardHour();
+    if (!hour) return mode === 'passage' ? 'No hour yet: the first sketched passage of a carry sets it.' : 'Each place keeps its own light.';
+    const at = run && state !== 'title' ? passing() : null;
+    const from = mode === 'passage' && at?.para.lightSays ? ` From the page: “${at.para.lightSays}”` : '';
+    return `Now: ${hourName(hour.at)}${hour.storm ? ', under a storm' : ''}.${from}`;
   };
   const passageHref = (at) => `/book/chapter/${pad2(at.leg.n)}/#:~:text=${encodeURIComponent(at.para.text.split(/\s+/).slice(0, 6).join(' ').replace(/[“”"]/g, ''))}`;
 
@@ -3854,6 +3894,9 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
       run.leg = leg;
       run.legLength = leg.length;
       run.paraAt = -1;
+      run.lastHour = null;
+      // The chapter's doorstep across the road: its number in its book's thirteen, and its name.
+      run.rules.push({ y: -34, title: leg.title, chapter: n });
       run.wonderQueue = back ? [] : leg.wonders.slice();
       const resume = first && fromPlace?.chapter === n ? placeIndex(leg, fromPlace) : -1;
       if (resume > 0) {
@@ -3882,8 +3925,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
       run.tags.push({ x: run.x, y: run.y - 98, t: 0, text: 'PASSAGE CHARM · STEADIED' });
     }
     let moved = '';
-    if (!first && Math.random() < 0.5) {
-      // The title floats, like the hat: at a new chapter it may settle on someone else.
+    if (!first && Math.random() < ({ stays: 0, turns: 1 }[setting('hat')] ?? 0.5)) {
+      // The title floats, like the hat: at a new chapter it may settle on someone else (⚙ Setup › The company › The hat).
       run.prevCarrier = run.carrier;
       run.swapT = 0;
       run.carrier = drawCarrierLot(run.carrier.id);
@@ -3908,7 +3951,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
   };
 
   const start = () => {
-    colors = palette();
+    colors = palette(voyage);
     if (record.sound) { primeAudio(); setMusicBed(setting('music') === 'full'); }
     run = fresh();
     pacer.startCarry(performance.now() / 1000);
@@ -4851,6 +4894,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
 
   /* The words going by cue the lanes, and the carry cues the words going by. */
   function onPassage(para) {
+    // The passage's own light, where its section was sketched: the hour the board is lit for (pie/render/hour.mjs).
+    if (para.light) run.lastHour = para.light.at;
     if (para.scene && para.scene !== run.sceneId) {
       // A door's place begins where its section does: the colours cross over, play goes on.
       run.prevScene = run.sceneId;
@@ -4894,7 +4939,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     // A new section is a breath: a row or two with nothing to knock, and a rule across the lanes.
     if (run.lastSection !== undefined && para.sec !== run.lastSection) {
       run.breath = 1.5;
-      run.rules.push({ y: -16 });
+      run.rules.push({ y: -16, title: para.title || '' });
     }
     const planted = para.foreshadow || '';
     if (planted !== (run.foreshadow || '')) {
@@ -6060,7 +6105,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
 
   /* ─── Canvas draw primitives (pie-draw.mjs): ground, sky, carrier face, power ring, gift art, moments ─── */
   const {
-    skyFor, drawGroundFor, moodOf, drawFace,
+    skyFor, drawGroundFor, drawRoadside, moodOf, drawFace,
     drawPowerRing, drawGiftArt, drawMoments, drawMechanics
   } = initPieDraw({
     getCtx: () => ctx,
@@ -6077,7 +6122,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     getState: () => state,
     jumpLift: () => jumpLift(),
     poiseNeed: () => poiseNeed(),
-    poised: () => poised()
+    poised: () => poised(),
+    groundGrain: () => domainTune('scenes').ground_grain
   });
 
   /* ─── Lane entities & medallions (pie/render/things.mjs) ─── */
@@ -6196,6 +6242,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     scene,
     skyFor,
     drawGroundFor,
+    drawRoadside,
+    boardHour,
     placesOn,
     shelvesOn,
     voiceOn,
@@ -6355,7 +6403,22 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     syncConductorSwing, applySetup, paintSetup, placeSetup
   } = initPieSetup({
     root, record, W, H, LANES, clamp, nodeOf,
-    SETUP, SETUP_GROUPS, HOLDS, HEIGHTS_DEFAULTS, TUNING_DOMAINS, TUNING_KEY,
+    SETUP, SETUP_GROUPS, SETUP_CHAPTERS, HOLDS, HEIGHTS_DEFAULTS, TUNING_DOMAINS, TUNING_KEY,
+    CARRIERS, carrierStats, CHARACTERS, MODELS, portraitSVG, hasMet, STAGES,
+    getTropes: () => [...tropeById.values()],
+    tropeStage,
+    tropeRevealOn,
+    drawSprite: (target, kind, size) => drawSprite(target, kind, size),
+    SPRITE_KINDS: new Set([...Object.keys(SPRITES), 'boon', 'bane', 'boof', ...CARRIERS.map((c) => `carrier-${c.id}`)]),
+    // The reader's switches (reading-switches.mjs), fetched when Setup's Trials are opened; the lanes read them again after.
+    loadSwitches: () => import('../modules/reading-switches.mjs?v=2026_11_16.B'),
+    refreshSwitches: () => { switchValues = null; },
+    getState: () => state,
+    passing,
+    boardHourSays,
+    chapterWords,
+    setStill: (on) => { stillBoard = Boolean(on); },
+    refreshColors: () => { colors = palette(voyage); draw(); try { paintLegend(); } catch { /* the legend paints when it is ready */ } },
     planPanels, settlePlan, suggestHold, holdMini, boardLine, readBoardLine,
     icon, iconForGlyph, teachLine, handsLine, leanSentence, jokeOf,
     loadParser, foundRhythms, unlockMechanics, standing, parseTuningDomains, effectiveDomain, visitSpells,

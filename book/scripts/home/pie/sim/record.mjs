@@ -35,6 +35,53 @@ export const readStore = (key) => {
   catch { return {}; }
 };
 
+/* What a first visit starts with where it differs from the table's default: a returning player keeps the default
+ * they had (the continuity promise), a new one gets the board as it is now meant to be met. */
+const NEWCOMER = Object.freeze({
+  swipeUp: 'hop', panels: 'auto', cardPace: 'breath', music: 'groove', themes: 'themes', cues: 'shaped',
+  boardHour: 'passage', boardEdge: 'dressed', boardTrack: 'ring', boardSill: 'named'
+});
+/* Kept by their own rules below, not by the table: a size may be any pinch, the story's place is two keys. */
+const BY_HAND = new Set(['size', 'flowSize', 'storyAt', 'hand']);
+const NAME = /^[a-z][a-z0-9_-]{0,39}$/;
+
+/**
+ * The view as kept: every Setup row whose stored value is one its row has (pie-frame.mjs ALLOWED, the one table),
+ * so a row added to the table is kept without being named here; then the few things that are not rows.
+ * @param {Record<string, unknown> | undefined} stored
+ * @param {{ newcomer: boolean, ALLOWED: Record<string, unknown[]> }} how
+ */
+export function readView(stored, { newcomer, ALLOWED }) {
+  const v = stored && typeof stored === 'object' ? stored : {};
+  /** @type {Record<string, unknown>} */
+  const view = {};
+  Object.entries(ALLOWED).forEach(([key, values]) => {
+    if (BY_HAND.has(key)) return;
+    if (values.some((allowed) => allowed === v[key])) view[key] = v[key];
+    else if (newcomer && key in NEWCOMER) view[key] = NEWCOMER[key];
+  });
+  const name = (value) => (typeof value === 'string' && NAME.test(value) ? value : undefined);
+  return {
+    ...view,
+    story: v.story !== false,
+    zen: v.zen === true,
+    hand: v.hand === 'left' ? 'left' : 'right',
+    labels: v.labels === true,
+    heights: v.heights !== false,
+    heightsCfg: v.heightsCfg && typeof v.heightsCfg === 'object' ? v.heightsCfg : null,
+    size: v.size === 'fit' ? 'fit' : Number.isFinite(v.size) ? Math.min(1.45, Math.max(0.8, v.size)) : undefined,
+    flowSize: Number.isFinite(v.flowSize) ? Math.min(1.6, Math.max(0.8, v.flowSize)) : undefined,
+    storyAt: ['beside', 'under'].includes(v.storyAt) ? v.storyAt : undefined,
+    stripH: Number.isFinite(v.stripH) ? Math.min(16, Math.max(4, v.stripH)) : undefined,
+    show: ['inset', 'board'].includes(v.show) ? v.show : 'off',
+    cardMore: v.cardMore === true,
+    // Not rows: which layout card was last taken, where Setup was left, and the trope a carry follows.
+    layoutId: name(v.layoutId),
+    setupTab: name(v.setupTab),
+    tropeFollow: name(v.tropeFollow)
+  };
+}
+
 /**
  * Read persisted `lore.pie.v1` player record, validating view fields against
  * `TEXTURES` and `ALLOWED`.
@@ -70,51 +117,7 @@ export function readRecord({ TEXTURES, ALLOWED }) {
       roomsCast: counts(parsed.roomsCast),
       bests: counts(parsed.bests),
       reactions: counts(parsed.reactions),
-      view: {
-        story: parsed.view?.story !== false,
-        zen: parsed.view?.zen === true,
-        hand: parsed.view?.hand === 'left' ? 'left' : 'right',
-        labels: parsed.view?.labels === true,
-        heights: parsed.view?.heights !== false,
-        heightsCfg: parsed.view?.heightsCfg && typeof parsed.view.heightsCfg === 'object' ? parsed.view.heightsCfg : null,
-        size: parsed.view?.size === 'fit' ? 'fit' : Number.isFinite(parsed.view?.size) ? Math.min(1.45, Math.max(0.8, parsed.view.size)) : undefined,
-        wide: ['page', 'window'].includes(parsed.view?.wide) ? parsed.view.wide : undefined,
-        controls: ['icons', 'words'].includes(parsed.view?.controls) ? parsed.view.controls : undefined,
-        controlsAt: ['top', 'bottom'].includes(parsed.view?.controlsAt) ? parsed.view.controlsAt : undefined,
-        buttons: ['middle', 'sides', 'ab'].includes(parsed.view?.buttons) ? parsed.view.buttons : undefined,
-        buttonsSwap: parsed.view?.buttonsSwap === true ? true : undefined,
-        controlsSize: [0.85, 1, 1.2].includes(parsed.view?.controlsSize) ? parsed.view.controlsSize : undefined,
-        panelsAt: ['beside', 'cabinet'].includes(parsed.view?.panelsAt) ? parsed.view.panelsAt : undefined,
-        storyMotion: ['passage', 'smooth'].includes(parsed.view?.storyMotion) ? parsed.view.storyMotion : undefined,
-        storyIn: ['off', 'caption', 'road', 'both'].includes(parsed.view?.storyIn) ? parsed.view.storyIn : undefined,
-        stripH: Number.isFinite(parsed.view?.stripH) ? Math.min(16, Math.max(4, parsed.view.stripH)) : undefined,
-        storyLine: [0.3, 0.5, 0.66].includes(parsed.view?.storyLine) ? parsed.view.storyLine : undefined,
-        caption: parsed.view?.caption === false ? false : undefined,
-        focusOnPlay: parsed.view?.focusOnPlay === false ? false : undefined,
-        flowSize: Number.isFinite(parsed.view?.flowSize) ? Math.min(1.6, Math.max(0.8, parsed.view.flowSize)) : undefined,
-        pace: [0.8, 1, 1.2].includes(parsed.view?.pace) ? parsed.view.pace : undefined,
-        storyAt: ['beside', 'under'].includes(parsed.view?.storyAt) ? parsed.view.storyAt : undefined,
-        heightsShown: parsed.view?.heightsShown === false ? false : undefined,
-        show: ['inset', 'board'].includes(parsed.view?.show) ? parsed.view.show : 'off',
-        arrows: ['row', 'sides', 'cross'].includes(parsed.view?.arrows) ? parsed.view.arrows : undefined,
-        controlsPlace: ['under', 'edges', 'over'].includes(parsed.view?.controlsPlace) ? parsed.view.controlsPlace : undefined,
-        tap: ['throw', 'go', 'step', 'hop', 'none'].includes(parsed.view?.tap) ? parsed.view.tap : undefined,
-        doubleTap: ['none', 'hop', 'throw', 'go'].includes(parsed.view?.doubleTap) ? parsed.view.doubleTap : undefined,
-        swipeUp: ['step', 'hop'].includes(parsed.view?.swipeUp) ? parsed.view.swipeUp : (Number(parsed.runs) ? undefined : 'hop'),
-        panels: ['auto', 'manual'].includes(parsed.view?.panels) ? parsed.view.panels : (Number(parsed.runs) ? undefined : 'auto'),
-        cardPace: ['at-once', 'breath', 'quiet'].includes(parsed.view?.cardPace) ? parsed.view.cardPace : (Number(parsed.runs) ? undefined : 'breath'),
-        cardMore: parsed.view?.cardMore === true,
-        music: ['quiet', 'groove', 'full'].includes(parsed.view?.music) ? parsed.view.music : (Number(parsed.runs) ? undefined : 'groove'),
-        themes: ['calls', 'themes'].includes(parsed.view?.themes) ? parsed.view.themes : (Number(parsed.runs) ? undefined : 'themes'),
-        glow: ['off', 'beat', 'bar'].includes(parsed.view?.glow) ? parsed.view.glow : undefined,
-        cues: ['shaped', 'one', 'off'].includes(parsed.view?.cues) ? parsed.view.cues : (Number(parsed.runs) ? undefined : 'shaped'),
-        feel: ['written', 'jazz'].includes(parsed.view?.feel) ? parsed.view.feel : undefined,
-        wap: TEXTURES.wap.includes(parsed.view?.wap) ? parsed.view.wap : undefined,
-        steps: TEXTURES.steps.includes(parsed.view?.steps) ? parsed.view.steps : undefined,
-        hold: ALLOWED.hold.includes(parsed.view?.hold) ? parsed.view.hold : undefined,
-        fill: ALLOWED.fill.includes(parsed.view?.fill) ? parsed.view.fill : undefined,
-        share: ALLOWED.share.includes(parsed.view?.share) ? parsed.view.share : undefined
-      },
+      view: readView(parsed.view, { newcomer: !Number(parsed.runs), ALLOWED }),
       sound: parsed.sound !== false
     };
   } catch {
@@ -212,8 +215,13 @@ export function rgbOf(value, fallback) {
   return `rgb(${r}, ${g}, ${b})`;
 }
 
-export function palette() {
-  const style = getComputedStyle(document.body);
+/**
+ * The page's colours, as the canvas needs them. Read from `from` when given (the voyage, which ⚙ Setup may give
+ * a palette of its own), else from the body.
+ * @param {Element | null} [from]
+ */
+export function palette(from = null) {
+  const style = getComputedStyle(from || document.body);
   const v = (name, fallback) => rgbOf(style.getPropertyValue(name).trim() || fallback, fallback);
   return {
     paper: v('--hub-paper', '#f3ede1'),

@@ -6563,3 +6563,861 @@ html.pie-settling .pie-voyage {
     font-size: 0.66rem;
   }
 }
+
+/* ─── How it reads (⚙ Setup › Telling › Reading) ─────────────────────────────
+ * The words are the book's; these are the page they are set on, chosen by the reader: face, leading, measure, how
+ * far the passages not being passed sit back, and how the passing one is marked. Set on the voyage, so the story
+ * beside the lanes, under them and on a verge all read the same way, and Setup's own specimen with them. */
+.pie-voyage .pie-flow-para,
+.pie-setup-specimen p {
+  line-height: var(--flow-lead, 1.7);
+}
+
+:is(.pie-voyage, .pie-setup-specimen)[data-flow-face='plain'] :is(.pie-flow-para, .pie-setup-specimen-words),
+.pie-voyage[data-flow-face='plain'] .pie-toast-line {
+  font-family: system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', sans-serif;
+}
+
+:is(.pie-voyage, .pie-setup-specimen)[data-flow-face='spaced'] :is(.pie-flow-para, .pie-setup-specimen-words),
+.pie-voyage[data-flow-face='spaced'] .pie-toast-line {
+  font-family: system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', sans-serif;
+  letter-spacing: 0.035em;
+  word-spacing: 0.16em;
+}
+
+.pie-voyage[data-flow-measure='narrow'] .pie-flow-para { max-width: 24rem; }
+.pie-voyage[data-flow-measure='wide'] .pie-flow-para { max-width: 46rem; }
+
+/* A wide measure is given the room: beside the lanes the story's column takes the larger share. */
+@media (min-width: 62rem) {
+  .pie-voyage[data-flow-measure='wide']:not([data-tracks]) {
+    grid-template-columns:
+      minmax(0, 1.5fr)
+      clamp(calc(18rem * var(--cabinet-scale, 1)), calc((100vh - 20rem) * 0.643 * var(--cabinet-scale, 1)), calc(25rem * var(--cabinet-scale, 1)))
+      minmax(0, 0.8fr);
+  }
+}
+
+.pie-voyage[data-flow-ink='even'] .pie-flow-para,
+.pie-voyage[data-flow-ink='strong'] .pie-flow-para {
+  color: var(--hub-ink);
+}
+
+.pie-voyage[data-flow-ink='strong'] .pie-flow-window {
+  mask-image: none;
+}
+
+.pie-voyage[data-flow-ink='strong'] .pie-flow-para.is-passing {
+  outline: 2px solid var(--hub-ink);
+  outline-offset: -1px;
+  font-weight: 600;
+}
+
+.pie-voyage[data-flow-mark='rule'] .pie-flow-para.is-passing {
+  background: none;
+  box-shadow: none;
+}
+
+.pie-voyage[data-flow-mark='none'] .pie-flow-para.is-passing {
+  border-left-color: transparent;
+  background: none;
+  box-shadow: none;
+  font-size: calc(1.02rem * var(--flow-scale, 1));
+}
+
+/* The narrator's box takes the caption's size with the lanes' own caption. */
+.pie-voyage .pie-caption .pie-toast-line {
+  font-size: calc(1.04rem * var(--caption-scale, 1));
+}
+
+/* ─── The board's palette (⚙ Setup › Room › Board) ───────────────────────────
+ * The board may be painted in colours of its own, whatever cover the copy is bound in. Each is the same nine tones
+ * the canvas reads (pie/sim/record.mjs palette) and the panels around it use, so the lanes, the story beside them
+ * and Setup itself change together. Named for where in the book the light is from. */
+:is(.pie-voyage, .pie-setup-ink)[data-board-ink='dawn'] {
+  --hub-paper: #eef1ee;
+  --hub-paper-deep: #dde5e3;
+  --hub-ink: #1c2733;
+  --hub-muted: #586773;
+  --hub-accent: #2f7f86;
+  --hub-accent-deep: #1f5a62;
+  --hub-gold: #c98f3a;
+  --hub-hearth: #c0703c;
+  --hub-berry: #7c5a86;
+  --hub-night: #24475a;
+  --hub-panel: color-mix(in srgb, #fbfcfa 95%, transparent);
+  --hub-line: color-mix(in srgb, #3c505a 26%, transparent);
+  color-scheme: light;
+}
+
+:is(.pie-voyage, .pie-setup-ink)[data-board-ink='lantern'] {
+  --hub-paper: #131a2b;
+  --hub-paper-deep: #0c1220;
+  --hub-ink: #f1e9d6;
+  --hub-muted: #bcb5a3;
+  --hub-accent: #7ecbd0;
+  --hub-accent-deep: #b4e3e2;
+  --hub-gold: #f2c35a;
+  --hub-hearth: #e89455;
+  --hub-berry: #c78fc4;
+  --hub-night: #070b16;
+  --hub-panel: color-mix(in srgb, #1b2438 94%, transparent);
+  --hub-line: color-mix(in srgb, #f2c35a 26%, transparent);
+  --hub-gold-ink: #f2c35a;
+  --hub-hearth-ink: #f0a46a;
+  --pie-film-gold: #f2c35a;
+  color-scheme: dark;
+}
+
+:is(.pie-voyage, .pie-setup-ink)[data-board-ink='ember'] {
+  --hub-paper: #f6e6d2;
+  --hub-paper-deep: #ecd2b4;
+  --hub-ink: #2a1710;
+  --hub-muted: #76564a;
+  --hub-accent: #8d4a2c;
+  --hub-accent-deep: #6a3018;
+  --hub-gold: #d08a1e;
+  --hub-hearth: #b8431f;
+  --hub-berry: #6e2f45;
+  --hub-night: #3a1d1a;
+  --hub-panel: color-mix(in srgb, #fdf3e6 95%, transparent);
+  --hub-line: color-mix(in srgb, #783c1e 28%, transparent);
+  color-scheme: light;
+}
+
+:is(.pie-voyage, .pie-setup-ink)[data-board-ink='frost'] {
+  --hub-paper: #f1f5f7;
+  --hub-paper-deep: #dbe6ec;
+  --hub-ink: #14232e;
+  --hub-muted: #52697a;
+  --hub-accent: #1f7a8c;
+  --hub-accent-deep: #135766;
+  --hub-gold: #b3923f;
+  --hub-hearth: #7d8c96;
+  --hub-berry: #5a6a8c;
+  --hub-night: #0f3142;
+  --hub-panel: color-mix(in srgb, #fbfdfe 95%, transparent);
+  --hub-line: color-mix(in srgb, #14232e 24%, transparent);
+  color-scheme: light;
+}
+
+:is(.pie-voyage, .pie-setup-ink)[data-board-ink='ink'] {
+  --hub-paper: #ffffff;
+  --hub-paper-deep: #efefef;
+  --hub-ink: #000000;
+  --hub-muted: #3a3a3a;
+  --hub-accent: #1a1a1a;
+  --hub-accent-deep: #000000;
+  --hub-gold: #a87400;
+  --hub-hearth: #8a2a12;
+  --hub-berry: #3d2a52;
+  --hub-night: #111111;
+  --hub-panel: #ffffff;
+  --hub-line: color-mix(in srgb, #000000 46%, transparent);
+  color-scheme: light;
+}
+
+/* A palette of its own is a ground of its own: the voyage's panels stand on the board's paper, not the cover's. */
+.pie-voyage[data-board-ink] {
+  color: var(--hub-ink);
+}
+
+.pie-voyage[data-board-ink] > .pie-flow {
+  padding: 0.6rem 0.7rem;
+  border-radius: 0.6rem;
+  background: var(--hub-paper);
+}
+
+.pie-voyage[data-board-ink] .pie-cabinet {
+  background: var(--hub-paper-deep);
+  color: var(--hub-ink);
+}
+
+/* ─── ⚙ Setup, rearranged (2026-12) ──────────────────────────────────────────
+ * Fifteen sections is too many for one row of tabs, so Setup is a small book: five chapters across the top (Seat,
+ * Telling, Room, Company, Ledger), the open chapter's sections under them, and one section's choices below. A field
+ * finds a choice by any word in it. The head, the chapters and the sections never scroll; the choices do. */
+.pie-setup[popover] {
+  grid-template-rows: auto;
+  grid-auto-rows: auto;
+  align-content: start;
+  display: flex;
+  flex-direction: column;
+}
+
+.pie-setup[popover][hidden] {
+  display: none;
+}
+
+.pie-setup[popover] > .pie-setup-panel {
+  flex: 1 1 auto;
+}
+
+.pie-setup-head {
+  flex-wrap: wrap;
+}
+
+.pie-setup-find {
+  flex: 1 1 8rem;
+  min-width: 0;
+  min-height: 2rem;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--hub-line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--hub-paper) 70%, var(--hub-panel));
+  color: var(--hub-ink);
+  font: 0.8rem var(--font-family-body, Georgia, serif);
+}
+
+.pie-setup-find::placeholder {
+  color: var(--hub-muted);
+  font-style: italic;
+}
+
+.pie-setup-find:focus-visible {
+  outline: 2px solid var(--hub-gold);
+  outline-offset: 1px;
+}
+
+/* The board in one line: where the carry is, how it is seated, and what the last choice did. */
+.pie-setup .pie-setup-narrative {
+  margin: 0;
+  padding: 0.4rem 0.65rem;
+}
+
+.pie-setup .pie-setup-narrative p {
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.pie-setup-chapters {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0.2rem;
+  padding: 0.18rem;
+  border: 1px solid var(--hub-line);
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--hub-paper) 62%, transparent);
+}
+
+.pie-setup-chapter {
+  position: relative;
+  min-width: 0;
+  min-height: 2.2rem;
+  padding: 0.2rem 0.15rem;
+  border: 0;
+  border-radius: 0.45rem;
+  background: transparent;
+  color: var(--hub-muted);
+  font: 600 0.7rem var(--font-family-heading, monospace);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.pie-setup-chapter[aria-pressed='true'] {
+  background: var(--hub-ink);
+  color: var(--hub-panel);
+}
+
+.pie-setup-chapter:focus-visible {
+  outline: 2px solid var(--hub-gold);
+  outline-offset: 1px;
+}
+
+.pie-setup-chapter.is-custom::after {
+  content: '';
+  position: absolute;
+  top: 0.22rem;
+  right: 0.3rem;
+  width: 0.32rem;
+  height: 0.32rem;
+  border-radius: 50%;
+  background: var(--hub-gold);
+}
+
+.pie-setup .pie-setup-tabs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0.2rem;
+  overflow: visible;
+}
+
+.pie-setup .pie-setup-tab {
+  grid-auto-flow: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  min-height: 2.4rem;
+  padding: 0.2rem 0.3rem;
+  margin: 0 0 -2px;
+  border-radius: 0.4rem 0.4rem 0 0;
+  font-size: 0.7rem;
+}
+
+.pie-setup .pie-setup-tab[aria-selected='true'] {
+  background: color-mix(in srgb, var(--hub-gold) 22%, var(--hub-panel));
+}
+
+.pie-setup .pie-setup-tab.is-custom::after {
+  top: 0.2rem;
+  right: 0.25rem;
+}
+
+.pie-setup-chapter-says {
+  margin: 0;
+  font: italic 0.8rem/1.35 var(--font-family-body, Georgia, serif);
+  color: var(--hub-muted);
+}
+
+@container pie-setup (max-width: 24rem) {
+  .pie-setup .pie-setup-tab {
+    grid-auto-flow: row;
+    gap: 0.05rem;
+    font-size: 0.62rem;
+  }
+
+  .pie-setup-chapter {
+    font-size: 0.64rem;
+  }
+}
+
+@media (max-height: 30rem) {
+  .pie-setup .pie-setup-narrative,
+  .pie-setup-chapter-says {
+    display: none;
+  }
+}
+
+/* A row's own way back, shown once it differs from the book's. */
+.pie-setup-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.pie-setup-undo {
+  display: inline-grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  padding: 0;
+  border: 1px solid var(--hub-line);
+  border-radius: 50%;
+  background: var(--hub-panel);
+  color: var(--hub-muted);
+  font: 700 0.72rem/1 var(--font-family-heading, monospace);
+  cursor: pointer;
+}
+
+.pie-setup-undo:hover,
+.pie-setup-undo:focus-visible {
+  border-color: var(--hub-ink);
+  color: var(--hub-ink);
+  outline: none;
+}
+
+.pie-setup-from {
+  justify-self: start;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--hub-ink) 9%, transparent);
+  color: var(--hub-muted);
+  font: 600 0.6rem var(--font-family-heading, monospace);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.pie-setup-found-none {
+  margin: 0.4rem 0;
+  font: italic 0.9rem/1.45 var(--font-family-body, Georgia, serif);
+  color: var(--hub-muted);
+}
+
+/* The specimen: the passage now passing, set the way the choices below would set it. */
+.pie-setup-specimen {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--hub-line);
+  border-radius: 0.55rem;
+  background: var(--hub-paper);
+}
+
+.pie-setup-specimen-head {
+  margin: 0;
+  font: 600 0.62rem var(--font-family-heading, monospace);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hub-muted);
+}
+
+.pie-setup-specimen p.pie-setup-specimen-words {
+  margin: 0;
+  padding: 0.35rem 0.6rem 0.35rem 0.75rem;
+  border-left: 3.5px solid var(--hub-gold);
+  border-radius: 0 0.4rem 0.4rem 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--hub-gold) 18%, transparent), color-mix(in srgb, var(--hub-gold) 4%, transparent) 85%);
+  font-family: var(--font-family-body, Georgia, serif);
+  font-size: calc(1.02rem * var(--flow-scale, 1));
+  color: var(--hub-ink);
+}
+
+.pie-setup-specimen[data-flow-mark='rule'] .pie-setup-specimen-words,
+.pie-setup-specimen[data-flow-mark='none'] .pie-setup-specimen-words {
+  background: none;
+}
+
+.pie-setup-specimen[data-flow-mark='none'] .pie-setup-specimen-words {
+  border-left-color: transparent;
+}
+
+.pie-setup-specimen-cap {
+  justify-self: start;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.3rem 0.6rem 0.3rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--hub-ink) 38%, transparent);
+  border-left: 3.5px solid var(--hub-gold);
+  border-radius: 0.4rem;
+  background: var(--hub-panel);
+  font-family: var(--font-family-body, Georgia, serif);
+  font-size: calc(0.9rem * var(--caption-scale, 1));
+  line-height: 1.35;
+}
+
+/* Palettes, as cards painted in themselves. */
+.pie-setup-inks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.6rem, 1fr));
+  gap: 0.4rem;
+}
+
+.pie-setup-ink {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.4rem;
+  border: 1px solid var(--hub-line);
+  border-radius: 0.55rem;
+  background: var(--hub-paper);
+  color: var(--hub-ink);
+  text-align: start;
+  cursor: pointer;
+}
+
+.pie-setup-ink[aria-pressed='true'] {
+  outline: 2.5px solid var(--hub-gold);
+  outline-offset: 1px;
+}
+
+.pie-setup-ink:focus-visible {
+  outline: 2.5px solid var(--hub-accent);
+  outline-offset: 1px;
+}
+
+.pie-setup-ink svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.3rem;
+}
+
+.pie-setup-ink b {
+  font: 700 0.7rem var(--font-family-heading, monospace);
+}
+
+.pie-setup-ink small {
+  font: 0.72rem/1.3 var(--font-family-body, Georgia, serif);
+  color: var(--hub-muted);
+}
+
+.pie-setup-hour {
+  margin: 0;
+  padding: 0.4rem 0.6rem;
+  border-inline-start: 3px solid var(--hub-gold);
+  border-radius: 0 0.4rem 0.4rem 0;
+  background: color-mix(in srgb, var(--hub-paper) 62%, transparent);
+  font: 0.84rem/1.4 var(--font-family-body, Georgia, serif);
+}
+
+/* The company: whoever the hat may settle on, drawn, weighed, and offered the hat. */
+.pie-setup-cast {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.45rem;
+}
+
+@container pie-setup (min-width: 44rem) {
+  .pie-setup-cast { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.pie-setup-carrier {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr);
+  gap: 0.15rem 0.55rem;
+  align-items: start;
+  padding: 0.5rem 0.55rem;
+  border: 1px solid var(--hub-line);
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--hub-paper) 55%, var(--hub-panel));
+}
+
+.pie-setup-carrier.is-chosen {
+  border: 2px solid var(--hub-ink);
+  background: color-mix(in srgb, var(--hub-gold) 20%, var(--hub-panel));
+}
+
+.pie-setup-carrier.is-unmet .pie-setup-carrier-face {
+  opacity: 0.75;
+}
+
+.pie-setup-carrier-face {
+  grid-row: 1 / span 3;
+  line-height: 0;
+}
+
+.pie-setup-carrier-face svg {
+  width: 3.4rem;
+  height: 3.4rem;
+}
+
+.pie-setup-carrier b {
+  font: 700 0.74rem var(--font-family-heading, monospace);
+}
+
+.pie-setup-carrier-says,
+.pie-setup-carrier-knack {
+  margin: 0;
+  font: 0.78rem/1.35 var(--font-family-body, Georgia, serif);
+}
+
+.pie-setup-carrier-says {
+  font-style: italic;
+  color: var(--hub-muted);
+}
+
+.pie-setup-carrier-foot {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem 0.5rem;
+  margin-top: 0.2rem;
+}
+
+.pie-setup-carrier-seen {
+  font: 0.64rem var(--font-family-heading, monospace);
+  color: var(--hub-muted);
+}
+
+.pie-setup-stats {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.3rem;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pie-setup-stats li {
+  display: grid;
+  gap: 0.12rem;
+  font: 0.58rem var(--font-family-heading, monospace);
+  color: var(--hub-muted);
+}
+
+.pie-setup-stats i {
+  display: block;
+  height: 0.28rem;
+  border-radius: 1rem;
+  background: linear-gradient(90deg, var(--hub-accent) calc(var(--stat) * 100%), color-mix(in srgb, var(--hub-ink) 14%, transparent) 0);
+}
+
+.pie-setup-give,
+.pie-setup-follow,
+.pie-setup-switch {
+  min-height: 1.9rem;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--hub-line);
+  border-radius: 999px;
+  background: var(--hub-panel);
+  color: var(--hub-ink);
+  font: 600 0.68rem var(--font-family-heading, monospace);
+  cursor: pointer;
+}
+
+:is(.pie-setup-give, .pie-setup-follow, .pie-setup-switch)[aria-pressed='true'] {
+  border-color: var(--hub-ink);
+  background: var(--hub-ink);
+  color: var(--hub-panel);
+}
+
+:is(.pie-setup-give, .pie-setup-follow, .pie-setup-switch):focus-visible {
+  outline: 2px solid var(--hub-gold);
+  outline-offset: 2px;
+}
+
+.pie-setup-others {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.4rem, 1fr));
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pie-setup-others li {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  gap: 0.1rem 0.45rem;
+  align-items: center;
+  padding: 0.3rem 0.4rem;
+  border: 1px solid color-mix(in srgb, var(--hub-line) 60%, transparent);
+  border-radius: 0.5rem;
+  font: 0.76rem/1.3 var(--font-family-body, Georgia, serif);
+}
+
+.pie-setup-others li > span:first-child {
+  grid-row: 1 / span 2;
+  line-height: 0;
+}
+
+.pie-setup-others svg {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+.pie-setup-others b {
+  font: 700 0.68rem var(--font-family-heading, monospace);
+}
+
+.pie-setup-others small {
+  color: var(--hub-muted);
+}
+
+/* Tropes: one winding track, as far as this reader has come along it. */
+.pie-setup-tropes {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pie-setup-trope {
+  border: 1px solid var(--hub-line);
+  border-radius: 0.55rem;
+  background: color-mix(in srgb, var(--hub-paper) 55%, var(--hub-panel));
+}
+
+.pie-setup-trope.is-followed {
+  border: 2px solid var(--hub-ink);
+}
+
+.pie-setup-trope > summary {
+  display: grid;
+  grid-template-columns: 1.7rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.6rem;
+  padding: 0.3rem 0.55rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.pie-setup-trope > summary::-webkit-details-marker {
+  display: none;
+}
+
+.pie-setup-trope-sigil {
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--hub-ink);
+  color: var(--hub-panel);
+  font: 700 0.86rem/1 var(--font-family-mono, ui-monospace, monospace);
+}
+
+.pie-setup-trope.is-unmet .pie-setup-trope-sigil {
+  background: transparent;
+  border: 1px dashed var(--hub-muted);
+  color: var(--hub-muted);
+}
+
+.pie-setup-trope-name {
+  min-width: 0;
+  font: 700 0.76rem var(--font-family-heading, monospace);
+}
+
+.pie-setup-trope-name small {
+  display: block;
+  font: 0.74rem/1.3 var(--font-family-body, Georgia, serif);
+  color: var(--hub-muted);
+}
+
+.pie-setup-trope-reach {
+  display: flex;
+  gap: 0.16rem;
+}
+
+.pie-setup-trope-reach i {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  border: 1px solid var(--hub-muted);
+}
+
+.pie-setup-trope-reach i.is-reached {
+  border-color: var(--hub-gold);
+  background: var(--hub-gold);
+}
+
+.pie-setup-trope-body {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0 0.6rem 0.6rem;
+  font: 0.84rem/1.45 var(--font-family-body, Georgia, serif);
+}
+
+.pie-setup-trope-body p {
+  margin: 0;
+}
+
+.pie-setup-trope-body p b {
+  font: 700 0.64rem var(--font-family-heading, monospace);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--hub-muted);
+}
+
+.pie-setup-trope-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.pie-setup-trope-kinds canvas {
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 0.35rem;
+  background: color-mix(in srgb, var(--hub-paper) 80%, transparent);
+}
+
+.pie-setup-trope-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+}
+
+.pie-setup-trope-foot a {
+  font: 0.7rem var(--font-family-heading, monospace);
+}
+
+/* Trials: the reader's own switches for the lanes, said as what turns on and what stays. */
+.pie-setup-trial {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.2rem 0.6rem;
+  align-items: start;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--hub-line) 60%, transparent);
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--hub-panel) 65%, transparent);
+}
+
+.pie-setup-trial.is-on {
+  border-inline-start: 3px solid var(--hub-gold);
+}
+
+.pie-setup-trial b {
+  font: 700 0.74rem var(--font-family-heading, monospace);
+}
+
+.pie-setup-trial p {
+  grid-column: 1 / -1;
+  margin: 0;
+  font: 0.8rem/1.4 var(--font-family-body, Georgia, serif);
+  color: color-mix(in srgb, var(--hub-ink) 80%, var(--hub-muted));
+}
+
+.pie-setup-trial p.pie-setup-trial-now {
+  font-style: italic;
+  color: var(--hub-muted);
+}
+
+/* The ledger: every choice that differs from the book's, in one place. */
+.pie-setup-ledger {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pie-setup-ledger li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--hub-line) 60%, transparent);
+  border-inline-start: 3px solid var(--hub-gold);
+  border-radius: 0.4rem;
+  font: 0.82rem/1.35 var(--font-family-body, Georgia, serif);
+}
+
+.pie-setup-ledger b {
+  font: 700 0.68rem var(--font-family-heading, monospace);
+}
+
+.pie-setup-ledger small {
+  color: var(--hub-muted);
+}
+
+.pie-setup-ledger-go {
+  padding: 0.1rem 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--hub-ink) 9%, transparent);
+  color: var(--hub-ink);
+  font: 600 0.62rem var(--font-family-heading, monospace);
+  cursor: pointer;
+}
+
+@media (pointer: coarse) {
+  .pie-setup-give,
+  .pie-setup-follow,
+  .pie-setup-switch { min-height: 2.3rem; }
+  .pie-setup-undo { width: 1.8rem; height: 1.8rem; }
+}
+
+/* A sheet is short: its head keeps to what is being chosen. The board's one-line reading is an answer there, shown
+ * once a choice has been made; and a section's epigraph sits close over its choices. */
+.pie-setup.is-sheet .pie-setup-narrative:not([data-fresh]) {
+  display: none;
+}
+
+.pie-setup-panel > .pie-setup-epigraph {
+  margin: 0;
+  padding-bottom: 0.4rem;
+}
+
+.pie-setup-panel > .pie-setup-epigraph + .pie-setup-subhead {
+  margin-block-start: 0;
+}
+
+.pie-setup.is-sheet .pie-setup-panel > .pie-setup-epigraph {
+  font-size: 0.82rem;
+  line-height: 1.35;
+}

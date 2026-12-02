@@ -24,6 +24,7 @@ Loaded when working on the home page or *Exactly One Pie* (`pie-game.mjs`, `pie-
 - `vector-parts.mjs` (`// @ts-check`) — shared `Path2D` vector part grammar (`VECTOR_PARTS`), `computeCarrierPose` (beat-coupled articulated rig; Figure stays plain ink lines; reduced motion zeroes bob/sway), and `createStampCache` (palette-aware LRU `OffscreenCanvas`/canvas stamp cache).
 - `things.mjs` — `BUILTIN_THING_RENDERERS` table + `registerThingRenderer` / `unregisterThingRenderer`, plus `drawThing`, `drawMime`, `drawClown`, `drawWedge`, seal loading.
 - `cast.mjs` — `registerCarrierRenderer` / `unregisterCarrierRenderer`, `drawFigure` (canon plain-line ink), `drawBody` (articulated carrier rig), `drawPie` (recipe crust/glaze rendering), `drawHat`, `drawSpill`, `drawBoof`, `drawBoonWAP`, `drawBaneWAP`, `drawEscorts`, `drawFlight`, `drawBursts`.
+- `hour.mjs` (`// @ts-check`) — the board's hour: `hourOfLight` reads a scene sketch's `light` line into an hour of the day, `HourMode` is the closed set `HOUR_MODES` (and the Hour row, and its teaching lines), `hourModeOf` reads a stored choice back into that set, `hourFor` picks the hour (the passage, the chapter as a day, an hour held, the reader's clock) and does not type-check until every mode is handled, `hourWash` returns palette weights, stars, lamps and the sun or moon's place. Draws nothing. A name of the day (`morning`, `day`, `afternoon`, `twilight`) is not a mode.
 - `hud.mjs` — corvid flock, lane bands, place lights, scene backdrop, aim needle, dust, section rules, rain, shelves, HUD chrome, foretold banners, depth guides, dimension flash, land quality, carrier tune, hop gauge, whimsy.
 
 ### `pie/sim/` — Simulation data, accessibility & input
@@ -33,7 +34,8 @@ Loaded when working on the home page or *Exactly One Pie* (`pie-game.mjs`, `pie-
 - `input.mjs` — keyboard (including `R` ARIA readout), pointer drag/flick/tap, touch buttons, `ResizeObserver`, theme `MutationObserver`, sound toggle.
 
 ### `pie/ui/` — Interactive chrome & workbench
-- `setup.mjs` — Setup drawer/sheet, layout presets, hold selection, `^board{}` line UI, sound clusters, domain tuning dials, cabinet/story-strip resize grips, pinch/wheel zoom.
+- `setup.mjs` — Setup drawer/sheet: its chapters (`SETUP_CHAPTERS` in `pie-frame.mjs`) and sections, the find field, every row with its own way back, layout presets, hold selection, `^board{}` line UI, sound clusters, cabinet/story-strip resize grips, pinch/wheel zoom. `setChoice(key, value)` is the one path a choice takes.
+- `setup-tabs.mjs` — the drawn sections: the reading specimen, palette cards and the hour's readout, the company under the hat, tropes as far as the reader has come, the trials the lanes read, and `applyLook` (the voyage's reading and palette attributes). `LIVE_DIALS` lists the tuning dials something reads; a dial with no reader is not shown.
 - `cards.mjs` — `SPRITES` legend & recipe previews, lore shelf, almanac/QA cards, Ask mode inspection, card reveal queue, start card modes.
 - `workbench.mjs` — Spw power-up bench, scrubbable tuning desk, universal `pasteSpell` router, thumbs pad, view/show/bias/points panels, fullscreen manager, asset manifest sheet.
 
@@ -48,6 +50,10 @@ Loaded when working on the home page or *Exactly One Pie* (`pie-game.mjs`, `pie-
 - **New lane obstacle / wonder renderer**: call `registerThingRenderer(kind, (t, ctx, helpers) => { ... })` from `pie-game.mjs` or `pie/render/things.mjs`.
 - **New carrier visual**: call `registerCarrierRenderer(carrierId, ({ ctx, x, y, tilt, pose, ... }) => { ... })`. Never alter the Figure's plain-line ink canon (`drawFigure`).
 - **New jazz style or material sound**: call `registerJazzStyle(name, spec)`, `registerWonderSyntax(kind, spec)`, `registerMaterialSound(kind, fn)`, or `registerAmbience(scene, fn)` from `pie-sound.mjs` / `pie/audio/`.
+
+- **New Setup row**: add it to `SETUP` and a section of `SETUP_GROUPS` in `pie-frame.mjs`, and its teaching lines to `HANDLES` in `pie/tune/scene.mjs`. That is all it needs to be drawn, found by the find field, written on the `^board{}` line, listed in the ledger and kept across visits (`pie/sim/record.mjs` `readView` keeps every row's value by the table). A default a returning player should not be moved off goes in `NEWCOMER` there, not in the table.
+- **New board palette**: a `[data-board-ink='…']` block in `pie.css` (the nine tones the canvas reads), an option on the `boardInk` row, a card in `INKS` (`setup-tabs.mjs`).
+- **New place's roadside**: a branch in `drawRoadside` (`pie-draw.mjs`); keep it to the road's outer few pixels so nothing at the side reads as something in a lane.
 
 ## Invariants checked by tools
 

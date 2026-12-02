@@ -9,7 +9,7 @@ import { CAPTION, captionsOf, captionSeconds, skipAhead } from './pie-pacing.mjs
  * @param {object} deps
  */
 export function initStoryLane({
-  getCtx, W, H, record, getPanelPlan, reduced, getColors, mix, getFlowProse,
+  getCtx, W, H, record, setting, getPanelPlan, reduced, getColors, mix, getFlowProse,
   getRun, getState, getGlassFoot, airborne, inLaneOf, lean, onStoryKeep,
   showToast, sfx, say, reactionsOn, react, meanwhile
 }) {
@@ -126,7 +126,8 @@ export function initStoryLane({
     const since = Math.max(0, run.t - L.stepT);
     L.stepT = run.t;
     if (busy && L.cap && L.capHeld < CAPTION.waitsForRoad) L.capHeld += Math.min(since, 0.1);
-    const need = L.cap ? captionSeconds(L.cap) + L.capHeld : 0;
+    // ⚙ Setup › How it reads › Caption time: a reader's own pace, as a share of the time the words take.
+    const need = L.cap ? captionSeconds(L.cap) * (Number(setting('captionHold')) || 1) + L.capHeld : 0;
     if (L.capQ.length && (!L.cap || run.t - L.capAt >= need)) {
       // Fallen behind: let go back to where the newest sentence opens, never into the middle of one.
       const skip = skipAhead(L.capQ);
@@ -290,7 +291,10 @@ export function initStoryLane({
     const ctx = getCtx();
     const colors = getColors();
     ctx.save();
-    ctx.font = '500 14.5px Georgia, serif';
+    const size = Number(setting('captionSize')) || 1;
+    const face = setting('flowFace') === 'book' ? 'Georgia, serif' : 'system-ui, -apple-system, "Segoe UI", sans-serif';
+    ctx.font = `500 ${(14.5 * size).toFixed(1)}px ${face}`;
+    if (setting('flowFace') === 'spaced') { try { ctx.letterSpacing = '0.4px'; ctx.wordSpacing = '1.6px'; } catch { /* an older canvas */ } }
     const maxW = W - 38;
     const lines = [];
     let line = '';
@@ -303,7 +307,7 @@ export function initStoryLane({
     if (lines.length > 3) shown[2] = `${shown[2].replace(/[,;:]?$/, '')}…`;
     const age = run.t - laneStory.shownAt;
     const y0 = Math.max(92, getGlassFoot() + 6);
-    const lineH = 19.5;
+    const lineH = 19.5 * size;
     const h = shown.length * lineH + 14;
     ctx.globalAlpha = reduced?.matches ? 1 : Math.min(1, age / 0.22);
     ctx.shadowColor = 'rgba(18, 16, 22, 0.14)';

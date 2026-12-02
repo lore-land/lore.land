@@ -60,6 +60,19 @@ async function seed(page, store) {
   await page.ev(`(() => { localStorage.clear(); sessionStorage.clear(); for (const [k, v] of Object.entries(${JSON.stringify(store)})) localStorage.setItem(k, JSON.stringify(v)); })()`);
 }
 
+/* ⚙ Setup is a small book: chapters across the top, the open chapter's sections under them. A section's tab is in
+ * the page once its chapter is open, so reaching one opens its chapter first. */
+/** @param {string} id */
+const OPEN_TAB = (id) => `(() => { const s = document.querySelector('[data-pie-setup]'); for (const c of s.querySelectorAll('[data-chapter]')) { if (s.querySelector('[data-tab=${id}]')) break; c.click(); } const t = s.querySelector('[data-tab=${id}]'); t?.click(); return Boolean(t); })()`;
+/** Open Setup at a section. @param {Page} page @param {string} id */
+async function setupAt(page, id) {
+  await page.waitFor(`document.querySelector('[data-pie-setup-toggle]')`);
+  await page.ev(`(() => { const o = document.querySelector('[data-pie-setup]'); if (o.hidden) document.querySelector('[data-pie-setup-toggle]').click(); })()`);
+  await page.waitFor(`document.querySelector('[data-pie-setup] [data-chapter]')`);
+  if (!(await page.ev(OPEN_TAB(id)))) throw new Error(`Setup has no section ${id}`);
+  await page.waitFor(`document.querySelector('[data-pie-setup] [data-tab=${id}][aria-selected=true]')`);
+}
+
 /** @type {[string, (page: Page) => Promise<void>][]} */
 const SCENARIOS = [
   ['the game clock runs, and a set-aside chapter is stepped over', async (page) => {
@@ -203,7 +216,7 @@ const SCENARIOS = [
       await page.waitFor(`document.querySelector('[data-pie-setup-toggle]')?.offsetParent`);
       await page.ev(`document.querySelector('.pie-cabinet').scrollIntoView({ block: 'start', behavior: 'instant' }); document.querySelector('[data-pie-setup-toggle]').click()`);
       await page.waitFor(`document.querySelector('[data-pie-setup]').matches(':popover-open')`);
-      const seen = await page.ev(`(() => { const s = document.querySelector('[data-pie-setup]'); const a = s.getBoundingClientRect(); const b = document.querySelector('.pie-screen').getBoundingClientRect(); const ix = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)); const iy = Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)); const wide = [...s.querySelectorAll('[role=tab]')].some((t) => { t.click(); const p = s.querySelector('.pie-setup-panel'); return p.scrollWidth > p.clientWidth + 1; }); return { covered: (ix * iy) / (b.width * b.height), wide }; })()`);
+      const seen = await page.ev(`(() => { const s = document.querySelector('[data-pie-setup]'); const a = s.getBoundingClientRect(); const b = document.querySelector('.pie-screen').getBoundingClientRect(); const ix = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)); const iy = Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)); const wide = [...s.querySelectorAll('[data-chapter]')].map((c) => c.dataset.chapter).some((c) => { s.querySelector('[data-chapter=' + c + ']').click(); return [...s.querySelectorAll('[role=tab]')].map((t) => t.dataset.tab).some((id) => { s.querySelector('[data-tab=' + id + ']').click(); const p = s.querySelector('.pie-setup-panel'); return p.scrollWidth > p.clientWidth + 1 || s.scrollWidth > s.clientWidth + 1; }); }); return { covered: (ix * iy) / (b.width * b.height), wide }; })()`);
       if (seen.covered > 0.62) throw new Error(`Setup covers ${Math.round(seen.covered * 100)}% of the lanes at ${w}`);
       if (seen.wide) throw new Error(`a section of Setup runs off its side at ${w}`);
     }
@@ -486,10 +499,7 @@ const SCENARIOS = [
     await page.setViewport(1200, 900);
     await seed(page, { 'lore.pie.v1': { ...PLAYER, sound: true } });
     await page.goto('/pie/');
-    await page.waitFor(`document.querySelector('[data-pie-setup-toggle]')`);
-    await page.ev(`document.querySelector('[data-pie-setup-toggle]').click()`);
-    await page.waitFor(`document.querySelector('[data-pie-setup] [data-tab=music]')`);
-    await page.ev(`document.querySelector('[data-pie-setup] [data-tab=music]').click()`);
+    await setupAt(page, 'music');
     const chosen = [['feel', 'jazz'], ['wap', 'cream'], ['steps', 'tiptoe'], ['cues', 'shaped']];
     for (const [key, value] of chosen) {
       await page.waitFor(`document.querySelector('.pie-setup-opt[data-key=${key}][data-value=${value}]')`, { timeoutMs: 3000 });
@@ -509,7 +519,7 @@ const SCENARIOS = [
     await page.waitFor(`document.querySelectorAll('.pie-setup-beat[data-glow=on]').length === 1`);
     const kept = await page.ev(`JSON.parse(localStorage.getItem('lore.pie.v1') || '{}').view || {}`);
     if (chosen.some(([key, value]) => kept[key] !== value)) throw new Error(`the sounds chosen were not kept: ${JSON.stringify(kept)}`);
-    await page.ev(`document.querySelector('[data-pie-setup] [data-tab=layouts]')?.click()`);
+    await setupAt(page, 'layouts');
     await page.waitFor(`document.querySelector('.pie-setup-board-line')`, { timeoutMs: 3000 });
     const line = await page.ev(`document.querySelector('.pie-setup-board-line').textContent`);
     if (!chosen.every(([key, value]) => line.includes(`=${key}[${value}]`))) throw new Error(`the board line does not say the sounds chosen: ${line}`);
@@ -523,18 +533,32 @@ const SCENARIOS = [
     await page.waitFor(`document.querySelector('[data-pie-setup-toggle]')`);
     await page.ev(`document.querySelector('[data-pie-setup-toggle]').click()`);
     await page.waitFor(`document.querySelector('.pie-setup-steps')`);
+    // Every chapter's sections fit the phone's width with their words showing; no row scrolls sideways, and there is no dropdown.
     const tabs = await page.ev(`(() => {
-      const pane = document.querySelector('.pie-setup-tabs');
-      const labels = [...pane.querySelectorAll('[role=tab]')].every((tab) => {
-        const b = tab.getBoundingClientRect();
-        const label = tab.querySelector('.pie-setup-tab-words').getBoundingClientRect();
-        return b.width > 0 && label.width > 2 && label.height > 2;
+      const s = document.querySelector('[data-pie-setup]');
+      const fits = (pane) => pane.scrollWidth <= pane.clientWidth + 1;
+      let count = 0;
+      let labels = true;
+      let overflow = !fits(s.querySelector('.pie-setup-chapters'));
+      const chapters = [...s.querySelectorAll('[data-chapter]')].map((c) => c.dataset.chapter);
+      chapters.forEach((c) => {
+        s.querySelector('[data-chapter=' + c + ']').click();
+        const pane = s.querySelector('.pie-setup-tabs');
+        if (!fits(pane)) overflow = true;
+        [...pane.querySelectorAll('[role=tab]')].forEach((tab) => {
+          count += 1;
+          const b = tab.getBoundingClientRect();
+          const label = tab.querySelector('.pie-setup-tab-words').getBoundingClientRect();
+          if (!(b.width > 0 && label.width > 2 && label.height > 2)) labels = false;
+        });
       });
-      return { count: pane.childElementCount, labels, overflow: pane.scrollWidth > pane.clientWidth, dropdown: Boolean(document.querySelector('.pie-setup-jump')) };
+      s.querySelector('[data-chapter=' + chapters[0] + ']').click();
+      return { chapters: chapters.length, count, labels, overflow, dropdown: Boolean(document.querySelector('.pie-setup-jump')), first: s.querySelector('[aria-selected=true]')?.dataset.tab };
     })()`);
-    if (tabs.count < 8 || !tabs.labels || tabs.overflow || tabs.dropdown) throw new Error(`Setup's phone tabs do not fit: ${JSON.stringify(tabs)}`);
-    const walked = await page.ev(`(async () => { const seen = []; for (let i = 0; i < 12; i += 1) { const tab = document.querySelector('[data-pie-setup] [aria-selected=true]')?.dataset.tab; seen.push(tab); const next = document.querySelector('.pie-setup-step.is-on'); if (!next) break; next.click(); await new Promise((r) => setTimeout(r, 60)); } return seen; })()`);
-    if (walked.length < 6 || walked[walked.length - 1] !== 'guide' || new Set(walked).size !== walked.length) throw new Error(`the steps did not walk Setup once through: ${walked.join(' > ')}`);
+    if (tabs.chapters < 4 || tabs.count < 12 || !tabs.labels || tabs.overflow || tabs.dropdown) throw new Error(`Setup's phone tabs do not fit: ${JSON.stringify(tabs)}`);
+    if (tabs.first !== 'layouts') throw new Error(`Setup's first chapter opened at ${tabs.first}, not its first section`);
+    const walked = await page.ev(`(async () => { const seen = []; for (let i = 0; i < 24; i += 1) { const tab = document.querySelector('[data-pie-setup] [aria-selected=true]')?.dataset.tab; seen.push(tab); const next = document.querySelector('.pie-setup-step.is-on'); if (!next) break; next.click(); await new Promise((r) => setTimeout(r, 60)); } return seen; })()`);
+    if (walked.length < 12 || walked[walked.length - 1] !== 'guide' || new Set(walked).size !== walked.length) throw new Error(`the steps did not walk Setup once through: ${walked.join(' > ')}`);
     const kept = await page.ev(`JSON.parse(localStorage.getItem('lore.pie.v1')).view.setupTab`);
     if (kept !== 'guide') throw new Error(`Setup did not keep where it was left (${kept})`);
     await page.ev(`document.querySelector('.pie-setup-close').click()`);
@@ -542,7 +566,7 @@ const SCENARIOS = [
     await page.waitFor(`document.querySelector('[data-pie-setup] [aria-selected=true]')`);
     const reopened = await page.ev(`document.querySelector('[data-pie-setup] [aria-selected=true]').dataset.tab`);
     if (reopened !== 'guide') throw new Error(`Setup reopened at ${reopened}, not where it was left`);
-    await page.ev(`document.querySelector('[data-pie-setup] [data-tab=layouts]').click()`);
+    await setupAt(page, 'layouts');
     await page.waitFor(`document.querySelector('.pie-setup-board-line')`);
     const linked = await page.ev(`(() => {
       const selected = document.querySelector('.pie-setup-tab[aria-selected=true]');
@@ -555,25 +579,118 @@ const SCENARIOS = [
     await page.setViewport(390, 844, { mobile: true });
     await seed(page, { 'lore.pie.v1': { ...PLAYER, sound: true } });
     await page.goto('/pie/');
-    await page.waitFor(`document.querySelector('[data-pie-setup-toggle]')`);
-    await page.ev(`document.querySelector('[data-pie-setup-toggle]').click()`);
-    await page.waitFor(`document.querySelector('.pie-setup-tab[data-tab=tuning]')`);
-    await page.ev(`document.querySelector('.pie-setup-tab[data-tab=tuning]').click()`);
+    await setupAt(page, 'tuning');
     await page.waitFor(`document.querySelector('.pie-setup-dial input[data-domain=arcs][data-dial=recovery_grace]')`);
     await page.ev(`(() => { const i = document.querySelector('input[data-domain=arcs][data-dial=recovery_grace]'); i.value = '1.4'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`);
     const stored = await page.ev(`JSON.parse(localStorage.getItem('lore.pie.tuning.v1') || '{}').arcs?.recovery_grace`);
     if (stored !== 1.4) throw new Error(`game tuning was not stored (${stored})`);
     await page.goto('/pie/');
-    await page.waitFor(`document.querySelector('[data-pie-setup-toggle]')`);
-    await page.ev(`document.querySelector('[data-pie-setup-toggle]').click()`);
-    await page.waitFor(`document.querySelector('.pie-setup-tab[data-tab=tuning]')`);
-    await page.ev(`document.querySelector('.pie-setup-tab[data-tab=tuning]').click()`);
+    await setupAt(page, 'tuning');
     await page.waitFor(`document.querySelector('input[data-domain=arcs][data-dial=recovery_grace]')`);
     const restored = await page.ev(`Number(document.querySelector('input[data-domain=arcs][data-dial=recovery_grace]').value)`);
     if (restored !== 1.4) throw new Error(`game tuning returned as ${restored}, not 1.4`);
     await page.ev(`document.querySelector('.pie-setup-reset').click()`);
     const reset = await page.ev(`localStorage.getItem('lore.pie.tuning.v1')`);
     if (reset !== null) throw new Error(`Reset left tuning behind: ${reset}`);
+  }],
+  ['a choice made in Setup is still there on the next visit, whichever row it is', async (page) => {
+    // Rows added after the first ones were dropped on reload (kept in the page, lost from the record): voicing, swing, the ear.
+    await page.setViewport(1200, 900);
+    await seed(page, { 'lore.pie.v1': { ...PLAYER, sound: false } });
+    await page.goto('/pie/');
+    await setupAt(page, 'music');
+    for (const [key, value] of [['voicing', 'velvet'], ['swing', 'deep'], ['ear', 'warm']]) {
+      await page.ev(`document.querySelector('.pie-setup-opt[data-key=${key}][data-value=${value}]').click()`);
+    }
+    await setupAt(page, 'board');
+    await page.ev(`document.querySelector('.pie-setup-ink[data-value=lantern]').click()`);
+    await page.waitFor(`document.querySelector('.pie-voyage').dataset.boardInk === 'lantern'`);
+    await setupAt(page, 'reading');
+    await page.ev(`document.querySelector('.pie-setup-opt[data-key=flowLead][data-value="1.95"]').click()`);
+    await page.goto('/pie/');
+    await page.waitFor(`document.querySelector('[data-pie-setup-toggle]') && document.querySelector('.pie-voyage').dataset.boardInk === 'lantern'`);
+    const kept = await page.ev(`(() => { const v = JSON.parse(localStorage.getItem('lore.pie.v1')).view; const voyage = document.querySelector('.pie-voyage'); return { voicing: v.voicing, swing: v.swing, ear: v.ear, ink: v.boardInk, lead: v.flowLead, leadShown: voyage.style.getPropertyValue('--flow-lead'), paper: getComputedStyle(voyage).getPropertyValue('--hub-paper').trim() }; })()`);
+    if (kept.voicing !== 'velvet' || kept.swing !== 'deep' || kept.ear !== 'warm' || kept.ink !== 'lantern' || kept.lead !== 1.95) throw new Error(`choices were not kept across a visit: ${JSON.stringify(kept)}`);
+    if (kept.leadShown !== '1.95' || kept.paper !== '#131a2b') throw new Error(`kept choices were not applied on the next visit: ${JSON.stringify(kept)}`);
+    // Where Setup was left is kept too, and the ledger says what is not the book's.
+    await setupAt(page, 'yours');
+    const ledger = await page.ev(`[...document.querySelectorAll('.pie-setup-ledger [data-ledger]')].map((li) => li.dataset.ledger)`);
+    for (const key of ['voicing', 'swing', 'ear', 'boardInk', 'flowLead']) if (!ledger.includes(key)) throw new Error(`the ledger does not list ${key}: ${ledger.join(', ')}`);
+    await page.ev(`document.querySelector('.pie-setup-ledger [data-ledger=boardInk] .pie-setup-undo').click()`);
+    await page.waitFor(`!document.querySelector('.pie-voyage').dataset.boardInk && !document.querySelector('.pie-setup-ledger [data-ledger=boardInk]')`);
+  }],
+  ['the find field finds a choice by a word in it, from any section, and the choice works from there', async (page) => {
+    await page.setViewport(390, 844, { mobile: true });
+    await seed(page, { 'lore.pie.v1': PLAYER });
+    await page.goto('/pie/');
+    await setupAt(page, 'layouts');
+    const type = (/** @type {string} */ words) => page.ev(`(() => { const f = document.querySelector('.pie-setup-find'); f.focus(); f.value = ${JSON.stringify(words)}; f.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+    await type('lanterns');
+    const found = await page.ev(`[...document.querySelectorAll('.pie-setup-panel [data-row]')].map((r) => r.dataset.row)`);
+    if (!found.includes('boardHour')) throw new Error(`"lanterns" did not find the board's hour (found ${found.join(', ') || 'nothing'})`);
+    await page.ev(`document.querySelector('.pie-setup-panel .pie-setup-opt[data-key=boardHour][data-value=night]').click()`);
+    const after = await page.ev(`(() => ({ kept: JSON.parse(localStorage.getItem('lore.pie.v1')).view.boardHour, still: document.querySelector('.pie-setup-find').value, rows: document.querySelectorAll('.pie-setup-panel [data-row=boardHour]').length }))()`);
+    if (after.kept !== 'night' || after.still !== 'lanterns' || after.rows !== 1) throw new Error(`a choice made from the find field did not hold, or lost the field: ${JSON.stringify(after)}`);
+    await type('zzzz');
+    if (!(await page.ev(`Boolean(document.querySelector('.pie-setup-found-none'))`))) throw new Error('a word nothing answers to did not say so');
+    await type('');
+    if (!(await page.ev(`document.querySelector('[data-pie-setup] [data-tab=layouts][aria-selected=true]') && Boolean(document.querySelector('.pie-setup-layouts'))`))) throw new Error('clearing the find field did not return to the section that was open');
+  }],
+  ['the hat goes to whoever Setup gives it to, stays when told to, and moves every chapter when told to', async (page) => {
+    await page.setViewport(1200, 900);
+    await seed(page, { 'lore.pie.v1': { ...PLAYER, view: { ...PLAYER.view, carrier: 'porter', hat: 'stays' } } });
+    await page.goto('/pie/?chapter=1');
+    await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-card-action]')`);
+    await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
+    await page.waitFor(`__pieTest.state === 'running' && __pieTest.run`);
+    const stayed = await page.ev(`(() => { const t = __pieTest; const seen = [t.run.carrier.id]; for (let i = 0; i < 6; i += 1) { t.closeLeg(); t.enterChapter(t.run.chapter + 1, { closed: 'carried', note: '' }); seen.push(t.run.carrier.id); } return seen; })()`);
+    if (stayed.some((/** @type {string} */ id) => id !== 'porter')) throw new Error(`the porter was given the hat to keep, and it went ${stayed.join(' > ')}`);
+    await page.ev(`(() => { const r = JSON.parse(localStorage.getItem('lore.pie.v1')); r.view.hat = 'turns'; r.view.carrier = 'lot'; localStorage.setItem('lore.pie.v1', JSON.stringify(r)); })()`);
+    await page.goto('/pie/?chapter=1');
+    await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-card-action]')`);
+    await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
+    await page.waitFor(`__pieTest.state === 'running' && __pieTest.run`);
+    const turned = await page.ev(`(() => { const t = __pieTest; const seen = [t.run.carrier.id]; for (let i = 0; i < 5; i += 1) { t.closeLeg(); t.enterChapter(t.run.chapter + 1, { closed: 'carried', note: '' }); seen.push(t.run.carrier.id); } return seen; })()`);
+    if (turned.some((/** @type {string} */ id, /** @type {number} */ i) => i > 0 && id === turned[i - 1])) throw new Error(`the hat was to move every chapter, and it went ${turned.join(' > ')}`);
+  }],
+  ['the board takes its hour from the passage beside it, and a chapter lays its name across the road', async (page) => {
+    await page.setViewport(1200, 900);
+    await seed(page, { 'lore.pie.v1': { ...PLAYER, view: { ...PLAYER.view, boardHour: 'passage', boardSill: 'named', boardEdge: 'dressed', boardTrack: 'ring' } } });
+    await page.goto('/pie/?chapter=6');
+    await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-card-action]')`);
+    await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
+    await page.waitFor(`__pieTest.state === 'running' && __pieTest.run?.leg`);
+    const sill = await page.ev(`__pieTest.run.rules.find((r) => r.chapter === 6)?.title`);
+    if (sill !== 'Lanterns of Bonk City') throw new Error(`Chapter Six laid no doorstep with its name (${sill})`);
+    // Six opens on a sketched section: "deep blue dusk; every lantern along the winding alleys glows".
+    await page.waitFor(`__pieTest.run.lastHour != null`, { timeoutMs: 15000 });
+    const hour = await page.ev(`__pieTest.run.lastHour`);
+    if (!(hour > 0.6 && hour < 0.9)) throw new Error(`Six's first sketched passage is dusk, and the board's hour came out ${hour}`);
+    // The sky is not the place's plain light: its top has leaned toward the hour. Read from the canvas, top row, mid lane gap.
+    await new Promise((r) => setTimeout(r, 2500));
+    const said = await (async () => { await setupAt(page, 'board'); return page.ev(`document.querySelector('.pie-setup-hour')?.textContent || ''`); })();
+    if (!/^Now: (dusk|twilight)/.test(said) || !/From the page/.test(said)) throw new Error(`Setup does not say the hour and the page it came from: ${said}`);
+    const { exceptions } = page.problems();
+    if (exceptions.length) throw new Error(`the dressed, lit board threw: ${JSON.stringify(exceptions).slice(0, 300)}`);
+  }],
+  ['a trope followed in Setup sends its things up the lanes more often', async (page) => {
+    await page.setViewport(1200, 900);
+    const count = async (/** @type {string} */ follow) => {
+      await seed(page, { 'lore.pie.v1': { ...PLAYER, view: { ...PLAYER.view, ...(follow ? { tropeFollow: follow } : {}) } } });
+      await page.goto('/pie/?chapter=1');
+      await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-card-action]')`);
+      await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
+      await page.waitFor(`__pieTest.state === 'running' && __pieTest.run?.leg`);
+      // The tropes load beside the game; a carry begun before they have is not following anything yet.
+      await new Promise((r) => setTimeout(r, 600));
+      return page.ev(`(() => { const t = __pieTest; let n = 0; for (let i = 0; i < 900; i += 1) { t.run.things = []; t.run.breath = 0; t.spawnRow(); n += t.run.things.filter((x) => x.kind === 'berry').length; } return n; })()`);
+    };
+    const plain = await count('');
+    const followed = await count('glimpse');
+    if (!(followed > plain * 1.3)) throw new Error(`following the kindly glimpse brought ${followed} boonberries in 900 rows, against ${plain} unfollowed`);
+    // And Setup says so: the trope is marked followed, and the ledger lists it.
+    await setupAt(page, 'tropes');
+    if (!(await page.ev(`document.querySelector('.pie-setup-trope[data-trope=glimpse]')?.classList.contains('is-followed')`))) throw new Error('Setup does not show the followed trope as followed');
   }],
   ['a chain acts out its edge: a march called, glass ahead', async (page) => {
     await page.setViewport(1200, 900);
