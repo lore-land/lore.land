@@ -6,7 +6,7 @@
 
 ^[chapter/19]{
   title: "The Snails Who Ate the Prices"
-  description: "Chapter 19 of Lore.Land: The Snails Who Ate the Prices. Along the narrow glaziers' alley of Bonk City, framed panes smell of linseed putty and carry chalk tariffs ticking higher by the unbroken hour. Glaziers peer only through glass they..."
+  description: "Chapter 19 of Lore.Land: The Snails Who Ate the Prices. Along Bonk City's narrow glaziers' alley, framed panes smell of linseed putty and carry chalk tariffs ticking higher by the unbroken hour. Apprentice Toma risks his breakage deposit..."
   mood: "labyrinth"
   period: "winter"
   chapter_path: "/book/chapter/19/"
@@ -14,22 +14,22 @@
 
 $[chapter/19/made_of]{
   spell: ^chapter[19]{
-    .rooms[ *[tariff_pane]@glazier @[putty_frame]@glazier *{silver_trail}@boof
-      .{unpriced_glass}@the_land ]
-    @told_by[narrator mirror boof reflection]
-    $glass $ink $oak
+    .rooms[ *[tariff_pane]@glazier @[putty_frame]@glazier !(chalk_thumb)@glazier
+      *{silver_trail}@boof .{unpriced_glass}@the_land ~<towpath_bend>@boof ]
+    @told_by[narrator mirror the_bonk boof reflection path]
+    $glass $ink $brass
     *wonders{ *chalk_tariffs }
     &met[glazier]
     =palette[priced_pane]
-    ~berries{ $boneberry[burnt_ends] }
+    ~berries{ boonberry $boneberry[burnt_ends] }
   }
-  rooms: "Four rooms: two [ ] windows and two { } rooms; two kept by glazier, the rest by Boof and the land."
-  told_by: "Told by the narrator, the mirror, Boof and the record."
-  made_of: "Made most of Bonk glass, then ink and line, then oak and frame."
+  rooms: "Six rooms: two [ ] windows, two { } rooms, a ( ) gathering and a < > passage; three kept by glazier, the rest by Boof and the land."
+  told_by: "Told by the narrator, the mirror, the bonk, Boof, the record and the path."
+  made_of: "Made most of Bonk glass, then ink and line, then brass and bronze."
   wonders: "First met here: the chalk tariffs."
   met: "Met here for the first time: the oldest glazier."
   palette: "Its palette is the priced pane, earned a layer at a time: cool window teal, linseed putty, and amber lantern-light clearing along a snail trail."
-  berries: "A boneberry in this chapter tastes of burnt ends."
+  berries: "Here boonberries foresee; a boneberry in this chapter tastes of burnt ends."
 }
 
 &[chapter/19/routes]{
@@ -41,8 +41,8 @@ $[chapter/19/made_of]{
 ^[chapter/19/spine]{
   =prev{ ~".spw/chapters/18.spw#chapter_18" }
   =next{ ~".spw/chapters/20.spw#chapter_20" }
-  weave: "{} [] <> <> <>"
-  reading: "the telling opens; the plate catches the light; the mirror turns its silver; Boof pads in on a thread of scent; the reflection reads back by candlelight"
+  weave: "{} [] <> <> <> <> <>"
+  reading: "the telling opens; the plate catches the light; the mirror turns its silver; a bonk rings like a struck bell; Boof pads in on a thread of scent; the reflection reads back by candlelight; the path unrolls itself, listening"
 }
 
 ^[chapter/19/sections][
@@ -52,7 +52,7 @@ $[chapter/19/made_of]{
     title: "The Glaziers’ Alley"
     room: *[tariff_pane]@glazier
     air: "Linseed putty, clinking small change, and chalk prices ticking upward by the unbroken hour."
-    excerpt: "Between the lantern market and the old kiln ran the glaziers’ alley, narrow enough that two umbrellas had to negotiate. Every shopfront leaned wooden easels into the lane, displaying framed panes fresh from cooling, s..."
+    excerpt: "Between the lantern market and the old brick kiln ran the glaziers’ alley, narrow enough that two open umbrellas had to negotiate like barges. Every shopfront leaned pine easels into the wet lane, displaying framed pa..."
     route: ^[chapter/19/s01]{open}
   }
   s02: [
@@ -66,24 +66,40 @@ $[chapter/19/made_of]{
     type: "custom-mirror"
     room: @[putty_frame]@glazier
     air: "Every glazier peers only through panes they can afford, so half the alley stays unseen."
-    excerpt: "By custom in that alley, nobody looked through a pane they could not afford to replace. Apprentices squinted down the cheap cloudy squares near the gutter; master glaziers inspected the street through tall clear recta..."
+    excerpt: "By long custom in that alley, nobody looked through a pane they could not afford to replace if their breath cracked it. Apprentices crouched to squint through cloudy two-copper squares near the gutter; master glaziers..."
     route: ^[chapter/19/s03]{open}
   >
   s04: <
-    handle: "custom-boof/04"
-    type: "custom-boof"
-    room: *{silver_trail}@boof
-    air: "At dusk the pane-snails come out, grazing chalk numerals off the glass without scratching an inch."
-    excerpt: "When the glaziers shuttered their lamps and went indoors for supper, Boof stayed in the lane with her nose an inch from the lowest frame. She heard it before she saw it: a faint, patient grazing sound, quieter than {{..."
+    handle: "custom-bonk/04"
+    type: "custom-bonk"
+    room: !(chalk_thumb)@glazier
+    air: "Toma risks his copper deposit to thumb a warm circle through the chalk before the light dies."
+    excerpt: "Toma looked from Mara’s bent shoulders to the tariff clerk’s brass hourglass. Twenty minutes remained until shuttering bell. By guild bylaw, any apprentice who wiped a live price off an unbroken sash before dusk forfe..."
     route: ^[chapter/19/s04]{open}
   >
   s05: <
-    handle: "custom-reflection/05"
+    handle: "custom-boof/05"
+    type: "custom-boof"
+    room: *{silver_trail}@boof
+    air: "Boof declines sweet glaze for savory boneberries while pane-snails graze every price clean."
+    excerpt: "When five o’clock sounded and the tariff clerk marched indoors for tea, Toma knelt on the wet setts beside Boof. Grateful for the silent company she had kept during the row, he broke the sugared purple corner off his ..."
+    route: ^[chapter/19/s05]{open}
+  >
+  s06: <
+    handle: "custom-reflection/06"
     type: "custom-reflection"
     room: .{unpriced_glass}@the_land
-    air: "By dawn the dearest pane in the alley is the clearest, worth nothing in coin and showing the whole street."
-    excerpt: "When the oldest glazier opened his shutters at first light, his most expensive pane stood completely blank of chalk. Through it he could see a cat on a wet sill, a bread cart turning the bend, Boof sitting calmly by t..."
-    route: ^[chapter/19/s05]{open}
+    air: "Through the unpriced sash, the winter moon shows its dark sea without promising an easy escape."
+    excerpt: "Toma lingered beside the oldest glazier behind that newly cleared frame before lifting it indoors. High between the frost-rimed gables rode the winter moon, three nights off full and bright at perigee. Through the unp..."
+    route: ^[chapter/19/s06]{open}
+  >
+  s07: <
+    handle: "custom-path/07"
+    type: "custom-path"
+    room: ~<towpath_bend>@boof
+    air: "Moonlight off the cleared sash points riverward toward swollen oak and two unblended waters."
+    excerpt: "At the foot of the alley, where runoff from the cobbles met the sloped culvert toward the river meadows, Boof paused to lick the last savory trace of boneberry salt from her lip. Behind her, Toma waved his putty-knife..."
+    route: ^[chapter/19/s07]{open}
   >
 ]
 
@@ -92,28 +108,37 @@ $[chapter/19/made_of]{
     register: "a glass that returns the council’s procedure with the spell reversed"
     .enters: "custom-mirror/03"
   >
+  bonk: <
+    register: "a blunt bell-note that shakes stray magic out of the meter"
+    .enters: "custom-bonk/04"
+  >
   boof: <
     register: "working dog of Boon.land; works for the land, trusts an honest scent before a name, and keeps a map of what keeps what"
-    .enters: "custom-boof/04"
+    .enters: "custom-boof/05"
   >
   reflection: <
     register: "the book reading itself back by candlelight, tallying its own spells"
-    .enters: "custom-reflection/05"
+    .enters: "custom-reflection/06"
+  >
+  path: <
+    register: "a road conjured by walking; it unwalks itself behind you"
+    .enters: "custom-path/07"
   >
 }
 
 %[chapter/19/measures]{
-  %sections: 5
+  %sections: 7
   %prose: 1
   %plates: 1
-  %voices: 3
+  %voices: 5
 }
 
 #[chapter/19/lore]{
   notes: [
-    "In Bonk City's glaziers' alley, chalk tariffs rise every unbroken hour a pane survives, causing lantern light to catch and bend at every sticker corner."
-    "Glaziers peer only through glass within their purse, leaving neighbours standing side by side looking at different halves of the street."
-    "At dusk, translucent pane-snails crawl out of the mortar and graze chalk prices back into clear, unpriced glass."
+    "In Bonk City's glaziers' alley, chalk tariffs rise every unbroken hour a pane survives, snagging lantern beams until apprentice Toma thumbs a clear circle early for a seamstress across th..."
+    "Boof refuses stipends and politely passes over sweet boonberry glaze, preferring a genuine reward of kiln-grown dark boneberries that taste of smoky rib tips and oak."
+    "At dusk, translucent pane-snails crawl from the mortar to graze every chalk numeral clean, revealing the winter perigee moon where tired engineers rumour a portal to boon.land waits."
+    "Outside the bakehouse grate at the alley's mouth, a hungry clown satisfies itself simply by tilting its face toward the scent of a warm pie and wondering quietly for a minute before strol..."
   ]
 }
 

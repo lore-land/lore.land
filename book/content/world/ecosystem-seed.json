@@ -6,7 +6,7 @@
   "summary": {
     "books": 2,
     "chapters": 26,
-    "totalWords": 34193,
+    "totalWords": 35399,
     "cast": 17,
     "playableCarriers": 6,
     "wonders": 98,
@@ -5712,7 +5712,7 @@
       "epigraph": "Light passes straight through unpriced glass, and snags on every corner of a chalk sticker.",
       "mood": "labyrinth",
       "period": "winter",
-      "wordCount": 521,
+      "wordCount": 1727,
       "href": "/book/chapter/19/",
       "pieScene": "lanes",
       "pieDoor": "/pie/?scene=lanes&chapter=19",
@@ -5745,52 +5745,68 @@
         {
           "index": 3,
           "title": null,
-          "type": "custom-boof",
-          "spw": "*{silver_trail}@boof",
-          "air": "At dusk the pane-snails come out, grazing chalk numerals off the glass without scratching an inch.",
+          "type": "custom-bonk",
+          "spw": "!(chalk_thumb)@glazier",
+          "air": "Toma risks his copper deposit to thumb a warm circle through the chalk before the light dies.",
           "status": "set"
         },
         {
           "index": 4,
           "title": null,
+          "type": "custom-boof",
+          "spw": "*{silver_trail}@boof",
+          "air": "Boof declines sweet glaze for savory boneberries while pane-snails graze every price clean.",
+          "status": "set"
+        },
+        {
+          "index": 5,
+          "title": null,
           "type": "custom-reflection",
           "spw": ".{unpriced_glass}@the_land",
-          "air": "By dawn the dearest pane in the alley is the clearest, worth nothing in coin and showing the whole street.",
+          "air": "Through the unpriced sash, the winter moon shows its dark sea without promising an easy escape.",
+          "status": "set"
+        },
+        {
+          "index": 6,
+          "title": null,
+          "type": "custom-path",
+          "spw": "~<towpath_bend>@boof",
+          "air": "Moonlight off the cleared sash points riverward toward swollen oak and two unblended waters.",
           "status": "set"
         }
       ],
       "table": {
-        "place": "The glaziers' alley between the lantern market and the old kiln: crooked timber easels lined with framed panes smelling of linseed putty, damp chalk, and rain-slick stone.",
-        "light": "Amber dent-lantern glow broken into prisms along chalked corners, running clean and silver wherever pane-snails have grazed.",
+        "place": "The glaziers' alley between the lantern market and the old brick kiln: crooked pine easels lined with framed panes smelling of linseed putty, damp chalk, kiln smoke, and rain-slick stone.",
+        "light": "Amber dent-lantern glow broken into crooked prisms along chalked corners, running clean and silver-clear toward the winter moon wherever pane-snails have grazed.",
         "people": [
           {
             "name": "the oldest glazier",
-            "want": "a pane that survives the whole feast week without earning a tariff too tall to lift",
-            "voice": "chalk behind one ear, soft-spoken, respects snails more than tariffs"
+            "want": "a pane that survives the whole feast week without earning a tariff too tall to see through",
+            "voice": "chalk behind one ear, soft-spoken, keeps warm boneberries behind the shutter hinge"
           },
           {
-            "name": "an apprentice putty-knife",
-            "want": "to look through the tall clear frame once without paying three silver pieces",
-            "voice": "quick eyes, always squinting sideways around corners"
+            "name": "Toma, an apprentice putty-knife",
+            "want": "enough clear lantern light across the alley for Mara to finish her stitching before dusk",
+            "voice": "chalk-smudged thumb, quick eyes, willing to risk a copper deposit for a neighbour"
           },
           {
-            "name": "a tariff clerk",
-            "want": "every pane clocked on the hour so the guild ledger balances",
-            "voice": "taps a pocket hourglass whenever someone lingers"
+            "name": "the guild tariff clerk",
+            "want": "every unbroken pane clocked on the chime so the survival ledger balances",
+            "voice": "taps a brass pocket hourglass whenever someone lingers near an easel"
           }
         ],
         "hooks": [
           "A chalk tariff ticked so high overnight that the pane has become too valuable to move out of the alley, blocking the baker's delivery cart.",
-          "Someone replaced the alley's chalk with wax grease so the pane-snails cannot graze it; find who is hoarding the clear view before dusk.",
-          "Looking through the unpriced frame shows a door at the far end of the lane that disappears the moment you step around the easel."
+          "Someone replaced the alley's chalk with wax grease so the pane-snails cannot graze it; find who is hoarding the clear view of the perigee moon before dusk.",
+          "Looking through Toma's unpriced sash at moonrise shows a stone sill reflected in the dark lunar basin that vanishes the moment someone quotes a fee."
         ],
         "encounters": [
           "A dent-lantern swings in the breeze, throwing two sharp beams that cross at a struck price tag in the gutter.",
-          "Two glaziers argue warmly over whether the sky is clear because one is looking through a two-copper pane and the other through a twelve-copper pane.",
-          "A trail of silver-shelled pane-snails slowly converts a posted fine into a polite blank rectangle.",
-          "A loose cartwheel rattles past; every chalked pane in the lane ticks up one copper in unison.",
-          "Fresh linseed putty holds the faint thumbprint of someone who carried a rectangular door through here last night.",
-          "Through an unpriced pane, the party sees exactly what someone across the lane dropped five minutes ago."
+          "Two glaziers argue warmly over whether sleet is falling because one peers through a two-copper offcut and the other through an eleven-copper casement.",
+          "A trail of silver-shelled pane-snails slowly converts a posted fine and a thumb-smudge into a spotless clear rectangle.",
+          "A tall clown pauses by the cellar grate, wonders quietly toward the smell of a cooling pie for sixty seconds, and walks away beaming without eating a crumb.",
+          "Boof politely steps past a sugared pastry crust, then gives two firm tail-thumps when offered a smoky dark boneberry from the kiln wall.",
+          "Through an unpriced pane, the party spots the exact doorstep where a neighbour mislaid their brass latchkey."
         ],
         "finds": [
           {
@@ -5798,16 +5814,16 @@
             "use": "Set one on any over-priced notice or clouded pane at dusk; by morning it leaves a clean silver loop straight through the clutter."
           },
           {
-            "wonder": "struck-price-tag",
-            "use": "Tie it to a tool or a window you mean to share; anyone trying to quote a fee on it finds their chalk will not bite."
+            "wonder": "dent-lanterns",
+            "use": "Hang one behind unpriced glass when fine work needs steady amber rays that will not scatter at the edges."
           }
         ],
         "bracework": {
           "spw": "*{chalk_tariff & silver_trail}",
-          "does": "Clears a single frame of every mark stuck onto it so light passes without bending.",
-          "costs": "Nobody in the guild can agree afterward what the frame ought to sell for."
+          "does": "Clears a single frame of every mark stuck onto it so lantern light and moonlight pass without bending.",
+          "costs": "Clearing it early by thumb smudges the edge and risks your deposit; waiting for dusk means nobody can price the glass afterward."
         },
-        "question": "What becomes visible the moment nobody puts a price on looking through it?"
+        "question": "Whose work sits in the dark across the street while your window wears its own price?"
       },
       "portable": {
         "spw": "^chapter_19[labyrinth]{ *{chalk_tariff & silver_trail} *chalk-tariffs }(ch19)<chamber_seed>",

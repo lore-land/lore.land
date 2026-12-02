@@ -21,7 +21,7 @@
 
 %"books"{
   b1: { %words: 19276 %pages: 70.1 %minutes: 83.8 %title_words: 3.8 shape: "█▇▆▇▆▇▆▆▅▆▆▇▇" lean: "boon 31, bone 18, bane 11" material: "glass 10, ink 10, brass 9, flour 9, oak 9, steam 8, berry 7" container: "passage 28, room 20, gathering 10, window 9" }
-  b2: { %words: 15431 %pages: 56.1 %minutes: 67.1 %title_words: 4.6 shape: "█▇█▄▄▂▂▂▂▂▂▂▃" lean: "boon 31, bone 19, bane 12" material: "ink 13, flour 10, glass 10, oak 9, steam 9, brass 8, frost 2, berry 1" container: "room 25, window 16, passage 12, gathering 10" }
+  b2: { %words: 16637 %pages: 60.5 %minutes: 72.3 %title_words: 4.6 shape: "█▇█▄▄▅▂▂▂▂▂▂▃" lean: "boon 33, bone 20, bane 11" material: "ink 15, flour 10, brass 9, glass 9, oak 9, steam 9, frost 2, berry 1" container: "room 25, window 16, passage 13, gathering 11" }
 }
 
 &"chapters"[
@@ -43,7 +43,7 @@
   c16: { title: "The Second Place" ring: 3 construct: "." %words: 3015 %sentences: 233 %paragraphs: 82 %rooms: 7 %pages: 11 %minutes: 13.1 %words_per_sentence: 12.9 %sentences_per_paragraph: 2.8 shape: "█▅▄█▇▃▅" %spoken: 0.19 lane_pace: "3 5 6 4 3" %leg_cobbles: 480 %caption_strain: 0.7 lean: "boon 4, bone 3" material: "oak 3, brass 1, flour 1, glass 1, ink 1" sigils_absent: "# * ^ = % $" tropes: "floating-title never-smaller plain-lines beyond-the-frame right-angle-companion torch-arm" %title_on_page: 1 &ecology: ~"../ecologies/16/ecology.spw" }
   c17: { title: "Ledger of Unasked Questions" ring: 4 construct: "?" %words: 1424 %sentences: 114 %paragraphs: 39 %rooms: 5 %pages: 5.2 %minutes: 6.2 %words_per_sentence: 12.5 %sentences_per_paragraph: 2.9 shape: "██▇▆▃" %spoken: 0.23 lane_pace: "3 4 6 5 4" %leg_cobbles: 370 %caption_strain: 0.14 lean: "bone 3, boon 2" material: "ink 2, brass 1, oak 1, steam 1" sigils_absent: "# ! * @ ^ = % $" tropes: "plain-lines records right-angle-companion" %title_on_page: 0.67 &ecology: ~"../ecologies/17/ecology.spw" }
   c18: { title: "Flour in the Bell-Tower" ring: 5 construct: "!" %words: 1209 %sentences: 74 %paragraphs: 30 %rooms: 5 %pages: 4.4 %minutes: 5.3 %words_per_sentence: 16.3 %sentences_per_paragraph: 2.5 shape: "███▆▃" %spoken: 0.12 lane_pace: "4 7 8 3 2" %leg_cobbles: 319 %caption_strain: 0.41 lean: "bane 2, bone 2, boon 1" material: "brass 2, flour 1, glass 1, oak 1" sigils_absent: "# ? * & ^ = % $" tropes: "silent-protest plain-lines" %title_on_page: 1 &ecology: ~"../ecologies/18/ecology.spw" }
-  c19: { title: "The Snails Who Ate the Prices" ring: 6 construct: "*" %words: 518 %sentences: 24 %paragraphs: 11 %rooms: 4 %pages: 1.9 %minutes: 2.3 %words_per_sentence: 21.6 %sentences_per_paragraph: 2.2 shape: "█▇▇▆" %spoken: 0 lane_pace: "4 5 6 4 3" %leg_cobbles: 200 %caption_strain: 0 lean: "bone 2, bane 1, boon 1" material: "glass 4" sigils_absent: "~ # ? ! & ^ = % $" tropes: "plain-lines forgiving-glass" %title_on_page: 1 &ecology: ~"../ecologies/19/ecology.spw" }
+  c19: { title: "The Snails Who Ate the Prices" ring: 6 construct: "*" %words: 1724 %sentences: 94 %paragraphs: 37 %rooms: 6 %pages: 6.3 %minutes: 7.5 %words_per_sentence: 18.3 %sentences_per_paragraph: 2.5 shape: "█▇█▇▆▃" %spoken: 0.17 lane_pace: "4 5 6 4 3" %leg_cobbles: 459 %caption_strain: 0.12 lean: "bone 3, boon 3" material: "glass 3, ink 2, brass 1" sigils_absent: "# ? & ^ = % $" tropes: "plain-lines forgiving-glass" %title_on_page: 1 &ecology: ~"../ecologies/19/ecology.spw" }
   c20: { title: "Two Springs Under the Sill" ring: 7 construct: "&" %words: 520 %sentences: 26 %paragraphs: 11 %rooms: 4 %pages: 1.9 %minutes: 2.3 %words_per_sentence: 20 %sentences_per_paragraph: 2.4 shape: "▇█▆▄" %spoken: 0.07 lane_pace: "3 5 5 6 4" %leg_cobbles: 200 %caption_strain: 0.02 lean: "bone 2, bane 1, boon 1" material: "flour 1, ink 1, oak 1" sigils_absent: "~ # ? ! * ^ = % $" tropes: "silent-protest off-switch said-so plain-lines slow-gift" %title_on_page: 0.67 &ecology: ~"../ecologies/20/ecology.spw" }
   c21: { title: "At the Nose of the Work" ring: 8 construct: "@" %words: 519 %sentences: 26 %paragraphs: 11 %rooms: 4 %pages: 1.9 %minutes: 2.3 %words_per_sentence: 20 %sentences_per_paragraph: 2.4 shape: "▇█▇▅" %spoken: 0 lane_pace: "3 4 5 5 4" %leg_cobbles: 200 %caption_strain: 0 lean: "boon 3, bone 1" material: "flour 2, ink 1, steam 1" sigils_absent: "~ # ? ! * ^ = % $" tropes: "glimpse plain-lines right-angle-companion" %title_on_page: 1 &ecology: ~"../ecologies/21/ecology.spw" }
   c22: { title: "Three Roofs Higher" ring: 9 construct: "<>" %words: 548 %sentences: 25 %paragraphs: 11 %rooms: 4 %pages: 2 %minutes: 2.4 %words_per_sentence: 21.9 %sentences_per_paragraph: 2.3 shape: "█▇█▆" %spoken: 0.04 lane_pace: "5 7 7 5 4" %leg_cobbles: 200 %caption_strain: 0 lean: "bane 2, boon 2" material: "brass 1, flour 1, ink 1, steam 1" sigils_absent: "# ? & @ ^ = % $" tropes: "plain-lines records torch-arm" %title_on_page: 1 &ecology: ~"../ecologies/22/ecology.spw" }
@@ -59,7 +59,7 @@
   t03_16: { construct: "." a: "The Salt-Whale Roads" b: "The Second Place" %weight_ratio: 2.03 shared_material: "flour brass glass" shared_cast: "boof" }
   t04_17: { construct: "?" a: "The Largest Key Ever Cut" b: "Ledger of Unasked Questions" %weight_ratio: 0.91 shared_material: "oak ink" shared_cast: "boof" }
   t05_18: { construct: "!" a: "Still Paying the Note" b: "Flour in the Bell-Tower" %weight_ratio: 0.97 shared_material: "brass glass" shared_cast: "boof" }
-  t06_19: { construct: "*" a: "Lanterns of Bonk City" b: "The Snails Who Ate the Prices" %weight_ratio: 0.32 shared_material: "glass" shared_cast: "boof" }
+  t06_19: { construct: "*" a: "Lanterns of Bonk City" b: "The Snails Who Ate the Prices" %weight_ratio: 1.06 shared_material: "brass glass" shared_cast: "boof" }
   t07_20: { construct: "&" a: "Blueberry Oath" b: "Two Springs Under the Sill" %weight_ratio: 0.41 shared_material: "ink" shared_cast: "boof" }
   t08_21: { construct: "@" a: "Songs of the Watering Eye" b: "At the Nose of the Work" %weight_ratio: 0.36 shared_material: "ink" shared_cast: "boof" }
   t09_22: { construct: "<>" a: "Shards of Nine Honks" b: "Three Roofs Higher" %weight_ratio: 0.47 shared_material: "steam" shared_cast: "" }
@@ -77,7 +77,7 @@
   c16_lane: "long paragraphs are captioned where the leg is taut (caption strain 0.7); ease ~pace there, or let the paragraph be read off the road"
   c16_cap: "the leg is held at 480 cobbles, so its captions run at 34.9 characters a cobble against 22"
   c18_lane: "long paragraphs are captioned where the leg is taut (caption strain 0.41); ease ~pace there, or let the paragraph be read off the road"
-  twins_weight: "9 of 13 octave twins differ in weight by more than half: 16 at 2.03 of 3, 19 at 0.32 of 6, 20 at 0.41 of 7, 21 at 0.36 of 8, 22 at 0.47 of 9, 23 at 0.38 of 10, 24 at 0.38 of 11, 25 at 0.35 of 12, 26 at 0.42 of 13"
+  twins_weight: "8 of 13 octave twins differ in weight by more than half: 16 at 2.03 of 3, 20 at 0.41 of 7, 21 at 0.36 of 8, 22 at 0.47 of 9, 23 at 0.38 of 10, 24 at 0.38 of 11, 25 at 0.35 of 12, 26 at 0.42 of 13"
 ]
 
 ^"prints"{

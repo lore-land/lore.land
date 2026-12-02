@@ -17,7 +17,7 @@
   title: "The Snails Who Ate the Prices"
   mood: "labyrinth"
   period: "winter"
-  logline: "In Bonk City's glaziers' alley, chalk tariffs tick upward for every unbroken hour a pane survives — until pane-snails slowly graze the numbers back into clear glass."
+  logline: "In Bonk City's glaziers' alley, chalk tariffs tick upward for every unbroken hour a pane survives — until an apprentice risks his thumb on a clouded sash and pane-snails graze the rest back into clear glass."
   epigraph: "Light passes straight through unpriced glass, and snags on every corner of a chalk sticker."
 }
 
@@ -30,9 +30,9 @@
   represents: "Reified objects and portable tokens"
   next_construct: "& (confluence)"
   observed_open_room: "*[tariff_pane]@glazier"
-  observed_close_room: ".{unpriced_glass}@the_land"
-  sigils_present: "* @ ."
-  sigils_absent: "~ # ? ! & ^ = % $"
+  observed_close_room: "~<towpath_bend>@boof"
+  sigils_present: "* @ ! . ~"
+  sigils_absent: "# ? & ^ = % $"
 }
 
 ^"biome"{
@@ -52,46 +52,48 @@
 }
 
 ^"stations"[
-  s01: { title: "The Glaziers’ Alley" .spw: "*[tariff_pane]@glazier" container: "window" $material: "glass" =lean: "bone" %words: 155 %sentences: 7 %paragraphs: 3 }
-  s02: { title: "The putty frame" .spw: "@[putty_frame]@glazier" container: "window" $material: "glass" =lean: "bane" %words: 133 %sentences: 6 %paragraphs: 3 }
-  s03: { title: "The silver trail" .spw: "*{silver_trail}@boof" container: "room" $material: "glass" =lean: "boon" %words: 126 %sentences: 7 %paragraphs: 3 }
-  s04: { title: "The unpriced glass" .spw: ".{unpriced_glass}@the_land" container: "room" $material: "glass" =lean: "bone" %words: 104 %sentences: 4 %paragraphs: 2 }
+  s01: { title: "The Glaziers’ Alley" .spw: "*[tariff_pane]@glazier" container: "window" $material: "glass" =lean: "boon" %words: 361 %sentences: 18 %paragraphs: 8 }
+  s02: { title: "The putty frame" .spw: "@[putty_frame]@glazier" container: "window" $material: "ink" =lean: "bone" %words: 311 %sentences: 16 %paragraphs: 7 }
+  s03: { title: "The chalk thumb" .spw: "!(chalk_thumb)@glazier" container: "gathering" $material: "brass" =lean: "boon" %words: 361 %sentences: 27 %paragraphs: 9 }
+  s04: { title: "The silver trail" .spw: "*{silver_trail}@boof" container: "room" $material: "glass" =lean: "boon" %words: 306 %sentences: 16 %paragraphs: 6 }
+  s05: { title: "The unpriced glass" .spw: ".{unpriced_glass}@the_land" container: "room" $material: "glass" =lean: "bone" %words: 282 %sentences: 13 %paragraphs: 5 }
+  s06: { title: "The towpath bend" .spw: "~<towpath_bend>@boof" container: "passage" $material: "ink" =lean: "bone" %words: 103 %sentences: 4 %paragraphs: 2 }
 ]
 
 %"scale"{
-  %words: 518
-  %sentences: 24
-  %paragraphs: 11
-  %rooms: 4
-  %pages: 1.9
-  %reading_minutes: 2.3
-  %words_per_sentence: 21.6
-  %sentences_per_paragraph: 2.2
+  %words: 1724
+  %sentences: 94
+  %paragraphs: 37
+  %rooms: 6
+  %pages: 6.3
+  %reading_minutes: 7.5
+  %words_per_sentence: 18.3
+  %sentences_per_paragraph: 2.5
   %paragraphs_per_minute: 4.9
 }
 
 ~"flow"{
-  room_words: "155 133 126 104"
-  room_shape: "█▇▇▆"
-  %sentence_spread: 7.7
-  %longest_sentence: 39
-  %spoken_share: 0
+  room_words: "361 311 361 306 282 103"
+  room_shape: "█▇█▇▆▃"
+  %sentence_spread: 8
+  %longest_sentence: 33
+  %spoken_share: 0.17
   lane_pace: "4 5 6 4 3"
-  %leg_cobbles: 200
-  %chars_per_cobble: 15
-  caption_load: "16 14 15 14 16"
-  %caption_strain: 0
+  %leg_cobbles: 459
+  %chars_per_cobble: 22
+  caption_load: "21 22 19 23 26"
+  %caption_strain: 0.12
 }
 
 ^"dimensions"{
-  lean: "bone 2, bane 1, boon 1"
-  material: "glass 4"
-  container: "room 2, window 2"
-  cast: "boof 1"
+  lean: "bone 3, boon 3"
+  material: "glass 3, ink 2, brass 1"
+  container: "room 2, window 2, gathering 1, passage 1"
+  cast: "boof 2"
   tropes: "plain-lines forgiving-glass"
   wonders_echoed: "pane-snails dent-lanterns glass-over-never-scrape struck-price-tag"
   %title_on_page: 1
-  %biome_on_page: 0.63
+  %biome_on_page: 0.66
 }
 
 ^"assets"{
@@ -106,7 +108,7 @@
 }
 
 %"gut_health"{
-  flora: { rooms: 4 sections: 5 wonders: 1 creatures: 0 lore_lines: 3 }
+  flora: { rooms: 6 sections: 7 wonders: 1 creatures: 0 lore_lines: 4 }
   wonder_ids: ["chalk-tariffs"]
   permeability: "live page + /pie/ voyage leg + ?/ doors"
 }

@@ -39,7 +39,7 @@
   c16: { title: "The Second Place" book: 2 ring: 3 construct: "." %words: 3015 %minutes: 13.1 shape: "█▅▄█▇▃▅" status: "live" &ecology: ~"./16/ecology.spw" }
   c17: { title: "Ledger of Unasked Questions" book: 2 ring: 4 construct: "?" %words: 1424 %minutes: 6.2 shape: "██▇▆▃" status: "live" &ecology: ~"./17/ecology.spw" }
   c18: { title: "Flour in the Bell-Tower" book: 2 ring: 5 construct: "!" %words: 1209 %minutes: 5.3 shape: "███▆▃" status: "live" &ecology: ~"./18/ecology.spw" }
-  c19: { title: "The Snails Who Ate the Prices" book: 2 ring: 6 construct: "*" %words: 518 %minutes: 2.3 shape: "█▇▇▆" status: "live" &ecology: ~"./19/ecology.spw" }
+  c19: { title: "The Snails Who Ate the Prices" book: 2 ring: 6 construct: "*" %words: 1724 %minutes: 7.5 shape: "█▇█▇▆▃" status: "live" &ecology: ~"./19/ecology.spw" }
   c20: { title: "Two Springs Under the Sill" book: 2 ring: 7 construct: "&" %words: 520 %minutes: 2.3 shape: "▇█▆▄" status: "live" &ecology: ~"./20/ecology.spw" }
   c21: { title: "At the Nose of the Work" book: 2 ring: 8 construct: "@" %words: 519 %minutes: 2.3 shape: "▇█▇▅" status: "live" &ecology: ~"./21/ecology.spw" }
   c22: { title: "Three Roofs Higher" book: 2 ring: 9 construct: "<>" %words: 548 %minutes: 2.4 shape: "█▇█▆" status: "live" &ecology: ~"./22/ecology.spw" }

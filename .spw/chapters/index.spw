@@ -115,7 +115,7 @@
     title: "The Snails Who Ate the Prices"
     &file: ~".spw/chapters/19.spw"
     &ecology: ~".spw/ecologies/19/ecology.spw"
-    sections: 5
+    sections: 7
   }
   c20: {
     title: "Two Springs Under the Sill"
