@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { sceneVector, scenePhysics, handleOf } from './scene.mjs';
-import { teachLine, leanSentence, jokeOf } from '../menu/teach.mjs';
+import { teachLine, leanSentence, jokeOf, narrativeBoardSummary, SECTION_NARRATIVE } from '../menu/teach.mjs';
 import { thresholdBranch, shelvesOpen } from '../story/thresholds.mjs';
 
 test('an untouched board keeps the even genre dial', () => {
@@ -42,4 +42,19 @@ test('a threshold speaks once, strongest shelf first, and remembers who misread 
   assert.equal(thresholdBranch(v, ['honk']), null);
   const both = { boon: 0.34, bane: 0.08, bone: 0.08, bonk: 0.16, honk: 0.34 };
   assert.equal(thresholdBranch(both, [])?.shelf, 'boon');
+});
+
+test('narrativeBoardSummary translates settings into an in-world reading', () => {
+  const even = narrativeBoardSummary({ view: {}, chapter: 25, layoutLabel: 'Story & lanes' });
+  assert.match(even.headline, /Ch\. 25/);
+  assert.match(even.headline, /Story & lanes/);
+  assert.match(even.detail, /five shelves sit even/);
+
+  const swung = narrativeBoardSummary({ view: { feel: 'jazz', swing: 'deep', wap: 'cream' }, chapter: 26, layoutLabel: 'Quiet carry' });
+  assert.match(swung.headline, /deep-pocket brass/);
+  assert.match(swung.detail, /Leans honk/);
+
+  const activeHandle = narrativeBoardSummary({ view: { wap: 'cream' }, chapter: 19, lastKey: 'wap', lastValue: 'cream' });
+  assert.match(activeHandle.detail, /whistle/);
+  assert.ok(SECTION_NARRATIVE.layouts.length > 20);
 });

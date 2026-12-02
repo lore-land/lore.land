@@ -52,4 +52,56 @@ export function jokeOf(key, value) {
   return { id: handle.joke, shelf: handle.shelf, teach: handle.teach, nudge: handle.nudge || '' };
 }
 
+/** Short in-world epigraph for each Setup tab so every settings group explains its role in the story. */
+export const SECTION_NARRATIVE = Object.freeze({
+  layouts: 'Choose your seat at the table: how wide the road runs, and where the book sits beside the carry.',
+  story: 'Decide how the chapter walks with you — beside the lanes, painted onto the cobbles, or whispered overhead.',
+  music: 'Every sound handle tips one of the five shelves. Play loud, hushed, or swung — the room listens back.',
+  screen: 'Frame the glass for this window so nothing crowds the carrier or hides an incoming sill.',
+  controls: 'Place the keys where your hands rest naturally; poise is easier when the reach is honest.',
+  touch: 'Each tap and flick answers a different habit on the road: step, hop, or send a slice ahead.',
+  cards: 'Keep the company close or quiet — cast portraits and almanac notes wait until you ask for them.',
+  tuning: 'Adjust the grain of the physics and contrast without breaking canon; every dial stays on your device.',
+  guide: 'How the five views trade width, height, timing, and prose — a map of the bench before you carry.'
+});
+
+const SHELF_CONSEQUENCE = Object.freeze({
+  boon: 'warmth & open hospitality — the bakehouse leans generous, and neighbours offer more than asked.',
+  bane: 'salt & sharp edges — Mr. BaneWAP’s dry ledger keeps the crust honest.',
+  bone: 'craft & plain weight — the road tests balance and rewards quiet persistence.',
+  bonk: 'bright knock & rhythm — glass, bells, and timing chime louder across the plaza.',
+  honk: 'street brass & timing — Boof and the hallway players catch the swing before the pie does.'
+});
+
+/**
+ * Translate the active settings board into a concise in-world narrative summary.
+ * @param {{ view?: Record<string, unknown>, chapter?: number, layoutLabel?: string, genre?: Record<string, unknown>, lastKey?: string, lastValue?: unknown }} [opts]
+ * @returns {{ headline: string, detail: string }}
+ */
+export function narrativeBoardSummary({ view = {}, chapter = 1, layoutLabel = '', genre = {}, lastKey = '', lastValue } = {}) {
+  const v = sceneVector(view, genre);
+  const best = Math.max(...SHELVES.map((shelf) => v[shelf]));
+  const tops = SHELVES.filter((shelf) => v[shelf] === best);
+  const seat = layoutLabel ? `${layoutLabel} seat` : 'Open bench';
+  const voice = view.music === 'off'
+    ? 'silent room'
+    : view.feel === 'jazz'
+      ? (view.swing === 'deep' ? 'deep-pocket brass' : 'swung jazz')
+      : 'folk-scored cadence';
+  const headline = `Ch. ${chapter} · ${seat} · ${voice}`;
+  const lastLesson = lastKey ? teachLine(lastKey, lastValue) : '';
+  if (lastLesson) return { headline, detail: lastLesson };
+  if (tops.length !== 1) {
+    return {
+      headline,
+      detail: 'All five shelves sit even — your choices in the lanes will decide who speaks first.'
+    };
+  }
+  const shelf = tops[0];
+  return {
+    headline,
+    detail: `Leans ${shelf} (${SHELF_GENRE[shelf]}): ${SHELF_CONSEQUENCE[shelf]}`
+  };
+}
+
 export { HANDLES };

@@ -27,10 +27,10 @@ import { TOTAL_CHAPTERS, NEXT_STONE } from './book-extent.mjs';
 import { SIGHTINGS, readSightings, sightingsFigure } from './sightings.mjs?v=2026_11_05.B';
 import { loadAlmanac, readAlmanac } from './almanac.mjs?v=2026_11_16.B';
 import { readCarries, carriesSummary, chapterList, describeLean } from './pie-carries.mjs?v=2026_11_16.B';
-import { mergeBoard } from './spw-formulas.mjs?v=2026_11_13.B';
+import { mergeBoard } from './spw-formulas.mjs?v=2026_11_16.B';
 import { loadLand, answer as landAnswer } from './land-answers.mjs?v=2026_11_16.B';
 import { noteCrossing } from './trope-reveal.mjs?v=2026_11_13.B';
-import { readBoardLine } from '../home/pie-frame.mjs?v=2026_11_13.B';
+import { readBoardLine } from '../home/pie-frame.mjs?v=2026_11_16.B';
 import { bindSiteResonance, curiosityStanding, syncDerivedSparks } from './intrinsic-rewards.mjs?v=2026_11_16.B';
 
 const CATALOG_URL = '/book/content/catalog.json';

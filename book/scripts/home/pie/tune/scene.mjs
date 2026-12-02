@@ -49,6 +49,12 @@ export const HANDLES = Object.freeze({
     felt: { shelf: 'bane', teach: 'Almost no attack. Socks. The scrape and the tick stay, hushed.', joke: 'socks', nudge: 'socks in the hall' },
     wood: { shelf: 'bonk', teach: 'A woodblock tock on the step. Every step announced.', joke: 'receipt', nudge: 'a read receipt' }
   },
+  hopSound: {
+    adaptive: { shelf: 'bone', teach: 'The classic hop answers first, then mellows into a warm brush when you hop in rapid chains.' },
+    trope: { shelf: 'honk', teach: 'Full cartoon spring and celesta sparkle on every leap, unsoftened.' },
+    felt: { shelf: 'bane', teach: 'A soft felt lift and low air — the leap stays felt, never shrill.' },
+    off: { shelf: 'bane', teach: 'Silent leaps; only the landing speaks to the cobbles.' }
+  },
   voicing: {
     folk: { shelf: 'boon', teach: 'Celesta and wood lead the theme. A table, not a stage.' },
     warm: { shelf: 'bone', teach: 'Vibes and a low bass. The theme sits in the parlour.' },

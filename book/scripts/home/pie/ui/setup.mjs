@@ -4,6 +4,8 @@
  * resize grips, and pinch/ctrl-wheel zoom for Exactly One Pie.
  */
 
+import { narrativeBoardSummary, SECTION_NARRATIVE } from '../menu/teach.mjs';
+
 const LAYOUTS = Object.freeze([
   ['lanes', 'Lanes first', 'The screen as large as the window allows; the story as a caption in the lanes; nothing else in the way.'],
   ['story_focus', 'Story & lanes', 'Generous, high-contrast prose beside the lanes (or a roomy reading strip under on phones), with narrator captions and zero side clutter.'],
@@ -217,6 +219,7 @@ export function initPieSetup({
       songSpace: setting('songSpace'),
       mix: setting('mix'),
       ear: setting('ear'),
+      hopSound: setting('hopSound'),
       styleVoicing: styleNow.voicing,
       styleInterval: styleNow.interval,
       patternMode: String(charTune.pattern_mode || 'chapter'),
@@ -588,12 +591,13 @@ export function initPieSetup({
           lastTerm = key;
           writeRecord(record);
           applySetup();
-          if (record.sound && ['wap', 'steps', 'cues', 'feel', 'swing', 'voicing', 'motifCues', 'songSpace', 'mix'].includes(key)) {
+          if (record.sound && ['wap', 'steps', 'hopSound', 'cues', 'feel', 'swing', 'voicing', 'motifCues', 'songSpace', 'mix'].includes(key)) {
             try {
               primeAudio();
               if (key === 'wap') wapSound(1, 0, 0);
               if (key === 'feel') feelSample(value);
               if (key === 'steps') { playTone('step', -1); setTimeout(() => playTone('step', 1), 180); }
+              if (key === 'hopSound' && value !== 'off') playTone('hop', 0);
               if (key === 'cues' && value !== 'off') { laneWarning(0, 0.8, value === 'one' ? 'one' : 'low'); if (value === 'shaped') setTimeout(() => laneWarning(0, 0.8, 'tall'), 420); }
               if (key === 'swing') {
                 const chapter = run?.chapter || getChosenStartChapter();
@@ -614,7 +618,7 @@ export function initPieSetup({
         opts.append(b);
       });
       row.append(opts);
-      if (teachOn()) {
+      if (teachOn() || row.classList.contains('is-customized')) {
         const lesson = teachLine(key, current);
         if (lesson) row.append(nodeOf('p', 'pie-setup-teach', lesson));
       }
@@ -805,7 +809,7 @@ export function initPieSetup({
         const pairs = [
           ['Timing & lane light', ['feel', 'swing', 'glow']],
           ['Harmony & space', ['music', 'themes', 'voicing', 'songSpace']],
-          ['Signals & touch', ['motifCues', 'cues', 'wap', 'steps', 'mix', 'ear']]
+          ['Signals & touch', ['motifCues', 'cues', 'wap', 'steps', 'hopSound', 'mix', 'ear']]
         ];
         pairs.forEach(([label, members]) => {
           const rows = members.filter((key) => live.includes(key)).map((key) => rowOf.get(key));
@@ -895,7 +899,8 @@ export function initPieSetup({
         if (on) panel.setAttribute('aria-labelledby', t.id);
       });
       const [, , , keys] = sections.find(([sid]) => sid === id);
-      panel.replaceChildren(...(id === 'layouts' ? layoutsBody() : id === 'tuning' ? tuningBody() : id === 'guide' ? guideBody() : groupBody(id, keys)), stepper(id));
+      const epigraph = SECTION_NARRATIVE[id] ? [nodeOf('p', 'pie-setup-epigraph', SECTION_NARRATIVE[id])] : [];
+      panel.replaceChildren(...epigraph, ...(id === 'layouts' ? layoutsBody() : id === 'tuning' ? tuningBody() : id === 'guide' ? guideBody() : groupBody(id, keys)), stepper(id));
       panel.scrollTop = keepScroll ? savedPanelScroll : 0;
       if (record.view.setupTab !== id) { record.view.setupTab = id; writeRecord(record); }
     };
@@ -983,7 +988,21 @@ export function initPieSetup({
     handle.addEventListener('pointercancel', letGo);
     const nav = nodeOf('div', 'pie-setup-nav');
     nav.append(tabs);
-    setupOut.replaceChildren(handle, head, map, nav, panel);
+    let genreNow = {};
+    try { genreNow = JSON.parse(localStorage.getItem('lore.nook.v1') || 'null')?.genre || {}; } catch { genreNow = {}; }
+    const activeLayoutId = record.view.layoutId || (setting('panels') === 'auto' ? 'arranged' : '');
+    const activeLayoutLabel = LAYOUTS.find(([lid]) => lid === activeLayoutId)?.[1] || '';
+    const narrative = narrativeBoardSummary({
+      view: record.view || {},
+      chapter: run?.chapter || getChosenStartChapter(),
+      layoutLabel: activeLayoutLabel,
+      genre: genreNow,
+      lastKey: lastTerm,
+      lastValue: lastTerm ? currentOf(lastTerm) : undefined
+    });
+    const narrativeCard = nodeOf('div', 'pie-setup-narrative');
+    narrativeCard.append(nodeOf('strong', '', narrative.headline), nodeOf('p', '', narrative.detail));
+    setupOut.replaceChildren(handle, head, narrativeCard, map, nav, panel);
     choose(activeGroup, { keepScroll: true });
     setupOut.scrollTop = savedSetupScroll;
     paintSetupMap();

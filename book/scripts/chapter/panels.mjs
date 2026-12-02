@@ -37,7 +37,7 @@ export function setupTropeLedger(announce) {
   heading.textContent = 'Trope Ledger';
 
   const lead = document.createElement('p');
-  lead.textContent = 'Sampled tropes in this chapter. Select one to visit its section.';
+  lead.textContent = `${marked.length} recurring ${marked.length === 1 ? 'thread crosses' : 'threads cross'} this chapter. Choose one to step straight to where it turns.`;
 
   const list = document.createElement('ul');
   list.className = 'trope-ledger-list';
@@ -74,6 +74,12 @@ export function setupTropeLedger(announce) {
   aside.append(section);
 }
 
+const TUNING_NARRATIVE = Object.freeze({
+  calm: 'Wide margins and unhurried air — read at the pace of a winter towpath.',
+  focus: 'Steady lamp over clean ink — the sentence holds the centre of the table.',
+  explore: 'Paper grain and margin marks turned up — every motif and side-door leans forward.'
+});
+
 export function setupTuningControls(announce) {
   const aside = document.querySelector('aside');
   if (!aside) {
@@ -92,17 +98,17 @@ export function setupTuningControls(announce) {
     label.setAttribute('for', 'chapter-tuning-select');
 
     const span = document.createElement('span');
-    span.textContent = 'Tuning';
+    span.textContent = 'Reading Light';
     label.append(span);
 
     const select = document.createElement('select');
     select.id = 'chapter-tuning-select';
-    select.setAttribute('aria-label', 'Select tuning profile');
+    select.setAttribute('aria-label', 'Select reading light and tuning profile');
 
     [
-      ['calm', 'calm'],
-      ['focus', 'focus'],
-      ['explore', 'explore']
+      ['calm', 'Calm · wide margins, unhurried breath'],
+      ['focus', 'Focus · clear lamp, steady ink'],
+      ['explore', 'Explore · textured paper, every thread audible']
     ].forEach(([value, text]) => {
       const option = document.createElement('option');
       option.value = value;
@@ -114,21 +120,30 @@ export function setupTuningControls(announce) {
 
     const guide = document.createElement('p');
     guide.className = 'chapter-tuning-guide';
-    guide.textContent = 'Calm expands space. Focus balances contrast. Explore increases texture.';
+    guide.textContent = TUNING_NARRATIVE.focus;
 
     form.append(label, guide);
     aside.append(form);
   }
 
+  const selectEl = form.querySelector('#chapter-tuning-select');
+  const guideEl = form.querySelector('.chapter-tuning-guide');
+  const syncGuide = () => {
+    if (!selectEl || !guideEl) return;
+    guideEl.textContent = TUNING_NARRATIVE[selectEl.value] || TUNING_NARRATIVE.focus;
+  };
+
   initSelectPreference({
-    select: form.querySelector('#chapter-tuning-select'),
+    select: selectEl,
     root: document.documentElement,
     datasetKey: 'tuning',
     preferenceName: 'tuning',
     defaultValue: 'focus',
     announce,
-    announceLabel: 'Tuning'
+    announceLabel: 'Reading Light'
   });
+  syncGuide();
+  selectEl?.addEventListener('change', syncGuide);
 }
 
 export function setupAuthorAttribution(announce) {

@@ -1265,13 +1265,14 @@ export function setSoundFeel(feel = 'written') {
   try { setHarmony(harmony.sigil); } catch { /* room keeps chord */ }
 }
 
-export function setSoundConfig({ swing, voicing, motifCues, songSpace, mix, ear, styleVoicing, styleInterval, patternMode, jazzLean: leaning, roomAir } = {}) {
+export function setSoundConfig({ swing, voicing, motifCues, songSpace, mix, ear, hopSound, styleVoicing, styleInterval, patternMode, jazzLean: leaning, roomAir } = {}) {
   if (['chapter', 'straight', 'lilt', 'deep'].includes(swing)) musical.swing = swing;
   if (['folk', 'warm', 'bright', 'velvet'].includes(voicing)) musical.voicing = voicing;
   if (['off', 'room', 'board'].includes(motifCues)) musical.motifCues = motifCues;
   if (['natural', 'close', 'hall'].includes(songSpace)) musical.songSpace = songSpace;
   if (['balanced', 'music', 'ear'].includes(mix)) musical.mix = mix;
   if (['open', 'bright', 'warm', 'near', 'hush'].includes(ear)) musical.ear = ear;
+  if (['adaptive', 'trope', 'felt', 'off'].includes(hopSound)) musical.hopSound = hopSound;
   if (['folk', 'warm', 'bright', 'velvet', ''].includes(styleVoicing)) musical.styleVoicing = styleVoicing;
   if (typeof patternMode === 'string' && patternMode) musical.patternMode = patternMode;
   if (Number.isFinite(Number(styleInterval))) sound.styleInterval = clamp(Number(styleInterval), 0, 14);
@@ -1595,8 +1596,31 @@ export function playTone(kind, param = 1, pan = 0, depth = 0) {
         break;
       }
       case 'hop': {
+        const mode = musical.hopSound || 'adaptive';
+        if (mode === 'off') break;
         const chain = clamp(Number(param) || 0, 0, 3);
         const target = sungTone(chain) - 12;
+        if (mode === 'felt') {
+          tone('sine', hz(target - 5), hz(target), 0.06, 0.026, 0, { attack: 0.006 });
+          hiss(420, 780, 0.06, 0.01, 0.9, 0, 'lowpass');
+          break;
+        }
+        if (mode === 'adaptive') {
+          const streak = (t - (sound.lastHopAt ?? -9)) < 1.35 ? Math.min(4, (sound.hopStreak || 0) + 1) : 0;
+          sound.lastHopAt = t;
+          sound.hopStreak = streak;
+          const calm = Math.max(0.38, 1 - streak * 0.22);
+          if (streak >= 2) {
+            tone('sine', hz(target - 3), hz(target), 0.06, 0.03 * calm, 0, { attack: 0.005 });
+            hiss(520, 1100, 0.06, 0.009 * calm, 1.0, 0, 'lowpass');
+          } else {
+            if (sound.jazz && chain >= 1) tone('triangle', hz(target - 1), hz(target), 0.075, 0.036 * calm, 0, { attack: 0.004 });
+            else pluck(hz(target), 0.048 * calm);
+            hiss(780, 1850, 0.075, 0.015 * calm, 1.3);
+          }
+          if (chain >= 2) [3, 4, 5].forEach((i, k) => celesta(hz(sungTone(i) + 12), 0.2, 0.01 * calm, answer + k * s32, (k - 1) * 0.2));
+          break;
+        }
         if (sound.jazz && chain >= 1) tone('triangle', hz(target - 1), hz(target), 0.08, 0.042, 0, { attack: 0.004 });
         else pluck(hz(target), 0.06);
         hiss(900, 2300, 0.09, 0.02, 1.4);
