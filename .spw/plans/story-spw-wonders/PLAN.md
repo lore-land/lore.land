@@ -30,6 +30,16 @@ Explore a small optional encounter at the kept place: a gesture of hospitality, 
 
 Leave room for referential jokes about where Thursdays come from: perhaps a disputed delivery schedule or an office with a form for a missing day. Let the joke remain a claim someone makes, not an explanation of the day or of how the Genie obtained his.
 
+### Finding patterns and learning through play
+
+The trope track already has 17 crossings and the day page and desk already expose the competency and formula work. Prefer an invitation attached to a thing the reader has just met over another always-visible lesson: a familiar trope can lead back to the passage where it turns; the music's four beats and sixteen steps can be counted; a pantry trade can show its ingredient costs and what remains. Ask a question before showing an optional explanation, and let the reader leave it alone. The ingredient gauges are supplies for carrying and serving, not fractions of the one pie: BoonWAP serving slices never makes the pie smaller.
+
+For an iteration, try one trope route and one numerical question with readers, including with sound off and a screen reader. Check whether they find the connection without guidance and whether it crowds the carry; do not infer a reader's age or keep scores or wrong answers. The larger competency bands and their game hook remain proposals in `.spw/surfaces/competency.spw`, not claims that the game teaches a curriculum.
+
+### Bestiary as field study
+
+Give a creature something to eat or tend, a place it depends on, a repeated behavior, and a consequence for another inhabitant. Let a trope make that behavior inconvenient or funny to somebody: an ant street politely stops for one misplaced torch; a traveler mistakes one echo-wren for a laughing grove; a pane-snail's meal can remove a price. Keep the animal's business legible independently of the joke. Begin with a few entries, compare them against the chapters and their almanac misreadings, and play the encounters before expanding the rest. Distinguish observation from the characters' wrong explanations, and do not present invented biology as real-world fact.
+
 - Complete `f34`: project emergent motifs (such as *the Thursday nobody kept*) from `.spw/surfaces/projection.spw` + chapter JSON into HTML builds without modifying canonical variant zero.
 - Slice `f40`: unify road-word `#saying[cN]{ ... }` receipts, chapter inventory keepsakes, and carry provenance into one inspectable Spw expression card without adding clutter during active play.
 - Slice `f42` (Cross-Host Semantics, Collectible Affordances & Extended Wonder):

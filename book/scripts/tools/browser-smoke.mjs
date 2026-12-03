@@ -86,9 +86,13 @@ const SCENARIOS = [
     await page.waitFor(`__pieTest.run.boonberriesHeld === 1`);
     const gathered = await page.ev(`({ eaten: __pieTest.run.berriesEaten.boon, held: __pieTest.run.boonberriesHeld })`);
     if (gathered.eaten !== 0) throw new Error(`a gathered berry was eaten: ${JSON.stringify(gathered)}`);
-    await page.ev(`(() => { const r = __pieTest.run; const f = __pieTest.makeThing('furrow', r.lane); Object.assign(f, { x: r.x, y: r.y }); r.things.push(f); })()`);
+    await page.ev(`(() => { const r = __pieTest.run; const f = __pieTest.makeThing('furrow', r.lane); Object.assign(f, { x: r.x, y: r.y - 18 }); r.things.push(f); })()`);
     await page.waitFor(`__pieTest.run.furrowWarmth === true`);
-    await page.ev(`(() => { document.querySelector('[data-pie-pause]').click(); __pieTest.run.aura = 1; __pieTest.run.filling = 1; document.querySelector('.pie-pantry').open = true; })()`);
+    await page.ev(`(() => { document.querySelector('[data-pie-pause]').click(); const r = __pieTest.run; r.aura = 1; r.filling = 1; r.lit = 0; const i = Math.min(r.leg.paras.length - 1, Math.floor(__pieTest.progress() * r.leg.paras.length)); r.leg.paras[i].room = '~{test_room}'; document.querySelector('.pie-pantry').open = true; })()`);
+    await page.ev(`Array.from(document.querySelectorAll('.pie-pantry button')).find((b) => b.textContent.includes('Eat a boonberry')).click()`);
+    const meal = await page.ev(`({ held: __pieTest.run.boonberriesHeld, eaten: __pieTest.run.berriesEaten.boon, lit: __pieTest.run.lit, filling: __pieTest.run.filling })`);
+    if (meal.held !== 0 || meal.eaten !== 1 || meal.lit !== 4 || Math.abs(meal.filling - 0.9) > 0.001) throw new Error(`the room meal did not use the gathered berry: ${JSON.stringify(meal)}`);
+    await page.ev(`__pieTest.run.filling = 1`);
     await page.ev(`Array.from(document.querySelectorAll('.pie-pantry button')).find((b) => b.textContent.includes('Hearth Boneberry Pie')).click()`);
     const traded = await page.ev(`({ id: __pieTest.run.recipe?.id, charges: __pieTest.run.recipe?.charges, crust: __pieTest.run.aura, filling: __pieTest.run.filling })`);
     if (traded.id !== 'savoury' || traded.charges !== 3 || Math.abs(traded.crust - 0.8) > 0.001 || Math.abs(traded.filling - 0.9) > 0.001) throw new Error(`the trade did not buy the named recipe: ${JSON.stringify(traded)}`);
@@ -726,6 +730,22 @@ const SCENARIOS = [
     if (!/^Now: (dusk|twilight)/.test(said) || !/From the page/.test(said)) throw new Error(`Setup does not say the hour and the page it came from: ${said}`);
     const { exceptions } = page.problems();
     if (exceptions.length) throw new Error(`the dressed, lit board threw: ${JSON.stringify(exceptions).slice(0, 300)}`);
+  }],
+  ['the trope track groups the threads still to cross', async (page) => {
+    await seed(page, { 'lore.pie.v1': PLAYER });
+    await page.goto('/pie/');
+    await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-card-action]')`);
+    await new Promise((resolve) => setTimeout(resolve, 600));
+    await setupAt(page, 'tropes');
+    await page.waitFor(`Array.from(document.querySelectorAll('.pie-setup-exchange > summary')).some((s) => s.textContent.includes('not yet crossed'))`);
+    const result = await page.ev(`(() => {
+      const summary = Array.from(document.querySelectorAll('.pie-setup-exchange > summary')).find((s) => s.textContent.includes('not yet crossed'));
+      const details = summary.parentElement;
+      const closed = !details.open;
+      details.open = true;
+      return { closed, count: details.querySelectorAll('.pie-setup-trope').length, text: summary.textContent };
+    })()`);
+    if (!result.closed || result.count < 1 || !result.text.includes(String(result.count))) throw new Error(`the unexplored threads did not have their own fold: ${JSON.stringify(result)}`);
   }],
   ['a trope followed in Setup sends its things up the lanes more often', async (page) => {
     await page.setViewport(1200, 900);

@@ -273,6 +273,7 @@ export function initSetupTabs({
     const staged = tropeRevealOn();
     const followed = String(record.view?.tropeFollow || '');
     const list = nodeOf('ul', 'pie-setup-tropes');
+    const ahead = nodeOf('ul', 'pie-setup-tropes');
     let crossedCount = 0;
     tropes.forEach((trope) => {
       const reach = tropeStage(trope);   // { index, stage, lanes, read }
@@ -329,12 +330,22 @@ export function initSetupTabs({
       body.append(foot);
       fold.append(head, body);
       li.append(fold);
-      list.append(li);
+      if (followed === trope.id) list.prepend(li);
+      else if (crossed) list.append(li);
+      else ahead.append(li);
     });
-    return [
+    /** @type {HTMLElement[]} */
+    const parts = [
       nodeOf('p', 'pie-setup-note', `${crossedCount} of ${tropes.length} crossed. The story and the lanes are two strands of one track: a trope is crossed by reading to it or by carrying the pie past its things. Follow one, and its things come up the lanes a little more often.${staged ? ' With “Tropes deepen as you go” on, each says only as much as you have reached.' : ''}`),
-      list
     ];
+    if (list.children.length) parts.push(list);
+    else parts.push(nodeOf('p', 'pie-setup-note', 'Your crossings will gather here as you read and play.'));
+    if (ahead.children.length) {
+      const future = nodeOf('details', 'pie-setup-exchange');
+      future.append(nodeOf('summary', '', `Explore ${ahead.children.length} not yet crossed`), ahead);
+      parts.push(future);
+    }
+    return parts;
   };
 
   /* ─── Trials: the reader's own switches, the ones the lanes read ─── */
