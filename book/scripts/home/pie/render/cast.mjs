@@ -567,7 +567,9 @@ export function initCastRenderer({
     const b = run?.boof;
     if (!b) return;
     const facing = b.vx > 0 ? 1 : -1;
-    const trot = reduced?.matches ? 0 : Math.sin(run.t * 12) * 2;
+    const bonePerk = (run.berriesEaten?.bone || 0) > 0;
+    const trot = reduced?.matches ? 0 : Math.sin(run.t * (bonePerk ? 15 : 12)) * 2;
+    const wag = reduced?.matches ? 0 : Math.sin(run.t * (bonePerk ? 22 : 12)) * (bonePerk ? 4.5 : 2);
     ctx.save();
     ctx.translate(b.x, b.y);
     ctx.scale(facing, 1);
@@ -575,7 +577,7 @@ export function initCastRenderer({
     ctx.beginPath(); ctx.ellipse(0, 0, 18, 9, 0, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.ellipse(16, -8, 8, 7, -0.3, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#9a5e2c';
-    ctx.beginPath(); ctx.ellipse(14, -14, 3, 6, -0.6, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(14, bonePerk ? -16 : -14, 3, 6, bonePerk ? -0.22 : -0.6, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#d9b48a';
     ctx.beginPath(); ctx.ellipse(21, -7, 4.5, 3.2, -0.1, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = '#c86d2c';
@@ -591,7 +593,7 @@ export function initCastRenderer({
     ctx.fillRect(11, 6, 3.5, 8 - trot);
     ctx.beginPath();
     ctx.moveTo(-17, -3);
-    ctx.quadraticCurveTo(-28, -14 + trot, -24, -18);
+    ctx.quadraticCurveTo(-28, -14 + wag, -24 + (bonePerk ? wag * 0.4 : 0), -18);
     ctx.lineWidth = 3;
     ctx.strokeStyle = '#c98a4a';
     ctx.stroke();
@@ -601,9 +603,13 @@ export function initCastRenderer({
     ctx.arc(17, -10, 1.3, 0, Math.PI * 2);
     ctx.fill();
     if (!reduced?.matches) {
-      ctx.strokeStyle = 'rgba(42, 26, 16, 0.45)';
+      ctx.strokeStyle = bonePerk ? 'rgba(186, 112, 48, 0.75)' : 'rgba(42, 26, 16, 0.45)';
       ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(27, -9); ctx.quadraticCurveTo(30, -12, 33, -9); ctx.stroke();
+      if (bonePerk) {
+        ctx.fillStyle = '#a8564a';
+        ctx.beginPath(); ctx.arc(34, -11, 1.6, 0, Math.PI * 2); ctx.fill();
+      }
     }
     ctx.restore();
     if (b.touched && run.steadied > 0) {

@@ -375,7 +375,10 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
   const switchOn = (id) => {
     if (triedHere.includes(id)) return true;
     readSwitchValues();
-    if (DEFAULT_ON_SWITCHES.has(id) && !Object.prototype.hasOwnProperty.call(switchChoices || {}, id)) return true;
+    if (DEFAULT_ON_SWITCHES.has(id)) {
+      if (Object.prototype.hasOwnProperty.call(switchChoices || {}, id)) return switchChoices[id] === 'on';
+      return true;
+    }
     return Object.prototype.hasOwnProperty.call(switchValues, id) ? switchValues[id] === 'on' : DEFAULT_ON_SWITCHES.has(id);
   };
   window.addEventListener('storage', (event) => { if (!event.key || event.key === 'lore.switches.v1') { switchValues = null; switchChoices = null; } });
@@ -2517,7 +2520,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
    * it is in the air is remembered, and leaves the ground again as soon as this one is down. */
   const hopPhase = () => (run?.jumpT > 0 ? clamp(1 - run.jumpT / JUMP_DUR, 0, 1) : 0);
   const inHang = () => { const u = hopPhase(); return u >= HOP_HANG[0] && u <= HOP_HANG[1]; };
-  const jumpLift = () => (run?.jumpT > 0 ? hopCurve(hopPhase()) * TUNE.hop_lift * (run.hopPower || 1) : 0);
+  const jumpLift = () => (run?.jumpT > 0 ? hopCurve(hopPhase()) * TUNE.hop_lift * (run.hopPower || 1) * recipeHandlingFor(recipeIdNow()).hopLift : 0);
   const airborne = () => jumpLift() > 9;
   const jump = () => {
     if (state === 'title' || state === 'over') {
@@ -2791,7 +2794,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     const swung = noteSwungManeuver('throw');
     const a = angle == null ? run.aim.a : clamp(angle, -AIM_MAX * 1.4, AIM_MAX * 1.4);
     const from = throwFrom();
-    const speedMul = activeRec === 'tempered' || activeRec === 'royal' ? 1.2 : 1;
+    const speedMul = recipeHandlingFor(activeRec).sliceSpeed;
     const sizeMul = (missing ? 0.85 : 0.9 + rich * 0.6) * (activeRec === 'blistered' || activeRec === 'royal' ? 1.22 : 1);
     const helpBonus = (activeRec === 'set_jam' || activeRec === 'royal' ? 0.75 : 0) + (activeRec === 'royal' ? 0.25 : 0);
     const shot = (heading, echo = false) => ({
@@ -5263,8 +5266,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
         }
       }
     }
-    // Stepping: a line segment, quickly drawn.
-    run.moveT = Math.min(1, run.moveT + dt / run.carrier.step);
+    // Stepping: a line segment, quickly drawn (scaled by the active pie recipe's lateral snap).
+    run.moveT = Math.min(1, run.moveT + (dt / run.carrier.step) * recipeHandlingFor(recipeIdNow()).laneSnap);
     run.x = run.from + (laneX(run.lane) - run.from) * (1 - (1 - run.moveT) ** 3);
     if (run.stepBuffer && state === 'running' && ((run.stepBuffer.fn === 'step' && run.moveT >= 0.72) || (run.stepBuffer.fn === 'climb' && run.moveYT >= 0.72))) {
       const queued = run.stepBuffer;

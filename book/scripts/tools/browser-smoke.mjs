@@ -786,6 +786,16 @@ const SCENARIOS = [
     const lines = await page.ev(`({ was: document.querySelector('.wonder-card-was')?.textContent || '', lines: [...document.querySelectorAll('.wonder-card .kept-line')].map((s) => s.dataset.keptLine) })`);
     if (!/^\?creature/.test(lines.was) || !/^@torch_ants\{/.test(lines.lines[0] || '') || !/^\*chapter\[1\]\{ @torch_ants \?\d+ \}$/.test(lines.lines[1] || '')) throw new Error(`the card's lines: ${JSON.stringify(lines)}`);
   }],
+  ['RPG Wednesday: the named Wednesday reads a canon creature, and Thursday has no bestiary layer', async (page) => {
+    await page.setViewport(1200, 900);
+    await page.goto('/?/day.lore.land/*2026-12-02');
+    await page.waitFor(`document.querySelector('[data-layer="rpgwednesday"]')`, { timeoutMs: 10000 });
+    const wednesday = await page.ev(`(() => { const layer = document.querySelector('[data-layer="rpgwednesday"]'); return { name: layer.querySelector('h2')?.textContent || '', text: layer.textContent || '', href: layer.querySelector('a')?.getAttribute('href') || '' }; })()`);
+    if (!wednesday.name || !/RPG Wednesday/.test(wednesday.text) || !/Found in/.test(wednesday.text) || !/How it moves/.test(wednesday.text) || !/Often mistaken for/.test(wednesday.text) || !wednesday.href.startsWith('/almanac/#wonder-')) throw new Error(`the Wednesday bestiary spotlight is incomplete: ${JSON.stringify(wednesday)}`);
+    await page.goto('/?/day.lore.land/*2026-12-03');
+    await page.waitFor(`document.querySelector('[data-layer="day"]')`, { timeoutMs: 10000 });
+    if (await page.ev(`Boolean(document.querySelector('[data-layer="rpgwednesday"]'))`)) throw new Error('the Wednesday bestiary spotlight appeared on Thursday');
+  }],
   ['a season: before its days nothing is set, and with the switch off nothing is set in them', async (page) => {
     await seed(page, { 'lore.switches.v1': SEASON_OFF, 'lore.pie.v1': PLAYER });
     await carryOn(page, `${SEASON.weekday === undefined ? `${(SEASON.opens || '').slice(0, 8)}20` : '2026-12-02'}T12:00:00`);
@@ -795,6 +805,9 @@ const SCENARIOS = [
     await carryOn(page, `${SEASON_DAY}T12:00:00`);
     const off = await page.ev(`window.__pieTest.run.season`);
     if (off) throw new Error('a season was set with its switch off');
+    await seed(page, { 'lore.switches.v1': { cohort: 'returning', choices: { seasons: 'off' }, tried: [] }, 'lore.pie.v1': PLAYER });
+    await carryOn(page, `${SEASON_DAY}T12:00:00`);
+    if (await page.ev(`Boolean(window.__pieTest.run.season)`)) throw new Error('an explicit opt-out was ignored without a resolved map');
   }],
   ['a season: the Thursday keepsake is enabled by default', async (page) => {
     await seed(page, { 'lore.pie.v1': PLAYER });

@@ -631,6 +631,7 @@ export function initHudRenderer({
     const gifts = [
       poised() && 'poised',
       activeRecipe !== 'warm' && activeRecipe !== 'thin' && RECIPES[activeRecipe]?.short?.toLowerCase(),
+      (run.piStep || 0) > 0 && `1π≈${['3', '3.1', '3.14', '3.141'][Math.min(3, run.piStep - 1)]}`,
       run.jazzPocketT > 0 && 'pocket',
       run.roomPantryT > 0 && 'pantry',
       run.lit > 0 && `lit ${Math.ceil(run.lit)}`,

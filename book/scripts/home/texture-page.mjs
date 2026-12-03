@@ -478,7 +478,7 @@ async function paintEvent(event) {
   const body = $('[data-event-body]');
   if (event.view === 'day') {
     const named = /^\d{4}-\d{2}-\d{2}$/.test(route?.value || '') ? new Date(`${route.value}T12:00:00`) : new Date();
-    const { renderDay } = await import('./day-view.mjs?v=2026_11_11.A');
+    const { renderDay } = await import('./day-view.mjs?v=2026_12_02.A');
     await renderDay(body, { date: named });
     return;
   }
