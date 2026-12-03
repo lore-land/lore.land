@@ -4370,14 +4370,6 @@ html:not([data-chrome-hidden='true']) .pie-index {
 }
 
 /* Layouts: several choices at once, set apart at the head of the sheet. */
-.pie-setup-presets {
-  padding-bottom: 0.45rem;
-  border-bottom: 1px dashed var(--hub-line);
-}
-
-.pie-setup-preset {
-  font-weight: 600;
-}
 
 /* What each view makes easier: a small table, ✓ and ✕ in the lanes' own inks. */
 .pie-setup-matrix summary {
@@ -4960,82 +4952,11 @@ html:not([data-chrome-hidden='true']) .pie-index {
 }
 
 /* ─── ⚙ Setup in sections: each a head with its icon and what is chosen in it ─── */
-.pie-setup-group {
-  border-top: 1px solid color-mix(in srgb, var(--hub-ink) 14%, transparent);
-}
-
-.pie-setup-group-head {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0.15rem;
-  cursor: pointer;
-  list-style: none;
-}
-
-.pie-setup-group-head::-webkit-details-marker {
-  display: none;
-}
-
-.pie-setup-group-icon {
-  display: inline-grid;
-  place-items: center;
-  color: var(--hub-accent-deep, var(--hub-ink));
-}
-
-.pie-setup-group-title {
-  font-family: var(--font-family-heading, monospace);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.pie-setup-group-now {
-  margin-left: auto;
-  max-width: 58%;
-  overflow: hidden;
-  font-family: var(--font-family-body, Georgia, serif);
-  font-size: 0.78rem;
-  font-style: italic;
-  text-align: right;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--hub-muted);
-}
-
-.pie-setup-group-head::after {
-  content: '▸';
-  flex: none;
-  font-size: 0.7rem;
-  color: var(--hub-muted);
-  transition: transform 140ms ease;
-}
-
-.pie-setup-group[open] > .pie-setup-group-head::after {
-  transform: rotate(90deg);
-}
 
 /* The sheet's own two columns are for loose rows: a section, the layouts and the notes take its width, and a
  * section lays its own choices two to a line where there is room. */
 .pie-setup > * {
   grid-column: 1 / -1;
-}
-
-.pie-setup-group-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.45rem 1rem;
-  padding: 0 0 0.6rem 1.7rem;
-}
-
-@container (min-width: 30rem) {
-  .pie-setup-group-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-.pie-setup-group:last-of-type {
-  border-bottom: 1px solid color-mix(in srgb, var(--hub-ink) 14%, transparent);
-  margin-bottom: 0.6rem;
 }
 
 /* Settling: until its first arrangement holds, the voyage is laid out unseen (no panel jumps into place). */
@@ -5773,7 +5694,6 @@ html.pie-settling .pie-voyage {
   }
 
 }
-
 
 /* ─── Filling the screen (pie-frame.mjs) ─────────────────────────────────────
  * Full screen with Fill chosen (new players start with it): the lanes' canvas is the whole display, the world
@@ -6546,7 +6466,6 @@ html.pie-settling .pie-voyage {
   background: #22232e;
 }
 
-
 .pie-setup-exchange {
   padding: 0.45rem;
   border: 1px solid var(--hub-line);
@@ -6643,7 +6562,6 @@ html.pie-settling .pie-voyage {
 
 .pie-setup-beat i.is-lit { background: var(--hub-accent); }
 
-
 .pie-desk h3 { margin: 0; }
 
 .pie-desk-consequence {
@@ -6667,7 +6585,6 @@ html.pie-settling .pie-voyage {
 }
 
 .pie-desk-advanced > summary { cursor: pointer; }
-
 
 @media (max-width: 36rem) {
   .pie-desk .pie-domain-tabs {
