@@ -22,6 +22,14 @@
 
 ## Next Work (`f34`, `f40`, `f42`)
 
+### Thursday, considered over time
+
+The real-world Thursday season already offers a reversible, optional place by the road and a dated line; the missing Thursday in Chapter 14 is a different event in the story. Keep those distinct. The Genie paid for Boof's wish with a Thursday in the book; playing on a Thursday must not imply the reader made that sacrifice or require anyone to play on a particular day.
+
+Explore a small optional encounter at the kept place: a gesture of hospitality, a trace of the ants' work, or a question about the day, with a quiet way past it. First inspect the existing season and Chapter 14 together and choose one grounded gesture; then prototype it behind the season switch, check the wording and screen-reader path, and play it across different chapters, on and off Thursday, and after a kept line has been given away. Ask what readers noticed before extending the tradition. A dated line records a visit, not a claim that the reader experienced the missing day. No new canon, required streak, exclusive story, or fixed answer to the Genie's price is assumed by this proposal.
+
+Leave room for referential jokes about where Thursdays come from: perhaps a disputed delivery schedule or an office with a form for a missing day. Let the joke remain a claim someone makes, not an explanation of the day or of how the Genie obtained his.
+
 - Complete `f34`: project emergent motifs (such as *the Thursday nobody kept*) from `.spw/surfaces/projection.spw` + chapter JSON into HTML builds without modifying canonical variant zero.
 - Slice `f40`: unify road-word `#saying[cN]{ ... }` receipts, chapter inventory keepsakes, and carry provenance into one inspectable Spw expression card without adding clutter during active play.
 - Slice `f42` (Cross-Host Semantics, Collectible Affordances & Extended Wonder):
