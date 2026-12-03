@@ -22,4 +22,6 @@ test('Boof rewards savoury boneberry companionship with extra warmth and poise',
   assert.ok((savoury.aura || 0) > (plain.aura || 0));
   assert.ok((savoury.steadied || 0) > (plain.steadied || 0));
   assert.match(savoury.bark, /♪/);
+  assert.match(savoury.says, /boneberry on your breath/);
+  assert.doesNotMatch(plain.says, /on your breath/);
 });

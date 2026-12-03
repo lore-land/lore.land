@@ -16,6 +16,24 @@ export const HELD_GOSSIP = /\b(figures?|hats?|bowler|eggs?|dregg|shell|wap\s*-?\
 export const ANT_KINDS = Object.freeze(new Set(['anthill', 'antgift']));
 
 /**
+ * A berry delivered to the hill can answer a creature already met. Keep
+ * these small collaborations keyed by almanac id, so a new creature can join
+ * without changing the ants' movement or the wonder collection code.
+ * @type {Readonly<Record<string, Readonly<{ light: number, says: string }>>>}
+ */
+export const ANT_CREATURE_GIFTS = Object.freeze({
+  'torch-ants': Object.freeze({ light: 3, says: 'The torch-ants you met pass their light along the berry roots. The way stays lit a little longer.' })
+});
+
+/** @param {readonly string[] | null | undefined} keptIds */
+export function antBerryGift(keptIds) {
+  for (const id of keptIds || []) {
+    if (Object.hasOwn(ANT_CREATURE_GIFTS, id)) return ANT_CREATURE_GIFTS[id];
+  }
+  return null;
+}
+
+/**
  * A few of the book's own words from a paragraph, with an ellipsis either side.
  * @param {string} text
  * @param {() => number} [rand]

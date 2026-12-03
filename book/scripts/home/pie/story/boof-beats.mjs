@@ -70,6 +70,7 @@ export function boofInteractionFor(chapter, { hasBoneberry = false } = {}) {
   return {
     chapter: ch,
     ...base,
+    says: bonus ? `${base.says} Boof catches the boneberry on your breath and stays a little longer.` : base.says,
     aura: (base.aura || 0) + (bonus ? 0.08 : 0),
     filling: (base.filling || 0) + (bonus ? 0.08 : 0),
     steadied: (base.steadied || 1.6) + (bonus ? 0.4 : 0),
