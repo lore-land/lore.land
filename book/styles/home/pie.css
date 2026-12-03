@@ -20,6 +20,19 @@
   --pie-way-bone: #5f8696;
 }
 
+.pie-pantry {
+  margin: 0.45rem 0;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--pie-film-gold);
+  border-radius: 0.45rem;
+  background: var(--pie-film-paper);
+  color: #33271e;
+  font-size: 0.85rem;
+}
+.pie-pantry summary { cursor: pointer; font-weight: 700; }
+.pie-pantry p { margin: 0.5rem 0; }
+.pie-pantry button { display: block; margin: 0.35rem 0; max-width: 100%; text-align: left; }
+
 body[data-surface='monument'] .pie-main {
   padding-block: clamp(1.2rem, 3vw, 2.4rem) 1rem;
 }
@@ -1241,6 +1254,71 @@ body[data-surface='monument'] .pie-main {
 .pie-flow-now-contest.is-mimes {
   color: var(--pie-mime);
   font-style: italic;
+}
+
+.pie-episodes {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--hub-line);
+  border-radius: 0.6rem;
+  background: var(--hub-panel);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.pie-episodes[hidden] {
+  display: none;
+}
+
+.pie-episodes-list {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.pie-episode {
+  padding-top: 0.45rem;
+  border-top: 1px dashed var(--hub-line);
+}
+
+.pie-episode-title {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-family-heading, monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+.pie-episode-line,
+.pie-episode-continuation {
+  margin: 0.2rem 0;
+  color: var(--hub-ink);
+}
+
+.pie-episode-continuation {
+  color: var(--hub-accent-deep);
+  font-style: italic;
+}
+
+.pie-episode-choice {
+  margin-top: 0.3rem;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--hub-line);
+  border-radius: 999px;
+  background: var(--hub-panel);
+  color: var(--hub-accent-deep);
+  font: inherit;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.pie-episode-choice:hover,
+.pie-episode-choice:focus-visible {
+  border-color: var(--hub-accent);
+  outline: 2px solid color-mix(in srgb, var(--hub-accent) 45%, transparent);
+  outline-offset: 2px;
 }
 
 /* The start card: chapters the mimes hold wear a dashed edge. */
