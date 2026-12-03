@@ -1356,7 +1356,7 @@
         21,
         26
       ],
-      "note": "Keep lit streets along the berry roots all winter, so the field never freezes through. Businesslike; very particular about torches.",
+      "note": "Carry crumbs along lit streets under the berry roots all winter, keeping the field warm. At a broken torch the whole line waits while one ant relights it from the proper corner.",
       "hint": "Something keeps the field warm from underneath.",
       "motion": "burrows",
       "provenance": null,
@@ -1374,7 +1374,7 @@
         12,
         14
       ],
-      "note": "Small brown wrens that sing a beat late. They nest in hollow cedars; a wren-call is the grove saying again.",
+      "note": "Small brown wrens nest in hollow cedars and answer a call a beat late. A row of occupied cedars can keep one sneeze going surprisingly far.",
       "hint": "A bird in the grove that is always a little behind.",
       "motion": "flies",
       "provenance": null,
@@ -1498,7 +1498,7 @@
         15,
         19
       ],
-      "note": "Glass-snails that graze soot off Bonk City’s panes at night. Their slow trails are how a pane is forgiven clear.",
+      "note": "Glass-shelled snails graze soot and chalk from Bonk City’s panes at night. Their winding trails let lamplight through; a price written on glass may not survive breakfast.",
       "hint": "Something cleans the city’s glass by night.",
       "motion": "stays",
       "provenance": null,

@@ -18,7 +18,7 @@
         "torch-ants",
         "torch-ant"
       ],
-      "note": "Keep lit streets along the berry roots all winter, so the field never freezes through. Businesslike; very particular about torches.",
+      "note": "Carry crumbs along lit streets under the berry roots all winter, keeping the field warm. At a broken torch the whole line waits while one ant relights it from the proper corner.",
       "hint": "Something keeps the field warm from underneath.",
       "prompt": {
         "vantage": "cheek to the frost at the lip of a dug furrow, a working dog's nose an inch from an ant street cut open in the loam",
@@ -42,7 +42,7 @@
         26
       ],
       "motion": "burrows",
-      "misread": "Frost-watchers take the warmth under the field for the field's own, and thank the field."
+      "misread": "Frost-watchers thank the field for keeping itself warm. The ants are too busy to correct them."
     },
     {
       "id": "echo-wrens",
@@ -53,7 +53,7 @@
         "echo-wrens",
         "echo-wren"
       ],
-      "note": "Small brown wrens that sing a beat late. They nest in hollow cedars; a wren-call is the grove saying again.",
+      "note": "Small brown wrens nest in hollow cedars and answer a call a beat late. A row of occupied cedars can keep one sneeze going surprisingly far.",
       "hint": "A bird in the grove that is always a little behind.",
       "prompt": {
         "vantage": "belly-low in old leaves at the grove's rim, looking up the split trunk of a hollow cedar where a wren pair nests",
@@ -73,7 +73,7 @@
         14
       ],
       "motion": "flies",
-      "misread": "Travellers answer them, are answered a beat late, and think the grove is mocking them."
+      "misread": "Travellers answer the birds, hear the answer return, and suppose the whole grove is laughing at them. It may only be one wren."
     },
     {
       "id": "lag-stag",
@@ -266,7 +266,7 @@
         "pane-snails",
         "pane-snail"
       ],
-      "note": "Glass-snails that graze soot off Bonk City’s panes at night. Their slow trails are how a pane is forgiven clear.",
+      "note": "Glass-shelled snails graze soot and chalk from Bonk City’s panes at night. Their winding trails let lamplight through; a price written on glass may not survive breakfast.",
       "hint": "Something cleans the city’s glass by night.",
       "prompt": {
         "vantage": "nose to a soot-furred pane in a narrow Bonk City alley, a snail's slow loop at eye level",
