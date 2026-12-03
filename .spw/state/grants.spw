@@ -115,3 +115,27 @@
   =bane@lightweight_pulse{ @dense_subdivisions_awaiting_f39_human_audition }
   ~#receipt: "e96b885"
 }
+
+^grant[chapter_music_and_readable_development]{
+  !wish: "Give every chapter a developed tune and let its musical shape be read without sound"
+  ~#expect: "Tempo-based plans rendered as written, with a plain description of the phrase, will make chapter music more coherent and inspectable"
+  =boon@partial_motif_development{ @authored_phrases_and_readable_cues }
+  =bane@smaller_audio_surface{ @more_arrangement_and_human_audition_to_tend }
+  ~#receipt: "61c2871"
+}
+
+^grant[pantry_and_neighboring]{
+  !wish: "Make gathering, cooking, creatures, and sharing express the relations of the land"
+  ~#expect: "Explicit meals and trades, creature cooperation, and a recognizable bread-carrying neighbor will connect play to hospitality"
+  =boon@isolated_pickups{ @pantry_choices_and_continuing_relationships }
+  =bane@fewer_game_states{ @new_balance_and_copy_to_test_in_play }
+  ~#receipt: "ff7797e"
+}
+
+^grant[optional_boof_exchanges]{
+  !wish: "Let a meeting with Boof open a short optional story exchange"
+  ~#expect: "An optional continuation kept beside the lanes gives a reader time to follow a meeting"
+  =boon@passing_encounter{ @a_line_to_stay_with }
+  =bane@fewer_story_surfaces{ @another_piece_of_pacing_and_copy_to_tend }
+  ~#receipt: "fa4b259"
+}
