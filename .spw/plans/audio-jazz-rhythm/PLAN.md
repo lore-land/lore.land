@@ -30,7 +30,8 @@
 - `LEVEL_CELLS` gives chapters 2, 6, 7, 9, 10, 11, 12, 14 and 15 the one change their rhythm already describes. Passing a chapter retires clock-triggered backdoors and tritone substitutions. From chapter 12 a wobble alone cannot select the bite.
 - `foreshadowPlan` parks one scale degree per mark. The last chapter that carries it may land that degree; a turned mark may borrow the backdoor.
 - `audio-model.mjs` separates deterministic musical/acoustic plans from browser rendering. `motifMemoryPlan` keeps one three-note cell through an authored development, then advances an overlapping cell through the full chapter motif; the four-bar prime/answer/inversion/resolve remains the default.
-- Five levels now author `=develop[...]` in Spw, choosing among prime, fragment, sequence, retrograde, inversion, augmentation, answer and resolution. The small runtime reader and full Spw interpreter are held to the same result by `book:check`.
+- All 26 levels author an eight-bar `=develop[...]` in Spw, choosing among prime, fragment, sequence, retrograde, inversion, augmentation, answer and resolution. The small runtime reader and full Spw interpreter are held to the same result by `book:check`; the audio-plan tests follow each written sequence to its guide tone.
+- Chapter entrances pair their motif with a bass pedal and a mode-aware bloom. Character themes receive a quiet chapter-coloured answer; both plans place their notes in sixteenths so the rendering follows the chapter tempo.
 - `acousticEffectPlan` turns semantic depth, room, echo, role and mix controls into bounded tone/send/distance values. The renderer uses HRTF `PannerNode` placement when available and an equivalent gain plus stereo-pan fallback otherwise.
 - Rootless comping now voice-leads between bars, walking bass targets the next root, and high-combo density ducks comping and ride while leaving the bass anchored.
 

@@ -15,8 +15,8 @@ Loaded when working on the home page or *Exactly One Pie* (`pie-game.mjs`, `pie-
 
 ### `pie/audio/` — Modular Web Audio planner & synth kit
 - `harmony.mjs` (`// @ts-check`) — pentatonic scales, chapter keys, harmonic arc/debt/foreshadow plans, `harmonicBridgePlan`, `motifArcPlan`, `shelfColorParams`, `roomPlan`, `rhythmFoundPlan`.
-- `jazz.mjs` (`// @ts-check`) — `JAZZ_STYLES`, `JAZZ_LEANS`, `registerJazzStyle`, `registerJazzLean`, `jazzPhrasePlan`, `composePhraseVariation`, `chapterIncipitPlan`, `chapterCadencePlan`, `mimeRestPlan`, `curtainCallPlan`.
-- `story-plans.mjs` (`// @ts-check`) — `WONDER_SYNTAXES`, `registerWonderSyntax`, `wonderSyntaxPlan`, `tropeMotifPlan`, `chainStingPlan`, `characterMotifPlan`, `characterThemePlan`, `registerThemeFlourish`, `cadenceVoicePlan`, `dimensionFanfarePlan`, `powerEndingPlan`.
+- `jazz.mjs` (`// @ts-check`) — `JAZZ_STYLES`, `JAZZ_LEANS`, `registerJazzStyle`, `registerJazzLean`, `jazzPhrasePlan`, `compVoicingPlan`, `walkingBassPlan`, `beatPocketPlan`.
+- `story-plans.mjs` (`// @ts-check`) — `WONDER_SYNTAXES`, `registerWonderSyntax`, `wonderSyntaxPlan`, `composePhraseVariation`, `characterCounterpointPlan`, `chapterIncipitPlan`, `registerThemeFlourish`, and story cue plans.
 - `scored-plans.mjs` (`// @ts-check`) — room acoustics (`ROOMS`, `COLOUR_FALL`), `approachCuePlan`, `laneWarningPlan`, `landPulsePlan`, `landQualityPlan`, `feelSamplePlan`.
 - `synth-kit.mjs` — browser Web Audio voice primitives, panner/reverb bus, `registerMaterialSound` (knocks/slips), `registerAmbience` (scene soundscapes).
 

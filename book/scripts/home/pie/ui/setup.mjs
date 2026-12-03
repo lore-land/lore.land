@@ -55,6 +55,17 @@ const SOUND_CLUSTERS = Object.freeze([
   ['hushed', 'Hushed', 'Close room, straight time', { music: 'quiet', themes: 'calls', glow: 'off', cues: 'one', feel: 'written', swing: 'straight', voicing: 'velvet', motifCues: 'off', songSpace: 'close', mix: 'balanced', ear: 'hush' }]
 ]);
 
+const MOTIF_FORMS = Object.freeze({
+  prime: 'The original phrase',
+  fragment: 'A shorter piece of the phrase',
+  sequence: 'The phrase begins higher',
+  retrograde: 'The phrase travels backwards',
+  inversion: 'The phrase turns upside down',
+  augment: 'The phrase takes more time',
+  answer: 'The phrase answers from higher up',
+  resolve: 'The phrase comes to rest on a guiding note'
+});
+
 /* Setup's sections that are drawn rather than listed: [title, icon, the word on its tab]. The listed ones take theirs
  * from SETUP_GROUPS. SETUP_CHAPTERS (pie-frame.mjs) says which chapter each belongs to, and the order they are walked. */
 const DRAWN = Object.freeze({
@@ -910,6 +921,15 @@ export function initPieSetup({
       rhythmHead.append(auditionBtn);
       readout.append(nodeOf('span', 'pie-setup-motif-text', `Ch. ${ch} (${arcMove}) · motif [${motifText}] · ${stateTag}`));
       parts.push(readout);
+      if (Array.isArray(lv.development) && lv.development.length) {
+        const story = nodeOf('details', 'pie-setup-exchange');
+        story.append(nodeOf('summary', '', 'How this chapter’s tune changes'));
+        story.append(nodeOf('p', '', 'In jazz, the chapter’s tune can unfold over these bars. Its notes change, but a small piece returns throughout.'));
+        const forms = nodeOf('ol', '');
+        lv.development.forEach((form) => forms.append(nodeOf('li', '', MOTIF_FORMS[form] || form)));
+        story.append(forms);
+        parts.push(story);
+      }
       if (teachOn()) {
         let genre = {};
         try { genre = JSON.parse(localStorage.getItem('lore.nook.v1') || 'null')?.genre || {}; } catch { genre = {}; }

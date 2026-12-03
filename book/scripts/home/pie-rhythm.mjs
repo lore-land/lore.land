@@ -23,7 +23,7 @@
  */
 
 /* The token is the release the levels last changed in, so a returning player's kept copy is not last release's. */
-export const LEVELS_URL = '/.spw/runtime/pie-levels.spw?v=2026_11_22.A';
+export const LEVELS_URL = '/.spw/runtime/pie-levels.spw?v=2026_12_03.A';
 export const STORE = 'lore.pie.rhythms.v1';
 export const WINDOW = 0.075;
 const NEED = 6;

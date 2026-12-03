@@ -1,10 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 
 import { colourPlan, harmonicBridgePlan, chapterArcPlan } from './harmony.mjs';
 import { jazzStyleFor, registerJazzStyle, registerJazzLean, jazzPhrasePlan, compVoicingPlan, walkingBassPlan } from './jazz.mjs';
-import { composePhraseVariation, themeFlourishPlan, characterArcPlan, temporalThemePlan, tropeChallengePlan, piApproximationPlan } from './story-plans.mjs';
+import { composePhraseVariation, themeFlourishPlan, characterArcPlan, temporalThemePlan, tropeChallengePlan, piApproximationPlan, characterCounterpointPlan, chapterIncipitPlan } from './story-plans.mjs';
 import { roomPlan, shelfColorParams, stingPlan, ambiencePlan, materialPlan } from './scored-plans.mjs';
+import { readLevels } from '../../pie-rhythm.mjs';
+import { motifMemoryPlan } from '../../../modules/audio-model.mjs';
 
 test('harmonicBridgePlan maps chapters onto the mod-13 ring and Pythagorean comma convergents', () => {
   const ch1 = harmonicBridgePlan(1);
@@ -136,4 +139,40 @@ test('temporalThemePlan, tropeChallengePlan, and piApproximationPlan preserve bo
   assert.ok(pi4.remainder < pi0.remainder);
   assert.ok(pi4.swingBoost > pi0.swingBoost);
   assert.equal(pi4.notes.length, 5);
+});
+
+test('characterCounterpointPlan and chapterIncipitPlan compose bounded multi-voice chapter musicality', () => {
+  const b1 = characterCounterpointPlan('boof', 1, { motif: [0, 2, 4, 7], settled: false });
+  const b2 = characterCounterpointPlan('clem', 23, { motif: [0, 5, 7, 5], settled: true });
+  assert.equal(b1.book, 1);
+  assert.equal(b2.book, 2);
+  assert.ok(b1.notes.length >= 2 && b2.notes.length >= 3);
+  assert.ok(b2.notes.every((n) => n.vol > 0 && n.vol <= 0.03));
+
+  const inc = chapterIncipitPlan(26, [0, 2, 4, 7, 9, 12], { jazz: true });
+  assert.equal(inc.bassSemi, -12);
+  assert.equal(inc.bloomSemi, 14);
+  assert.equal(inc.notes.length, 8);
+  assert.deepEqual(inc.notes.map((note) => note.at), [0, 0, 2, 4, 6, 8, 10, 12]);
+  assert.equal(inc.notes[0].voice, 'marimba');
+  assert.equal(inc.notes.at(-1).voice, 'vibes');
+  assert.equal(chapterIncipitPlan(1, [0, 4], { minor: true }).bloomSemi, 15);
+  assert.equal(chapterIncipitPlan(1, [0, 4], { open: true }).bloomSemi, 17);
+  assert.deepEqual(characterCounterpointPlan('boof', 1, { motif: null }).notes.map((note) => note.at), [1, 2]);
+  for (const note of chapterIncipitPlan(1, [NaN, Infinity]).notes) {
+    assert.ok(Number.isFinite(note.semi));
+  }
+});
+
+test('every authored chapter development is played in order and resolves', () => {
+  const text = readFileSync(new URL('../../../../../.spw/runtime/pie-levels.spw', import.meta.url), 'utf8');
+  const { levels } = readLevels(text);
+  assert.equal(Object.keys(levels).length, 26);
+  for (const [chapter, level] of Object.entries(levels)) {
+    assert.equal(level.development?.length, 8, `chapter ${chapter} has an eight-bar development`);
+    const phrase = level.development.map((_, bar) => motifMemoryPlan({ motif: level.motif, development: level.development, bar, guideTone: 5 }));
+    assert.deepEqual(phrase.map((plan) => plan.form), level.development, `chapter ${chapter} follows its written forms`);
+    assert.equal(phrase.at(-1).form, 'resolve', `chapter ${chapter} closes its phrase`);
+    assert.equal(phrase.at(-1).notes.at(-1), 5, `chapter ${chapter} reaches its guide tone`);
+  }
 });

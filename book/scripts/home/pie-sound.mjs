@@ -23,7 +23,7 @@ import {
 import {
   TEXTURES, boardStepPlan, trickPlan, powerStoryPlan, obstacleStoryPlan,
   wonderSyntaxPlan, easterEggPlan, themeFlourishPlan, characterArcPlan, composePhraseVariation,
-  temporalThemePlan, tropeChallengePlan, piApproximationPlan,
+  temporalThemePlan, tropeChallengePlan, piApproximationPlan, characterCounterpointPlan, chapterIncipitPlan,
   registerWonderSyntax, registerThemeFlourish
 } from './pie/audio/story-plans.mjs';
 import {
@@ -42,7 +42,7 @@ export {
   inflectGesture, compVoicingPlan, walkingBassPlan, densityDuckFactor, jazzPhrasePlan, beatPocketPlan,
   TEXTURES, boardStepPlan, trickPlan, powerStoryPlan, obstacleStoryPlan,
   wonderSyntaxPlan, easterEggPlan, themeFlourishPlan, characterArcPlan, composePhraseVariation,
-  temporalThemePlan, tropeChallengePlan, piApproximationPlan,
+  temporalThemePlan, tropeChallengePlan, piApproximationPlan, characterCounterpointPlan, chapterIncipitPlan,
   registerWonderSyntax, registerThemeFlourish,
   roomPlan, SCORED_SHELVES, shelfColorParams, stingPlan, STING_GAP, admitSting,
   TROPE_STAGES, tropeShape, motifPlan, cadencePlan, ambiencePlan, placePlan, materialPlan,
@@ -1138,6 +1138,13 @@ export function characterTheme(who, pan = 0, { settled = false, answer = '' } = 
     const k = kit(outlet(heat, { air: 0.28 }), t, pan);
     const at = toPulse(t, 0.02);
     playTheme(k, who, at, { settled });
+    // Weave a soft chapter-coloured counterpoint reply beneath the character's motif.
+    const cp = characterCounterpointPlan(who, sound.chapter, { motif: sound.motif, settled });
+    const cpKit = kit(outlet(heat, { depth: 0.5, air: 0.45 }), t, -pan * 0.45);
+    cp.notes.forEach((n) => {
+      const fn = cpKit[n.voice] || cpKit.vibes;
+      fn(hz(fallen(n.semi || 0)), n.dur, n.vol, at + n.at * sixteenth(), n.side || 0);
+    });
     if (answer && MOTIFS[answer]) {
       playTheme(kit(outlet(heat, { depth: 0.7, air: 0.55 }), t, -pan), answer, at + sixteenth() * 16, { vol: 0.62 });
     }
@@ -1235,7 +1242,11 @@ export function chapterIncipit(wait = 0) {
     incipitAt = t;
     const s = sixteenth();
     const k = kit(outlet(0, { air: 0.45, depth: 0.25, song: 0.2 }), t, 0);
-    sound.motif.forEach((semi, i, all) => k.musicBox(hz(fallen(semi) + 12), i === all.length - 1 ? 0.9 : 0.4, 0.028, i * s * 2, (i - (all.length - 1) / 2) * 0.08));
+    const inc = chapterIncipitPlan(sound.chapter, sound.motif, { jazz: sound.jazz, minor: sound.minor, open: sound.open });
+    inc.notes.forEach((note) => {
+      const semi = note.voice === 'musicBox' ? fallen(note.semi || 0) : note.semi || 0;
+      k[note.voice](hz(semi), note.dur, note.vol, note.at * s, note.side || 0);
+    });
   } catch { /* chapter begins all the same */ }
 }
 
@@ -1249,7 +1260,13 @@ export function leitmotif(who, pan = 0) {
     if (heat === null || heat > 2) return;
     const k = kit(outlet(heat, { air: 0.3 }), t, pan);
     const start = toPulse(t, 0.02);
-    m.notes.forEach((semi, i) => k.marimba(hz(fallen(semi) - 12), 0.28, 0.05, start + i * sixteenth() * m.gap, pan * 0.3));
+    m.notes.forEach((semi, i) => {
+      const when = start + i * sixteenth() * m.gap;
+      k.marimba(hz(fallen(semi) - 12), 0.28, 0.05, when, pan * 0.3);
+      if (sound.chapter > 13 && i === m.notes.length - 1) {
+        k.vibes(hz(fallen(semi) + 7), 0.36, 0.02, when + 0.015, -pan * 0.2);
+      }
+    });
   } catch { /* Boof crosses quietly */ }
 }
 

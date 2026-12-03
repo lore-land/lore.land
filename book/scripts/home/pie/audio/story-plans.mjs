@@ -827,3 +827,68 @@ export function piApproximationPlan(step = 2) {
     notes
   };
 }
+
+/**
+ * Character-chapter counterpoint plan: answers a character's entrance with a soft,
+ * chapter-coloured harmonic reply (folk fourths/fifths in Book One, 6/9 warmth in Book Two).
+ * Note offsets are in sixteenth notes; durations are in seconds.
+ * @param {string} who
+ * @param {number} [chapter]
+ * @param {{ motif?: readonly number[] | null, settled?: boolean }} [opts]
+ * @returns {{ who: string, chapter: number, book: 1 | 2, notes: StoryNote[] }}
+ */
+export function characterCounterpointPlan(who, chapter = 1, { motif = [0, 4, 7], settled = false } = {}) {
+  const ch = clamp(Math.round(Number(chapter) || 1), 1, 26);
+  const book = ch > 13 ? 2 : 1;
+  const anchor = Array.isArray(motif) && Number.isFinite(motif[0]) ? clamp(motif[0], -24, 24) : 0;
+  const replyVoice = book === 2 ? 'vibes' : (who === 'boof' || who === 'baker' ? 'marimba' : 'celesta');
+  const intervals = book === 2 ? (settled ? [7, 9, 14] : [5, 9, 12]) : (settled ? [7, 12] : [5, 7]);
+  /** @type {StoryNote[]} */
+  const notes = intervals.map((semi, i) => ({
+    voice: replyVoice,
+    semi: anchor + semi,
+    at: 1 + i,
+    dur: i === intervals.length - 1 ? 0.42 : 0.24,
+    vol: Number((0.018 - i * 0.002).toFixed(4)),
+    side: Number((((i % 2 === 0 ? -1 : 1) * 0.16)).toFixed(2))
+  }));
+  return { who: String(who || 'boof'), chapter: ch, book, notes };
+}
+
+/**
+ * Two-voice chamber incipit plan for chapter openings: pairs the chapter's motif
+ * with a grounded bass pedal and a final harmonic bloom note. Note offsets are
+ * in sixteenth notes; durations are in seconds.
+ * @param {number} [chapter]
+ * @param {readonly number[]} [motif]
+ * @param {{ jazz?: boolean, minor?: boolean, open?: boolean }} [opts]
+ * @returns {{ chapter: number, bassSemi: number, bloomSemi: number, notes: StoryNote[] }}
+ */
+export function chapterIncipitPlan(chapter = 1, motif = [0, 4, 7], { jazz = false, minor = false, open = false } = {}) {
+  const ch = clamp(Math.round(Number(chapter) || 1), 1, 26);
+  const clean = Array.isArray(motif) ? motif.filter(Number.isFinite).slice(0, 16).map((semi) => clamp(semi, -24, 24)) : [];
+  const src = clean.length ? clean : [0, 4, 7];
+  const bassSemi = -12;
+  const bloomSemi = jazz ? 14 : minor ? 15 : open ? 17 : 19;
+  /** @type {StoryNote[]} */
+  const notes = [
+    { voice: 'marimba', semi: bassSemi, at: 0, dur: 0.72, vol: 0.032, side: 0 },
+    ...src.map((semi, i, all) => ({
+      voice: 'musicBox',
+      semi: Number(semi) + 12,
+      at: i * 2,
+      dur: i === all.length - 1 ? 0.85 : 0.38,
+      vol: 0.026,
+      side: Number(((i - (all.length - 1) / 2) * 0.08).toFixed(2))
+    })),
+    {
+      voice: jazz ? 'vibes' : 'celesta',
+      semi: bloomSemi,
+      at: src.length * 2,
+      dur: 0.9,
+      vol: 0.02,
+      side: 0.14
+    }
+  ];
+  return { chapter: ch, bassSemi, bloomSemi, notes };
+}
