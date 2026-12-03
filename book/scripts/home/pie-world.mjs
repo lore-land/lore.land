@@ -24,7 +24,7 @@ export const SCENES = Object.freeze([
     acoustic: { ground: 'city', room: { secs: 1.1, early: [[0.007, 0.4], [0.014, 0.33], [0.021, 0.27], [0.028, 0.21], [0.035, 0.16], [0.042, 0.12]], damp: 0.25 }, ambience: 'lane' } },
   { id: 'plaza', card: 'The plaza, where the pie holds court.', tint: 'ember', rain: false, kinds: ['clerk', 'wasps', 'post', 'spool', 'dividers', 'banner', 'pane', 'mime', 'march'], presence: 'boon',
     acoustic: { ground: 'city', room: { secs: 1.5, early: [[0.047, 0.3], [0.083, 0.24], [0.121, 0.17]], damp: 0.5 }, ambience: 'square' } },
-  { id: 'court', card: 'The rented court, arriving in pieces.', tint: 'berry', rain: false, kinds: ['throne', 'subject', 'wasps', 'post', 'banner', 'mime', 'march'], presence: 'bane',
+  { id: 'court', card: 'The rented court, arriving in pieces.', tint: 'berry', rain: false, kinds: ['throne', 'bread_neighbor', 'wasps', 'post', 'banner', 'mime', 'march'], presence: 'bane',
     acoustic: { ground: 'city', room: { secs: 2.1, early: [[0.019, 0.38], [0.037, 0.3], [0.058, 0.23], [0.083, 0.17]], damp: 0.1 }, ambience: 'court' } },
   { id: 'table', card: 'The long table. A second place is set.', tint: 'gold', rain: false, kinds: ['chair', 'chair', 'clerk', 'dividers', 'wasps', 'table'],
     acoustic: { ground: 'city', room: { secs: 0.65, early: [[0.005, 0.36], [0.012, 0.27], [0.021, 0.18]], damp: 0.7 }, ambience: 'hall' } }
@@ -46,7 +46,7 @@ export const KNOCKS = Object.freeze({
   chair: { tilt: 0.45 },
   table: { tilt: 0.6 },
   banner: { tilt: 0.45 },
-  subject: { tilt: 0.4 },
+  bread_neighbor: { tilt: 0.4 },
   snail: { tilt: 0.35 },
   clerk: { tilt: 0.35, tax: true, label: 'DAMAGE' },
   dividers: { tilt: 0.3, crust: 0.15, filling: 0.15, label: 'MEASURED' },
@@ -75,7 +75,7 @@ export const hopCurve = (u) => {
 export const Z = Object.freeze({
   puddle: 0, frost: 0, hole: 0, ditch: 0, furrow: 0, pile: 0, arrow: 0, antgift: 0,
   sack: 1, stone: 1, snail: 1, spool: 1, banner: 1, baneberry: 1, berry: 1, boneberry: 1, beaver: 1, switch: 1, anthill: 1,
-  post: 2, pane: 2, chair: 2, throne: 2, table: 2, mime: 2, mimewall: 2, march: 2, clerk: 2, subject: 2, dividers: 2, clown: 2, vane: 2, horn: 2, wonder: 2,
+  post: 2, pane: 2, chair: 2, throne: 2, table: 2, mime: 2, mimewall: 2, march: 2, clerk: 2, bread_neighbor: 2, dividers: 2, clown: 2, vane: 2, horn: 2, wonder: 2,
   pigeon: 3, wasps: 3, egg: 4
 });
 /* A high hop (the third of a chain) clears the lighter of the tall things too. */
@@ -88,7 +88,7 @@ export const INTRO = Object.freeze({
   stone: 1, hole: 1, frost: 1, furrow: 1, pigeon: 1, snail: 1,
   ditch: 2, puddle: 2, beaver: 2,
   sack: 3, post: 3, spool: 3, pane: 3, boneberry: 3,
-  throne: 4, subject: 4, wasps: 4, banner: 4, baneberry: 4, bane: 4, arrow: 4, vane: 4, horn: 4,
+  throne: 4, bread_neighbor: 4, wasps: 4, banner: 4, baneberry: 4, bane: 4, arrow: 4, vane: 4, horn: 4,
   mime: 5,
   clerk: 6, dividers: 6, chair: 6, march: 6, boon: 6
 });
@@ -99,8 +99,8 @@ export const MEET = Object.freeze({
   furrow: ['A warm furrow', 'Walk through it: something keeps it warm from underneath. A little crust, a little filling.'],
   pigeon: ['A gate-pigeon', 'Knocks and pecks your crust, and takes any slice thrown past it.'],
   snail: ['A pane-snail', 'Was there first. Knocks; low enough to hop.'],
-  berry: ['Boonberries', 'Filling, and a glimpse: walk through them and the clear way up the lanes shows teal for a moment, before you need it.'],
-  boneberry: ['A boneberry', 'Savoury, a whole meal in a berry: crust and filling both, and for a while your steps tilt less.'],
+  berry: ['Boonberries', 'Walk into one to gather filling for the pie and glimpse the clear way. In a pantry room you can eat a saved berry for that room’s gift.'],
+  boneberry: ['A boneberry', 'Walk into one to eat it: a savoury meal that feeds crust and filling and steadies your steps for a while.'],
   arrow: ['An arrow on the track', 'Step on it and the needle points where it points, held there a moment: every throw while it holds is Perfect.'],
   vane: ['A weathercock by the lanes', 'Walk past it and your needle swings the way it is pointing. The lanes vote, here, with iron.'],
   horn: ['A horn on a stand', 'Step into it and a game begins: an alley of arrows, a parade of clowns down the diagonal, or the long view.'],
@@ -119,10 +119,10 @@ export const MEET = Object.freeze({
   dolphin: ['A dolphin', 'Steer into it and it carries the pie beside you a while: nothing holds you, and the pie keeps level.'],
   donut: ['A donut', 'Eat it in passing: it fills the pie, and slices fill more.'],
   throne: ['A rented throne', 'Knocks hard. Gilt over pine.'],
-  subject: ['A subject on an errand', 'Knocks; share a whole slice and they trade you crust.'],
+  bread_neighbor: ['A neighbor with bread', 'A neighbor caught in the new empire on her way home. She may knock the pie; share a whole slice and she offers crust from her loaf.'],
   wasps: ['Crown-wasps', 'Knock, sting the filling, and snatch a thrown slice.'],
   banner: ['A fallen banner', 'A whole row with one way through, and low enough to hop.'],
-  baneberry: ['A baneberry', 'It foretells, and what it says comes because it was said: let one past and a knock is on its way to that lane. Step on it and it never says; throw a slice over it and it says something kind. Nobody eats one for pleasure, though a pinch sets a jam and wakes a sauce.'],
+  baneberry: ['A baneberry', 'Let one past and it foretells a knock; step on it to keep the foretelling unsaid and save a pinch. Stir a pinch into the pie to steady it, though it draws more baneberries and trouble. A slice sweetens it into a kinder foretelling.'],
   mime: ['A mime, and its wall', 'Both knock; both box a flat slice. A lofted slice sails over.'],
   clerk: ['A feast clerk', 'Knocks with a DAMAGE slip; share a whole slice and it is SETTLED.'],
   dividers: ['Pie-dividers', 'Two night-school pupils, two lanes: knocks, and measures off a little of both.'],
@@ -211,7 +211,7 @@ export const CAUSES = Object.freeze({
   table: 'Straight into the long table. The second place stayed set.',
   chair: 'Somebody had pulled out a chair for someone else.',
   throne: 'A rented throne, gilt over pine, set down exactly where it was not wanted.',
-  subject: 'A subject halfway through an errand. Neither of them had meant to be in an empire.',
+  bread_neighbor: 'A neighbor carrying bread home, caught halfway through her errand by an empire nobody meant to be in.',
   wobble: 'Too much, too soon. The pie had opinions about that.',
   stone: 'A field stone, older than the furrow. It has never once moved for anyone.',
   pane: 'A pane of Bonk glass. It remembers being struck, and now it remembers this.',

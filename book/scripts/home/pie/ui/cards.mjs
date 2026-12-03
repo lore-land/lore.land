@@ -6,7 +6,7 @@
 
 export const SPRITES = Object.freeze({
   post: { scale: 1.5 }, snail: { scale: 1.7 }, spool: { scale: 1.7 }, pigeon: { scale: 1.6 }, clerk: { scale: 1.4 },
-  wasps: { scale: 1.5 }, chair: { scale: 1.5 }, throne: { scale: 1.3 }, subject: { scale: 1.4 }, sack: { scale: 1.1 },
+  wasps: { scale: 1.5 }, chair: { scale: 1.5 }, throne: { scale: 1.3 }, bread_neighbor: { scale: 1.4 }, sack: { scale: 1.1 },
   puddle: { scale: 1 }, pile: { scale: 1.2 }, beaver: { scale: 1.4 }, baneberry: { scale: 1.9 }, berry: { scale: 2 },
   clown: { scale: 1.4 }, switch: { scale: 1.5 }, dividers: { scale: 0.42 }, table: { scale: 0.18 }, banner: { scale: 0.18 },
   stone: { scale: 1.5 }, hole: { scale: 1.4 }, mime: { scale: 1.4 }, mimewall: { scale: 1.1 }, march: { scale: 0.18 },
@@ -28,7 +28,7 @@ const WORTH = Object.freeze({
   mime: ['knocked', 'maw:mime_knock', 'boxed', 'maw:boxed', 'over_mimes', 'wap:over_mimes'],
   mimewall: ['knocked', 'maw:mime_knock', 'boxed', 'maw:boxed', 'over_mimes', 'wap:over_mimes'],
   march: ['knocked', 'maw:mime_knock', 'maw:march_past', 'maw:march_ran', 'over_mimes', 'wap:over_mimes'],
-  clerk: ['knocked', 'shared'], subject: ['knocked', 'shared']
+  clerk: ['knocked', 'shared'], bread_neighbor: ['knocked', 'shared']
 });
 
 const firstSentence = (text) => /^.*?[.!?](?=\s|$)/.exec(String(text || ''))?.[0] || String(text || '');

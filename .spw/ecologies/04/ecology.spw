@@ -103,7 +103,7 @@
   og_card: ~"../../../book/images/og/chapter-04.jpg"
   palette: "announce"
   characters_met: ["bane"]
-  lanes_introduced: ["throne", "subject", "wasps", "banner", "baneberry", "bane", "arrow", "vane", "horn"]
+  lanes_introduced: ["throne", "bread_neighbor", "wasps", "banner", "baneberry", "bane", "arrow", "vane", "horn"]
 }
 
 %"gut_health"{

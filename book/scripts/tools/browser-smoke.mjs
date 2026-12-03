@@ -21,7 +21,7 @@ import { TOTAL_CHAPTERS } from '../modules/book-extent.mjs';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 /* Reaches the game's closure as the file is served. The repository carries no test hook. */
 const HOOK_AT = '  const update = (rawDt) => {';
-const HOOK = 'window.__pieTest = { get run() { return run; }, get state() { return state; }, get board() { return board; }, actOutChain: (f) => actOutChain(f), scheme: () => scheme(), enterChapter: (...a) => enterChapter(...a), closeLeg: () => closeLeg(), knock: (t) => knock(t), setClock: (iso) => { seasonClock = () => new Date(iso); }, paste: (t) => pasteSpell(t), carrier: (id) => { run.carrier = carrierById(id); }, jump: () => jump(), laneX: (l) => laneX(l), ring: (...a) => spawnRing(...a), get levels() { return levelData; }, allowed: (k) => allowed(k), spawnRow: () => spawnRow(), tension: () => legTension(), progress: () => progress() };\n';
+const HOOK = 'window.__pieTest = { get run() { return run; }, get state() { return state; }, get board() { return board; }, actOutChain: (f) => actOutChain(f), scheme: () => scheme(), enterChapter: (...a) => enterChapter(...a), closeLeg: () => closeLeg(), knock: (t) => knock(t), setClock: (iso) => { seasonClock = () => new Date(iso); }, paste: (t) => pasteSpell(t), carrier: (id) => { run.carrier = carrierById(id); }, jump: () => jump(), laneX: (l) => laneX(l), ring: (...a) => spawnRing(...a), get levels() { return levelData; }, allowed: (k) => allowed(k), makeThing: (kind, lane) => makeThing(kind, lane), spawnRow: () => spawnRow(), tension: () => legTension(), progress: () => progress() };\n';
 const SWITCHES = { cohort: 'returning', choices: { 'way-through': 'on', reasons: 'on' }, tried: [], resolved: { 'way-through': 'on', reasons: 'on' } };
 /* A new player's story cards stop the clock. */
 const PLAYER = { best: 1, runs: 3, view: { story: false, zen: true, focusOnPlay: false }, sound: false, met: [], cards: [] };
@@ -76,6 +76,29 @@ async function setupAt(page, id) {
 
 /** @type {[string, (page: Page) => Promise<void>][]} */
 const SCENARIOS = [
+  ['berries are gathered and a pantry trade buys the chosen pie', async (page) => {
+    await seed(page, { 'lore.pie.v1': PLAYER });
+    await page.goto('/pie/');
+    await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-card-action]')`);
+    await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
+    await page.waitFor(`window.__pieTest.state === 'running'`);
+    await page.ev(`(() => { const r = __pieTest.run; const b = __pieTest.makeThing('berry', r.lane); Object.assign(b, { x: r.x, y: r.y }); r.things.push(b); })()`);
+    await page.waitFor(`__pieTest.run.boonberriesHeld === 1`);
+    const gathered = await page.ev(`({ eaten: __pieTest.run.berriesEaten.boon, held: __pieTest.run.boonberriesHeld })`);
+    if (gathered.eaten !== 0) throw new Error(`a gathered berry was eaten: ${JSON.stringify(gathered)}`);
+    await page.ev(`(() => { const r = __pieTest.run; const f = __pieTest.makeThing('furrow', r.lane); Object.assign(f, { x: r.x, y: r.y }); r.things.push(f); })()`);
+    await page.waitFor(`__pieTest.run.furrowWarmth === true`);
+    await page.ev(`(() => { document.querySelector('[data-pie-pause]').click(); __pieTest.run.aura = 1; __pieTest.run.filling = 1; document.querySelector('.pie-pantry').open = true; })()`);
+    await page.ev(`Array.from(document.querySelectorAll('.pie-pantry button')).find((b) => b.textContent.includes('Hearth Boneberry Pie')).click()`);
+    const traded = await page.ev(`({ id: __pieTest.run.recipe?.id, charges: __pieTest.run.recipe?.charges, crust: __pieTest.run.aura, filling: __pieTest.run.filling })`);
+    if (traded.id !== 'savoury' || traded.charges !== 3 || Math.abs(traded.crust - 0.8) > 0.001 || Math.abs(traded.filling - 0.9) > 0.001) throw new Error(`the trade did not buy the named recipe: ${JSON.stringify(traded)}`);
+    await page.ev(`__pieTest.run.banePinches = 1; Array.from(document.querySelectorAll('.pie-pantry button')).find((b) => b.textContent.includes('baneberry pinch')).click()`);
+    const pinch = await page.ev(`({ pinches: __pieTest.run.banePinches, scent: __pieTest.run.baneScent, steadied: __pieTest.run.steadied })`);
+    if (pinch.pinches !== 0 || pinch.scent !== 12 || pinch.steadied < 4) throw new Error(`the pinch did not set its tradeoff: ${JSON.stringify(pinch)}`);
+    await page.ev(`(() => { const r = __pieTest.run; r.aura = 0.2; r.filling = 0.2; __pieTest.enterChapter(2, { closed: 'carried' }); })()`);
+    const warmth = await page.ev(`({ crust: __pieTest.run.aura, filling: __pieTest.run.filling })`);
+    if (Math.abs(warmth.crust - 0.26) > 0.001 || Math.abs(warmth.filling - 0.26) > 0.001) throw new Error(`furrow warmth did not travel to the next chapter: ${JSON.stringify(warmth)}`);
+  }],
   ['the game clock runs, and a set-aside chapter is stepped over', async (page) => {
     await seed(page, { 'lore.switches.v1': SWITCHES, 'lore.pie.v1': PLAYER, 'lore.way.v1': { aside: [2], apart: [], now: [2] } });
     await page.goto('/pie/?chapter=1');
@@ -386,7 +409,7 @@ const SCENARIOS = [
   ['each leg plays its chapter (a trial): nothing before the book names it, a shape like the chapter, no scheme after his turn, no Egg after the shell; off, as it was', async (page) => {
     await page.setViewport(1200, 900);
     // A regular who has met everything, him included: what was met must not reopen what a tuned leg holds back.
-    const REGULAR = { ...PLAYER, reached: 15, met: ['bane', 'boon', 'throne', 'subject', 'wasps', 'banner', 'clerk', 'pigeon', 'snail', 'post', 'pane', 'spool', 'beaver'], view: { ...PLAYER.view, cardPace: 'quiet' } };
+    const REGULAR = { ...PLAYER, reached: 15, met: ['bane', 'boon', 'throne', 'bread_neighbor', 'wasps', 'banner', 'clerk', 'pigeon', 'snail', 'post', 'pane', 'spool', 'beaver'], view: { ...PLAYER.view, cardPace: 'quiet' } };
     const TUNED = { cohort: 'returning', choices: { 'chapter-tuned': 'on' }, tried: [], resolved: { 'chapter-tuned': 'on' } };
     /** Start a carry at a chapter, once its level lines are read. @param {number} n */
     const start = async (n) => {
@@ -401,7 +424,7 @@ const SCENARIOS = [
       await page.ev(`window.__pieTest.enterChapter(${n}, { closed: 'carried', note: '' })`);
       await page.waitFor(`window.__pieTest.run.chapter === ${n} && window.__pieTest.run.leg?.n === ${n}`, { timeoutMs: 6000 });
     };
-    const EARLY = ['throne', 'subject', 'wasps', 'banner', 'clerk', 'pigeon', 'snail', 'post', 'pane', 'spool', 'beaver', 'table'];
+    const EARLY = ['throne', 'bread_neighbor', 'wasps', 'banner', 'clerk', 'pigeon', 'snail', 'post', 'pane', 'spool', 'beaver', 'table'];
     /* Eighty rows of the leg in hand: every kind they bring, and any whose line meets it in a later leg. */
     const MEETS = `(() => { const lv = window.__pieTest.levels.levels; const at = {}; Object.keys(lv).map(Number).sort((a, b) => a - b).forEach((k) => (lv[k].leg?.meets || []).forEach((kind) => { if (!(kind in at)) at[kind] = k; })); return at; })()`;
     /** @param {number} n */
@@ -434,7 +457,7 @@ const SCENARIOS = [
     await page.ev(`(() => { const t = window.__pieTest; const r = t.run; r.legStart -= (0.9 - t.progress()) * r.legLength; })()`);
     await page.waitFor(`window.__pieTest.run.friday === true`, { timeoutMs: 6000 });
     const friday = await page.ev(`window.__pieTest.run.things.map((x) => x.kind)`);
-    if (friday.includes('clerk') || !friday.includes('subject')) throw new Error(`Friday's row, tuned: ${JSON.stringify(friday)}`);
+    if (friday.includes('clerk') || !friday.includes('bread_neighbor')) throw new Error(`Friday's row, tuned: ${JSON.stringify(friday)}`);
     // Leg Four, for a regular who has met them all: the rented court's things and Bonk City's wait for their chapters.
     await enter(4);
     // The boon shelf's chain calls him straight: before Bonk City, a tuned leg keeps him out.
@@ -495,6 +518,36 @@ const SCENARIOS = [
     await new Promise((r) => setTimeout(r, 300));
     const after = await page.ev(green);
     if (!(after > before + 40)) throw new Error(`a ring was spawned and not drawn: ${before} green pixels before, ${after} after`);
+  }],
+  ['Boof offers a short exchange and an optional next line', async (page) => {
+    await page.setViewport(1200, 900);
+    await seed(page, { 'lore.pie.v1': PLAYER });
+    await page.goto('/pie/?chapter=1');
+    await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-card-action]')`);
+    await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
+    await page.waitFor(`window.__pieTest.state === 'running'`);
+    await page.ev(`(() => { const run = window.__pieTest.run; run.boofIn = 1000; run.boof = { x: run.x, y: run.y - 10, vx: 0, touched: false }; })()`);
+    await page.waitFor(`document.querySelector('[data-pie-episodes-list] .pie-episode-choice')`);
+    const opening = await page.ev(`document.querySelector('[data-pie-episodes-list] .pie-episode-line').textContent`);
+    if (!opening.includes('Do we have to hurry?')) throw new Error(`unexpected opening exchange: ${opening}`);
+    await page.ev(`document.querySelector('[data-pie-episodes-list] .pie-episode-choice').click()`);
+    await page.waitFor(`document.querySelector('[data-pie-episodes-list] .pie-episode-continuation')`);
+    const continuation = await page.ev(`document.querySelector('[data-pie-episodes-list] .pie-episode-continuation').textContent`);
+    if (!continuation.includes('thaw comes with us')) throw new Error(`unexpected continuation: ${continuation}`);
+  }],
+  ['a chapter tune can be read with sound off', async (page) => {
+    await page.setViewport(1200, 900);
+    await seed(page, { 'lore.pie.v1': { ...PLAYER, sound: false } });
+    await page.goto('/pie/');
+    await page.waitFor(`window.__pieTest?.levels?.levels?.[1]?.development?.length === 8`);
+    await setupAt(page, 'music');
+    await page.waitFor(`Array.from(document.querySelectorAll('.pie-setup-exchange > summary')).some((s) => s.textContent.includes('How this chapter'))`);
+    const forms = await page.ev(`(() => {
+      const summary = Array.from(document.querySelectorAll('.pie-setup-exchange > summary')).find((s) => s.textContent.includes('How this chapter'));
+      summary.parentElement.open = true;
+      return Array.from(summary.parentElement.querySelectorAll('li'), (item) => item.textContent);
+    })()`);
+    if (forms.length !== 8 || forms[0] !== 'The original phrase' || !forms[7].includes('guiding note')) throw new Error(`chapter tune did not explain its development: ${JSON.stringify(forms)}`);
   }],
   ['sounds are chosen by ear and written on the board line: a feel, a WAP, a step and a warning', async (page) => {
     await page.setViewport(1200, 900);

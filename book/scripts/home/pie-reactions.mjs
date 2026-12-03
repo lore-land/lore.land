@@ -115,7 +115,7 @@ export const REACTIONS = Object.freeze({
   'knock:chair': [row('carrier', 'surprised', 'Finds a chair pulled out for nobody yet.')],
   'knock:table': [row('carrier', 'worried', 'Meets the long table sideways.')],
   'knock:banner': [row('carrier', 'surprised', 'Walks into an announcement.')],
-  'knock:subject': [row('carrier', 'worried', 'Collides with someone halfway through an errand. Both go on.')],
+  'knock:bread_neighbor': [row('carrier', 'worried', 'Collides with someone halfway through an errand. Both go on.')],
   'knock:snail': [row('carrier', 'thinking', 'Is stopped by a snail, which was in no hurry to be struck.')],
   'knock:banerose': [row('carrier', 'worried', 'Walks into a rose opened for somebody else. It has kept its thorns.')],
   'knock:clerk': [

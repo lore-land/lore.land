@@ -94,7 +94,14 @@ const words = (n) => ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven',
 
 /* ─── Cards ─────────────────────────────────────────────────────────── */
 
-export const readCards = () => readJSON(CARDS_KEY, {});
+export const readCards = () => {
+  const cards = readJSON(CARDS_KEY, {});
+  if (cards.subject) {
+    cards.bread_neighbor ||= cards.subject;
+    delete cards.subject;
+  }
+  return cards;
+};
 
 /** Turn a card on the site's shelf. Returns true if it was new. */
 export function turnCard(kind, { chapter = null, how = 'read' } = {}) {
@@ -109,7 +116,7 @@ export function turnCard(kind, { chapter = null, how = 'read' } = {}) {
 /** Every card turned anywhere: the site's shelf and the game's own record (lore.pie.v1 cards). */
 export function cardsTurned() {
   const turned = new Set(Object.keys(readCards()));
-  (readJSON('lore.pie.v1', {}).cards || []).forEach((kind) => turned.add(kind));
+  (readJSON('lore.pie.v1', {}).cards || []).forEach((kind) => turned.add(kind === 'subject' ? 'bread_neighbor' : kind));
   return turned;
 }
 

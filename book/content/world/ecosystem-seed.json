@@ -139,7 +139,7 @@
       "rain": false,
       "kinds": [
         "throne",
-        "subject",
+        "bread_neighbor",
         "wasps",
         "post",
         "banner",

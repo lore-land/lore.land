@@ -53,7 +53,7 @@
   *chair{ %tilt[0.45] }
   *table{ %tilt[0.6] }
   *banner{ %tilt[0.45] }
-  *subject{ %tilt[0.4] }
+  *bread_neighbor{ %tilt[0.4] }
   *snail{ %tilt[0.35] }
   *clerk{ %tilt[0.35] !tax #says["DAMAGE"] }
   *dividers{ %tilt[0.3] %crust[0.15] %filling[0.15] #says["MEASURED"] }
@@ -140,7 +140,7 @@
   probe{ .sigil["?"] *kinds[baneberry snail] !verb[answered] ?by[squashed sweetened in_time] }
   potential{ .sigil["~"] *kinds[berry furrow] !verb[taken] ?by[boonberry furrow kept] }
   perspective{ .sigil["@"] *kinds[pigeon vane] !verb[seen] ?by[sighting boof boonwap] }
-  confluence{ .sigil["&"] *kinds[clown clerk subject] !verb[joined] ?by[shared satisfied] }
+  confluence{ .sigil["&"] *kinds[clown clerk bread_neighbor] !verb[joined] ?by[shared satisfied] }
   value{ .sigil["*"] *kinds[boneberry berry] !verb[kept] ?by[kept boneberry egg] }
   integration{ .sigil["^"] *kinds[pile arrow] !verb[lifted] ?by[ramp over_mimes in_time] }
   annotation{ .sigil["#"] *kinds[arrow vane] !verb[marked] ?by[aimed read] }

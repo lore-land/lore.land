@@ -10,7 +10,7 @@
 
 export const HAZARD_SCALE = 1.2;
 export const SEAL_SIZE = Object.freeze({ creature: 25, antique: 19, artifact: 18, contrivance: 21, bracework: 21 });
-export const BREATHES = new Set(['beaver', 'dolphin', 'snail', 'pigeon', 'clerk', 'clown', 'subject']);
+export const BREATHES = new Set(['beaver', 'dolphin', 'snail', 'pigeon', 'clerk', 'clown', 'bread_neighbor']);
 export const FLOATS = new Set(['wasps', 'wonder', 'egg']);
 export const SWAYS = new Set(['boonrose', 'banerose', 'banner']);
 
@@ -618,7 +618,7 @@ export function initThingsRenderer({
       ctx.textAlign = 'center';
       ctx.fillText('RENTED', x, y - 9);
     },
-    subject(ctx, thing, { run }) {
+    bread_neighbor(ctx, thing, { run }) {
       const { x, y } = thing;
       if (thing.wapped) ctx.globalAlpha = Math.max(0, 1 - (thing.wapT - 0.25) * 1.4);
       else {
@@ -645,22 +645,11 @@ export function initThingsRenderer({
       ctx.beginPath(); ctx.arc(x - 1, y - 13, 6.2, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#2c3828';
       ctx.beginPath(); ctx.arc(x - 1, y - 15, 6.4, Math.PI, 0); ctx.fill();
-      if (thing.loaf || thing.shared) {
-        ctx.fillStyle = thing.shared ? '#f2c14e' : '#c98a3e';
-        ctx.beginPath(); ctx.ellipse(x + 11, y + 1, 7, 4, -0.3, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#7a4a1c';
-        ctx.lineWidth = 0.8;
-        ctx.beginPath(); ctx.moveTo(x + 8, y); ctx.lineTo(x + 13, y + 2); ctx.stroke();
-      } else {
-        ctx.fillStyle = '#c9b08a';
-        ctx.fillRect(x + 8, y - 2, 10, 8);
-        ctx.strokeStyle = '#6a4e2c';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(x + 13, y - 2); ctx.lineTo(x + 13, y + 6);
-        ctx.moveTo(x + 8, y + 2); ctx.lineTo(x + 18, y + 2);
-        ctx.stroke();
-      }
+      ctx.fillStyle = thing.shared ? '#f2c14e' : '#c98a3e';
+      ctx.beginPath(); ctx.ellipse(x + 11, y + 1, 7, 4, -0.3, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#7a4a1c';
+      ctx.lineWidth = 0.8;
+      ctx.beginPath(); ctx.moveTo(x + 8, y); ctx.lineTo(x + 13, y + 2); ctx.stroke();
     },
     pile(ctx, thing) {
       const { x, y } = thing;
@@ -1338,6 +1327,17 @@ export function initThingsRenderer({
       if (life.rot) ctx.rotate(life.rot);
       ctx.scale(life.sx, life.sy);
       ctx.translate(-x, -foot);
+    }
+    // A gathered or eaten berry moves toward the pie and shrinks. An ant's
+    // delivered berry never takes this path; reduced motion leaves it in place.
+    if ((thing.gathered || thing.eaten) && run) {
+      const bite = clamp((thing.wapT - 0.7) / 0.4, 0, 1);
+      ctx.globalAlpha *= 1 - bite;
+      if (!reduced?.matches) {
+        ctx.translate(x + (run.x - x) * bite, y + (run.y - 30 - y) * bite);
+        ctx.scale(1 - bite * 0.75, 1 - bite * 0.75);
+        ctx.translate(-x, -y);
+      }
     }
     if (thing.rival && !thing.wapped) {
       ctx.save();
