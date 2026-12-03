@@ -11,7 +11,7 @@
     "playableCarriers": 6,
     "wonders": 98,
     "chapterRules": 11,
-    "recipes": 8,
+    "recipes": 10,
     "tropes": 17
   },
   "books": [
@@ -213,6 +213,20 @@
       "short": "3.14 sliver",
       "formula": "three crisp near-miss recoveries without spilling",
       "summary": "+22% cornering snap, +12% hop clearance, unclosed brass rim keeps momentum."
+    },
+    {
+      "id": "tidal_brine",
+      "name": "Third-Chime Brine Tart",
+      "short": "Brine tart",
+      "formula": "savoury boneberry folded into sweet jam or canal tide",
+      "summary": "+16% lane snap, +20% tilt poise, sweet-salt lattice holds under pressure."
+    },
+    {
+      "id": "hearth_damper",
+      "name": "Vented Bakehouse Crust",
+      "short": "Vented crust",
+      "formula": "warm furrow or bakehouse damper over savoury or caramel crust",
+      "summary": "+16% hop lift, +24% poise, ember-warm crust stays buoyant across lanes."
     },
     {
       "id": "royal",

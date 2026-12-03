@@ -1,5 +1,5 @@
 # Seasons — what the land sets by the road for a few days, and the line it leaves
-# A design, and a trial in the game (the seasons switch, off for everyone). The days and every word are for the maker to change.
+# A design, and a trial in the game (the seasons switch, on by default and always reversible). The days and every word are for the maker to change.
 #>lore_land_surfaces_seasons
 #:surface #!proposal
 #:operation #!prime
@@ -7,7 +7,7 @@
 #:layer #!semantics
 
 ~<rationale>{
-  The lanes are the same every day of the year, and the book is not: it has a Thursday nobody kept and a feast at the Turning of the Year. A season gives the lanes a calendar. For a few days the land sets something by the road that it does not set otherwise, the spell that sets it carries its own days, and when the days are over what is left is small and belongs to whoever was there. What is left is a line of Spw the reader keeps, so the residue of a season is a sentence somebody holds, can read, can give away, and can lose.
+  The lanes are the same every day of the year, and the book is not: it has a Thursday nobody kept and a feast at the Turning of the Year. A season gives the lanes a calendar. On every Thursday the land sets a place by the road that it does not set otherwise; each date leaves its own sealed line, so one Thursday never overwrites another. The reader keeps the line, so the residue is a sentence somebody holds, can read, can give away, and can lose. Other seasons may still have one dated window.
 }
 
 ^"grounded_in"{
@@ -19,18 +19,18 @@
 }
 
 ^"season"{
-  form: "~season[thursday]{ .opens[\"2026-11-26\"] .closes[\"2026-11-29\"] @event[\"thursday.lore.land\"] *kept_place{ ~warm[8] !ready &with[berry] } }"
-  days: "the reader's own calendar days, both ends counted; 2026-11-26 is a Thursday"
+  form: "~season[thursday]{ .weekday[4] @event[\"thursday.lore.land\"] *kept_place{ ~warm[8] !ready &with[berry] } }"
+  days: "every Thursday in the reader's local calendar; the season event route is standing"
   table: ~"book/scripts/home/pie-seasons.mjs"
-  event: "book/content/events.json says the same days at ?/thursday.lore.land, and seasons:check holds the two equal"
+  event: "book/content/events.json says the recurring day at ?/thursday.lore.land, and seasons:check holds its standing route and weekday together"
   sets: "a place by the road in every chapter: a cloth, a cup and a plate, now and then"
-  while_open: "*kept_place{ ~warm[8] !ready &with[berry] }: the pie settles as if it had been expected, a slice is ready, and berries come up behind"
+  while_open: "*kept_place{ ~warm[8] !ready &with[berry] }: every Thursday the pie settles as if it had been expected, a slice is ready, and berries come up behind"
   left_after: "*kept_place{ ~warm[4] }: the pie settles a little, and nothing else"
 }
 
 ^"the_line"{
   form: "^kept[thursday]{_thursday .day[\"2026-11-27\"] .chapter[15] .carrier[porter] *kept_place{ ~warm[4] } yadsruht_}"
-  holds: "the day the reader was there, the chapter and the carrier, and what is left of the season as a spell"
+  holds: "the date the reader was there, the chapter and the carrier, and what is left of the season as a spell; dates are kept independently"
   sealed: "the body opens with the season as a label and closes with the label mirrored; a line cut short on the way does not close, and is refused"
   plays: "after the season the line is the key and not the spell: what plays at the place is the season's own residue, whatever a line handed over or rewritten may hold"
   where: "with the carries, under Provenance, where it can be copied (with where it is from) or let go"
@@ -40,10 +40,10 @@
 
 ^"standing"{
   before: "the season has not come; nothing is set"
-  open: "the season is on, for everyone with the switch on; meeting the place writes the day once and hands over the line once"
-  kept: "over; the reader was there and holds a sealed line: the place is set once a chapter, more faintly"
-  was: "over; the reader was there and holds no line: nothing is set, and a sealed line handed back sets it again"
-  line: "over; the reader holds a line and was not there: it is shown, with words that say whose it answers to, and nothing is set"
+  open: "every Thursday the season is on, for everyone with the switch on; meeting the place writes that date once and hands over its line once"
+  kept: "after a saved Thursday; the reader was there on that date and holds its sealed line: the place is set once a chapter, more faintly"
+  was: "after a Thursday; the reader was there but holds no line for that date: nothing is set, and its sealed line handed back sets it again"
+  line: "the reader holds a line for a date they did not meet: it is shown, with words that say whose it answers to, and nothing is set"
   after: "over, and nothing of it is here"
 }
 
@@ -52,14 +52,15 @@
   to_one_who_was_not: "shown, not kept; it never says that anyone was there"
   cut_short: "refused, with the reason: the seal does not close"
   by_address: "the line may be carried in an address, /pie/?kept= and the line; it is shown to whoever opens it and taken out of the address, and an address writes nothing: someone who was there keeps it by pasting it"
-  whatever_the_switch: "a line handed over is read and shown whether or not the reader has Seasons on; only play with it on writes the day"
+  whatever_the_switch: "a line handed over is read and shown whether or not the reader has Seasons on; only play with it on writes that dated Thursday"
 }
 
 !guards[
   "Being there is written by play inside the season, and by nothing else: no address, paste, desk spell or switch says it"
   "A game, not a lock: the day and the line live in the reader's own browser, in the open, and either can be written by hand. Nothing that has to stay private is ever kept this way"
   "No streak, no count shown, and nothing that marks an absence: a reader who was not there is told the place will be set again, and no more"
-  "A season says its days before it opens and while it runs, so nobody takes it for a lasting thing"
+  "A recurring season says which weekday it opens; one dated line never overwrites another"
+  "The seasons trial is on by default for new and returning players, and can always be turned off in the game"
   "Nobody speaks: every word of a season is narration"
   "The first season is not the Feast of the Uneven Slice, which the book puts at the Turning of the Year"
 ]
@@ -108,7 +109,7 @@
 
 ?open[
   "Are these the days, and is Thursday the name"
-  "Should the switch start on for the days of a season, so nobody has to find it"
+  "Should future seasons also default on when they are added"
   "Should a fresh copy of the book set the day and the line aside, or leave them be as it leaves unlocks"
   "What does the line open at the feast"
   "Is the Ring Tide the name, and are three days the standard length for a season"

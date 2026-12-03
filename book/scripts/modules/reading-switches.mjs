@@ -1,5 +1,5 @@
 /**
- * reading-switches.mjs — features that default to off, and a promise.
+ * reading-switches.mjs — feature switches (mostly default off), and a promise.
  *
  * The promise: nobody loses what they had. A visitor who was reading
  * before a release keeps that release's defaults (cohort "returning");
@@ -148,9 +148,9 @@ export const SWITCHES = Object.freeze([
   },
   {
     id: 'seasons', attribute: 'data-switch-seasons', stage: 'trial', layer: 'trial', label: 'Seasons',
-    hint: 'For a few days at a time the land sets something by the road that it does not set the rest of the year. The Ring Tide brings dolphins that carry the pie and donuts warm on the road; a Thursday that is kept sets a place early, and passing it settles the pie. Whoever meets it is handed one line of Spw to keep, sealed at both ends. After those days the place stays set, more faintly, for whoever was there and still holds the line.',
+    hint: 'For a few days at a time the land sets something by the road that it does not set the rest of the year. The Ring Tide brings dolphins that carry the pie and donuts warm on the road; every Thursday a place is set early, and passing it settles the pie. Whoever meets it is handed that Thursday’s dated line of Spw to keep, sealed at both ends. After that day the place stays set, more faintly, for whoever was there and still holds its line.',
     effect: { on: 'Seasons come to the lanes, and leave a line.', off: 'The lanes are the same every day of the year.' },
-    defaults: { returning: 'off', new: 'off' }
+    defaults: { returning: 'on', new: 'on' }
   },
   {
     id: 'kept-lines', attribute: 'data-switch-kept-lines', stage: 'trial', layer: 'trial', label: 'What you keep, as lines',

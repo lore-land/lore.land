@@ -12,7 +12,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SEASONS, SEASON_KINDS, SEASON_SAYS, keptLine, keptProblems, letGo, mirrored, openSeason, readKept, receive, seasonState, standing, take, wasThere } from '../home/pie-seasons.mjs';
+import { SEASONS, SEASON_KINDS, SEASON_SAYS, holdsLine, keptEntries, keptLine, keptProblems, letGo, mirrored, openSeason, readKept, receive, seasonState, standing, take, wasThere } from '../home/pie-seasons.mjs';
 import { readSpells } from '../home/pie-powers.mjs';
 import { reasonFor } from '../home/pie-reasons.mjs';
 import { eventProblems } from '../modules/route-events.mjs';
@@ -36,21 +36,32 @@ const events = JSON.parse(readFileSync(resolve(ROOT, 'book/content/events.json')
 const switches = readFileSync(resolve(ROOT, 'book/scripts/modules/reading-switches.mjs'), 'utf8');
 const carriers = CARRIERS.map((/** @type {{ id: string }} */ c) => c.id);
 
-if (!/id: 'seasons', attribute: 'data-switch-seasons', stage: 'trial'[\s\S]{0,900}?defaults: \{ returning: 'off', new: 'off' \}/.test(switches)) fail('the seasons switch is not a trial that starts off for everyone');
+if (!/id: 'seasons', attribute: 'data-switch-seasons', stage: 'trial'[\s\S]{0,900}?defaults: \{ returning: 'on', new: 'on' \}/.test(switches)) fail('the seasons switch is not enabled by default for both reader cohorts');
 
 for (const season of SEASONS) {
   const name = `season ${season.id}`;
+  const recurring = typeof season.weekday === 'number';
+  const weekday = season.weekday ?? -1;
+  const opens = season.opens || '';
+  const closes = season.closes || '';
+  const activeDay = recurring ? '2026-12-03' : dayAfter(opens, 1);
+  const beforeDay = recurring ? dayAfter(activeDay, -1) : dayAfter(opens, -1);
+  const afterDay = recurring ? dayAfter(activeDay) : dayAfter(closes, 5);
 
   /* ─── Its days, said the same way twice ─── */
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(season.opens) || !/^\d{4}-\d{2}-\d{2}$/.test(season.closes) || season.closes < season.opens) fail(`${name}: its days are not a window`);
+  if (recurring) {
+    if (weekday < 0 || weekday > 6 || opens || closes) fail(`${name}: its recurring weekday is invalid or mixed with a dated window`);
+  } else if (!/^\d{4}-\d{2}-\d{2}$/.test(opens) || !/^\d{4}-\d{2}-\d{2}$/.test(closes) || closes < opens) fail(`${name}: its days are not a window`);
   const event = events.find((/** @type {{ surface: string }} */ e) => e.surface === season.event);
   if (!event) fail(`${name}: no event ${season.event} says its days outside the game`);
   else {
-    if (event.opens !== season.opens || event.closes !== season.closes) fail(`${name}: the event says ${event.opens} to ${event.closes}, the season ${season.opens} to ${season.closes}`);
+    if (recurring ? event.kind !== 'standing' || !/every thursday/i.test(event.says || '') : event.opens !== opens || event.closes !== closes) fail(`${name}: the event does not describe the same ${recurring ? 'recurring weekday' : 'dated window'}`);
     eventProblems(event).forEach(fail);
   }
-  if (seasonState(season, at(dayAfter(season.opens, -1))) !== 'before' || seasonState(season, at(season.opens)) !== 'open' || seasonState(season, at(season.closes)) !== 'open' || seasonState(season, at(dayAfter(season.closes))) !== 'after') fail(`${name}: it does not open and close on its own days`);
-  if (openSeason(at(season.opens))?.id !== season.id || openSeason(at(dayAfter(season.closes))) !== null && openSeason(at(dayAfter(season.closes)))?.id === season.id) fail(`${name}: the open season is not found on its days`);
+  if (recurring) {
+    if (seasonState(season, at(beforeDay)) !== 'after' || seasonState(season, at(activeDay)) !== 'open' || seasonState(season, at(afterDay)) !== 'after') fail(`${name}: it does not open only on its weekday`);
+  } else if (seasonState(season, at(beforeDay)) !== 'before' || seasonState(season, at(opens)) !== 'open' || seasonState(season, at(closes)) !== 'open' || seasonState(season, at(dayAfter(closes))) !== 'after') fail(`${name}: it does not open and close on its own days`);
+  if (openSeason(at(activeDay))?.id !== season.id || openSeason(at(afterDay))?.id === season.id) fail(`${name}: the open season is not found on its days`);
 
   /* ─── Its spell, and what is left of it ─── */
   const full = readSpells(season.power);
@@ -74,7 +85,8 @@ for (const season of SEASONS) {
   /* ─── The line it leaves: whole, sealed, and closed by nothing shorter ─── */
   if (!/^[a-z]+$/.test(season.id)) fail(`${name}: its label has to be letters, so its mirror is one word`);
   let lines = 0;
-  for (const carrier of carriers) for (const chapter of [1, 6, 15]) for (const day of [season.opens, season.closes]) {
+  const sampleDays = recurring ? [activeDay, dayAfter(activeDay, 7)] : [opens, closes];
+  for (const carrier of carriers) for (const chapter of [1, 6, 15]) for (const day of sampleDays) {
     const line = keptLine(season, { day, chapter, carrier });
     const kept = readKept(line);
     lines += 1;
@@ -87,20 +99,20 @@ for (const season of SEASONS) {
     for (let cut = 1; cut < line.length; cut += 1) if (readKept(line.slice(0, cut))?.sealed) { fail(`${name}: a line cut at ${cut} still closes`); break; }
     if (readKept(`${line}\n#from["lore.land/pie#kept:${season.id}"]`)?.sealed !== true) fail(`${name}: a line copied with where it is from no longer closes`);
   }
-  const sample = keptLine(season, { day: season.opens, chapter: 15, carrier: carriers[0] });
+  const sample = keptLine(season, { day: sampleDays[0], chapter: 15, carrier: carriers[0] });
   if (readKept(sample.replace(`${mirrored(season.id)}_}`, `${season.id}_}`))?.sealed) fail(`${name}: negative control: a label that is not mirrored closed the line`);
   if (keptProblems(sample.replace('{_', '{ _x_ {'), parse).length === 0) fail(`${name}: negative control: a broken line had no problems`);
 
   /* ─── The four states: before, during, after with both, after with the line only ─── */
-  const before = at(dayAfter(season.opens, -3));
-  const during = at(dayAfter(season.opens, 1));
-  const after = at(dayAfter(season.closes, 5));
+  const before = at(recurring ? beforeDay : dayAfter(opens, -3));
+  const during = at(activeDay);
+  const after = at(afterDay);
   const tooSoon = take({}, season, { now: before, chapter: 1, carrier: carriers[0] });
   if (Object.keys(tooSoon.record).length || tooSoon.first || tooSoon.line) fail(`${name}: something was written before the season`);
-  if (standing(season, {}, before) !== 'before') fail(`${name}: before its days it does not stand as before`);
+  if (standing(season, {}, before) !== (recurring ? 'after' : 'before')) fail(`${name}: its pre-season standing is wrong`);
   const met = take({}, season, { now: during, chapter: 15, carrier: carriers[1] });
   if (!met.first || !met.line || !wasThere(season, met.record) || standing(season, met.record, during) !== 'open') fail(`${name}: meeting it in its days did not write the day and a line`);
-  const again = take(met.record, season, { now: at(season.closes), chapter: 6, carrier: carriers[2] });
+  const again = take(met.record, season, { now: recurring ? during : at(closes), chapter: 6, carrier: carriers[2] });
   if (again.first || again.line || again.record[season.id].was !== met.record[season.id].was || again.record[season.id].takes !== 2) fail(`${name}: meeting it again changed the day or wrote a second line`);
   if (standing(season, met.record, after) !== 'kept') fail(`${name}: after it, there and holding the line, the place is not kept`);
   const lineOnly = { [season.id]: { line: met.line } };
@@ -115,15 +127,31 @@ for (const season of SEASONS) {
   if (receive(met.record, '@carry["x"]{ }').state !== 'unread') fail(`${name}: something that is not a kept line was read as one`);
   if (standing(season, {}, after) !== 'after') fail(`${name}: with nothing of it, after its days it is not simply over`);
   // Negative controls: a day outside the window is not being there, and a late take writes nothing.
-  if (wasThere(season, { [season.id]: { was: dayAfter(season.closes, 1), line: met.line } })) fail(`${name}: negative control: a day after the season counted as being there`);
+  const outsideDay = recurring ? dayAfter(activeDay, 1) : dayAfter(closes, 1);
+  if (wasThere(season, { [season.id]: { was: outsideDay, line: met.line } })) fail(`${name}: negative control: a day outside the season counted as being there`);
   if (Object.keys(take({}, season, { now: after, chapter: 1, carrier: carriers[0] }).record).length) fail(`${name}: negative control: something was written after the season`);
+
+  if (recurring) {
+    const nextDay = dayAfter(activeDay, 7);
+    const next = take(met.record, season, { now: at(nextDay), chapter: 6, carrier: carriers[2] });
+    if (!next.first || !next.line || next.record[season.id].days?.[activeDay]?.line !== met.line || next.record[season.id].days?.[nextDay]?.line !== next.line) fail(`${name}: a later Thursday overwrote an earlier kept line`);
+    if (keptEntries(season, next.record).length !== 2) fail(`${name}: both dated Thursday lines are not shown independently`);
+    const sameDay = take(next.record, season, { now: at(nextDay), chapter: 1, carrier: carriers[0] });
+    if (sameDay.first || sameDay.line || sameDay.record[season.id].days?.[nextDay]?.takes !== 2) fail(`${name}: meeting the same Thursday again replaced its line or failed to count the meeting`);
+    const letOneGo = letGo(next.record, season.id, nextDay);
+    if (!holdsLine(season, letOneGo, activeDay) || holdsLine(season, letOneGo, nextDay)) fail(`${name}: letting one Thursday go changed another dated line`);
+    if (take(next.record, season, { now: at(beforeDay), chapter: 1, carrier: carriers[0] }).line) fail(`${name}: a non-Thursday take wrote a line`);
+    const legacyLine = keptLine(season, { day: '2026-11-27', chapter: 15, carrier: carriers[1] });
+    const legacy = { [season.id]: { was: '2026-11-27', takes: 1, line: legacyLine } };
+    if (!wasThere(season, legacy, '2026-11-27') || standing(season, legacy, after) !== 'kept') fail(`${name}: a saved line from the original one-time Thursday season was not preserved`);
+  }
 
   /* ─── The words ─── */
   const says = /** @type {Record<string, Record<string, string>>} */ (/** @type {unknown} */ (SEASON_SAYS))[season.id];
   if (!says) fail(`${name}: nothing says its moments`);
   else for (const [moment, words] of Object.entries(says)) if (SPOKEN.test(words) || HELD.test(words)) fail(`${name}: ${moment} is not plain narration`);
 
-  notes.push(`${season.id}: ${season.opens} to ${season.closes}, as ${season.event} says; ${lines} lines read whole and sealed, and none closes when cut; before, open, kept, line, was and after all reached`);
+  notes.push(`${season.id}: ${recurring ? 'every Thursday' : `${opens} to ${closes}`}, as ${season.event} says; ${lines} lines read whole and sealed, and none closes when cut; before, open, kept, line, was and after all reached`);
 }
 
 console.log('[seasons] days, spells, sealed lines and the four states checked against .spw/surfaces/seasons.spw.');

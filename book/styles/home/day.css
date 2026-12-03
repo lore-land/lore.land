@@ -48,6 +48,17 @@ body[data-surface='monument'] .day-layer[data-layer='quarter'] {
   background: color-mix(in srgb, var(--day-panel) 88%, var(--day-gold));
 }
 
+body[data-surface='monument'] .day-layer[data-layer='rpgwednesday'] {
+  border-color: color-mix(in srgb, var(--day-gold) 55%, var(--day-line));
+  background: color-mix(in srgb, var(--day-panel) 92%, var(--day-gold));
+}
+
+body[data-surface='monument'] .day-creature-region {
+  color: var(--day-muted);
+  font-family: var(--day-mono);
+  font-size: 0.88rem;
+}
+
 body[data-surface='monument'] .day-kicker {
   margin: 0 0 0.35rem;
   color: var(--day-muted);

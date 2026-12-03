@@ -5,7 +5,7 @@
 import { crossRead, fuzz, stressReport } from './pie-spw.mjs?v=2026_11_16.B';
 import { CHARACTERS, MODELS, MOODS, REASONS, WEIGHT, remembers, portraitSVG, charactersSheet, identitySpell as characterSpell } from '../modules/characters.mjs?v=2026_11_16.B';
 import { renderSpell } from '../modules/spw-spell.mjs?v=2026_11_16.B';
-import { SEASONS, SEASON_SAYS, standing as seasonStanding, letGo as letGoKept } from './pie-seasons.mjs?v=2026_11_12.A';
+import { SEASONS, SEASON_SAYS, keptEntries, standing as seasonStanding, letGo as letGoKept } from './pie-seasons.mjs?v=2026_12_02.A';
 
 /**
  * Initialize portraits, Spw stress test, and carry provenance UI panels.
@@ -141,26 +141,27 @@ export function initPieSetupUI({
     if (!seasonsOn()) return [];
     const mine = readSeasons();
     const now = seasonClock();
-    return SEASONS.filter((s) => mine[s.id]?.line).map((s) => {
+    return SEASONS.flatMap((s) => keptEntries(s, mine).map(({ day, line }) => {
       const stands = seasonStanding(s, mine, now);
       const words = { open: 'the season is on', kept: 'the place stays set', line: 'it answers to whoever was there' }[stands] || 'kept';
       const box = nodeOf('div', 'pie-provenance-card pie-kept-line');
       box.dataset.pieKept = s.id;
+      box.dataset.pieKeptDate = day;
       box.dataset.pieKeptStands = stands;
       const go = nodeOf('button', 'pie-tool', 'Let it go');
       go.type = 'button';
-      go.addEventListener('click', () => { writeSeasons(letGoKept(readSeasons(), s.id)); paintProvenance(); say(SEASON_SAYS[s.id]?.gone || 'Let go.'); });
+      go.addEventListener('click', () => { writeSeasons(letGoKept(readSeasons(), s.id, day)); paintProvenance(); say(SEASON_SAYS[s.id]?.gone || 'Let go.'); });
       // The line as an address: whoever opens it is shown the line, and it is kept only by someone who was there.
       const link = nodeOf('button', 'pie-tool', 'Copy as a link');
       link.type = 'button';
       link.addEventListener('click', async () => {
         const url = new URL('/pie/', location.origin);
-        url.searchParams.set('kept', mine[s.id].line);
+        url.searchParams.set('kept', line);
         try { await navigator.clipboard.writeText(url.toString()); link.textContent = 'Link copied'; } catch { link.textContent = 'Copy the line instead'; }
       });
-      box.append(nodeOf('p', 'pie-card-pasted', `From ${s.from} · sealed · ${words}`), renderSpell(mine[s.id].line, { cast: true, play: true, copy: `lore.land/pie#kept:${s.id}` }), link, go);
+      box.append(nodeOf('p', 'pie-card-pasted', `From ${s.from}${day ? ` · ${day}` : ''} · sealed · ${words}`), renderSpell(line, { cast: true, play: true, copy: `lore.land/pie#kept:${s.id}` }), link, go);
       return box;
-    });
+    }));
   }
   function paintProvenance(list = readProvenance()) {
     const body = document.querySelector('[data-pie-provenance-body]');

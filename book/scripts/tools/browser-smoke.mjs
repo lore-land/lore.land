@@ -35,9 +35,10 @@ const FORKS_12 = forksOfChapter(12, JSON.parse(readFileSync(resolve(dirname(file
 /* A season (pie-seasons.mjs): its switch on, a day inside it, a day after it, and the line it leaves. */
 const SEASON = SEASONS[0];
 const SEASON_ON = { cohort: 'returning', choices: { seasons: 'on' }, tried: [], resolved: { seasons: 'on' } };
-const SEASON_DAY = `${SEASON.opens.slice(0, 8)}${String(Number(SEASON.opens.slice(8)) + 1).padStart(2, '0')}`;
+const SEASON_OFF = { cohort: 'returning', choices: { seasons: 'off' }, tried: [], resolved: { seasons: 'off' } };
+const SEASON_DAY = SEASON.weekday === undefined ? `${(SEASON.opens || '').slice(0, 8)}${String(Number((SEASON.opens || '').slice(8)) + 1).padStart(2, '0')}` : '2026-12-03';
 const SEASON_LINE = keptLine(SEASON, { day: SEASON_DAY, chapter: 1, carrier: 'porter' });
-const AFTER_SEASON = '2026-12-05T12:00:00';
+const AFTER_SEASON = SEASON.weekday === undefined ? '2026-12-05T12:00:00' : '2026-12-04T12:00:00';
 /** Open the lanes on a day, and start a carry. @param {Page} page @param {string} at */
 async function carryOn(page, at) {
   await page.setViewport(1200, 900);
@@ -786,14 +787,24 @@ const SCENARIOS = [
     if (!/^\?creature/.test(lines.was) || !/^@torch_ants\{/.test(lines.lines[0] || '') || !/^\*chapter\[1\]\{ @torch_ants \?\d+ \}$/.test(lines.lines[1] || '')) throw new Error(`the card's lines: ${JSON.stringify(lines)}`);
   }],
   ['a season: before its days nothing is set, and with the switch off nothing is set in them', async (page) => {
-    await seed(page, { 'lore.switches.v1': SEASON_ON, 'lore.pie.v1': PLAYER });
-    await carryOn(page, `${SEASON.opens.slice(0, 8)}20T12:00:00`);
+    await seed(page, { 'lore.switches.v1': SEASON_OFF, 'lore.pie.v1': PLAYER });
+    await carryOn(page, `${SEASON.weekday === undefined ? `${(SEASON.opens || '').slice(0, 8)}20` : '2026-12-02'}T12:00:00`);
     const early = await page.ev(`window.__pieTest.run.season`);
     if (early) throw new Error(`a season was set before its days: ${JSON.stringify(early)}`);
-    await seed(page, { 'lore.pie.v1': PLAYER });
+    await seed(page, { 'lore.switches.v1': SEASON_OFF, 'lore.pie.v1': PLAYER });
     await carryOn(page, `${SEASON_DAY}T12:00:00`);
     const off = await page.ev(`window.__pieTest.run.season`);
     if (off) throw new Error('a season was set with its switch off');
+  }],
+  ['a season: the Thursday keepsake is enabled by default', async (page) => {
+    await seed(page, { 'lore.pie.v1': PLAYER });
+    await carryOn(page, `${SEASON_DAY}T12:00:00`);
+    const mode = await page.ev(`window.__pieTest.run.season?.mode`);
+    if (mode !== 'open') throw new Error(`the default Thursday season is not open: ${mode}`);
+    await seed(page, { 'lore.switches.v1': { cohort: 'returning', choices: {}, tried: [], resolved: { seasons: 'off' } }, 'lore.pie.v1': PLAYER });
+    await carryOn(page, `${SEASON_DAY}T12:00:00`);
+    const returning = await page.ev(`window.__pieTest.run.season?.mode`);
+    if (returning !== 'open') throw new Error(`a former implicit-off default was mistaken for a saved opt-out: ${returning}`);
   }],
   ['a season: in its days a place is met, the pie settles, and one sealed line is kept', async (page) => {
     await seed(page, { 'lore.switches.v1': SEASON_ON, 'lore.pie.v1': PLAYER });
@@ -806,14 +817,24 @@ const SCENARIOS = [
     if (got.state !== 'running') throw new Error(`a place ended the carry (${got.state})`);
     if (!(got.warm > 4) || got.ready !== 1) throw new Error(`the place did not settle the pie and ready a slice: ${JSON.stringify(got)}`);
     const mark = got.kept[SEASON.id];
-    if (mark?.was !== SEASON_DAY || mark.takes !== 1 || !mark.line?.endsWith(`${[...SEASON.id].reverse().join('')}_}`)) throw new Error(`the day and a sealed line were not kept: ${JSON.stringify(got.kept)}`);
+    const dated = mark?.days?.[SEASON_DAY];
+    if (mark?.was !== SEASON_DAY || dated?.takes !== 1 || !dated.line?.endsWith(`${[...SEASON.id].reverse().join('')}_}`)) throw new Error(`the day and a sealed line were not kept: ${JSON.stringify(got.kept)}`);
     if (!got.sealed) throw new Error('the kept line is not shown sealed among the carries');
     // Met again the same carry: the day stays, and no second line is written.
     await page.ev(`(() => { const r = window.__pieTest.run; r.tags = []; })()`);
     await page.ev(PLACE_AHEAD);
     await page.waitFor(`window.__pieTest.run.tags.some((t) => /A PLACE, SET EARLY/.test(t.text))`, { timeoutMs: 8000 });
     const again = await page.ev(`JSON.parse(localStorage.getItem('lore.pie.seasons.v1'))`);
-    if (again[SEASON.id].takes !== 2 || again[SEASON.id].line !== mark.line || again[SEASON.id].was !== SEASON_DAY) throw new Error(`a second meeting changed the day or the line: ${JSON.stringify(again)}`);
+    if (again[SEASON.id].days[SEASON_DAY].takes !== 2 || again[SEASON.id].days[SEASON_DAY].line !== dated.line || again[SEASON.id].was !== SEASON_DAY) throw new Error(`a second meeting changed the day or the line: ${JSON.stringify(again)}`);
+    // The following Thursday gets its own line, leaving this date's keepsake intact.
+    if (SEASON.weekday !== undefined) {
+      const next = await page.ev(`(() => { __pieTest.setClock('2026-12-10T12:00:00'); __pieTest.closeLeg(); __pieTest.enterChapter(2, { closed: 'carried', note: '' }); const r = __pieTest.run; r.tags = []; return { chapter: r.chapter, season: r.season?.mode }; })()`);
+      if (next.chapter !== 2 || next.season !== 'open') throw new Error(`the following Thursday did not open a new chapter's season: ${JSON.stringify(next)}`);
+      await page.ev(PLACE_AHEAD);
+      await page.waitFor(`window.__pieTest.run.tags.some((t) => /A PLACE, SET EARLY/.test(t.text))`, { timeoutMs: 8000 });
+      const saved = await page.ev(`JSON.parse(localStorage.getItem('lore.pie.seasons.v1'))[${JSON.stringify(SEASON.id)}]`);
+      if (!saved.days['2026-12-03']?.line || !saved.days['2026-12-10']?.line || saved.days['2026-12-03'].line === saved.days['2026-12-10'].line) throw new Error(`the next Thursday overwrote the first keepsake: ${JSON.stringify(saved)}`);
+    }
   }],
   ['a season: after its days the place stays set for whoever was there and kept the line', async (page) => {
     await seed(page, { 'lore.switches.v1': SEASON_ON, 'lore.pie.v1': PLAYER, 'lore.pie.seasons.v1': { [SEASON.id]: { was: SEASON_DAY, takes: 1, line: SEASON_LINE } } });

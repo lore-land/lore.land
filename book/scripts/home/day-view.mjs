@@ -2,12 +2,12 @@
  * day-view.mjs — ?/day.lore.land, an event through the ?/ door: the day's room, the week's trope, the month's lens,
  * the quarter's band. Painted into the route page by texture-page.mjs (route-events.mjs names the event).
  *
- * Reads the site's own JSON (likeness.json rooms, search.json passages, tropes.json) and hands it
- * to daily.mjs, which chooses; this only lays it out. Every sentence of the book shown here is the
- * book's own. The one thing kept is a reach the reader picks for themselves (lore.day.reach.v1, on
+ * Reads the site's own JSON (likeness.json rooms, search.json passages, tropes.json, almanac.json)
+ * and hands it to daily.mjs, which chooses; this only lays it out. Every sentence of the book shown
+ * here is the book's own. The one thing kept is a reach the reader picks for themselves (lore.day.reach.v1, on
  * this device), never asked for and never sent. Proposed: .spw/surfaces/cadence.spw.
  */
-import { prepareDaily, today } from '../modules/daily.mjs?v=2026_11_11.A';
+import { prepareDaily, today } from '../modules/daily.mjs?v=2026_12_02.A';
 import { BANDS, CLUSTERS, combinatoricsFor } from '../modules/competency.mjs?v=2026_11_11.A';
 import { TOTAL_CHAPTERS, NEXT_STONE } from '../modules/book-extent.mjs';
 
@@ -116,6 +116,17 @@ function weekLayer(r) {
     list);
 }
 
+function rpgWednesdayLayer(creature) {
+  return el('section', { className: 'day-layer', 'data-layer': 'rpgwednesday', 'aria-label': 'RPG Wednesday bestiary' },
+    el('p', { className: 'day-kicker' }, 'RPG Wednesday · bestiary'),
+    el('h2', {}, creature.name),
+    el('p', { className: 'day-creature-region' }, `Found in ${creature.region} · Chapter ${creature.home}`),
+    el('p', {}, creature.note),
+    el('p', {}, `How it moves: ${creature.motion}.`),
+    el('p', {}, `Often mistaken for: ${creature.misread}`),
+    el('p', { className: 'day-actions' }, el('a', { href: `/almanac/#wonder-${creature.id}` }, 'Read the bestiary entry')));
+}
+
 function monthLayer(r) {
   const m = r.month;
   const turn = el('ol', { className: 'day-turn', 'aria-label': 'The quarter turns the triangle, one land a month' });
@@ -172,18 +183,19 @@ export async function renderDay(host, { date = new Date() } = {}) {
   if (!host) return null;
   host.replaceChildren(el('p', { className: 'day-status' }, 'Setting the day\u2019s reading\u2026'));
   try {
-    const [likeness, search, tropes] = await Promise.all([
+    const [likeness, search, tropes, almanac] = await Promise.all([
       fetchJSON('/book/content/world/likeness.json'),
       fetchJSON('/book/content/search.json'),
-      fetchJSON('/book/content/world/tropes.json')
+      fetchJSON('/book/content/world/tropes.json'),
+      fetchJSON('/book/content/world/almanac.json')
     ]);
-    const data = prepareDaily({ likeness, search, tropes, extent: { total: TOTAL_CHAPTERS, next: NEXT_STONE } });
+    const data = prepareDaily({ likeness, search, tropes, almanac, extent: { total: TOTAL_CHAPTERS, next: NEXT_STONE } });
     const r = today(date, { data, reach: readReach() });
     if (!r) throw new Error('no reading');
     const next = r.next ? el('p', { className: 'day-next' }, r.next.days > 0
       ? `Chapter ${r.next.chapter} is set for ${longDate(r.next.date)}.`
       : r.next.days === 0 ? `Chapter ${r.next.chapter} is set for today.` : `Chapter ${r.next.chapter} was set for ${longDate(r.next.date)}.`) : null;
-    host.replaceChildren(el('div', { className: 'day-layers' }, dayLayer(r), weekLayer(r), monthLayer(r), quarterLayer(r)), ...(next ? [next] : []));
+    host.replaceChildren(el('div', { className: 'day-layers' }, dayLayer(r), weekLayer(r), ...(r.rpgwednesday ? [rpgWednesdayLayer(r.rpgwednesday)] : []), monthLayer(r), quarterLayer(r)), ...(next ? [next] : []));
     return r;
   } catch (error) {
     host.replaceChildren(el('p', { className: 'day-status' }, 'The day\u2019s reading could not be set. The chapters are all here: '), el('p', {}, el('a', { href: '/#chambers' }, 'Contents')));

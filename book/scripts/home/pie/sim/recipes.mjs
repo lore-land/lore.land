@@ -167,6 +167,38 @@ export const BUILTIN_RECIPES = Object.freeze({
       sheen: true
     }
   },
+  tidal_brine: {
+    id: 'tidal_brine',
+    name: 'Third-Chime Brine Tart',
+    short: 'Brine tart',
+    formula: 'savoury boneberry folded into sweet jam or canal tide',
+    summary: '+16% lane snap, +20% tilt poise, sweet-salt lattice holds under pressure.',
+    handling: { laneSnap: 1.16, wobbleDamp: 1.2, hopLift: 1.06, sliceSpeed: 1.14 },
+    visual: {
+      ...DEFAULT_VISUAL,
+      crustTop: '#d7a95a',
+      crustBottom: '#5e6b68',
+      ventStyle: 'lattice',
+      latticeDot: '#6ec4bd',
+      sheen: true
+    }
+  },
+  hearth_damper: {
+    id: 'hearth_damper',
+    name: 'Vented Bakehouse Crust',
+    short: 'Vented crust',
+    formula: 'warm furrow or bakehouse damper over savoury or caramel crust',
+    summary: '+16% hop lift, +24% poise, ember-warm crust stays buoyant across lanes.',
+    handling: { laneSnap: 1.12, wobbleDamp: 1.24, hopLift: 1.16, sliceSpeed: 1.1 },
+    visual: {
+      ...DEFAULT_VISUAL,
+      plateRim: 'rgba(224, 130, 56, 0.78)',
+      crustTop: '#efab54',
+      crustBottom: '#8c3b1a',
+      blisters: true,
+      herbs: true
+    }
+  },
   royal: {
     id: 'royal',
     name: 'Sovereign Quinary',
@@ -267,4 +299,42 @@ export function resolveRecipeBake({ id, prevId, richness, charges = 3 }) {
     charges: royal ? 5 : charges,
     royal
   };
+}
+
+/**
+ * Resolve dynamic ingredient-driven recipe mutations along the lanes.
+ * Returns `{ id, charges, reason }` when an ingredient mutates the current crust, or `null`.
+ * @param {{
+ *   currentId: string,
+ *   ingredient: 'berry' | 'boneberry' | 'furrow' | 'baneberry',
+ *   chapter?: number,
+ *   wobble?: number,
+ *   richness?: number,
+ *   boofPresent?: boolean
+ * }} input
+ * @returns {{ id: string, charges: number, reason: string } | null}
+ */
+export function mutateRecipeByIngredient({ currentId, ingredient, chapter = 1, wobble = 0, richness = 0.5, boofPresent = false }) {
+  if (ingredient === 'boneberry') {
+    if (currentId === 'set_jam' || (chapter === 20 && currentId === 'warm')) {
+      return { id: 'tidal_brine', charges: 4, reason: 'Sweet jam met smoked boneberry — mutated into Third-Chime Brine Tart.' };
+    }
+    if (boofPresent || wobble < 0.28) {
+      return { id: 'savoury', charges: 4, reason: 'Savoury boneberry folded crisp under steady poise.' };
+    }
+  }
+  if (ingredient === 'furrow') {
+    if (currentId === 'savoury' || currentId === 'blistered' || chapter === 25) {
+      return { id: 'hearth_damper', charges: 4, reason: 'Hearth warmth vented the crust into buoyant Vented Bakehouse Crust.' };
+    }
+    if (wobble >= 0.26) {
+      return { id: 'blistered', charges: 3, reason: 'The warm furrow caramelized your tilt into Furrow-Caramel Tart.' };
+    }
+  }
+  if (ingredient === 'berry') {
+    if (currentId === 'savoury' && richness >= 0.6) {
+      return { id: 'tidal_brine', charges: 4, reason: 'Teal boonberries glazed the savoury crust into Third-Chime Brine Tart.' };
+    }
+  }
+  return null;
 }

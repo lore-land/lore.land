@@ -28,6 +28,7 @@ const data = prepareDaily({
   likeness: json('book/content/world/likeness.json'),
   search: json('book/content/search.json'),
   tropes: json('book/content/world/tropes.json'),
+  almanac: json('book/content/world/almanac.json'),
   extent: { total: TOTAL_CHAPTERS, next: NEXT_STONE }
 });
 
@@ -70,9 +71,12 @@ function run(from, count, label) {
     if (JSON.stringify(again) !== JSON.stringify(r)) problems.push(`${r.date}: the reading changes within the day`);
     if (!r.day?.title || !r.day.excerpt || !r.day.spw) problems.push(`${r.date}: empty day layer`);
     if (!r.week?.trope?.id || !r.week.trope.statement) problems.push(`${r.date}: empty week layer`);
+    if (r.week.weekday === 2 && (!r.rpgwednesday?.id || !r.rpgwednesday.note || !r.rpgwednesday.motion || !r.rpgwednesday.misread)) problems.push(`${r.date}: RPG Wednesday has no complete bestiary spotlight`);
+    if (r.week.weekday !== 2 && r.rpgwednesday) problems.push(`${r.date}: bestiary spotlight appears outside Wednesday`);
     if (!r.month?.lens || !r.month.question) problems.push(`${r.date}: empty month layer`);
     if (!r.quarter?.q || !r.quarter.cluster || !r.quarter.land?.name) problems.push(`${r.date}: empty quarter layer`);
     if (r.day.chapter > TOTAL_CHAPTERS || r.day.chapter < 1) problems.push(`${r.date}: chapter ${r.day.chapter} is not released`);
+    if (r.rpgwednesday && r.rpgwednesday.home > TOTAL_CHAPTERS) problems.push(`${r.date}: RPG Wednesday names an unreleased creature`);
     if (!r.week.trope.chambers.includes(r.day.chapter)) problems.push(`${r.date}: room in chapter ${r.day.chapter} is outside ${r.week.trope.id}`);
     if (!anchorOnPage(r.day.href)) problems.push(`${r.date}: ${r.day.href} is not an anchor on its prerendered page`);
     if (!r.day.reading) problems.push(`${r.date}: ${r.day.spw} does not read as a room`);
@@ -84,6 +88,8 @@ function run(from, count, label) {
 const year = run(start, 366, 'year');
 const leap = run(new Date(2027, 11, 20, 12), 75, 'into 2028');
 const all = [...year, ...leap];
+const wednesdays = year.filter((r) => r.week.weekday === 2);
+if (wednesdays.length > 1 && new Set(wednesdays.map((r) => r.rpgwednesday?.id)).size < 2) problems.push('RPG Wednesday does not rotate bestiary entries');
 
 // Weeks: every day of a week shares its trope.
 /** @type {Map<number, any[]>} */

@@ -1,10 +1,10 @@
 /**
  * daily.mjs — a reading for every day, layered: a passage for the day, a trope for the week, a
- * twist for the month, a band and a teaching metaphor for the quarter. PROPOSED
+ * bestiary entry on Wednesday, a twist for the month, a band and a teaching metaphor for the quarter. PROPOSED
  * (.spw/surfaces/cadence.spw). Every word it shows is already in the canon: a room of a released
- * chapter (its title, its signature, the first lines of its own text), a trope's own statement, a
- * lens's own question. Nothing here writes prose, and it does not replace the stones: new chapters
- * are still set on the 13th and 26th.
+ * chapter (its title, its signature, the first lines of its own text), a creature in the almanac, a
+ * trope's own statement, a lens's own question. Nothing here writes prose, and it does not replace
+ * the stones: new chapters are still set on the 13th and 26th.
  *
  * The layers nest so a reader meets things again:
  *   week     one trope; each day of the week is a room in a chapter that trope is in
@@ -18,7 +18,7 @@
  *
  * Dates are the reader's local calendar day (a day starts at their midnight). today() is pure:
  * pass the date and the prepared data; prepareDaily() builds that data from the site's own JSON
- * (likeness.json rooms, search.json passages, tropes.json, book-extent.mjs).
+ * (likeness.json rooms, search.json passages, tropes.json, almanac.json, book-extent.mjs).
  */
 import { readRoom } from './room-signature.mjs?v=2026_11_08.W';
 import { LENSES } from './valence-lens.mjs?v=2026_09_27.A';
@@ -100,7 +100,7 @@ export function excerptOf(text, max = EXCERPT_CHARS) {
  * tropes: book/content/world/tropes.json; extent: { total: TOTAL_CHAPTERS, next: NEXT_STONE }.
  * Rooms past the last released chapter, and tropes with no released room, are left out.
  */
-export function prepareDaily({ likeness, search, tropes, extent }) {
+export function prepareDaily({ likeness, search, tropes, almanac, extent }) {
   const total = Number(extent?.total) || 0;
   const passages = new Map((search?.entries || []).map((e) => [`/book/chapter/${pad2(e.c)}/#${e.id}`, e]));
   const rooms = Object.values(likeness?.items || {})
@@ -128,7 +128,11 @@ export function prepareDaily({ likeness, search, tropes, extent }) {
     }))
     .filter((t) => t.chambers.length)
     .sort((a, b) => a.id.localeCompare(b.id));
-  return { rooms, tropes: tropeList, total, next: extent?.next || null };
+  const creatures = (almanac?.wonders || [])
+    .filter((w) => w.kind === 'creature' && w.home >= 1 && w.home <= total && w.name && w.region && w.note && w.motion && w.misread)
+    .map((w) => ({ id: w.id, name: w.name, home: w.home, region: w.region, note: w.note, motion: w.motion, misread: w.misread }))
+    .sort((a, b) => a.id.localeCompare(b.id));
+  return { rooms, tropes: tropeList, creatures, total, next: extent?.next || null };
 }
 
 /* ─── The layers ─── */
@@ -169,6 +173,12 @@ function roomsOfWeek(week, trope, data) {
   return days;
 }
 
+/** One released bestiary entry per week, with Wednesday as its regular meeting day. */
+function creatureOfWeek(week, data) {
+  const n = data.creatures?.length || 0;
+  return n ? data.creatures[((week % n) + n) % n] : null;
+}
+
 /**
  * Today's layered reading.
  * @param {Date | string | number} date the reader's moment; its local calendar day is used
@@ -205,6 +215,7 @@ export function today(date, { data, reach = null } = /** @type {any} */ ({})) {
       trope,
       rooms: days.map((x) => ({ title: x.room.title, chapter: x.room.chapter, href: x.room.href, today: x.day === day }))
     },
+    rpgwednesday: weekday === 2 ? creatureOfWeek(week, data) : null,
     month: { lens, label: lensWords.label, question: lensWords.question, gloss: lensWords.gloss, turn: (m % 3) + 1 },
     quarter: {
       q,

@@ -4,10 +4,10 @@
  * places and draws; this decides.
  *
  * A season is a few days when the land sets something in the lanes that it does not set the rest of the year. The
- * first is a Thursday that is kept, and the days after it: the city sets a place by the road early, the cloth, the
- * cup and the plate of Chapter 15, and passing it settles the pie. (The Feast of the Uneven Slice itself is at the
- * Turning of the Year, as Chapter 14 has it; this is not the feast.) A season carries its days with it, so nobody
- * takes it for a lasting thing.
+ * Thursday that is kept returns every Thursday: the city sets a place by the road early, the cloth, the cup and the
+ * plate of Chapter 15, and passing it settles the pie. Each Thursday has its own dated line, so keeping one does not
+ * overwrite another. (The Feast of the Uneven Slice itself is at the Turning of the Year, as Chapter 14 has it; this
+ * is not the feast.) Other seasons may still be one-off windows.
  *
  * What a season leaves is a line. A reader who met the season in play is remembered as having been there (a day,
  * counted in play and never set from an address or a paste) and is handed one line of Spw, sealed: its body opens
@@ -34,8 +34,8 @@ export const SEASON_EXTRAS = Object.freeze({
 });
 
 /**
- * @typedef {{ id: string, name: string, from: string, event: string, opens: string, closes: string, kind: string, power: string, residue: string }} Season
- * @typedef {{ was?: string, takes?: number, line?: string }} SeasonMark
+ * @typedef {{ id: string, name: string, from: string, event: string, opens?: string, closes?: string, weekday?: number, legacyOpens?: string, legacyCloses?: string, kind: string, power: string, residue: string }} Season
+ * @typedef {{ was?: string, takes?: number, line?: string, days?: Record<string, { was?: string, takes?: number, line?: string }> }} SeasonMark
  * @typedef {Record<string, SeasonMark>} SeasonRecord
  * @typedef {{ id: string, label: string, sealed: boolean, day: string, chapter: number, carrier: string, power: string }} KeptLine
  */
@@ -49,11 +49,12 @@ export const SEASON_EXTRAS = Object.freeze({
 export const SEASONS = Object.freeze([
   Object.freeze({
     id: 'thursday',
-    name: 'The Thursday that was kept',
-    from: 'the Thursday that was kept',
+    name: 'A Thursday, kept',
+    from: 'a Thursday, kept',
     event: 'thursday.lore.land',
-    opens: '2026-11-26',
-    closes: '2026-11-29',
+    weekday: 4,
+    legacyOpens: '2026-11-26',
+    legacyCloses: '2026-11-29',
     kind: 'place',
     power: '*kept_place{ ~warm[8] !ready &with[berry] #says["The city has set a place by the road, early: a cloth, a cup and a plate, for the one who is coming. The pie settles as if it had been expected, and a slice is ready."] }',
     residue: '*kept_place{ ~warm[4] #says["The place is still set. The pie settles a little, as it did that Thursday."] }'
@@ -93,7 +94,7 @@ export const SEASON_SAYS = Object.freeze({
     stillTag: 'STILL SET',
     meet: 'A place is set',
     kept: 'A line to keep',
-    keptLine: 'The Thursday leaves you one line of Spw, sealed at both ends. It is with your carries, under Provenance. Keep it: after these days the place stays set for whoever was here and still holds the line.',
+    keptLine: 'Each Thursday leaves its own dated line of Spw, sealed at both ends. It is with your carries, under Provenance. Keep it: after that day the place stays set for whoever was there and still holds its line.',
     still: 'The place is still set',
     ended: 'You kept a line from the Thursday. It is with your carries.',
     tease: 'A line from a Thursday that was kept. It answers to whoever was there.',
@@ -108,17 +109,39 @@ export const SEASON_SAYS = Object.freeze({
 export const seasonById = (id) => SEASONS.find((s) => s.id === id) || null;
 
 /**
- * Where a season stands on a day: before, open or after. One notion of a day and of a window, the events' own.
+ * Where a season stands on a day: before, open or after. Recurring seasons use the reader's local weekday.
  * @param {Season} season @param {Date} now @returns {'before' | 'open' | 'after'}
  */
-export const seasonState = (season, now) =>
-  /** @type {'before' | 'open' | 'after'} */ (eventState({ surface: season.event, kind: 'promo', view: 'promo', title: season.name, opens: season.opens, closes: season.closes }, { now }).state);
+export const seasonState = (season, now) => Number.isInteger(season.weekday)
+  ? (now.getDay() === season.weekday ? 'open' : 'after')
+  : /** @type {'before' | 'open' | 'after'} */ (eventState({ surface: season.event, kind: 'promo', view: 'promo', title: season.name, opens: season.opens, closes: season.closes }, { now }).state);
 
 /** The season open on a day, if any. @param {Date} now @returns {Season | null} */
 export const openSeason = (now) => SEASONS.find((s) => seasonState(s, now) === 'open') || null;
 
 /** A label mirrored, as a sealed line closes: feast, tsaef. @param {string} label */
 export const mirrored = (label) => [...String(label)].reverse().join('');
+
+/** The dated keeps for a season, including the original single-window record shape. @param {Season} season @param {SeasonRecord | null | undefined} record */
+function seasonEntries(season, record) {
+  const mark = record?.[season.id] || {};
+  const days = { ...(mark.days || {}) };
+  if (mark.was && !days[mark.was]) days[mark.was] = { was: mark.was, takes: mark.takes, line: mark.line };
+  const entries = Object.entries(days).map(([day, entry]) => ({ day, ...entry }));
+  if (mark.line && !mark.was) {
+    const lineDay = readKept(mark.line)?.day || '';
+    if (!entries.some((entry) => entry.day === lineDay)) entries.push({ day: lineDay, line: mark.line });
+  }
+  return entries;
+}
+
+/** Lines this reader holds, in date order. @param {Season} season @param {SeasonRecord | null | undefined} record */
+export function keptEntries(season, record) {
+  return seasonEntries(season, record)
+    .filter((entry) => entry.line)
+    .map((entry) => ({ day: entry.day, line: entry.line }))
+    .sort((a, b) => b.day.localeCompare(a.day));
+}
 
 /**
  * The line a season leaves: the day the reader was there, where and as whom, and what is left of the season's spell,
@@ -176,17 +199,22 @@ export function keptProblems(text, parse) {
   return problems;
 }
 
-/** Was this reader there: a day inside the season's own days. @param {Season} season @param {SeasonRecord | null | undefined} record */
-export const wasThere = (season, record) => {
-  const was = record?.[season.id]?.was;
-  return typeof was === 'string' && was >= season.opens && was <= season.closes;
+/** Was this reader there, optionally on a particular date. @param {Season} season @param {SeasonRecord | null | undefined} record @param {string} [day] */
+export const wasThere = (season, record, day) => {
+  const entries = seasonEntries(season, record);
+  if (Number.isInteger(season.weekday)) return entries.some((entry) => {
+    if (!entry.was || entry.day !== entry.was || (day && entry.day !== day)) return false;
+    const weekday = new Date(`${entry.day}T12:00:00`).getDay();
+    return weekday === season.weekday || Boolean(season.legacyOpens && season.legacyCloses && entry.day >= season.legacyOpens && entry.day <= season.legacyCloses);
+  });
+  return entries.some((entry) => typeof entry.was === 'string' && entry.was >= (season.opens || '') && entry.was <= (season.closes || '') && (!day || entry.was === day));
 };
 
-/** Does this reader hold a sealed line for the season. @param {Season} season @param {SeasonRecord | null | undefined} record */
-export const holdsLine = (season, record) => {
-  const kept = readKept(record?.[season.id]?.line || '');
-  return Boolean(kept && kept.id === season.id && kept.sealed && kept.power);
-};
+/** Does this reader hold a sealed line for the season, optionally for a particular date. @param {Season} season @param {SeasonRecord | null | undefined} record @param {string} [day] */
+export const holdsLine = (season, record, day) => keptEntries(season, record).some((entry) => {
+  const kept = readKept(entry.line || '');
+  return Boolean(kept && kept.id === season.id && kept.sealed && kept.power && (!day || (entry.day === day && kept.day === day)));
+});
 
 /**
  * Where a reader stands with a season on a day.
@@ -201,11 +229,11 @@ export const holdsLine = (season, record) => {
 export function standing(season, record, now) {
   const state = seasonState(season, now);
   if (state !== 'after') return state;
-  const there = wasThere(season, record);
-  const holds = holdsLine(season, record);
-  if (there && holds) return 'kept';
-  if (there) return 'was';
-  return holds ? 'line' : 'after';
+  const entries = seasonEntries(season, record);
+  const hasKeptDay = entries.some((entry) => wasThere(season, { [season.id]: { days: { [entry.day]: entry } } }, entry.day) && holdsLine(season, { [season.id]: { days: { [entry.day]: entry } } }, entry.day));
+  if (hasKeptDay) return 'kept';
+  if (wasThere(season, record)) return 'was';
+  return holdsLine(season, record) ? 'line' : 'after';
 }
 
 /**
@@ -218,6 +246,22 @@ export function take(record, season, { now, chapter, carrier }) {
   const all = { ...(record || {}) };
   if (seasonState(season, now) !== 'open') return { record: all, first: false, line: '' };
   const had = all[season.id] || {};
+  if (Number.isInteger(season.weekday)) {
+    const day = localDay(now);
+    const days = { ...(had.days || {}) };
+    if (had.was && !days[had.was]) days[had.was] = { was: had.was, takes: had.takes, line: had.line };
+    const previous = days[day] || {};
+    const first = !previous.was;
+    const dayMark = {
+      was: day,
+      takes: (Number(previous.takes) || 0) + 1,
+      line: previous.line && holdsLine(season, { [season.id]: { days: { [day]: previous } } }, day)
+        ? previous.line
+        : keptLine(season, { day, chapter, carrier })
+    };
+    all[season.id] = { ...had, ...dayMark, days: { ...days, [day]: dayMark } };
+    return { record: all, first, line: dayMark.line === previous.line ? '' : dayMark.line };
+  }
   const first = !wasThere(season, all);
   const was = first ? localDay(now) : /** @type {string} */ (had.was);
   const line = had.line && holdsLine(season, all) ? had.line : keptLine(season, { day: was, chapter, carrier });
@@ -238,14 +282,43 @@ export function receive(record, text) {
   const season = kept ? seasonById(kept.id) : null;
   if (!kept || !season) return { record: all, state: 'unread', season: null };
   if (!kept.sealed || !kept.power) return { record: all, state: 'cracked', season };
-  if (!wasThere(season, all)) return { record: all, state: 'tease', season };
-  all[season.id] = { ...all[season.id], line: String(text).replace(/#from\["[^"]*"\]/g, '').trim() };
+  if (!wasThere(season, all, Number.isInteger(season.weekday) ? kept.day : undefined)) return { record: all, state: 'tease', season };
+  const line = String(text).replace(/#from\["[^"]*"\]/g, '').trim();
+  if (Number.isInteger(season.weekday)) {
+    const mark = all[season.id] || {};
+    const days = { ...(mark.days || {}) };
+    if (mark.was && !days[mark.was]) days[mark.was] = { was: mark.was, takes: mark.takes, line: mark.line };
+    const previous = days[kept.day] || {};
+    const next = { ...previous, line };
+    days[kept.day] = next;
+    all[season.id] = { ...mark, ...(mark.was === kept.day ? { line } : {}), days };
+  } else {
+    all[season.id] = { ...all[season.id], line };
+  }
   return { record: all, state: 'held', season };
 }
 
-/** A kept line let go. The day stays: the land knows who was there. @param {SeasonRecord | null | undefined} record @param {string} id */
-export function letGo(record, id) {
+/** A kept line let go. The day stays: the land knows who was there. @param {SeasonRecord | null | undefined} record @param {string} id @param {string} [day] */
+export function letGo(record, id, day) {
   const all = { ...(record || {}) };
-  if (all[id]) { const { line: _gone, ...rest } = all[id]; all[id] = rest; }
+  if (all[id]) {
+    const mark = all[id];
+    if (day && mark.days) {
+      const days = { ...mark.days };
+      if (days[day]) { const { line: _gone, ...rest } = days[day]; days[day] = rest; }
+      if (mark.was === day) { const { line: _gone, ...rest } = mark; all[id] = { ...rest, days }; }
+      else all[id] = { ...mark, days };
+    } else if (mark.days) {
+      const days = Object.fromEntries(Object.entries(mark.days).map(([date, entry]) => {
+        const { line: _gone, ...rest } = entry;
+        return [date, rest];
+      }));
+      const { line: _gone, ...rest } = mark;
+      all[id] = { ...rest, days };
+    } else {
+      const { line: _gone, ...rest } = mark;
+      all[id] = rest;
+    }
+  }
   return all;
 }

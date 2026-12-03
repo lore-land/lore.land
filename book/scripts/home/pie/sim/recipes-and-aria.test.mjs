@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 import {
   BUILTIN_RECIPES, RECIPES, registerRecipe, unregisterRecipe, listRecipes,
-  recipeVisualFor, recipeHandlingFor, resolveRecipeBake
+  recipeVisualFor, recipeHandlingFor, resolveRecipeBake, mutateRecipeByIngredient
 } from './recipes.mjs';
 import { formatBoardReadout, createAriaMirror } from './aria-mirror.mjs';
 
@@ -50,6 +50,17 @@ test('recipeHandlingFor differentiates maneuverability and poise across recipes'
   assert.ok(savoury.wobbleDamp > warm.wobbleDamp);
   assert.ok(thin.wobbleDamp < warm.wobbleDamp);
   assert.deepEqual(recipeHandlingFor('unknown_id'), warm);
+});
+
+test('mutateRecipeByIngredient mutates active crust on boneberry, berry, and furrow combinations', () => {
+  const brine = mutateRecipeByIngredient({ currentId: 'set_jam', ingredient: 'boneberry', chapter: 20, wobble: 0.3, richness: 0.7 });
+  assert.equal(brine?.id, 'tidal_brine');
+
+  const vented = mutateRecipeByIngredient({ currentId: 'savoury', ingredient: 'furrow', chapter: 25, wobble: 0.1, richness: 0.7 });
+  assert.equal(vented?.id, 'hearth_damper');
+
+  const sweetBrine = mutateRecipeByIngredient({ currentId: 'savoury', ingredient: 'berry', chapter: 16, wobble: 0.1, richness: 0.65 });
+  assert.equal(sweetBrine?.id, 'tidal_brine');
 });
 
 test('formatBoardReadout produces concise screen-reader summaries across game states', () => {

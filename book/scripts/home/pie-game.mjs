@@ -217,12 +217,12 @@ import { cadenceOf } from '../modules/spw-cadence.mjs?v=2026_11_16.B';
 import { gossipFrom, ANT_KINDS, ANT_SAYS } from './pie-ants.mjs?v=2026_11_11.A';
 import { reactionFor, powerMoments, ended as timersEnded, REACTIONS } from './pie-reactions.mjs?v=2026_11_13.B';
 import { meet as meetCallback, saving as callbacksSaving, wordsOf as callbackWords, jokeDeed, QUOTED as CALLBACK_CHAPTERS } from './pie-jokes.mjs?v=2026_11_13.B';
-import { SEASONS, SEASON_KINDS, SEASON_SAYS, SEASON_EXTRAS, openSeason, standing as seasonStanding, take as takeSeason, receive as receiveKept, keptProblems } from './pie-seasons.mjs?v=2026_11_12.A';
+import { SEASONS, SEASON_KINDS, SEASON_SAYS, SEASON_EXTRAS, openSeason, standing as seasonStanding, take as takeSeason, receive as receiveKept, keptProblems } from './pie-seasons.mjs?v=2026_12_02.A';
 import { orderAsRead } from '../modules/wish-kitchen.mjs?v=2026_11_16.B';
 import { initLive, GIFT_ART, BOON_ROSE, liveFound, markLiveFound } from './pie-live.mjs?v=2026_11_13.A';
 import { initStoryLane } from './pie-story-lane.mjs?v=2026_11_16.B';
 import { initPieDraw } from './pie-draw.mjs?v=2026_11_16.B';
-import { initPieSetupUI } from './pie-setup-ui.mjs?v=2026_11_16.B';
+import { initPieSetupUI } from './pie-setup-ui.mjs?v=2026_12_02.A';
 import { FINDS, HAGGLE_BEATS, readFind, deedOf, opens as findOpens, take as takeFind } from './pie-finds.mjs?v=2026_11_13.B';
 import { icon, iconForGlyph } from '../modules/icons.mjs?v=2026_11_09.G';
 import { BIAS_EVENT, initBiasFromURL, loadRegisters, warmBiasParser, biased, setBias, readBias, activeBias, biasLayerNote, biasLink, writeBias } from '../modules/spw-bias.mjs?v=2026_11_16.B';
@@ -240,9 +240,10 @@ import {
   laneX, clamp, rand, pick, palette, channels, mix
 } from './pie/sim/record.mjs';
 import {
-  RECIPES, INGREDIENT_ROOMS, resolveRecipeBake, recipeHandlingFor,
+  RECIPES, INGREDIENT_ROOMS, resolveRecipeBake, recipeHandlingFor, mutateRecipeByIngredient,
   registerRecipe, unregisterRecipe, listRecipes
 } from './pie/sim/recipes.mjs';
+import { boofInteractionFor } from './pie/story/boof-beats.mjs';
 import { createAriaMirror } from './pie/sim/aria-mirror.mjs';
 import { initThingsRenderer, registerThingRenderer, unregisterThingRenderer } from './pie/render/things.mjs';
 import { initCastRenderer, registerCarrierRenderer, unregisterCarrierRenderer } from './pie/render/cast.mjs';
@@ -358,14 +359,26 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
   // The reader's switches, read from where reading-switches.mjs keeps them (its resolved map, as the almanac reads
   // it): this page does not set the data-switch-* attributes the chapters do. Read once, and again on a change.
   let switchValues = null;
+  let switchChoices = null;
+  // The game does not open the switch panel to resolve defaults. Keep the default-on trials here in step with its config.
+  const DEFAULT_ON_SWITCHES = new Set(['seasons']);
+  const readSwitchValues = () => {
+    if (switchValues !== null && switchChoices !== null) return;
+    try {
+      const saved = JSON.parse(localStorage.getItem('lore.switches.v1') || 'null');
+      switchValues = saved?.resolved || {};
+      switchChoices = saved?.choices || {};
+    } catch { switchValues = {}; switchChoices = {}; }
+  };
   // A ?try= link is an explicit choice for this visit, here as on the chapters (reading-switches.mjs).
   const triedHere = (() => { try { return (new URLSearchParams(location.search).get('try') || '').split(',').map((t) => t.trim()); } catch { return []; } })();
   const switchOn = (id) => {
     if (triedHere.includes(id)) return true;
-    if (!switchValues) { try { switchValues = JSON.parse(localStorage.getItem('lore.switches.v1') || 'null')?.resolved || {}; } catch { switchValues = {}; } }
-    return switchValues[id] === 'on';
+    readSwitchValues();
+    if (DEFAULT_ON_SWITCHES.has(id) && !Object.prototype.hasOwnProperty.call(switchChoices || {}, id)) return true;
+    return Object.prototype.hasOwnProperty.call(switchValues, id) ? switchValues[id] === 'on' : DEFAULT_ON_SWITCHES.has(id);
   };
-  window.addEventListener('storage', (event) => { if (!event.key || event.key === 'lore.switches.v1') switchValues = null; });
+  window.addEventListener('storage', (event) => { if (!event.key || event.key === 'lore.switches.v1') { switchValues = null; switchChoices = null; } });
   // The mimes remember (pie-mimes.mjs), a trial: former lives, bakeries, and imaginary panes that are not forgotten.
   const mimesOn = () => switchOn('mimes-remember');
   const voiceOn = () => switchOn('carrier-tune');
@@ -385,7 +398,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
   // Default on, including a resolved map saved before this switch existed. An explicit off is kept.
   const teachOn = () => {
     if (triedHere.includes('teach-menu')) return true;
-    if (!switchValues) { try { switchValues = JSON.parse(localStorage.getItem('lore.switches.v1') || 'null')?.resolved || {}; } catch { switchValues = {}; } }
+    readSwitchValues();
     if (!Object.prototype.hasOwnProperty.call(switchValues, 'teach-menu')) return true;
     return switchValues['teach-menu'] === 'on';
   };
@@ -5846,7 +5859,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
             run.wobble = Math.max(0, run.wobble - (tilting ? run.wobble * 0.48 : 0.15));
             run.tags.push({ x: thing.x, y: thing.y - 18, t: 0, text: tilting ? '+ CARAMELIZED WARMTH' : '+ WARM' });
             creditIngredient(thing, 'furrow');
-            if (tilting && whole()) bakeRecipe('blistered', 3, 'The warm furrow caramelized your tilt into a wide amber glaze.');
+            const mutF = whole() ? mutateRecipeByIngredient({ currentId: recipeIdNow(), ingredient: 'furrow', chapter: run.chapter, wobble: run.wobble, richness: richness(), boofPresent: Boolean(run.boof) }) : null;
+            if (mutF) bakeRecipe(mutF.id, mutF.charges, mutF.reason);
             if (!run.furrowSaid) {
               run.furrowSaid = true;
               say('A warm furrow. Something keeps the field warm from underneath.');
@@ -5886,6 +5900,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
           applyPower(powerFor('boonberry'));
           run.berriesEaten.boon += 1;
           creditIngredient(thing, 'berry');
+          const mutB = whole() ? mutateRecipeByIngredient({ currentId: recipeIdNow(), ingredient: 'berry', chapter: run.chapter, wobble: run.wobble, richness: richness(), boofPresent: Boolean(run.boof) }) : null;
+          if (mutB) bakeRecipe(mutB.id, mutB.charges, mutB.reason);
           lean('boonberry');
           run.tags.push({ x: thing.x, y: thing.y - 26, t: 0, text: '+ FILLING · A GLIMPSE' });
           // Kindly foretelling: whether the berry showed it or you remembered it, the lane does not say.
@@ -5901,7 +5917,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
           applyPower(powerFor('boneberry'));
           run.berriesEaten.bone += 1;
           creditIngredient(thing, 'bone');
-          if (run.wobble < 0.28 && run.aura >= 0.42) bakeRecipe('savoury', 4, 'Grown, not raised, folded crisp under steady poise.');
+          const mutBone = run.aura >= 0.35 ? mutateRecipeByIngredient({ currentId: recipeIdNow(), ingredient: 'boneberry', chapter: run.chapter, wobble: run.wobble, richness: richness(), boofPresent: Boolean(run.boof) }) : null;
+          if (mutBone) bakeRecipe(mutBone.id, mutBone.charges, mutBone.reason);
           lean('boneberry');
           const taste = boneFlavour();
           run.tags.push({ x: thing.x, y: thing.y - 26, t: 0, text: `+ BOTH · FED · ${taste.toUpperCase()}` });
@@ -5994,11 +6011,22 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
           run.boof.touched = true;
           sfx('brush', 0, run.boof.x, run.boof.y);
           lean('boof');
+          const beat = boofInteractionFor(run.chapter, { hasBoneberry: (run.berriesEaten?.bone || 0) > 0 });
           run.wobble = 0;
           run.tiltDir = 0;
-          run.steadied = 1.6;
+          run.steadied = beat.steadied || 1.6;
+          if (beat.aura) run.aura = Math.min(1, run.aura + beat.aura);
+          if (beat.filling) run.filling = Math.min(1, run.filling + beat.filling);
+          if (beat.glimpse) run.glimpse = Math.max(run.glimpse || 0, beat.glimpse);
+          if (beat.trueAim) run.trueAim = Math.max(run.trueAim || 0, beat.trueAim);
+          if (beat.shield) run.shield = true;
+          if (beat.sliceReady) run.sliceReady = 1;
+          if (beat.clearSlide) run.slideT = 0;
+          if (beat.mutateRecipe && whole()) bakeRecipe(beat.mutateRecipe, 4, beat.says);
           spawnRing(run.x, run.y - 18, 34, colors.gold, 0.55);
-          say('Boof brushes past. The pie steadies.');
+          run.tags.push({ x: run.boof.x, y: run.boof.y - 26, t: 0, text: beat.tag });
+          meanwhile('boof', beat.mood, beat.bark);
+          say(beat.says);
           const beside = tropeOfKind.get('boof');   // her trope names her kind in the lanes, and she is not a thing passed
           if (beside) tropeMet(beside);
         }
