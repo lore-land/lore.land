@@ -139,3 +139,19 @@
   =bane@fewer_story_surfaces{ @another_piece_of_pacing_and_copy_to_tend }
   ~#receipt: "fa4b259"
 }
+
+^grant[trope_track_discovery]{
+  !wish: "Make a dense track of tropes easier to approach while leaving room for learning through play"
+  ~#expect: "Showing reached and followed threads first will give a reader a useful starting point"
+  =boon@one_long_track{ @crossings_first_and_optional_discovery }
+  =bane@every_thread_immediately_visible{ @one_more_fold_to_open }
+  ~#receipt: "1032071"
+}
+
+^grant[three_bestiary_field_studies]{
+  !wish: "Make creatures funnier and more interesting as inhabitants of an ecology"
+  ~#expect: "A creature's ordinary work, its effect on neighbors, and a mistaken reading can carry both the joke and the wonder"
+  =boon@brief_creature_premises{ @three_habits_with_consequences }
+  =bane@a_uniform_catalogue{ @a_partial_pass_needing_reader_review }
+  ~#receipt: "fe59ada"
+}
