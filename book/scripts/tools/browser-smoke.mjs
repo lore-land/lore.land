@@ -739,7 +739,8 @@ const SCENARIOS = [
     await page.waitFor(`__pieTest.state === 'running' && __pieTest.run`);
     const stayed = await page.ev(`(() => { const t = __pieTest; const seen = [t.run.carrier.id]; for (let i = 0; i < 6; i += 1) { t.closeLeg(); t.enterChapter(t.run.chapter + 1, { closed: 'carried', note: '' }); seen.push(t.run.carrier.id); } return seen; })()`);
     if (stayed.some((/** @type {string} */ id) => id !== 'porter')) throw new Error(`the porter was given the hat to keep, and it went ${stayed.join(' > ')}`);
-    await page.ev(`(() => { const r = JSON.parse(localStorage.getItem('lore.pie.v1')); r.view.hat = 'turns'; r.view.carrier = 'lot'; localStorage.setItem('lore.pie.v1', JSON.stringify(r)); })()`);
+    // Seeded from another page: a carry still running writes its own record back as it is left.
+    await seed(page, { 'lore.pie.v1': { ...PLAYER, view: { ...PLAYER.view, carrier: 'lot', hat: 'turns' } } });
     await page.goto('/pie/?chapter=1');
     await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-card-action]')`);
     await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
