@@ -109,6 +109,16 @@ export const TUNING_DOMAINS = Object.freeze({
   }
 });
 
+/**
+ * Dials declared above that nothing reads yet: each is an open piece of design. They stay declared, so a saved
+ * tuning or a pasted =tune spell that names one is still read, but the tuning desk does not offer them, since moving
+ * one would change nothing. pie/tune/substrate.test.mjs holds this list to the code: wire a dial and take it off.
+ */
+export const UNREAD_DIALS = Object.freeze([
+  'voice_presence', 'haze_veil', 'chord_bloom', 'passage_pulse', 'value_echo', 'tension_depth', 'scheme_tempo',
+  'perspective_warp', 'banner_flourish', 'groove_level'
+]);
+
 export const DOMAIN_ORDER = Object.freeze(['characters', 'scenes', 'storylines', 'arcs', 'minis', 'unlocks']);
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));

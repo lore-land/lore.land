@@ -28,6 +28,7 @@
     "book:check": "node book/scripts/tools/book-check.mjs",
     "check": "node book/scripts/tools/check.mjs",
     "types": "tsc -p tsconfig.tools.json",
+    "pie:test": "node --test \"book/scripts/home/**/*.test.mjs\" \"book/scripts/modules/**/*.test.mjs\"",
     "smoke": "node book/scripts/tools/browser-smoke.mjs",
     "tools:test": "node --test --test-timeout=180000 \"tools/browser-harness/test/*.test.mjs\" \".spw/tools/*.test.mjs\" \"book/scripts/tools/*.test.mjs\"",
     "spw": "node .spw/tools/spw-cli.mjs",

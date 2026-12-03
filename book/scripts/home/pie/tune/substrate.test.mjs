@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { SETUP, SETUP_GROUPS, SETUP_CHAPTERS } from '../../pie-frame.mjs';
-import { TUNING_DOMAINS } from '../../../modules/pie-tuning.mjs';
+import { TUNING_DOMAINS, UNREAD_DIALS } from '../../../modules/pie-tuning.mjs';
 import { HANDLES } from './scene.mjs';
 import { LIVE_DIALS } from '../ui/setup-tabs.mjs';
 
@@ -25,13 +25,8 @@ const sources = readdirSync(SCRIPTS, { recursive: true, encoding: 'utf8' })
 const isRead = (/** @type {string} */ dial) => new RegExp(`\\b${dial}\\b`).test(sources);
 const dials = Object.values(TUNING_DOMAINS).flatMap((domain) => Object.keys(domain.dials));
 
-/* Declared on the tuning desk, read by nothing yet. Each is an open piece of design: wire it, or take it off. */
-const UNREAD = [
-  'voice_presence', 'haze_veil', 'chord_bloom', 'passage_pulse', 'value_echo', 'tension_depth', 'scheme_tempo', 'perspective_warp', 'banner_flourish', 'groove_level'
-];
-
 test('every declared dial has a reader, or is on the list of those still waiting', () => {
-  assert.deepEqual(dials.filter((dial) => !isRead(dial)).sort(), [...UNREAD].sort());
+  assert.deepEqual(dials.filter((dial) => !isRead(dial)).sort(), [...UNREAD_DIALS].sort());
 });
 
 test('Setup shows no dial that nothing reads', () => {

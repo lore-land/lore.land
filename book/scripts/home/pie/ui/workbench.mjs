@@ -4,6 +4,8 @@
  * manager, and design-review asset sheet for Exactly One Pie.
  */
 
+import { UNREAD_DIALS } from '../../../modules/pie-tuning.mjs';
+
 const WAYS_OF = Object.freeze({ boon: 'fairy_tale', bane: 'absurd_reality', bone: 'low_magic' });
 const SHOW_SAYS = Object.freeze({
   off: 'The show is off.',
@@ -139,7 +141,9 @@ export function initPieWorkbench({
   };
   const deskScenesText = () => `!scenes{ ${Object.keys(SCENE_WHIMSY_DEFAULTS).map((id) => { const w = sceneWhimsy(id); return `*${id}{ $${w.material || 'ink'} %drama[${fmt(w.drama ?? 1)}] }`; }).join(' ')} }`;
   let activeDomainTab = 'characters';
-  const deskDomainText = (domainId = activeDomainTab) => writeTuningDomains({ [domainId]: domainTune(domainId) }, [domainId]);
+  // The desk writes only the dials something reads (pie-tuning.mjs UNREAD_DIALS): the others would move nothing.
+  const unreadAtoms = new RegExp(`\\s%(?:${UNREAD_DIALS.join('|')})\\[[^\\]]*\\]`, 'g');
+  const deskDomainText = (domainId = activeDomainTab) => writeTuningDomains({ [domainId]: domainTune(domainId) }, [domainId]).replace(unreadAtoms, '');
   let deskTimer = null;
   const keepDesk = (block, text) => {
     const pattern = { tune: /=tune\{[^{}]*\}/g, lean: /=lean\{(?:[^{}]|\{[^{}]*\})*\}/g, scenes: /!scenes\{(?:[^{}]|\{[^{}]*\})*\}/g, tune_domains: /!tune_domains\{(?:[^{}]|\{[^{}]*\})*\}/g }[block];
@@ -235,7 +239,8 @@ export function initPieWorkbench({
       spell.addEventListener('pointerdown', (event) => {
         if (event.target.dataset?.label) explainDial(event.target.dataset.label);
       });
-      domainsOut.replaceChildren(tabs, consequence, spell);
+      const waiting = Object.entries(meta.dials).filter(([id]) => UNREAD_DIALS.includes(id)).map(([, dial]) => dial.label);
+      domainsOut.replaceChildren(tabs, consequence, spell, ...(waiting.length ? [nodeOf('p', 'pie-desk-lede pie-desk-waiting', `Declared and not yet wired, so not offered here: ${waiting.join(', ')}.`)] : []));
     }
     if (focusOut) {
       const row = nodeOf('div', 'pie-focus-pills');

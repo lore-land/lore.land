@@ -58,6 +58,8 @@ Loaded when working on the home page or *Exactly One Pie* (`pie-game.mjs`, `pie-
 
 ## Invariants checked by tools
 
+`npm run pie:test` (a CI step, so `npm run check` runs it) holds the unit tests beside the modules. `pie/tune/substrate.test.mjs` fails when a tuning dial is declared that nothing reads and is not listed in `UNREAD_DIALS` (`modules/pie-tuning.mjs`), or a Setup row loses its teaching lines.
+
 Do not move these declarations out of `pie-game.mjs`:
 - `trope-wiring.mjs`: `spill`, `passageHref`, `returnAnchor`, `closeLeg`, `tickMargins`, `keepDeeds`, `foil`, `speak`, `lean`, `fresh`, `onPassage`, `knock`, `tickThursday`, `castIfRoomAsks`, `shortArm`, `keep`.
 - `elaboration-check.mjs`: `metAt('<moment>')` call sites.

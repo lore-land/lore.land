@@ -385,6 +385,16 @@
         }
       ],
       "wound_in": "2026_11_09.E",
+      "jokes": [
+        {
+          "id": "sill",
+          "deed": "joke_sill"
+        },
+        {
+          "id": "elbows",
+          "deed": "joke_elbows"
+        }
+      ],
       "rhymes": [
         "off-switch",
         "wap"

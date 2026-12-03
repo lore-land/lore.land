@@ -859,6 +859,16 @@ const SCENARIOS = [
     await setupAt(page, 'tropes');
     if (!(await page.ev(`document.querySelector('.pie-setup-trope[data-trope=glimpse]')?.classList.contains('is-followed')`))) throw new Error('Setup does not show the followed trope as followed');
   }],
+  ['the tuning desk offers only dials something reads, and says which are still waiting', async (page) => {
+    await page.setViewport(1200, 900);
+    await seed(page, { 'lore.pie.v1': PLAYER });
+    await page.goto('/pie/');
+    await page.waitFor(`document.querySelector('.pie-domain-tab[data-domain=storylines]')`);
+    await page.ev(`document.querySelector('.pie-domain-tab[data-domain=storylines]').click()`);
+    const seen = await page.ev(`(() => { const out = document.querySelector('.pie-domain-tabs').parentElement; return { spell: out.querySelector('.spell-line, pre, code')?.textContent || out.textContent, waiting: out.querySelector('.pie-desk-waiting')?.textContent || '' }; })()`);
+    if (/chord_bloom|passage_pulse|value_echo/.test(seen.spell)) throw new Error(`the desk still offers a dial nothing reads: ${seen.spell.slice(0, 200)}`);
+    if (!/Room bloom/.test(seen.waiting)) throw new Error(`the desk does not say what is waiting: ${seen.waiting}`);
+  }],
   ['a chain acts out its edge: a march called, glass ahead', async (page) => {
     await page.setViewport(1200, 900);
     await seed(page, { 'lore.switches.v1': { cohort: 'returning', choices: { shelves: 'on' }, tried: [], resolved: { shelves: 'on' } }, 'lore.pie.v1': PLAYER });
@@ -1118,6 +1128,23 @@ const SCENARIOS = [
     await page.waitFor(`window.__pieTest.run.tags.some((t) => /STILL SET/.test(t.text))`, { timeoutMs: 8000 });
     const played = await page.ev(`({ warm: window.__pieTest.run.warm, unkept: window.__pieTest.run.unkept })`);
     if (!(played.warm > 0 && played.warm <= 4) || played.unkept > 0) throw new Error(`a rewritten line played more than the season left: ${JSON.stringify(played)}`);
+  }],
+  ['callbacks (a trial): a clown walks into a mime’s wall three times and Twenty-Five answers; the porter needs two', async (page) => {
+    const ON = { cohort: 'returning', choices: { callbacks: 'on' }, tried: [], resolved: { callbacks: 'on' } };
+    const knock = (/** @type {number} */ times) => `(async () => { const r = window.__pieTest.run; for (let i = 0; i < ${times}; i += 1) { r.things = r.things.filter((t) => t.y < 0); r.hurtT = 0; r.wobble = 0; window.__pieTest.knock({ kind: 'mimewall', x: r.x - 10, y: r.y }); await new Promise((ok) => setTimeout(ok, 700)); } return { state: window.__pieTest.state, callbacks: r.callbacks || null }; })()`;
+    for (const [who, times, id, words] of /** @type {const} */ ([['clown', 3, 'sill', 'He did not reach for it, nor ask when the bell would ring.'], ['porter', 2, 'elbows', 'Neither party wasted a syllable on who owned the air.']])) {
+      await seed(page, { 'lore.switches.v1': ON, 'lore.pie.v1': PLAYER });
+      await carryOn(page, '2026-06-01T12:00:00');
+      // The quoted chapter is fetched as the carry starts.
+      await new Promise((r) => setTimeout(r, 900));
+      await page.ev(`window.__pieTest.carrier('${who}')`);
+      const got = await page.ev(knock(times));
+      if (got.state !== 'running') throw new Error(`${times} knocks spilled the ${who}'s pie`);
+      if (!got.callbacks?.landed?.includes(id)) throw new Error(`${id} did not land for the ${who}: ${JSON.stringify(got.callbacks)}`);
+      if (got.callbacks.said[times - 1] !== words) throw new Error(`${id} landed other words: ${JSON.stringify(got.callbacks.said)}`);
+      const deeds = await page.ev(`JSON.parse(localStorage.getItem('lore.pie.deeds.v1') || '{}')`);
+      if (!Object.values(deeds).some((d) => d?.[`joke_${id}`] === 1)) throw new Error(`${id} was not kept as a deed: ${JSON.stringify(deeds)}`);
+    }
   }],
   ['callbacks (a trial): three clerks and the porter writes his own name; the Genie prices the third of a thing once its margin is heard; off, nothing calls back; a spill meets exactly one', async (page) => {
     const ON = { cohort: 'returning', choices: { callbacks: 'on' }, tried: [], resolved: { callbacks: 'on' } };

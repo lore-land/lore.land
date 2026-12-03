@@ -56,6 +56,28 @@ export const JOKES = Object.freeze([
     id: 'priced',
     rule: '?joke[priced]{ @carrier[genie] &heard[rumour-haggle] ~setup[knock] %count[3] ^payoff[lanes] #crosses[missing-day] =bane@genie{ @knock } }',
     beats: Object.freeze([null, null, Object.freeze({ row: 'knock', who: 'genie' })])
+  }),
+  Object.freeze({
+    // Mimes and clowns, at it for longer than anyone has counted: a clown walks into the wall, the wall holds, and the
+    // third time the book answers with the one thing a clown will not walk into: an invitation nobody gave
+    // (Chapter Twenty-Five, the thin clown outside the arch).
+    id: 'sill',
+    rule: '?joke[sill]{ @carrier[clown] ~setup[knock:mimewall] %count[3] ^payoff[chapter_25] #crosses[silent-protest] =bane@clown{ @mimewall } }',
+    beats: Object.freeze([
+      Object.freeze({ row: 'knock:mimewall', who: 'carrier' }),
+      Object.freeze({ row: 'knock:mimewall', who: 'mime' }),
+      Object.freeze({ chapter: 25, section: 4, para: 4, sentences: /** @type {[number, number]} */ ([1, 1]), starts: 'He did not reach', who: 'clown', mood: 'calm' })
+    ])
+  }),
+  Object.freeze({
+    // The same wall from the other side: the porter meets it twice, and the book shows what a mime does when something
+    // real comes through an imaginary thing of his.
+    id: 'elbows',
+    rule: '?joke[elbows]{ @carrier[porter] ~setup[knock:mimewall] %count[2] ^payoff[chapter_25] #crosses[silent-protest] =bane@porter{ @mimewall } }',
+    beats: Object.freeze([
+      Object.freeze({ row: 'knock:mimewall', who: 'mime' }),
+      Object.freeze({ chapter: 25, section: 3, para: 3, sentences: /** @type {[number, number]} */ ([1, 1]), starts: 'Neither party', who: 'mime', mood: 'calm' })
+    ])
   })
 ]);
 

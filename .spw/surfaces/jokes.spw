@@ -55,6 +55,24 @@
   joinery: ~"./joinery.spw#the_one_track"
 }
 
+^"sill"{
+  rule: "?joke[sill]{ @carrier[clown] ~setup[knock:mimewall] %count[3] ^payoff[chapter_25] #crosses[silent-protest] =bane@clown{ @mimewall } }"
+  type: "the rule of three between old neighbours: the wall, the wall holding, and then something a clown will not walk into"
+  setup: "the clown carries into the wall that is not there: the carrier's row, then the mime's"
+  payoff: "Chapter Twenty-Five, section 4, paragraph 4, its second sentence: the thin clown outside the arch, who does not reach or ask"
+  crosses: "silent-protest: the wall is its kind in the lanes"
+  cost: "the clown pays, and is the one who would"
+}
+
+^"elbows"{
+  rule: "?joke[elbows]{ @carrier[porter] ~setup[knock:mimewall] %count[2] ^payoff[chapter_25] #crosses[silent-protest] =bane@porter{ @mimewall } }"
+  type: "two beats: the wall holds against the porter; in the book a real cart goes through one, and nobody says whose air it was"
+  setup: "the porter meets the wall: the mime's row"
+  payoff: "Chapter Twenty-Five, section 3, paragraph 3, its second sentence: after the cart through the invisible shelf"
+  crosses: "silent-protest: the wall is its kind in the lanes"
+  cost: "the porter, who has carried through real walls all his working life, pays for an imaginary one"
+}
+
 !guards[
   "No new words: every beat resolves to a row of pie-reactions.mjs or to sentences of a released paragraph, and jokes-check fails on one that does not"
   "Narration only: no quotation marks, no first person, no held word, no slot that turns"

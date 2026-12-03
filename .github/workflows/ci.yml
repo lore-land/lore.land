@@ -83,6 +83,9 @@ jobs:
       - name: pacing:check (story beats in a carry, paced; nothing dropped)
         run: npm run pacing:check
 
+      - name: pie:test (unit tests for the pie game and the shared modules; no browser)
+        run: npm run pie:test
+
       - name: One version token per file (no module loaded twice)
         run: npm run tokens:align -- --check
 
