@@ -6905,12 +6905,6 @@ html.pie-settling .pie-voyage {
   right: 0.25rem;
 }
 
-.pie-setup-chapter-says {
-  margin: 0;
-  font: italic 0.8rem/1.35 var(--font-family-body, Georgia, serif);
-  color: var(--hub-muted);
-}
-
 @container pie-setup (max-width: 24rem) {
   .pie-setup .pie-setup-tab {
     grid-auto-flow: row;
@@ -6924,8 +6918,7 @@ html.pie-settling .pie-voyage {
 }
 
 @media (max-height: 30rem) {
-  .pie-setup .pie-setup-narrative,
-  .pie-setup-chapter-says {
+  .pie-setup .pie-setup-narrative {
     display: none;
   }
 }

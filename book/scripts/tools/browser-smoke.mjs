@@ -868,6 +868,15 @@ const SCENARIOS = [
     const seen = await page.ev(`(() => { const out = document.querySelector('.pie-domain-tabs').parentElement; return { spell: out.querySelector('.spell-line, pre, code')?.textContent || out.textContent, waiting: out.querySelector('.pie-desk-waiting')?.textContent || '' }; })()`);
     if (/chord_bloom|passage_pulse|value_echo/.test(seen.spell)) throw new Error(`the desk still offers a dial nothing reads: ${seen.spell.slice(0, 200)}`);
     if (!/Room bloom/.test(seen.waiting)) throw new Error(`the desk does not say what is waiting: ${seen.waiting}`);
+    // A waiting dial's saved value outlives a neighbour being dragged.
+    await seed(page, { 'lore.pie.v1': PLAYER, 'lore.pie.tuning.v1': { minis: { perspective_warp: 1.4 } } });
+    await page.goto('/pie/');
+    await page.waitFor(`document.querySelector('.pie-domain-tab[data-domain=minis]')`);
+    await page.ev(`document.querySelector('.pie-domain-tab[data-domain=minis]').click()`);
+    await page.ev(`(() => { const n = document.querySelector('.pie-desk [data-label=mini_tempo].is-scrub'); n.focus(); n.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true })); })()`);
+    await page.waitFor(`/%mini_tempo\\[1\\.0?5\\]/.test(document.querySelector('[data-pie-bench-spells]').value)`, { timeoutMs: 8000 });
+    const spells = await page.ev(`document.querySelector('[data-pie-bench-spells]').value`);
+    if (!/%perspective_warp\[1\.4\]/.test(spells)) throw new Error(`dragging a neighbour reset a waiting dial: ${spells}`);
   }],
   ['a chain acts out its edge: a march called, glass ahead', async (page) => {
     await page.setViewport(1200, 900);

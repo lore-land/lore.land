@@ -229,7 +229,8 @@ export function initPieWorkbench({
           change: (text, { label }) => {
             explainDial(label);
             const parsed = parseTuningDomains(text);
-            if (parsed[domain]) setTuningDomains({ ...getTuningDomains(), [domain]: parsed[domain] });
+            // Merged over what was there: the desk's text leaves the waiting dials out, and their saved values stay.
+            if (parsed[domain]) setTuningDomains({ ...getTuningDomains(), [domain]: { ...getTuningDomains()[domain], ...parsed[domain] } });
             applySetup({ replan: false });
             keepDesk('tune_domains', writeTuningDomains(getTuningDomains(), Object.keys(getTuningDomains())));
           }
