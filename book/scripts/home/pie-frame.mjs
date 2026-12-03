@@ -167,6 +167,7 @@ export const SETUP = Object.freeze([
   ['boardEdge', 'Roadside', [['plain', 'Plain'], ['dressed', 'Dressed by place']], 'plain'],
   ['boardTrack', 'Chapter track', [['line', 'Whole book'], ['ring', 'This thirteen']], 'line'],
   ['boardSill', 'Sills', [['rule', 'A rule'], ['named', 'Named']], 'rule'],
+  ['wildlife', 'Wildlife', [['none', 'Only wonders'], ['about', 'About'], ['teeming', 'Teeming']], 'none'],
   ['motion', 'Motion', [['full', 'As drawn'], ['still', 'Still']], 'full'],
   // The company on the road: who is under the hat, and how crowded the way is.
   ['carrier', 'Under the hat', [['lot', 'By lot'], ['figure', 'The figure'], ['porter', 'Porter'], ['clerk', 'Clerk'], ['genie', 'Genie'], ['clown', 'Clown'], ['washer', 'Washer-up']], 'lot'],
@@ -184,7 +185,7 @@ export const SETUP_GROUPS = Object.freeze([
   ['story', 'Where the story runs', 'book', ['storyAt', 'storyIn', 'storyMotion', 'storyLine']],
   ['reading', 'How it reads', 'story', ['flowSize', 'flowFace', 'flowLead', 'flowMeasure', 'flowInk', 'flowMark', 'captionSize', 'captionHold']],
   ['cards', 'Cards and captions', 'cards', ['cardPace', 'caption']],
-  ['board', 'The board', 'panels', ['boardInk', 'boardHour', 'boardEdge', 'boardTrack', 'boardSill', 'motion']],
+  ['board', 'The board', 'panels', ['boardInk', 'boardHour', 'boardEdge', 'wildlife', 'boardTrack', 'boardSill', 'motion']],
   ['music', 'Music and rhythm', 'sound', ['music', 'themes', 'glow', 'feel', 'swing', 'voicing', 'motifCues', 'songSpace', 'mix', 'ear', 'cues', 'wap', 'steps', 'hopSound']],
   ['cast', 'The company', 'hands', ['carrier', 'hat', 'road', 'clowns']]
 ]);

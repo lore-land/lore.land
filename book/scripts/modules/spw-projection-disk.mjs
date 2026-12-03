@@ -43,14 +43,14 @@
  *
  * Canon: .spw/surfaces/spw-architecture.spw (why linked Spw is hyperbolic, and which loops it has).
  */
-import { renderSpell, SIGIL_ROLES } from './spw-spell.mjs?v=2026_11_16.B';
+import { renderSpell, SIGIL_ROLES } from './spw-spell.mjs?v=2026_12_03.A';
 import { roomSentence } from './room-signature.mjs?v=2026_11_08.W';
 import {
   loadLikeness, likenessMark, discoveryOf, shownTitle, refreshDiscovery,
   SIGILS, chapterName
-} from './likeness.mjs?v=2026_11_16.B';
-import { CHARACTERS } from './characters.mjs?v=2026_11_16.B';
-import { loadAlmanac } from './almanac.mjs?v=2026_11_16.B';
+} from './likeness.mjs?v=2026_12_03.A';
+import { CHARACTERS } from './characters.mjs?v=2026_12_03.A';
+import { loadAlmanac } from './almanac.mjs?v=2026_12_03.A';
 import {
   STEP, cAbs, cArg, cTurn, cLerp, mobius, alongGeodesic, fromCentre, geodesic, layoutFrom
 } from './spw-disk/geometry.mjs';

@@ -176,61 +176,61 @@
  * no rain, no bob, no shake, no flying clowns; every control the same.
  */
 
-import { SEGUES, segueFor, chapterWords, safeReturn, describeReturn, leaveBackNote } from '../modules/pie-segues.mjs?v=2026_11_16.B';
-import { carryFor, keepCarry, mimesHold, readCarries, carriesSummary, chapterList, describeLean, leanOf, renderCarriesPanel, PIE_WORDS, LEAN_NAMES, activeCombine, recordHeardTelling, readLoreTies } from '../modules/pie-carries.mjs?v=2026_11_16.B';
-import { collectWonder, KIND_SIGIL } from '../modules/almanac.mjs?v=2026_11_16.B';
+import { SEGUES, segueFor, chapterWords, safeReturn, describeReturn, leaveBackNote } from '../modules/pie-segues.mjs?v=2026_12_03.A';
+import { carryFor, keepCarry, mimesHold, readCarries, carriesSummary, chapterList, describeLean, leanOf, renderCarriesPanel, PIE_WORDS, LEAN_NAMES, activeCombine, recordHeardTelling, readLoreTies } from '../modules/pie-carries.mjs?v=2026_12_03.A';
+import { collectWonder, KIND_SIGIL } from '../modules/almanac.mjs?v=2026_12_03.A';
 import { SIGHTINGS, readSightings, recordSighting } from '../modules/sightings.mjs?v=2026_11_05.B';
 import { TOTAL_CHAPTERS } from '../modules/book-extent.mjs';
-import { CARDS, CARD_TYPES } from './pie-cards.mjs?v=2026_11_16.B';
-import { turnCard as shelveCard, cardsTurned } from '../modules/collection.mjs?v=2026_11_16.B';
+import { CARDS, CARD_TYPES } from './pie-cards.mjs?v=2026_12_03.A';
+import { turnCard as shelveCard, cardsTurned } from '../modules/collection.mjs?v=2026_12_03.A';
 import { POWER_SPELLS, WORDS, powersInPlay, takePowersFromAddress, readSpells, describePower, visitSpells, setVisitSpells, powersLink, carryProvenance } from './pie-powers.mjs?v=2026_11_09.F';
-import { loadRules, readRules, writePower, loadParser, RULES_URL } from './pie-spw.mjs?v=2026_11_16.B';
-import { onSurface } from '../modules/spw-live.mjs?v=2026_11_16.B';
-import { CHARACTERS, MODELS, REASONS, remembers, portraitSVG, hasMet, identitySpell as characterSpell } from '../modules/characters.mjs?v=2026_11_16.B';
-import { placeSVG, tropeEmblemSVG, PLACES, COLORS as PLACE_COLORS } from '../modules/panel-art.mjs?v=2026_11_16.B';
-import { renderSpell } from '../modules/spw-spell.mjs?v=2026_11_16.B';
+import { loadRules, readRules, writePower, loadParser, RULES_URL } from './pie-spw.mjs?v=2026_12_03.A';
+import { onSurface } from '../modules/spw-live.mjs?v=2026_12_03.A';
+import { CHARACTERS, MODELS, REASONS, remembers, portraitSVG, hasMet, identitySpell as characterSpell } from '../modules/characters.mjs?v=2026_12_03.A';
+import { placeSVG, tropeEmblemSVG, PLACES, COLORS as PLACE_COLORS } from '../modules/panel-art.mjs?v=2026_12_03.A';
+import { renderSpell } from '../modules/spw-spell.mjs?v=2026_12_03.A';
 import { createShow, LEGEND } from './pie-show.mjs?v=2026_11_11.A';
-import { createHeights, clearance, HEIGHTS_DEFAULTS } from './pie-heights.mjs?v=2026_11_16.B';
-import { primeAudio, wapSound, playTone, setSoundPlace, setSoundMood, setSoundRoom, setSoundTilt, markBeat, rhythmHit, rhythmFound, chapterIncipit, chapterCadence, leitmotif, setMusicBed, landQuality, landPulse, approachCue, characterMotif, dimensionFanfare, characterTheme, mimeRest, curtainCall, setThemes, setSoundCarrier, setSoundConfig, setBoardHarmonicState, playBoardMotifCue, setBoardPosition } from './pie-sound.mjs?v=2026_11_16.B';
-import { shelfColor, chainSting, tropeMotif, cadenceVoice, foreshadowHear, setSoundScene, setAmbience, sceneMaterial, laneWarning, powerEnding, TEXTURES, setSoundTextures, setSoundFeel, feelSample, auditionChapterProgression } from './pie-sound.mjs?v=2026_11_16.B';
+import { createHeights, clearance, HEIGHTS_DEFAULTS } from './pie-heights.mjs?v=2026_12_03.A';
+import { primeAudio, wapSound, playTone, setSoundPlace, setSoundMood, setSoundRoom, setSoundTilt, markBeat, rhythmHit, rhythmFound, chapterIncipit, chapterCadence, leitmotif, setMusicBed, landQuality, landPulse, approachCue, characterMotif, dimensionFanfare, characterTheme, mimeRest, curtainCall, setThemes, setSoundCarrier, setSoundConfig, setBoardHarmonicState, playBoardMotifCue, setBoardPosition } from './pie-sound.mjs?v=2026_12_03.A';
+import { shelfColor, chainSting, tropeMotif, cadenceVoice, foreshadowHear, setSoundScene, setAmbience, sceneMaterial, laneWarning, powerEnding, TEXTURES, setSoundTextures, setSoundFeel, feelSample, auditionChapterProgression } from './pie-sound.mjs?v=2026_12_03.A';
 import { TUNING_DOMAINS, DOMAIN_ORDER, patternStep, loadAudioTropes, parseAudioTropes, TROPES_URL as AUDIO_TROPES_URL, parseTuningDomains, writeTuningDomains, effectiveDomain } from '../modules/pie-tuning.mjs';
 import { VALUE_DEFS, VALUE_IDS, newValueState, noteValueEvent, rankValues, valueBlessing, parallelReflection, recordChapterParallel, readChapterParallels } from '../modules/pie-values.mjs';
 import { BUILTIN_STYLES, parseCreatorStyle, formatCreatorStyle, allCreatorStyles, saveCreatorStyle, activeCreatorStyle, setActiveCreatorStyle, styleLineForProvenance } from '../modules/creator-styles.mjs';
-import { noteSpark, syncDerivedSparks, bindSiteResonance } from '../modules/intrinsic-rewards.mjs?v=2026_11_16.B';
-import { loadLevels, readLevels, LEVELS_URL, createConductor, foundRhythms, meetsOf, paceAt, BEATS } from './pie-rhythm.mjs?v=2026_11_16.B';
+import { noteSpark, syncDerivedSparks, bindSiteResonance } from '../modules/intrinsic-rewards.mjs?v=2026_12_03.A';
+import { loadLevels, readLevels, LEVELS_URL, createConductor, foundRhythms, meetsOf, paceAt, BEATS } from './pie-rhythm.mjs?v=2026_12_03.A';
 import { loadMotifs, readMotifs, TROPES_URL as MOTIFS_URL } from './pie-tropes.mjs';
-import { loadWay, readWay, asideNow, pairFor, takeWayFromAddress } from '../modules/way-through.mjs?v=2026_11_16.B';
-import { loadMechanics, open as unlockOpen, earn, standing, unlockWords, mechanics as unlockMechanics, UNLOCK_EVENT } from '../modules/unlocks.mjs?v=2026_11_16.B';
+import { loadWay, readWay, asideNow, pairFor, takeWayFromAddress } from '../modules/way-through.mjs?v=2026_12_03.A';
+import { loadMechanics, open as unlockOpen, earn, standing, unlockWords, mechanics as unlockMechanics, UNLOCK_EVENT } from '../modules/unlocks.mjs?v=2026_12_03.A';
 import { planPanels, settlePlan, beatOf } from './pie-panels.mjs?v=2026_11_11.A';
-import { IDENTITY, frameFor, shapeOf, SETUP, SETUP_GROUPS, SETUP_CHAPTERS, HOLDS, suggestHold, holdMini, boardLine, readBoardLine, ALLOWED } from './pie-frame.mjs?v=2026_11_16.B';
+import { IDENTITY, frameFor, shapeOf, SETUP, SETUP_GROUPS, SETUP_CHAPTERS, HOLDS, suggestHold, holdMini, boardLine, readBoardLine, ALLOWED } from './pie-frame.mjs?v=2026_12_03.A';
 import { sceneVector, handleOf } from './pie/tune/scene.mjs';
 import { voicePlan, CARRIER_TUNES } from './pie/tune/personality.mjs';
 import { warmthMark, hushMark, hushToast, voiceMark } from './pie/story/eggs.mjs';
 import { teachLine, handsLine, leanSentence, jokeOf, nudgeLine } from './pie/menu/teach.mjs';
 import { thresholdBranch } from './pie/story/thresholds.mjs';
 import { formerLife, grudgeOf, marchWeight, mimeInstead, formerWords, BAKERY_FLOUR } from './pie-mimes.mjs?v=2026_11_11.A';
-import { vectorOf, deedsFrom, branchOdds, SCHEME_SIGNATURES, schemeChose, chainStart, chainStep, CHAINS, SHELVES } from '../modules/valence-shelves.mjs?v=2026_11_16.B';
-import { reasonFor } from './pie-reasons.mjs?v=2026_11_16.B';
+import { vectorOf, deedsFrom, branchOdds, SCHEME_SIGNATURES, schemeChose, chainStart, chainStep, CHAINS, SHELVES } from '../modules/valence-shelves.mjs?v=2026_12_03.A';
+import { reasonFor } from './pie-reasons.mjs?v=2026_12_03.A';
 import { createPacer, foldedWords } from './pie-pacing.mjs?v=2026_11_12.A';
 import { STAGES, revealStage, noteCrossing, tropeSignals, refrainsFor, loadRhymes } from '../modules/trope-reveal.mjs?v=2026_11_13.B';
-import { cadenceOf } from '../modules/spw-cadence.mjs?v=2026_11_16.B';
-import { gossipFrom, ANT_KINDS, ANT_SAYS, antBerryGift } from './pie-ants.mjs?v=2026_11_16.B';
-import { reactionFor, powerMoments, ended as timersEnded, REACTIONS } from './pie-reactions.mjs?v=2026_11_16.B';
+import { cadenceOf } from '../modules/spw-cadence.mjs?v=2026_12_03.A';
+import { gossipFrom, ANT_KINDS, ANT_SAYS, antBerryGift } from './pie-ants.mjs?v=2026_12_03.A';
+import { reactionFor, powerMoments, ended as timersEnded, REACTIONS } from './pie-reactions.mjs?v=2026_12_03.A';
 import { meet as meetCallback, saving as callbacksSaving, wordsOf as callbackWords, jokeDeed, QUOTED as CALLBACK_CHAPTERS } from './pie-jokes.mjs?v=2026_11_13.B';
-import { SEASONS, SEASON_KINDS, SEASON_SAYS, SEASON_EXTRAS, openSeason, standing as seasonStanding, take as takeSeason, receive as receiveKept, keptProblems } from './pie-seasons.mjs?v=2026_12_02.A';
-import { orderAsRead } from '../modules/wish-kitchen.mjs?v=2026_11_16.B';
+import { SEASONS, SEASON_KINDS, SEASON_SAYS, SEASON_EXTRAS, openSeason, standing as seasonStanding, take as takeSeason, receive as receiveKept, keptProblems } from './pie-seasons.mjs?v=2026_12_03.A';
+import { orderAsRead } from '../modules/wish-kitchen.mjs?v=2026_12_03.A';
 import { initLive, GIFT_ART, BOON_ROSE, liveFound, markLiveFound } from './pie-live.mjs?v=2026_11_13.A';
-import { initStoryLane } from './pie-story-lane.mjs?v=2026_11_16.B';
-import { initPieDraw } from './pie-draw.mjs?v=2026_11_16.B';
-import { initPieSetupUI } from './pie-setup-ui.mjs?v=2026_12_02.A';
+import { initStoryLane } from './pie-story-lane.mjs?v=2026_12_03.A';
+import { initPieDraw } from './pie-draw.mjs?v=2026_12_03.A';
+import { initPieSetupUI } from './pie-setup-ui.mjs?v=2026_12_03.A';
 import { FINDS, HAGGLE_BEATS, readFind, deedOf, opens as findOpens, take as takeFind } from './pie-finds.mjs?v=2026_11_13.B';
 import { icon, iconForGlyph } from '../modules/icons.mjs?v=2026_11_09.G';
-import { BIAS_EVENT, initBiasFromURL, loadRegisters, warmBiasParser, biased, setBias, readBias, activeBias, biasLayerNote, biasLink, writeBias } from '../modules/spw-bias.mjs?v=2026_11_16.B';
+import { BIAS_EVENT, initBiasFromURL, loadRegisters, warmBiasParser, biased, setBias, readBias, activeBias, biasLayerNote, biasLink, writeBias } from '../modules/spw-bias.mjs?v=2026_12_03.A';
 import {
   BIT_COLORS, CAUSES, CARRIERS, CHAPTER_SCENE, DIMENSIONS_GAINED, EGG_ODDS, HIGH_CLEARS,
   HOP_HANG, hopCurve, INTRO, JUMP_DUR, KNOCKS, LOW, MEET, MINIS, SCENES, SCENE_WHIMSY_DEFAULTS, SCHEMES, SLIPS,
   WHIMSY_DEFAULTS, WIDE, Z, carrierById, carrierStats, drawCarrierLot, pad2,
-} from './pie-world.mjs?v=2026_11_16.B';
+} from './pie-world.mjs?v=2026_12_03.A';
 import {
   W, H, LANES, LANE_W, PLAYER_Y, COBBLE, PRESENCE_Y, ROWS, ROW_H, rowY,
   SLICE_COST, WASTE_COST, FLOUR_GIVES, BERRY_GIVES,
@@ -240,9 +240,10 @@ import {
   laneX, clamp, rand, pick, palette, channels, mix
 } from './pie/sim/record.mjs';
 import {
-  RECIPES, INGREDIENT_ROOMS, resolveRecipeBake, recipeHandlingFor, mutateRecipeByIngredient,
+  RECIPES, INGREDIENT_ROOMS, resolveRecipeBake, recipeHandlingFor, recipeAvailableInChapter, recipeChapterEffectFor, mutateRecipeByIngredient,
   registerRecipe, unregisterRecipe, listRecipes
 } from './pie/sim/recipes.mjs';
+import { keepRecipeDiscovery, readRecipeDiscoveries, RECIPE_LEDGER_THRESHOLD } from './pie/sim/recipe-book.mjs';
 import { boofInteractionFor } from './pie/story/boof-beats.mjs';
 import { PANTRY_TRADES, planPantryTrade, planBerryMeal } from './pie/sim/pantry.mjs';
 import { wonderEpisodeFor } from './pie/story/wonder-episodes.mjs';
@@ -251,6 +252,7 @@ import { initThingsRenderer, registerThingRenderer, unregisterThingRenderer } fr
 import { initCastRenderer, registerCarrierRenderer, unregisterCarrierRenderer } from './pie/render/cast.mjs';
 import { initHudRenderer } from './pie/render/hud.mjs';
 import { hourOfLight, hourFor, hourModeOf, hourName } from './pie/render/hour.mjs';
+import { herdOf, residentsOf } from './pie/render/fauna.mjs';
 import { initPieSetup } from './pie/ui/setup.mjs';
 import { initPantry } from './pie/ui/pantry.mjs';
 import { initPieCards, SPRITES } from './pie/ui/cards.mjs';
@@ -1950,7 +1952,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     const material = sceneWhimsy(id).material;
     if (!record.sound || !material) return;
     if (placesOn()) { sceneMaterial(material, 0, { after }); return; }
-    import('../modules/spw-sound.mjs?v=2026_11_16.B').then((m) => m.playSpell(`$${material}`, { tempo: 70 })).catch(() => {});
+    import('../modules/spw-sound.mjs?v=2026_12_03.A').then((m) => m.playSpell(`$${material}`, { tempo: 70 })).catch(() => {});
   }
 
   const mawAhead = () => Boolean(run?.tally?.mawSeen && run.tally.maw > run.tally.wap + 0.5);
@@ -2298,16 +2300,38 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     if (!whole()) return 'thin';
     return run.recipe?.charges > 0 && RECIPES[run.recipe.id] ? run.recipe.id : 'warm';
   };
-  function bakeRecipe(id, charges = 3, reason = '') {
-    if (!run) return;
-    const baked = resolveRecipeBake({ id, prevId: recipeIdNow(), richness: richness(), charges });
-    if (!baked) return;
+  function bakeRecipe(id, charges = 3, reason = '', { exact = false } = {}) {
+    if (!run) return false;
+    const recipeChapter = tunedOn() ? run.chapter : 26;
+    const baked = exact
+      ? (recipeAvailableInChapter(id, recipeChapter) ? { id, charges } : null)
+      : resolveRecipeBake({ id, prevId: recipeIdNow(), richness: richness(), charges, chapter: recipeChapter });
+    if (!baked) return false;
     run.recipe = { id: baked.id, charges: baked.charges, earnedAt: run.t };
     const info = RECIPES[baked.id];
+    const discovery = keepRecipeDiscovery(baked.id, run.chapter);
+    if (discovery.newlyDiscovered) {
+      run.tags.push({ x: run.x, y: run.y - 126, t: 0, text: `RECIPE KEPT · ${discovery.count}/${RECIPE_LEDGER_THRESHOLD}` });
+      react(`recipe:${baked.id}`);
+      loadMechanics().then(() => unlockSaid(earn()));
+    }
+    const chapterEffect = recipeChapterEffectFor(baked.id, run.chapter);
+    const newChapterEffect = chapterEffect && !(run.chapterRecipeEffects || {})[baked.id];
+    if (newChapterEffect) {
+      run.chapterRecipeEffects = run.chapterRecipeEffects || {};
+      run.chapterRecipeEffects[baked.id] = true;
+      run.aura = Math.min(1, run.aura + (chapterEffect.crust || 0));
+      run.filling = Math.min(1, run.filling + (chapterEffect.filling || 0));
+      run.sliceReady = Math.min(1, (Number(run.sliceReady) || 0) + (chapterEffect.sliceReady || 0));
+      run.wobble = Math.max(0, run.wobble - (chapterEffect.wobble || 0));
+      run.tags.push({ x: run.x, y: run.y - 92, t: 0, text: 'CHAPTER RECIPE · EXTRA GIFT' });
+    }
     run.tags.push({ x: run.x, y: run.y - 108, t: 0, text: `RECIPE · ${info.short.toUpperCase()}` });
     spawnRing(run.x, run.y - 20, 32, colors.gold, 0.5);
     if (record.sound) playTone('recipe', baked.id, panOf(run.x), 0);
-    if (reason) say(`${info.name}: ${reason}`);
+    if (reason || newChapterEffect) say(`${info.name}: ${[reason, newChapterEffect && chapterEffect?.says].filter(Boolean).join(' ')}`);
+    if (discovery.newlyDiscovered && setupOut && !setupOut.hidden) paintSetup();
+    return true;
   }
   function creditIngredient(thing, what = 'ingredient') {
     const r = roomNow();
@@ -3787,6 +3811,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
       title: chapter?.title || chapterWords(n),
       paras,
       length: clamp(Math.round(chars / 22), 200, 480),
+      fauna: residentsOf(n, almanac?.wonders || []),
+      herd: herdOf(almanac?.wonders || []),
       wonders: wonders.map(({ w, said }, i) => ({
         id: w.id,
         name: w.name,
@@ -3911,6 +3937,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     run.prevScene = run.sceneId;
     run.sceneT = first ? 1 : 0;
     run.chapter = n;
+    run.chapterRecipeEffects = {};
     if (closed && !back && run.furrowWarmth) {
       run.aura = Math.min(1, run.aura + 0.06);
       run.filling = Math.min(1, run.filling + 0.06);
@@ -4954,7 +4981,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
   /* The words going by cue the lanes, and the carry cues the words going by. */
   function onPassage(para) {
     // The passage's own light, where its section was sketched: the hour the board is lit for (pie/render/hour.mjs).
-    if (para.light) run.lastHour = para.light.at;
+    if (para.light?.at != null) run.lastHour = para.light.at;
     if (para.scene && para.scene !== run.sceneId) {
       // A door's place begins where its section does: the colours cross over, play goes on.
       run.prevScene = run.sceneId;
@@ -6531,13 +6558,11 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     trade: (trade) => {
       const plan = run && ['running', 'paused'].includes(state) ? planPantryTrade(trade.id, run.aura, run.filling, SLICE_COST) : null;
       if (!plan) return 'Not enough ingredients for that trade and a whole slice.';
+      if (tunedOn() && !recipeAvailableInChapter(plan.id, run.chapter)) return `${trade.name} becomes available in Chapter ${RECIPES[plan.id].chapter}.`;
       run.aura = plan.crust;
       run.filling = plan.filling;
-      run.recipe = { id: plan.id, charges: 3, earnedAt: run.t };
+      bakeRecipe(plan.id, 3, 'Traded for flour and filling.', { exact: true });
       run.tags.push({ x: run.x, y: run.y - 108, t: 0, text: `TRADED · ${RECIPES[plan.id].short.toUpperCase()}` });
-      spawnRing(run.x, run.y - 20, 32, colors.gold, 0.5);
-      if (record.sound) playTone('recipe', plan.id, panOf(run.x), 0);
-      say(`Traded for ${trade.name}.`);
       return `Traded for ${trade.name}: three slices.`;
     }
   });
@@ -6550,13 +6575,17 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     root, record, W, H, LANES, clamp, nodeOf,
     SETUP, SETUP_GROUPS, SETUP_CHAPTERS, HOLDS, HEIGHTS_DEFAULTS, TUNING_DOMAINS, TUNING_KEY,
     CARRIERS, carrierStats, CHARACTERS, MODELS, portraitSVG, hasMet, STAGES,
+    RECIPES,
+    readRecipeDiscoveries,
+    recipeLedger: () => standing('recipe_ledger'),
+    getRecipeChapter: () => tunedOn() ? (run?.chapter || chosenStartChapter) : 26,
     getTropes: () => [...tropeById.values()],
     tropeStage,
     tropeRevealOn,
     drawSprite: (target, kind, size) => drawSprite(target, kind, size),
     SPRITE_KINDS: new Set([...Object.keys(SPRITES), 'boon', 'bane', 'boof', ...CARRIERS.map((c) => `carrier-${c.id}`)]),
     // The reader's switches (reading-switches.mjs), fetched when Setup's Trials are opened; the lanes read them again after.
-    loadSwitches: () => import('../modules/reading-switches.mjs?v=2026_11_16.B'),
+    loadSwitches: () => import('../modules/reading-switches.mjs?v=2026_12_03.A'),
     refreshSwitches: () => { switchValues = null; },
     getState: () => state,
     passing,
@@ -6707,7 +6736,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     (cat.chapters || []).forEach((c) => { if (c.rooms) ROOM_TOTALS[c.number] = c.rooms; });
     paintLore();
   }).catch(() => {}));
-  whenQuiet(() => import('../modules/likeness.mjs?v=2026_11_16.B').then(async (mod) => { await mod.loadLikeness(); likenessMod = mod; setLikenessMod(mod); paintDeck(); }).catch(() => {}));
+  whenQuiet(() => import('../modules/likeness.mjs?v=2026_12_03.A').then(async (mod) => { await mod.loadLikeness(); likenessMod = mod; setLikenessMod(mod); paintDeck(); }).catch(() => {}));
   initBiasFromURL();
   whenQuiet(() => {
     warmBiasParser();

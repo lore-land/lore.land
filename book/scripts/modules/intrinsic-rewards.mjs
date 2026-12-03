@@ -10,9 +10,9 @@
  * Stored in `lore.curiosities.v1` (registered in `READING_MARKS` in begin-again.mjs).
  */
 
-import { settle } from './settled.mjs?v=2026_11_16.B';
-import { playSpell, playNavigationTransition } from './spw-sound.mjs?v=2026_11_16.B';
-import { open as unlockOpen } from './unlocks.mjs?v=2026_11_16.B';
+import { settle } from './settled.mjs?v=2026_12_03.A';
+import { playSpell, playNavigationTransition } from './spw-sound.mjs?v=2026_12_03.A';
+import { open as unlockOpen } from './unlocks.mjs?v=2026_12_03.A';
 
 export const CURIOSITY_KEY = 'lore.curiosities.v1';
 export const SPARK_EVENT = 'lore:spark';

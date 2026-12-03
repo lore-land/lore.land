@@ -24,7 +24,7 @@ const STORE = 'lore.unlocks.v1';
 const VISIT = 'lore.unlocks.visit';
 
 import { parseProseSpw, topExpressions, bodyExpressions, frameItems, unquoteText } from './spw-ast.mjs?v=2026_11_16.B';
-import { onSurface } from './spw-live.mjs?v=2026_11_16.B';
+import { onSurface } from './spw-live.mjs?v=2026_12_03.A';
 
 /* ─── Reading the registry: a small reader for a plain, regular file ─── */
 
@@ -158,13 +158,15 @@ export function measuresNow() {
   const casts = Object.values(readJSON(ls, 'lore.rooms.cast.v1', {}) || {}).reduce((sum, map) => sum + count(map), 0);
   const pie = readJSON(ls, 'lore.pie.v1', {}) || {};
   const cards = new Set([...Object.keys(readJSON(ls, 'lore.cards.v1', {}) || {}), ...(Array.isArray(pie.cards) ? pie.cards : [])]);
+  const recipes = count(readJSON(ls, 'lore.pie.recipes.v1', {}));
   return {
     rooms,
     wonders: count(readJSON(ls, 'lore.almanac.v1', {})),
     cards: cards.size,
     rhythms: count(readJSON(ls, 'lore.pie.rhythms.v1', {})),
     casts,
-    carries: Number(pie.runs) || 0
+    carries: Number(pie.runs) || 0,
+    recipes
   };
 }
 

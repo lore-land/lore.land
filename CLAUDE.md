@@ -39,7 +39,7 @@ Passing checks do not show that something plays or reads right.
 
 1. Set the token (`YYYY_MM_DD.X`) in `DEFAULT_CACHE_RELEASE` (`book/scripts/modules/cache-context.mjs`), `RELEASE` (`book/scripts/tools/build-chapters.mjs`), `CACHE_VERSION` (`sw.js`) and `README.md`.
 2. Add a plain-words entry to `book/content/changes.json`.
-3. Run `npm run tokens:align` until `-- --check` passes. A first pass can widen what counts as changed.
+3. Run `npm run tokens:align` until `-- --check` passes. A first pass can widen what counts as changed. If anything has been committed since the last release without a bump, run it with `-- --since=<that release's commit>`, or those files keep their old token.
 4. Run `npm run chapters:build`.
 
 Setting a new chapter (a stone) has its own list in `.spw/index.spw` `~direction`.

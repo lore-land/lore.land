@@ -8,6 +8,8 @@
  * rendering loops.
  */
 
+import { BODIES, drawCreature } from './fauna.mjs';
+
 export const HAZARD_SCALE = 1.2;
 export const SEAL_SIZE = Object.freeze({ creature: 25, antique: 19, artifact: 18, contrivance: 21, bracework: 21 });
 export const BREATHES = new Set(['beaver', 'dolphin', 'snail', 'pigeon', 'clerk', 'clown', 'bread_neighbor']);
@@ -553,13 +555,29 @@ export function initThingsRenderer({
         ctx.beginPath(); ctx.ellipse(x, y + 10, 11, 3.5, 0, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
       }
+      // A creature comes up the lanes as itself (fauna.mjs), on the gold ring that says it can be kept; everything
+      // else the land keeps is framed in its kind's shape, with its seal.
+      const body = wk === 'creature' ? BODIES[thing.wonder.id] : null;
       ctx.fillStyle = mix(colors.paper, 'rgb(255, 255, 255)', 0.4);
       ctx.strokeStyle = colors.gold;
       ctx.lineWidth = 2.5;
-      medallionPath(ctx, wk, x, y + bob);
-      ctx.fill();
-      ctx.stroke();
-      const seal = sealImage(thing.wonder);
+      if (body) {
+        ctx.save();
+        ctx.fillStyle = mix(colors.gold, colors.paper, 0.78);
+        ctx.beginPath(); ctx.arc(x, y + bob, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+        const tone = colors[body[1]];
+        drawCreature(ctx, body[0], {
+          x, y: y + bob, s: body[0] === 'whale' ? 0.9 : 1.05, t: reduced?.matches ? 0 : run.t + thing.born,
+          fill: mix(tone, colors.paper, 0.3), line: mix(tone, colors.ink, 0.55),
+          glow: mix(colors.gold, 'rgb(255, 244, 214)', 0.35), light: mix(colors.paper, 'rgb(255, 255, 255)', 0.5)
+        });
+      } else {
+        medallionPath(ctx, wk, x, y + bob);
+        ctx.fill();
+        ctx.stroke();
+      }
+      const seal = body ? null : sealImage(thing.wonder);
       if (seal) {
         const d = SEAL_SIZE[wk];
         ctx.drawImage(seal, x - d / 2, y + bob - d / 2, d, d);
@@ -585,12 +603,22 @@ export function initThingsRenderer({
         ctx.fillStyle = colors.accent;
         ctx.font = '800 14px "JetBrainsMono", ui-monospace, monospace';
       }
-      if (!seal || KIND_SIGIL[wk] !== '.') ctx.fillText(KIND_SIGIL[wk] || '@', x, y + bob + 1);
+      if (!body && (!seal || KIND_SIGIL[wk] !== '.')) ctx.fillText(KIND_SIGIL[wk] || '@', x, y + bob + 1);
       ctx.textBaseline = 'alphabetic';
       if (thing.wonder?.name && !thing.wapped && !thing.leaving) {
-        ctx.font = '700 8px "JetBrainsMono", ui-monospace, monospace';
+        // The name on a slip of the page's paper, so it reads over any ground and any palette.
+        ctx.font = '700 9px "JetBrainsMono", ui-monospace, monospace';
+        const label = thing.wonder.name.toUpperCase();
+        const wide = ctx.measureText(label).width + 8;
+        const lx = clamp(x, wide / 2 + 2, W - wide / 2 - 2);
+        const ly = y + bob - 23;
+        ctx.save();
+        ctx.globalAlpha *= 0.9;
+        ctx.fillStyle = mix(colors.paper, 'rgb(255, 255, 255)', 0.25);
+        ctx.beginPath(); ctx.roundRect(lx - wide / 2, ly - 7.5, wide, 11, 3); ctx.fill();
+        ctx.restore();
         ctx.fillStyle = colors.ink;
-        ctx.fillText(thing.wonder.name.toUpperCase(), clamp(x, 36, W - 36), y + bob - 19);
+        ctx.fillText(label, lx, ly + 1);
       }
     },
     throne(ctx, thing) {

@@ -37,9 +37,9 @@ export const readStore = (key) => {
 
 /* What a first visit starts with where it differs from the table's default: a returning player keeps the default
  * they had (the continuity promise), a new one gets the board as it is now meant to be met. */
-const NEWCOMER = Object.freeze({
+export const NEWCOMER = Object.freeze({
   swipeUp: 'hop', panels: 'auto', cardPace: 'breath', music: 'groove', themes: 'themes', cues: 'shaped',
-  boardHour: 'passage', boardEdge: 'dressed', boardTrack: 'ring', boardSill: 'named'
+  boardEdge: 'dressed', boardTrack: 'ring', boardSill: 'named', wildlife: 'about'
 });
 /* Kept by their own rules below, not by the table: a size may be any pinch, the story's place is two keys. */
 const BY_HAND = new Set(['size', 'flowSize', 'storyAt', 'hand']);
@@ -63,6 +63,9 @@ export function readView(stored, { newcomer, ALLOWED }) {
   const name = (value) => (typeof value === 'string' && NAME.test(value) ? value : undefined);
   return {
     ...view,
+    // Which defaults are this reader's book: fixed at the first visit, so finishing a carry does not turn the
+    // choices a new reader started with into choices they are said to have made.
+    seat: v.seat === 'new' || v.seat === 'was' ? v.seat : newcomer ? 'new' : 'was',
     story: v.story !== false,
     zen: v.zen === true,
     hand: v.hand === 'left' ? 'left' : 'right',
@@ -125,7 +128,7 @@ export function readRecord({ TEXTURES, ALLOWED }) {
       best: 0, runs: 0, waps: 0, bestWaps: 0, causes: {}, carriers: {},
       perfects: 0, satisfied: 0, shared: 0, sweetened: 0, foils: 0, reached: 0, wasted: 0, eggs: 0, kept: 0,
       lore: [], met: [], cards: [], qa: [],
-      view: { story: true, zen: false, hand: 'right', show: 'off', swipeUp: 'hop', panels: 'auto', wide: 'window', cardPace: 'breath', cues: 'shaped' },
+      view: { seat: 'new', story: true, zen: false, hand: 'right', show: 'off', swipeUp: 'hop', panels: 'auto', wide: 'window', cardPace: 'breath', cues: 'shaped' },
       sound: true
     };
   }

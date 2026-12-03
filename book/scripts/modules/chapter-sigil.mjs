@@ -1,4 +1,4 @@
-import { initSpwLanguageRuntime } from './spw-interactions.mjs?v=2026_11_16.B';
+import { initSpwLanguageRuntime } from './spw-interactions.mjs?v=2026_12_03.A';
 import { el } from './dom.mjs';
 
 function createTemplate(config) {

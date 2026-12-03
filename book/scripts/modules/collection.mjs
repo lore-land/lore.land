@@ -23,11 +23,11 @@
  * met, and every keeping says so where it happens (settled.mjs).
  * Spw atom: =palette[id] (the projection spell names the one being worn).
  */
-import { CARDS, CARD_TYPES } from '../home/pie-cards.mjs?v=2026_11_16.B';
-import { readCarries } from './pie-carries.mjs?v=2026_11_16.B';
-import { readAlmanac, loadAlmanac } from './almanac.mjs?v=2026_11_16.B';
-import { settle } from './settled.mjs?v=2026_11_16.B';
-import { CHARACTERS, portraitSVG } from './characters.mjs?v=2026_11_16.B';
+import { CARDS, CARD_TYPES } from '../home/pie-cards.mjs?v=2026_12_03.A';
+import { readCarries } from './pie-carries.mjs?v=2026_12_03.A';
+import { readAlmanac, loadAlmanac } from './almanac.mjs?v=2026_12_03.A';
+import { settle } from './settled.mjs?v=2026_12_03.A';
+import { CHARACTERS, portraitSVG } from './characters.mjs?v=2026_12_03.A';
 
 /* A card's character, if it has one: the portrait shown when it turns (characters.mjs). */
 const characterOf = (kind) => Object.keys(CHARACTERS).find((id) => CHARACTERS[id].card === kind) || null;

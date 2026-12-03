@@ -6,11 +6,11 @@
  * opens to the stage's words, a line on what would deepen it, and its Spw, which shows in Structure mode. Reaching
  * the chapter's end counts as reading its tropes (noteCrossing read), once a chapter a day. Off, nothing is added.
  */
-import { readSwitches } from './reading-switches.mjs?v=2026_11_16.B';
+import { readSwitches } from './reading-switches.mjs?v=2026_12_03.A';
 import { STAGES, revealStage, stageSpw, tropeSignals, noteCrossing, loadRhymes, chambersOf } from './trope-reveal.mjs?v=2026_11_13.B';
-import { tropeEmblemSVG } from './panel-art.mjs?v=2026_11_16.B';
+import { tropeEmblemSVG } from './panel-art.mjs?v=2026_12_03.A';
 import { leanScores } from './valence-lens.mjs?v=2026_09_27.A';
-import { renderSpell } from './spw-spell.mjs?v=2026_11_16.B';
+import { renderSpell } from './spw-spell.mjs?v=2026_12_03.A';
 
 const TROPES_URL = '/book/content/world/tropes.json';
 const STAGE_SIGIL = Object.freeze({ seed: '~', hint: '?', named: '#', turned: '&', paid: '^' });

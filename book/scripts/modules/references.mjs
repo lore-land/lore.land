@@ -5,7 +5,7 @@
  */
 
 import { isSighting, readSightings } from './sightings.mjs?v=2026_11_05.B';
-import { readCarries } from './pie-carries.mjs?v=2026_11_16.B';
+import { readCarries } from './pie-carries.mjs?v=2026_12_03.A';
 import { AUDIENCE_STORAGE_KEY, resolveAudienceState } from './audience-gate.mjs';
 
 /* The track (book/content/world/tropes.json): a rumour with a `track` winds between the book and the lanes.

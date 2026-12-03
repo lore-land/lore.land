@@ -14,9 +14,9 @@
  * and pass along. The address bar shows the route as lore.land/?/…, the way it was given.
  */
 import { loadPacks, schemeParts, PLAN_STATES } from '../modules/packs.mjs?v=2026_11_11.A';
-import { readRoute, writeRoute, resolveRoute, TRY } from '../modules/texture-routes.mjs?v=2026_11_16.B';
+import { readRoute, writeRoute, resolveRoute, TRY } from '../modules/texture-routes.mjs?v=2026_12_03.A';
 import { loadEvents, eventState, daysBetween, localDay } from '../modules/route-events.mjs?v=2026_11_11.A';
-import { LANDS_SRC, landRoute } from '../modules/lands.mjs?v=2026_11_16.B';
+import { LANDS_SRC, landRoute } from '../modules/lands.mjs?v=2026_12_03.A';
 import { TOTAL_CHAPTERS, NEXT_STONE } from '../modules/book-extent.mjs';
 import { MATERIALS, PHYSICS, factshiftAddress, physicsDelta } from '../modules/texture-materials.mjs?v=2026_11_09.H';
 import { VERBS, passThrough } from '../modules/quest-middleware.mjs?v=2026_11_09.H';
@@ -478,7 +478,7 @@ async function paintEvent(event) {
   const body = $('[data-event-body]');
   if (event.view === 'day') {
     const named = /^\d{4}-\d{2}-\d{2}$/.test(route?.value || '') ? new Date(`${route.value}T12:00:00`) : new Date();
-    const { renderDay } = await import('./day-view.mjs?v=2026_12_02.A');
+    const { renderDay } = await import('./day-view.mjs?v=2026_12_03.A');
     await renderDay(body, { date: named });
     return;
   }

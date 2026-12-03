@@ -16,8 +16,8 @@ import {
   remembers,
   portraitSVG,
   identitySpell
-} from '../modules/characters.mjs?v=2026_11_16.B';
-import { encodeSpwFragment, projectCrossHostSlot } from '../modules/spw-portable.mjs?v=2026_11_16.B';
+} from '../modules/characters.mjs?v=2026_12_03.A';
+import { encodeSpwFragment, projectCrossHostSlot } from '../modules/spw-portable.mjs?v=2026_12_03.A';
 
 const CARRIER_IDS = new Set(['figure', 'porter', 'clerk', 'genie', 'clown', 'washer']);
 const pad2 = (n) => String(n).padStart(2, '0');

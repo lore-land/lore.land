@@ -27,7 +27,7 @@
  * vendored spw-seed parser, when something has loaded it (warmBiasParser), reads spells too.
  */
 
-import { onSurface } from './spw-live.mjs?v=2026_11_16.B';
+import { onSurface } from './spw-live.mjs?v=2026_12_03.A';
 
 export const BIAS_EVENT = 'lore:bias';
 export const RESPONSE_FAMILIES = Object.freeze(['pop', 'toast', 'tag', 'spill', 'reveal', 'points', 'settle']);
@@ -153,7 +153,7 @@ onSurface(REGISTERS_URL, 'the bias registers', (text) => {
 
 /** Let readBias use the real parser too (lazily; shares the instance pie-spw.mjs loads). */
 export function warmBiasParser() {
-  return import('../vendor/spw-seed.mjs?v=2026_11_16.B').then((mod) => { seed = mod; return true; }).catch(() => false);
+  return import('../vendor/spw-seed.mjs?v=2026_12_03.A').then((mod) => { seed = mod; return true; }).catch(() => false);
 }
 
 /* ─── Reading spells ──────────────────────────────────────────────────── */

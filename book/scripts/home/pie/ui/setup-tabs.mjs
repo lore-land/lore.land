@@ -55,6 +55,10 @@
  *   portraitSVG: (id: string, opts: { size: number, met: boolean, mood?: string }) => string,
  *   hasMet: (id: string) => boolean,
  *   STAGES: readonly unknown[],
+ *   RECIPES: Readonly<Record<string, import('../sim/recipes.mjs').RecipeSpec>>,
+ *   readRecipeDiscoveries: () => Record<string, { chapter: number, at: string }>,
+ *   recipeLedger: () => { open: boolean, have: number, need: number },
+ *   getRecipeChapter: () => number,
  *   getTropes: () => readonly TropeCard[],
  *   tropeStage: (trope: TropeCard) => TropeReach,
  *   tropeRevealOn: () => boolean,
@@ -77,7 +81,8 @@
  *   othersBody: () => HTMLElement,
  *   tropesBody: (onFollow: (id: string, name: string) => void) => HTMLElement[],
  *   trialsBody: () => HTMLElement[],
- *   applyLook: () => void
+ *   applyLook: () => void,
+ *   canonFor: (key: string) => HTMLElement | null
  * }} SetupTabs
  */
 
@@ -128,7 +133,8 @@ export const LIVE_DIALS = Object.freeze({
 export function initSetupTabs({
   record, nodeOf, setting, repaint, say,
   CARRIERS, carrierStats, CHARACTERS, MODELS, portraitSVG, hasMet,
-  STAGES, getTropes, tropeStage, tropeRevealOn, drawSprite, SPRITE_KINDS,
+  STAGES, RECIPES, readRecipeDiscoveries, recipeLedger, getRecipeChapter,
+  getTropes, tropeStage, tropeRevealOn, drawSprite, SPRITE_KINDS,
   loadSwitches, refreshSwitches,
   getRun, getState, passing, boardHourSays, chapterWords, cabinetVoyage
 }) {
@@ -238,6 +244,14 @@ export function initSetupTabs({
         stats,
         foot
       );
+      const canon = met ? canonOfCarrier(carrier.id) : null;
+      if (canon) card.append(canon);
+      const theirs = met ? CHARACTERS[carrier.id]?.href : undefined;
+      if (theirs) {
+        const page = nodeOf('a', 'pie-setup-carrier-page', 'Who they are ›');
+        page.href = theirs;
+        card.append(page);
+      }
       list.append(card);
     });
     return list;
@@ -262,7 +276,45 @@ export function initSetupTabs({
       } else li.append(face, nodeOf('b', '', met ? c.name : 'Not met yet'), nodeOf('small', '', `first in ${where}`));
       list.append(li);
     });
-    return list;
+    const ledger = recipeLedger();
+    const discoveries = readRecipeDiscoveries();
+    const currentChapter = getRecipeChapter();
+    const kept = Object.keys(discoveries).length;
+    const recipes = Object.values(RECIPES).sort((a, b) => (a.chapter || 1) - (b.chapter || 1) || a.name.localeCompare(b.name));
+    const book = nodeOf('details', 'pie-setup-exchange');
+    book.open = ledger.open;
+    const summary = nodeOf('summary', '', `Chapter recipes · ${kept} found${ledger.open ? '' : ` · ${Math.min(ledger.have, ledger.need)}/${ledger.need} to open the ledger`}`);
+    const note = nodeOf('p', 'pie-setup-note', ledger.open
+      ? 'The ledger keeps the first chapter and date each recipe was baked. With chapter tuning on, a recipe opens in its first chapter; its chapter gift happens only there.'
+      : 'Find three different recipes to open the full ledger. With chapter tuning on, recipes open in their first chapter; recipes available here show their formula.');
+    const recipeList = nodeOf('ul', 'pie-setup-recipes');
+    recipes.forEach((recipe) => {
+      const discovery = discoveries[recipe.id];
+      const firstChapter = recipe.chapter || null;
+      const available = !firstChapter || firstChapter <= currentChapter;
+      const item = nodeOf('li', discovery ? '' : 'is-unmet');
+      const title = nodeOf('b', '', recipe.name);
+      const chapter = nodeOf('span', 'pie-setup-recipe-chapter');
+      if (firstChapter) {
+        const chapterLink = nodeOf('a', '', `Chapter ${firstChapter}`);
+        chapterLink.href = `/book/chapter/${String(firstChapter).padStart(2, '0')}/`;
+        chapter.append(chapterLink);
+      } else chapter.textContent = 'Any chapter';
+      const details = nodeOf('small', '', discovery
+        ? `Found in Chapter ${discovery.chapter || firstChapter || 'the lanes'} · ${discovery.at || 'date not kept'} · ${recipe.formula}. ${recipe.summary}`
+        : ledger.open || available
+          ? `${available ? 'Available now' : `First available in Chapter ${firstChapter}`} · ${recipe.formula}. ${recipe.summary}`
+          : `First available in Chapter ${firstChapter}.`);
+      item.append(title, chapter, details);
+      if ((discovery || ledger.open) && recipe.chapterEffect) details.append(` Chapter gift: ${recipe.chapterEffect.says}`);
+      recipeList.append(item);
+    });
+    book.append(summary, note, recipeList);
+    const section = nodeOf('section', 'pie-setup-recipe-ledger');
+    section.append(nodeOf('h3', '', 'Recipes on the road'), book);
+    const body = nodeOf('div', 'pie-setup-others-body');
+    body.append(list, section);
+    return body;
   };
 
   /* ─── Tropes: the track, as far as this reader has come along it ─── */
@@ -393,6 +445,41 @@ export function initSetupTabs({
     return [box];
   };
 
+  /* ─── Where the book keeps what a dial turns ───
+   * Some choices in Setup turn a thing the book has a name for: who wears the hat, the title that floats, the clowns.
+   * Beside such a choice, the trope it belongs to and the chapters that hold it, read from tropes.json: nothing is
+   * said here that the book does not already say. A trope this reader has not crossed is not named; only where it
+   * can first be crossed. */
+  /** @type {Readonly<Record<string, string>>} */
+  const CANON_OF_ROW = Object.freeze({ hat: 'floating-title', clowns: 'wap' });
+  /** @param {TropeCard} trope */
+  const canonLine = (trope) => {
+    const reach = tropeStage(trope);
+    const chambers = trope.faces?.story?.chambers || [];
+    if (!chambers.length) return null;
+    const crossed = reach.lanes > 0 || reach.read > 0;
+    const named = crossed && (!tropeRevealOn() || reach.index >= 2);
+    const line = nodeOf('p', 'pie-setup-canon');
+    line.dataset.canon = trope.id;
+    line.append(nodeOf('b', '', 'In the book '), named ? `${trope.name}: ` : 'something you have not crossed yet, first in ');
+    (named ? chambers.slice(0, 4) : chambers.slice(0, 1)).forEach((n, i) => {
+      const a = nodeOf('a', '', `Chapter ${n}`);
+      a.href = `/book/chapter/${String(n).padStart(2, '0')}/`;
+      line.append(i ? ', ' : '', a);
+    });
+    return line;
+  };
+  /** @param {string} key */
+  const canonFor = (key) => {
+    const trope = getTropes().find((entry) => entry.id === CANON_OF_ROW[key]);
+    return trope ? canonLine(trope) : null;
+  };
+  /** @param {string} id */
+  const canonOfCarrier = (id) => {
+    const trope = getTropes().find((entry) => (entry.faces?.lanes?.kinds || []).join() === `carrier-${id}`);
+    return trope ? canonLine(trope) : null;
+  };
+
   /** Apply the reading and board choices to the voyage: attributes the stylesheet reads, and two sizes. */
   const applyLook = () => {
     if (!cabinetVoyage) return;
@@ -407,5 +494,5 @@ export function initSetupTabs({
     cabinetVoyage.style.setProperty('--caption-scale', String(setting('captionSize')));
   };
 
-  return { specimen, inkCards, hourLine, castBody, othersBody, tropesBody, trialsBody, applyLook };
+  return { specimen, inkCards, hourLine, castBody, othersBody, tropesBody, trialsBody, applyLook, canonFor };
 }

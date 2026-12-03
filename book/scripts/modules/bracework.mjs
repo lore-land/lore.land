@@ -26,7 +26,7 @@ const CONTAINERS = Object.freeze({
 
 let parser = null;
 const loadParser = () => {
-  parser = parser || import('../vendor/spw-seed.mjs?v=2026_11_16.B').then((mod) => mod.parse).catch(() => null);
+  parser = parser || import('../vendor/spw-seed.mjs?v=2026_12_03.A').then((mod) => mod.parse).catch(() => null);
   return parser;
 };
 

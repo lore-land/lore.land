@@ -2,10 +2,10 @@
  * pie-setup-ui.mjs — secondary drawer panels: character portraits & reasons, Spw stress test, and provenance cards.
  * Extracted from pie-game.mjs so UI panel painters stay modular and easy to trace.
  */
-import { crossRead, fuzz, stressReport } from './pie-spw.mjs?v=2026_11_16.B';
-import { CHARACTERS, MODELS, MOODS, REASONS, WEIGHT, remembers, portraitSVG, charactersSheet, identitySpell as characterSpell } from '../modules/characters.mjs?v=2026_11_16.B';
-import { renderSpell } from '../modules/spw-spell.mjs?v=2026_11_16.B';
-import { SEASONS, SEASON_SAYS, keptEntries, standing as seasonStanding, letGo as letGoKept } from './pie-seasons.mjs?v=2026_12_02.A';
+import { crossRead, fuzz, stressReport } from './pie-spw.mjs?v=2026_12_03.A';
+import { CHARACTERS, MODELS, MOODS, REASONS, WEIGHT, remembers, portraitSVG, charactersSheet, identitySpell as characterSpell } from '../modules/characters.mjs?v=2026_12_03.A';
+import { renderSpell } from '../modules/spw-spell.mjs?v=2026_12_03.A';
+import { SEASONS, SEASON_SAYS, keptEntries, standing as seasonStanding, letGo as letGoKept } from './pie-seasons.mjs?v=2026_12_03.A';
 
 /**
  * Initialize portraits, Spw stress test, and carry provenance UI panels.

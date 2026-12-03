@@ -22,7 +22,7 @@
 /** @typedef {'paper' | 'deep' | 'ink' | 'muted' | 'accent' | 'gold' | 'hearth' | 'berry' | 'night'} Tone */
 /** @typedef {keyof typeof HOUR_AT} HourName */
 /** @typedef {{ at: number, name: HourName, top: Partial<Record<Tone, number>>, bottom: Partial<Record<Tone, number>>, stars: number, lamps: number }} HourKey */
-/** @typedef {{ at: number, storm: boolean, word: HourName | 'storm' }} LightRead */
+/** @typedef {{ at: number | null, storm: boolean, word: HourName | 'storm' }} LightRead */
 /** @typedef {{ at: number, storm: boolean }} HourLit */
 /**
  * What ⚙ Setup › Hour may ask for. A held hour (`dawn`, `noon`, `dusk`, `night`) is also an {@link HourName}.
@@ -70,10 +70,13 @@ const LIGHT_WORDS = Object.freeze([
   [/\b(afternoon|late light)\b/, HOUR_AT.afternoon, 'afternoon'],
   [/\b(sunset|dusk|level amber|last light|evening|long (?:teal )?shadows?)\b/, HOUR_AT.dusk, 'dusk'],
   [/\b(twilight|gloaming|violet)\b/, HOUR_AT.twilight, 'twilight'],
-  [/\b(night|midnight|lamplight|lamp|lanterns?|lantern-gold|candle\w*|moon\w*|starlight|black water)\b/, HOUR_AT.night, 'night'],
+  [/\b(night|midnight|moon\w*|starlight|black water)\b/, HOUR_AT.night, 'night'],
+  // A lamp is a light somebody lit: indoors by day as often as not, so it reads as lamps-on, not as the dead of night.
+  [/\b(lamplight|lamp|lanterns?|lantern-gold|candle\w*)\b/, HOUR_AT.twilight, 'twilight'],
   [/\b(sunlight|daylight|window-light|sun)\b/, HOUR_AT.day, 'day']
 ]);
-const STORM = /\b(storm\w*|lightning|thunder\w*|squall)\b/;
+/* A likeness ("load-light like lightning frozen in amber") is not weather. */
+const STORM = /(?<!like )\b(storm\w*|lightning|thunder\w*|squall)\b/;
 
 const clamp01 = (/** @type {number} */ v) => Math.min(1, Math.max(0, v));
 
@@ -92,7 +95,8 @@ export function hourOfLight(text) {
     if (found && (first === null || found.index < first.index)) first = { index: found.index, at, word };
   }
   const storm = STORM.test(line);
-  if (first === null) return storm ? { at: HOUR_AT.afternoon, storm, word: 'storm' } : null;
+  // Weather that names no hour brings the storm and leaves the hour where it stood.
+  if (first === null) return storm ? { at: null, storm, word: 'storm' } : null;
   return { at: first.at, storm, word: first.word };
 }
 
@@ -144,8 +148,10 @@ export function hourFor(mode, { progress = 0, light = null, last = null, now } =
     case 'arc':
       return { at: clamp01(0.02 + clamp01(progress) * 0.98), storm: false };
     case 'passage':
-      if (light) return { at: light.at, storm: light.storm };
-      return last == null ? null : { at: last, storm: false };
+    {
+      const at = light?.at ?? last;
+      return at == null ? null : { at, storm: Boolean(light?.storm) };
+    }
     case 'clock':
       return { at: hourOfClock(now), storm: false };
     case 'dawn':

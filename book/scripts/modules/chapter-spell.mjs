@@ -33,7 +33,7 @@
  * passed in. The page only uses spellText, glossFor and INVENTORY_SIGILS.
  */
 
-import { planRooms, resolveSlots, padChapterNumber, chapterOrdinal } from './chapter-render.mjs?v=2026_11_16.B';
+import { planRooms, resolveSlots, padChapterNumber, chapterOrdinal } from './chapter-render.mjs?v=2026_12_03.A';
 import { storyVoiceFor } from './story-lexicon.mjs?v=2026_09_26.A';
 import { KIND_SIGIL } from './kinds.mjs?v=2026_11_09.G';
 import { ROOM_KINDS, ROOM_RESERVED_WORDS, roomSentence, readRoom } from './room-signature.mjs?v=2026_11_08.W';

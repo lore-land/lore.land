@@ -8,7 +8,8 @@
  * A stylesheet linked with different tokens on different pages is downloaded once per spelling. This gives every
  * file one token: the release's own (cache-context.mjs) for a file changed since the last commit or new, otherwise
  * the newest token any reference already uses. Generated pages (the chapters, book/timeline.html, pie/unlocks/) carry the build's
- * release token and are left to chapters:build. --check reports drift and exits 1 without writing.
+ * release token and are left to chapters:build. --check reports drift and exits 1 without writing. At a release,
+ * run it with --since=<the last release's commit> when anything has been committed since without a bump.
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -17,6 +18,9 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const CHECK = process.argv.includes('--check');
+/* What counts as changed: the working tree against HEAD, or, with --since=<ref>, against the commit of the last
+ * release, so that files committed since without a bump are restamped too. */
+const SINCE = process.argv.find((a) => a.startsWith('--since='))?.slice('--since='.length) || 'HEAD';
 const releaseMatch = readFileSync(resolve(ROOT, 'book/scripts/modules/cache-context.mjs'), 'utf8').match(/DEFAULT_CACHE_RELEASE = '([^']+)'/);
 if (!releaseMatch) throw new Error('[tokens:align] DEFAULT_CACHE_RELEASE not found in cache-context.mjs');
 const RELEASE = releaseMatch[1];
@@ -26,7 +30,7 @@ const git = (...args) => execFileSync('git', args, { cwd: ROOT }).toString().spl
 const tracked = git('ls-files').filter((f) => /\.(m?js|html|css)$/.test(f) && !/^(dist|node_modules|\.spw\/_workbench)\//.test(f) && !/^book\/chapter\/\d\d\//.test(f) && !/^pie\/unlocks\//.test(f) && f !== 'book/timeline.html');
 const untracked = git('ls-files', '--others', '--exclude-standard').filter((f) => /\.(m?js|html|css)$/.test(f) && !/^book\/chapter\/\d\d\//.test(f) && !/^pie\/unlocks\//.test(f) && f !== 'book/timeline.html');
 const files = [...new Set([...tracked, ...untracked])].filter((f) => existsSync(resolve(ROOT, f)));
-const changed = new Set([...git('diff', '--name-only', 'HEAD'), ...untracked]);
+const changed = new Set([...git('diff', '--name-only', SINCE), ...untracked]);
 
 /** @param {string} t */
 const order = (t) => { const [date, letter = ''] = t.split('.'); return `${date}.${String(letter.length).padStart(2, '0')}${letter}`; };

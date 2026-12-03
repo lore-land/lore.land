@@ -23,8 +23,8 @@
  * text fragment (#:~:text=). The same table drives the doors (chapter pages)
  * and the way out (pie-game.mjs).
  */
-import { settle } from './settled.mjs?v=2026_11_16.B';
-import { carryFor, describeLean, mimesHold } from './pie-carries.mjs?v=2026_11_16.B';
+import { settle } from './settled.mjs?v=2026_12_03.A';
+import { carryFor, describeLean, mimesHold } from './pie-carries.mjs?v=2026_12_03.A';
 
 const BACK_KEY = 'lore.pie.back';
 const pad = (n) => String(n).padStart(2, '0');

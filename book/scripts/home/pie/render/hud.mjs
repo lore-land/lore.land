@@ -5,6 +5,7 @@
  */
 
 import { hourWash } from './hour.mjs';
+import { DENSITY, drawFauna, namedBy, planFauna } from './fauna.mjs';
 
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII'];
 const SHELF_INK = Object.freeze({ boon: '#e0a23a', bane: '#7a3f9a', bone: '#a8564a', bonk: '#4f9a98', honk: '#c86d2c' });
@@ -264,6 +265,16 @@ export function initHudRenderer({
         drawRoadside(run.prevScene, scroll, 1 - run.sceneT, lamps);
         drawRoadside(s.id, scroll, run.sceneT, lamps);
       } else drawRoadside(s.id, scroll, 1, lamps);
+    }
+    // The creatures about (fauna.mjs): the chapter's residents and whoever the passage names, at the sides, in the far
+    // sky and under the paving. Neighbours, never obstacles.
+    const density = DENSITY[/** @type {keyof typeof DENSITY} */ (setting('wildlife'))] || 0;
+    if (density && run?.leg?.fauna && state !== 'title') {
+      const line = run.leg.paras?.[run.paraAt]?.text || '';
+      drawFauna(ctx, planFauna({
+        residents: run.leg.fauna, named: namedBy(line, run.leg.herd || []), density, t: run.t, scroll, W, H,
+        verge: board.x0 < -18, carrier: { x: run.x, y: run.y }, still: Boolean(reduced?.matches || record.view.zen)
+      }), { colors, mix });
     }
     // Tint the road edges with the scene's own light before drawing the lane and traffic cues.
     const edge = ctx.createLinearGradient(0, 0, W, 0);

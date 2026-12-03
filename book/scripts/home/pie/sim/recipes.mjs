@@ -42,6 +42,8 @@
  * @property {string} summary
  * @property {RecipeHandling} handling
  * @property {RecipeVisual} visual
+ * @property {number} [chapter] First chapter where the recipe can be discovered.
+ * @property {{ chapter: number, says: string, crust?: number, filling?: number, sliceReady?: number, wobble?: number }} [chapterEffect]
  */
 
 /** @type {RecipeHandling} */
@@ -78,6 +80,7 @@ export const BUILTIN_RECIPES = Object.freeze({
     short: 'Warm pie',
     formula: 'crust + berries',
     summary: 'Balanced crust and sweet boonberry filling.',
+    chapter: 1,
     handling: { ...DEFAULT_HANDLING },
     visual: { ...DEFAULT_VISUAL }
   },
@@ -87,6 +90,7 @@ export const BUILTIN_RECIPES = Object.freeze({
     short: 'Thin',
     formula: 'low crust or filling',
     summary: 'Nimble lateral snap (+12%), lighter slices, tips sooner.',
+    chapter: 1,
     handling: { laneSnap: 1.12, wobbleDamp: 0.84, hopLift: 1.05, sliceSpeed: 0.96 },
     visual: {
       ...DEFAULT_VISUAL,
@@ -102,6 +106,7 @@ export const BUILTIN_RECIPES = Object.freeze({
     short: 'Tempered',
     formula: 'catch steep tilt (>=34%) while whole',
     summary: '+15% lane snap, +20% slice speed, +1 wall bounce reach, throws ease tilt.',
+    chapter: 1,
     handling: { laneSnap: 1.15, wobbleDamp: 1.12, hopLift: 1.04, sliceSpeed: 1.2 },
     visual: {
       ...DEFAULT_VISUAL,
@@ -114,6 +119,7 @@ export const BUILTIN_RECIPES = Object.freeze({
     short: 'Set jam',
     formula: 'pinch of baneberry into rich filling (>=58%)',
     summary: '+0.75 satisfaction, pierces one obstacle, +18% tilt steadiness.',
+    chapter: 4,
     handling: { laneSnap: 0.96, wobbleDamp: 1.18, hopLift: 1.0, sliceSpeed: 1.04 },
     visual: {
       ...DEFAULT_VISUAL,
@@ -127,6 +133,7 @@ export const BUILTIN_RECIPES = Object.freeze({
     short: 'Savoury',
     formula: 'boneberry at steady poise (<28% tilt)',
     summary: '-25% knock tilt, +32% wobble poise, heavier crust knockback, refunds +8% crust.',
+    chapter: 10,
     handling: { laneSnap: 0.94, wobbleDamp: 1.32, hopLift: 0.96, sliceSpeed: 1.0 },
     visual: {
       ...DEFAULT_VISUAL,
@@ -143,6 +150,7 @@ export const BUILTIN_RECIPES = Object.freeze({
     short: 'Caramel',
     formula: 'warm furrow while tilting (>=26%)',
     summary: '+14% hop lift, turns steep tilt into crust & filling, +22% catch reach.',
+    chapter: 1,
     handling: { laneSnap: 1.08, wobbleDamp: 1.08, hopLift: 1.14, sliceSpeed: 1.08 },
     visual: {
       ...DEFAULT_VISUAL,
@@ -157,6 +165,8 @@ export const BUILTIN_RECIPES = Object.freeze({
     short: '3.14 sliver',
     formula: 'three crisp near-miss recoveries without spilling',
     summary: '+22% cornering snap, +12% hop clearance, unclosed brass rim keeps momentum.',
+    chapter: 15,
+    chapterEffect: { chapter: 15, sliceReady: 0.16, says: 'The night-school sliver counts as luck: one slice is ready.' },
     handling: { laneSnap: 1.22, wobbleDamp: 1.15, hopLift: 1.12, sliceSpeed: 1.12 },
     visual: {
       ...DEFAULT_VISUAL,
@@ -173,6 +183,8 @@ export const BUILTIN_RECIPES = Object.freeze({
     short: 'Brine tart',
     formula: 'savoury boneberry folded into sweet jam or canal tide',
     summary: '+16% lane snap, +20% tilt poise, sweet-salt lattice holds under pressure.',
+    chapter: 20,
+    chapterEffect: { chapter: 20, filling: 0.06, says: 'The two waters take a small shared sweetness.' },
     handling: { laneSnap: 1.16, wobbleDamp: 1.2, hopLift: 1.06, sliceSpeed: 1.14 },
     visual: {
       ...DEFAULT_VISUAL,
@@ -189,6 +201,8 @@ export const BUILTIN_RECIPES = Object.freeze({
     short: 'Vented crust',
     formula: 'warm furrow or bakehouse damper over savoury or caramel crust',
     summary: '+16% hop lift, +24% poise, ember-warm crust stays buoyant across lanes.',
+    chapter: 25,
+    chapterEffect: { chapter: 25, crust: 0.08, says: 'The open damper keeps a little more warmth in the crust.' },
     handling: { laneSnap: 1.12, wobbleDamp: 1.24, hopLift: 1.16, sliceSpeed: 1.1 },
     visual: {
       ...DEFAULT_VISUAL,
@@ -205,6 +219,8 @@ export const BUILTIN_RECIPES = Object.freeze({
     short: 'Quinary',
     formula: 'combine crafted recipes while rich (>=78%)',
     summary: 'Full harmonic glaze: fast cornering, steady poise, piercing & lightly magnetic.',
+    chapter: 26,
+    chapterEffect: { chapter: 26, wobble: 0.08, says: 'The fifth note settles into the open ring.' },
     handling: { laneSnap: 1.18, wobbleDamp: 1.28, hopLift: 1.12, sliceSpeed: 1.22 },
     visual: {
       ...DEFAULT_VISUAL,
@@ -243,6 +259,8 @@ export function registerRecipe(id, spec) {
     short: spec.short || spec.name,
     formula: spec.formula || 'custom craft',
     summary: spec.summary || spec.name,
+    ...(Number.isInteger(spec.chapter) && Number(spec.chapter) > 0 ? { chapter: Number(spec.chapter) } : {}),
+    ...(spec.chapterEffect ? { chapterEffect: { ...spec.chapterEffect } } : {}),
     handling: { ...DEFAULT_HANDLING, ...(spec.handling || {}) },
     visual: { ...DEFAULT_VISUAL, ...(spec.visual || {}) }
   };
@@ -282,22 +300,34 @@ export function recipeHandlingFor(id) {
   return RECIPES[id]?.handling || DEFAULT_HANDLING;
 }
 
+/** Whether a registered recipe may be discovered in the current chapter. @param {string} id @param {number} chapter */
+export function recipeAvailableInChapter(id, chapter) {
+  const recipe = RECIPES[id];
+  return Boolean(recipe && (!recipe.chapter || Number(chapter) >= recipe.chapter));
+}
+
+/** The small story consequence a recipe leaves in its own chapter, if any. @param {string} id @param {number} chapter */
+export function recipeChapterEffectFor(id, chapter) {
+  const effect = RECIPES[id]?.chapterEffect;
+  return effect?.chapter === Number(chapter) ? effect : null;
+}
+
 /** Room sigils that act as ingredient pantries. */
 export const INGREDIENT_ROOMS = new Set(['~', '*', '$', '?']);
 
 /**
  * Determine which recipe id and charge count result from baking `id` on top
  * of the currently active recipe (`prevId`) at a given `richness` (`0..1`).
- * @param {{ id: string, prevId: string, richness: number, charges?: number }} input
+ * @param {{ id: string, prevId: string, richness: number, charges?: number, chapter?: number }} input
  * @returns {{ id: string, charges: number, royal: boolean } | null}
  */
-export function resolveRecipeBake({ id, prevId, richness, charges = 3 }) {
-  if (!RECIPES[id]) return null;
+export function resolveRecipeBake({ id, prevId, richness, charges = 3, chapter = 26 }) {
+  if (!recipeAvailableInChapter(id, chapter)) return null;
   const royal = prevId !== 'warm' && prevId !== 'thin' && prevId !== id && richness >= 0.78;
   return {
-    id: royal ? 'royal' : id,
-    charges: royal ? 5 : charges,
-    royal
+    id: royal && recipeAvailableInChapter('royal', chapter) ? 'royal' : id,
+    charges: royal && recipeAvailableInChapter('royal', chapter) ? 5 : charges,
+    royal: royal && recipeAvailableInChapter('royal', chapter)
   };
 }
 

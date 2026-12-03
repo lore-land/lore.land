@@ -8,7 +8,7 @@ test('a light line names its hour by the first hour word in it', () => {
   assert.equal(hourOfLight('first grey dawn over a frost-white field; the only warm light a seam in a berry')?.word, 'dawn');
   // Dusk with lanterns in it is dusk: the earliest word decides.
   assert.equal(hourOfLight('deep blue dusk; every lantern along the winding alleys glows')?.word, 'dusk');
-  assert.equal(hourOfLight('the glare of a hundred lanterns falls away')?.word, 'night');
+  assert.equal(hourOfLight('the glare of a hundred lanterns falls away')?.word, 'twilight');
   assert.equal(hourOfLight('hard honest noon on the open square')?.at, HOUR_AT.noon);
   assert.equal(hourOfLight('faint gold light filtered through damp spiderwebs'), null);
   assert.equal(hourOfLight(''), null);
@@ -90,4 +90,14 @@ test('the wash is shallow at the foot, lights its lamps by evening, and trades t
   assert.ok(hourWash(1).disc.sun === 0 && hourWash(1).disc.moon === 1);
   assert.ok(hourWash(HOUR_AT.noon).disc.y < hourWash(HOUR_AT.dawn).disc.y, 'the sun stands higher at noon than at dawn');
   assert.equal(HOUR_KEYS[HOUR_KEYS.length - 1].at, 1);
+});
+
+test('weather that names no hour holds the hour, a lamp is not midnight, and a likeness is not weather', () => {
+  const squall = hourOfLight('crosswind storm-light, gold seams in the grain');
+  assert.deepEqual([squall?.at, squall?.storm], [null, true]);
+  assert.deepEqual(hourFor('passage', { light: squall, last: HOUR_AT.dawn }), { at: HOUR_AT.dawn, storm: true });
+  assert.equal(hourFor('passage', { light: squall, last: null }), null);
+  assert.equal(hourOfLight('lamplight on paper; gold rift')?.at, HOUR_AT.twilight);
+  assert.equal(hourOfLight('night shelves; gold through the cracked shell-door')?.at, HOUR_AT.night);
+  assert.equal(hourOfLight('gold lines of load-light running the wood grain like lightning frozen in amber'), null);
 });

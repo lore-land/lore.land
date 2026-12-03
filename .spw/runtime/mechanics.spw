@@ -7,7 +7,7 @@
 #:status #!live
 
 ~<rationale>{
-  The premium of the game is a handful of mechanics, each one sentence long, each with a page that says what it does, how it unlocks and what nobody loses. A mechanic unlocks by weight: what a reader has read, met, found and carried in the land, each measure weighted for that mechanic, adds up toward its unlock. Reading counts most; carries count a little and only so far. Any mechanic can be tried for a visit from a link (?try=its-page), and a link someone passes along plays as it was cast. An unlock is kept in the browser of the reader, and kept when they begin again. Nothing anyone had before an unlock existed is taken away: a reader who was here first keeps what was open to them. No payment exists anywhere in the book; a key that adds weight is an affordance the registry leaves room for, and none is issued.
+  The premium of the game is a handful of mechanics, each one sentence long, each with a page that says what it does, how it unlocks and what nobody loses. A mechanic unlocks by weight: what a reader has read, met, found, baked and carried in the land, each measure weighted for that mechanic, adds up toward its unlock. Reading counts most; carries count a little and only so far. Any mechanic can be tried for a visit from a link (?try=its-page), and a link someone passes along plays as it was cast. An unlock is kept in the browser of the reader, and kept when they begin again. Nothing anyone had before an unlock existed is taken away: a reader who was here first keeps what was open to them. No payment exists anywhere in the book; a key that adds weight is an affordance the registry leaves room for, and none is issued.
 }
 
 # The measures an unlock may weigh: each is counted from what the reader already keeps, never set from a link.
@@ -18,6 +18,7 @@
   *rhythms{ #says["rhythms found in the lanes"] ~"lore.pie.rhythms.v1" }
   *casts{ #says["rooms cast in the lanes"] ~"lore.rooms.cast.v1" }
   *carries{ #says["carries finished"] %cap[12] ~"lore.pie.v1" }
+  *recipes{ #says["distinct recipes discovered"] %cap[10] ~"lore.pie.recipes.v1" }
 }
 
 !mechanics{
@@ -26,4 +27,5 @@
   *in_the_pocket{ #name["In the pocket"] #says["Steps, hops and throws on the beat of a chapter's found rhythm count a little toward low magic."] %unlock[4] %weigh{ %rhythms[2] %rooms[0.5] %carries[0.25] } &before[locked] .page["in-the-pocket"] #floor["Every other way to score stays as it was; the pocket only adds."] ~"/pie/" }
   *sympathetic_strings{ #name["Sympathetic strings"] #says["Words underfoot, chapter sigils and kept wonders answer softly in the room's key when touched."] %unlock[6] %weigh{ %rooms[1] %wonders[1] %casts[1.5] %rhythms[1] } &before[open] .page["sympathetic-strings"] #floor["Reading and carrying stay plain and free; sympathetic strings only add a musical answer."] ~"/almanac/" }
   *parallel_glass{ #name["The parallel glass"] #says["See how another set of play values and another carrier would have met the same chapter and room."] %unlock[5] %weigh{ %carries[1] %cards[0.5] %casts[1] %rooms[0.5] } &before[open] .page["parallel-glass"] #floor["Every carry keeps its own outcome; the parallel glass only lets you wonder otherwise."] ~"/pie/" }
+  *recipe_ledger{ #name["The recipe ledger"] #says["First bakes are kept by chapter, with the conditions that brought each recipe about."] %unlock[3] %weigh{ %recipes[1] } &before[locked] .page["recipe-ledger"] #floor["Recipes remain playable as soon as their chapter opens; the ledger only remembers what this browser has baked."] ~"/pie/" }
 }

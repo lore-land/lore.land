@@ -6,10 +6,10 @@
  * registers (spw-bias.mjs), exporting standalone SVG, PNG, Spw source, and playable /pie/ invites.
  */
 
-import { CHARACTERS, MOODS, portraitSVG, figureGroup } from '../modules/characters.mjs?v=2026_11_16.B';
-import { PLACES, COLORS, EMBLEMS, placeSVG, tropeEmblemSVG } from '../modules/panel-art.mjs?v=2026_11_16.B';
-import { loadRegisters } from '../modules/spw-bias.mjs?v=2026_11_16.B';
-import { readBoardLine } from './pie-frame.mjs?v=2026_11_16.B';
+import { CHARACTERS, MOODS, portraitSVG, figureGroup } from '../modules/characters.mjs?v=2026_12_03.A';
+import { PLACES, COLORS, EMBLEMS, placeSVG, tropeEmblemSVG } from '../modules/panel-art.mjs?v=2026_12_03.A';
+import { loadRegisters } from '../modules/spw-bias.mjs?v=2026_12_03.A';
+import { readBoardLine } from './pie-frame.mjs?v=2026_12_03.A';
 
 const DRAFT_KEY = 'lore.editor.draft.v1';
 

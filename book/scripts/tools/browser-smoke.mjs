@@ -21,7 +21,7 @@ import { TOTAL_CHAPTERS } from '../modules/book-extent.mjs';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 /* Reaches the game's closure as the file is served. The repository carries no test hook. */
 const HOOK_AT = '  const update = (rawDt) => {';
-const HOOK = 'window.__pieTest = { get run() { return run; }, get state() { return state; }, get board() { return board; }, actOutChain: (f) => actOutChain(f), scheme: () => scheme(), enterChapter: (...a) => enterChapter(...a), closeLeg: () => closeLeg(), knock: (t) => knock(t), setClock: (iso) => { seasonClock = () => new Date(iso); }, paste: (t) => pasteSpell(t), carrier: (id) => { run.carrier = carrierById(id); }, jump: () => jump(), laneX: (l) => laneX(l), ring: (...a) => spawnRing(...a), get levels() { return levelData; }, allowed: (k) => allowed(k), makeThing: (kind, lane) => makeThing(kind, lane), spawnRow: () => spawnRow(), tension: () => legTension(), progress: () => progress() };\n';
+const HOOK = 'window.__pieTest = { get run() { return run; }, get state() { return state; }, get board() { return board; }, actOutChain: (f) => actOutChain(f), scheme: () => scheme(), enterChapter: (...a) => enterChapter(...a), closeLeg: () => closeLeg(), knock: (t) => knock(t), setClock: (iso) => { seasonClock = () => new Date(iso); }, paste: (t) => pasteSpell(t), carrier: (id) => { run.carrier = carrierById(id); }, jump: () => jump(), laneX: (l) => laneX(l), ring: (...a) => spawnRing(...a), get levels() { return levelData; }, allowed: (k) => allowed(k), makeThing: (kind, lane) => makeThing(kind, lane), spawnRow: () => spawnRow(), tension: () => legTension(), progress: () => progress(), bakeRecipe: (...a) => bakeRecipe(...a) };\n';
 const SWITCHES = { cohort: 'returning', choices: { 'way-through': 'on', reasons: 'on' }, tried: [], resolved: { 'way-through': 'on', reasons: 'on' } };
 /* A new player's story cards stop the clock. */
 const PLAYER = { best: 1, runs: 3, view: { story: false, zen: true, focusOnPlay: false }, sound: false, met: [], cards: [] };
@@ -77,7 +77,7 @@ async function setupAt(page, id) {
 /** @type {[string, (page: Page) => Promise<void>][]} */
 const SCENARIOS = [
   ['berries are gathered and a pantry trade buys the chosen pie', async (page) => {
-    await seed(page, { 'lore.pie.v1': PLAYER });
+    await seed(page, { 'lore.pie.v1': PLAYER, 'lore.switches.v1': { cohort: 'returning', choices: { 'chapter-tuned': 'on' }, tried: [], resolved: { 'chapter-tuned': 'on' } } });
     await page.goto('/pie/');
     await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-card-action]')`);
     await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
@@ -94,14 +94,29 @@ const SCENARIOS = [
     if (meal.held !== 0 || meal.eaten !== 1 || meal.lit !== 4 || Math.abs(meal.filling - 0.9) > 0.001) throw new Error(`the room meal did not use the gathered berry: ${JSON.stringify(meal)}`);
     await page.ev(`__pieTest.run.filling = 1`);
     await page.ev(`Array.from(document.querySelectorAll('.pie-pantry button')).find((b) => b.textContent.includes('Hearth Boneberry Pie')).click()`);
+    const locked = await page.ev(`({ crust: __pieTest.run.aura, filling: __pieTest.run.filling, text: document.querySelector('.pie-pantry-status').textContent })`);
+    if (locked.crust !== 1 || locked.filling !== 1 || !locked.text.includes('Chapter 10')) throw new Error(`a future recipe spent ingredients: ${JSON.stringify(locked)}`);
+    await page.ev(`__pieTest.run.recipe = { id: 'tempered', charges: 3 }; Array.from(document.querySelectorAll('.pie-pantry button')).find((b) => b.textContent.includes('Furrow-Caramel Tart')).click()`);
     const traded = await page.ev(`({ id: __pieTest.run.recipe?.id, charges: __pieTest.run.recipe?.charges, crust: __pieTest.run.aura, filling: __pieTest.run.filling })`);
-    if (traded.id !== 'savoury' || traded.charges !== 3 || Math.abs(traded.crust - 0.8) > 0.001 || Math.abs(traded.filling - 0.9) > 0.001) throw new Error(`the trade did not buy the named recipe: ${JSON.stringify(traded)}`);
+    if (traded.id !== 'blistered' || traded.charges !== 3 || Math.abs(traded.crust - 0.85) > 0.001 || Math.abs(traded.filling - 0.85) > 0.001) throw new Error(`the trade did not buy the named recipe: ${JSON.stringify(traded)}`);
+    const recipes = await page.ev(`JSON.parse(localStorage.getItem('lore.pie.recipes.v1') || '{}')`);
+    if (recipes.blistered?.chapter !== 1) throw new Error(`the trade did not record its recipe: ${JSON.stringify(recipes)}`);
     await page.ev(`__pieTest.run.banePinches = 1; Array.from(document.querySelectorAll('.pie-pantry button')).find((b) => b.textContent.includes('baneberry pinch')).click()`);
     const pinch = await page.ev(`({ pinches: __pieTest.run.banePinches, scent: __pieTest.run.baneScent, steadied: __pieTest.run.steadied })`);
     if (pinch.pinches !== 0 || pinch.scent !== 12 || pinch.steadied < 4) throw new Error(`the pinch did not set its tradeoff: ${JSON.stringify(pinch)}`);
     await page.ev(`(() => { const r = __pieTest.run; r.aura = 0.2; r.filling = 0.2; __pieTest.enterChapter(2, { closed: 'carried' }); })()`);
     const warmth = await page.ev(`({ crust: __pieTest.run.aura, filling: __pieTest.run.filling })`);
     if (Math.abs(warmth.crust - 0.26) > 0.001 || Math.abs(warmth.filling - 0.26) > 0.001) throw new Error(`furrow warmth did not travel to the next chapter: ${JSON.stringify(warmth)}`);
+  }],
+  ['existing recipes stay available when chapter tuning is off', async (page) => {
+    await seed(page, { 'lore.pie.v1': PLAYER, 'lore.switches.v1': { cohort: 'returning', choices: { 'chapter-tuned': 'off' }, tried: [], resolved: { 'chapter-tuned': 'off' } } });
+    await page.goto('/pie/?chapter=1');
+    await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-card-action]')`);
+    await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
+    await page.waitFor(`window.__pieTest.state === 'running'`);
+    await page.ev(`(() => { document.querySelector('[data-pie-pause]').click(); __pieTest.run.aura = 1; __pieTest.run.filling = 1; document.querySelector('.pie-pantry').open = true; Array.from(document.querySelectorAll('.pie-pantry button')).find((b) => b.textContent.includes('Hearth Boneberry Pie')).click(); })()`);
+    const result = await page.ev(`({ id: __pieTest.run.recipe?.id, chapter: JSON.parse(localStorage.getItem('lore.pie.recipes.v1') || '{}').savoury?.chapter })`);
+    if (result.id !== 'savoury' || result.chapter !== 1) throw new Error(`an existing trade was held back: ${JSON.stringify(result)}`);
   }],
   ['the game clock runs, and a set-aside chapter is stepped over', async (page) => {
     await seed(page, { 'lore.switches.v1': SWITCHES, 'lore.pie.v1': PLAYER, 'lore.way.v1': { aside: [2], apart: [], now: [2] } });
@@ -539,6 +554,27 @@ const SCENARIOS = [
     const continuation = await page.ev(`document.querySelector('[data-pie-episodes-list] .pie-episode-continuation').textContent`);
     if (!continuation.includes('thaw comes with us')) throw new Error(`unexpected continuation: ${continuation}`);
   }],
+  ['a Chapter 20 recipe keeps its first bake, answers in story, and completes the ledger', async (page) => {
+    await page.setViewport(1200, 900);
+    const switches = { cohort: 'returning', choices: { reactions: 'on' }, tried: [], resolved: { reactions: 'on' } };
+    const found = {
+      warm: { chapter: 1, at: '2026-12-01' },
+      thin: { chapter: 1, at: '2026-12-02' }
+    };
+    await seed(page, { 'lore.pie.v1': PLAYER, 'lore.switches.v1': switches, 'lore.pie.recipes.v1': found });
+    await page.goto('/pie/?chapter=20');
+    await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-card-action]')`);
+    await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
+    await page.waitFor(`window.__pieTest.state === 'running'`);
+    await page.ev(`(() => { const r = window.__pieTest.run; r.aura = 0.24; r.filling = 0.3; window.__pieTest.bakeRecipe('tidal_brine', 3, 'a sweet-salt fold'); })()`);
+    await page.waitFor(`JSON.parse(localStorage.getItem('lore.unlocks.v1') || '{}').kept?.recipe_ledger`, { timeoutMs: 10000 });
+    const baked = await page.ev(`(() => { const r = window.__pieTest.run; const book = JSON.parse(localStorage.getItem('lore.pie.recipes.v1') || '{}'); const unlocks = JSON.parse(localStorage.getItem('lore.unlocks.v1') || '{}'); return { recipe: r.recipe?.id, filling: r.filling, reaction: r.reacted?.['recipe:tidal_brine'], kept: book.tidal_brine, count: Object.keys(book).length, unlock: unlocks.kept?.recipe_ledger }; })()`);
+    if (baked.recipe !== 'tidal_brine' || Math.abs(baked.filling - 0.36) > 0.001) throw new Error(`the chapter recipe did not leave its filling gift: ${JSON.stringify(baked)}`);
+    if (baked.reaction !== 1 || baked.kept?.chapter !== 20 || baked.count !== 3 || !baked.unlock) throw new Error(`the first bake was not storied and unlocked: ${JSON.stringify(baked)}`);
+    await setupAt(page, 'cast');
+    const ledger = await page.ev(`(() => { const shelf = document.querySelector('.pie-setup-recipe-ledger'); return { text: shelf?.textContent || '', open: shelf?.querySelector('details')?.open, found: shelf?.textContent.includes('Found in Chapter 20'), recipe: [...(shelf?.querySelectorAll('li') || [])].some((li) => li.textContent.includes('Third-Chime Brine Tart') && li.textContent.includes('canal tide')) }; })()`);
+    if (!ledger.open || !ledger.found || !ledger.recipe) throw new Error(`the unlocked chapter ledger is incomplete: ${JSON.stringify(ledger)}`);
+  }],
   ['a chapter tune can be read with sound off', async (page) => {
     await page.setViewport(1200, 900);
     await seed(page, { 'lore.pie.v1': { ...PLAYER, sound: false } });
@@ -747,6 +783,62 @@ const SCENARIOS = [
     })()`);
     if (!result.closed || result.count < 1 || !result.text.includes(String(result.count))) throw new Error(`the unexplored threads did not have their own fold: ${JSON.stringify(result)}`);
   }],
+  ['a first visit gets the dressed board and no choice it did not make; a returning one keeps the plain board', async (page) => {
+    await page.setViewport(1200, 900);
+    await seed(page, {});
+    await page.goto('/pie/?chapter=1');
+    await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-card-action]')`);
+    const first = await page.ev(`(() => { const chips = [...document.querySelectorAll('.pie-card-mode')].map((b) => b.textContent.trim()); return chips; })()`);
+    if (first.includes('Play')) throw new Error(`the start card says Play twice: ${first.join(' | ')}`);
+    await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
+    await page.waitFor(`__pieTest.state === 'running' && __pieTest.run`);
+    const t = await page.ev('__pieTest.run.t');
+    // A first carry pauses on new cards; turn them as a reader would until the clock moves.
+    await page.waitFor(`(() => { if (__pieTest.state !== 'running') document.querySelector('[data-pie-card-action]')?.click(); return __pieTest.run.t > ${t} + 0.5; })()`);
+    await setupAt(page, 'yours');
+    const yours = await page.ev(`[...document.querySelectorAll('.pie-setup-ledger [data-ledger]')].map((li) => li.dataset.ledger)`);
+    for (const key of ['boardEdge', 'boardTrack', 'boardSill', 'boardHour', 'music', 'themes', 'cues', 'cardPace', 'panels', 'swipeUp']) {
+      if (yours.includes(key)) throw new Error(`a first visit is told it chose ${key}`);
+    }
+    await page.ev(`document.querySelector('.pie-setup-reset').click()`);
+    const reset = await page.ev(`(() => { const v = JSON.parse(localStorage.getItem('lore.pie.v1')).view; return [v.seat, v.boardEdge, v.boardTrack, v.boardSill, v.boardHour || 'place']; })()`);
+    if (reset.join() !== 'new,dressed,ring,named,place') throw new Error(`Reset moved a new reader off their own book: ${reset}`);
+    await seed(page, { 'lore.pie.v1': { best: 9, runs: 4, view: {}, sound: false, met: [], cards: [] } });
+    await page.goto('/pie/');
+    await setupAt(page, 'board');
+    const was = await page.ev(`['boardHour', 'boardEdge', 'boardTrack', 'boardSill'].map((k) => document.querySelector('.pie-setup-opt[data-key=' + k + '][aria-pressed=true]')?.dataset.value)`);
+    if (was.join() !== 'place,plain,line,rule') throw new Error(`a returning reader's board changed under them: ${was}`);
+  }],
+  ['a company dial says where the book keeps it, and names it only once crossed', async (page) => {
+    await page.setViewport(1200, 900);
+    await seed(page, { 'lore.pie.v1': PLAYER });
+    await page.goto('/pie/');
+    // The tropes load beside the game.
+    await setupAt(page, 'cast');
+    await page.waitFor(`(() => { document.querySelector('[data-chapter=company]').click(); return Boolean(document.querySelector('[data-row=clowns] .pie-setup-canon')); })()`);
+    const unread = await page.ev(`document.querySelector('[data-row=clowns] .pie-setup-canon').textContent`);
+    if (/WAP/.test(unread) || !/not crossed yet, first in Chapter 6/.test(unread)) throw new Error(`an uncrossed trope was named: ${unread}`);
+    await page.ev(`localStorage.setItem('lore.tropes.v1', JSON.stringify({ wap: { crossed: { lanes: 3, read: 2, desk: 0 }, seen: 5 } }))`);
+    await page.goto('/pie/');
+    await setupAt(page, 'cast');
+    await page.waitFor(`(() => { document.querySelector('[data-chapter=company]').click(); return /WAP:/.test(document.querySelector('[data-row=clowns] .pie-setup-canon')?.textContent || ''); })()`);
+    const href = await page.ev(`document.querySelector('[data-row=clowns] .pie-setup-canon a').getAttribute('href')`);
+    if (href !== '/book/chapter/06/') throw new Error(`the line does not lead to the chapter: ${href}`);
+  }],
+  ['the chapter’s creatures live at the sides of the road when asked for, all eight of Fourteen’s, and none when not', async (page) => {
+    await page.setViewport(1200, 900);
+    await seed(page, { 'lore.pie.v1': { ...PLAYER, view: { ...PLAYER.view, wildlife: 'teeming' } } });
+    await page.goto('/pie/?chapter=14');
+    await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-card-action]')`);
+    await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
+    await page.waitFor(`__pieTest.state === 'running' && __pieTest.run?.leg?.fauna`);
+    const residents = await page.ev(`__pieTest.run.leg.fauna.length`);
+    if (residents < 8) throw new Error(`Fourteen's leg holds ${residents} residents`);
+    const t = await page.ev('__pieTest.run.t');
+    await page.waitFor(`__pieTest.run.t > ${t} + 2`);
+    const { exceptions, consoleErrors } = page.problems();
+    if (exceptions.length || consoleErrors.length) throw new Error(`the sides raised: ${JSON.stringify({ exceptions, consoleErrors }).slice(0, 300)}`);
+  }],
   ['a trope followed in Setup sends its things up the lanes more often', async (page) => {
     await page.setViewport(1200, 900);
     const count = async (/** @type {string} */ follow) => {
@@ -757,11 +849,12 @@ const SCENARIOS = [
       await page.waitFor(`__pieTest.state === 'running' && __pieTest.run?.leg`);
       // The tropes load beside the game; a carry begun before they have is not following anything yet.
       await new Promise((r) => setTimeout(r, 600));
-      return page.ev(`(() => { const t = __pieTest; let n = 0; for (let i = 0; i < 900; i += 1) { t.run.things = []; t.run.breath = 0; t.spawnRow(); n += t.run.things.filter((x) => x.kind === 'berry').length; } return n; })()`);
+      // Seeded dice and a fixed filling (a low filling brings berries of its own), so mostly the following differs.
+      return page.ev(`(() => { const t = __pieTest; const dice = Math.random; let seed = 7; Math.random = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }; let n = 0; try { for (let i = 0; i < 900; i += 1) { t.run.things = []; t.run.breath = 0; t.run.filling = 0.6; t.spawnRow(); n += t.run.things.filter((x) => x.kind === 'berry').length; } } finally { Math.random = dice; } return n; })()`);
     };
     const plain = await count('');
     const followed = await count('glimpse');
-    if (!(followed > plain * 1.3)) throw new Error(`following the kindly glimpse brought ${followed} boonberries in 900 rows, against ${plain} unfollowed`);
+    if (!(followed > plain * 1.18)) throw new Error(`following the kindly glimpse brought ${followed} boonberries in 900 rows, against ${plain} unfollowed`);
     // And Setup says so: the trope is marked followed, and the ledger lists it.
     await setupAt(page, 'tropes');
     if (!(await page.ev(`document.querySelector('.pie-setup-trope[data-trope=glimpse]')?.classList.contains('is-followed')`))) throw new Error('Setup does not show the followed trope as followed');

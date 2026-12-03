@@ -170,70 +170,106 @@
       "name": "Warm Boonberry Pie",
       "short": "Warm pie",
       "formula": "crust + berries",
-      "summary": "Balanced crust and sweet boonberry filling."
+      "summary": "Balanced crust and sweet boonberry filling.",
+      "firstChapter": 1,
+      "chapterEffect": null
     },
     {
       "id": "thin",
       "name": "Thin Crumble",
       "short": "Thin",
       "formula": "low crust or filling",
-      "summary": "Nimble lateral snap (+12%), lighter slices, tips sooner."
+      "summary": "Nimble lateral snap (+12%), lighter slices, tips sooner.",
+      "firstChapter": 1,
+      "chapterEffect": null
     },
     {
       "id": "tempered",
       "name": "Tempered Whipped Glaze",
       "short": "Tempered",
       "formula": "catch steep tilt (>=34%) while whole",
-      "summary": "+15% lane snap, +20% slice speed, +1 wall bounce reach, throws ease tilt."
+      "summary": "+15% lane snap, +20% slice speed, +1 wall bounce reach, throws ease tilt.",
+      "firstChapter": 1,
+      "chapterEffect": null
     },
     {
       "id": "set_jam",
       "name": "Bane-Set Boon Jam",
       "short": "Set jam",
       "formula": "pinch of baneberry into rich filling (>=58%)",
-      "summary": "+0.75 satisfaction, pierces one obstacle, +18% tilt steadiness."
+      "summary": "+0.75 satisfaction, pierces one obstacle, +18% tilt steadiness.",
+      "firstChapter": 4,
+      "chapterEffect": null
     },
     {
       "id": "savoury",
       "name": "Hearth Boneberry Pie",
       "short": "Savoury",
       "formula": "boneberry at steady poise (<28% tilt)",
-      "summary": "-25% knock tilt, +32% wobble poise, heavier crust knockback, refunds +8% crust."
+      "summary": "-25% knock tilt, +32% wobble poise, heavier crust knockback, refunds +8% crust.",
+      "firstChapter": 10,
+      "chapterEffect": null
     },
     {
       "id": "blistered",
       "name": "Furrow-Caramel Tart",
       "short": "Caramel",
       "formula": "warm furrow while tilting (>=26%)",
-      "summary": "+14% hop lift, turns steep tilt into crust & filling, +22% catch reach."
+      "summary": "+14% hop lift, turns steep tilt into crust & filling, +22% catch reach.",
+      "firstChapter": 1,
+      "chapterEffect": null
     },
     {
       "id": "night_school_pi",
       "name": "3.14 Uneven Sliver",
       "short": "3.14 sliver",
       "formula": "three crisp near-miss recoveries without spilling",
-      "summary": "+22% cornering snap, +12% hop clearance, unclosed brass rim keeps momentum."
+      "summary": "+22% cornering snap, +12% hop clearance, unclosed brass rim keeps momentum.",
+      "firstChapter": 15,
+      "chapterEffect": {
+        "chapter": 15,
+        "sliceReady": 0.16,
+        "says": "The night-school sliver counts as luck: one slice is ready."
+      }
     },
     {
       "id": "tidal_brine",
       "name": "Third-Chime Brine Tart",
       "short": "Brine tart",
       "formula": "savoury boneberry folded into sweet jam or canal tide",
-      "summary": "+16% lane snap, +20% tilt poise, sweet-salt lattice holds under pressure."
+      "summary": "+16% lane snap, +20% tilt poise, sweet-salt lattice holds under pressure.",
+      "firstChapter": 20,
+      "chapterEffect": {
+        "chapter": 20,
+        "filling": 0.06,
+        "says": "The two waters take a small shared sweetness."
+      }
     },
     {
       "id": "hearth_damper",
       "name": "Vented Bakehouse Crust",
       "short": "Vented crust",
       "formula": "warm furrow or bakehouse damper over savoury or caramel crust",
-      "summary": "+16% hop lift, +24% poise, ember-warm crust stays buoyant across lanes."
+      "summary": "+16% hop lift, +24% poise, ember-warm crust stays buoyant across lanes.",
+      "firstChapter": 25,
+      "chapterEffect": {
+        "chapter": 25,
+        "crust": 0.08,
+        "says": "The open damper keeps a little more warmth in the crust."
+      }
     },
     {
       "id": "royal",
       "name": "Sovereign Quinary",
       "short": "Quinary",
       "formula": "combine crafted recipes while rich (>=78%)",
-      "summary": "Full harmonic glaze: fast cornering, steady poise, piercing & lightly magnetic."
+      "summary": "Full harmonic glaze: fast cornering, steady poise, piercing & lightly magnetic.",
+      "firstChapter": 26,
+      "chapterEffect": {
+        "chapter": 26,
+        "wobble": 0.08,
+        "says": "The fifth note settles into the open ring."
+      }
     }
   ],
   "chapterRules": [

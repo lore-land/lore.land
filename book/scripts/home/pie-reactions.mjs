@@ -166,7 +166,19 @@ export const REACTIONS = Object.freeze({
     row('carrier', 'thinking', 'Reads the air ahead before the passage turns.'),
     standing(row('bane', 'thinking', 'Mr. BaneWAP listens for a sentence he can turn.')),
     standing(row('mime', 'calm', 'A mime sets both palms flat against the passing line.'))
-  ]
+  ],
+
+  // ─── A recipe found: each first bake gives the carrier its own small answer ───
+  'recipe:warm': [row('carrier', 'glad', 'The warm pie carries a little summer safely through the frost.')],
+  'recipe:thin': [row('carrier', 'thinking', 'A thinner crust leaves more room for the road to answer.')],
+  'recipe:tempered': [row('carrier', 'calm', 'The steep tilt becomes something the pie can use.')],
+  'recipe:set_jam': [row('carrier', 'glad', 'The jam sets before any clause can turn it back.')],
+  'recipe:savoury': [row('carrier', 'thinking', 'The filling tastes of the place where it grew.')],
+  'recipe:blistered': [row('carrier', 'glad', 'The warm furrow keeps travelling, now inside the crust.')],
+  'recipe:night_school_pi': [row('carrier', 'glad', 'The night school leaves the uneven sliver unmeasured, for luck.')],
+  'recipe:tidal_brine': [row('carrier', 'calm', 'The two waters take turns; neither has to become the other.')],
+  'recipe:hearth_damper': [row('carrier', 'calm', 'The open damper lets the crust keep its warmth.')],
+  'recipe:royal': [row('carrier', 'surprised', 'Five recipes meet in one pie without losing their names.')]
 });
 
 /** The moments that have rows of their own. */

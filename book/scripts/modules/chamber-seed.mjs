@@ -9,7 +9,7 @@
  *   - Copy portable #spw64= chamber seed for sibling games & tabletop notes
  */
 
-import { encodeSpwFragment, projectCrossHostSlot } from './spw-portable.mjs?v=2026_11_16.B';
+import { encodeSpwFragment, projectCrossHostSlot } from './spw-portable.mjs?v=2026_12_03.A';
 
 const pad2 = (n) => String(n).padStart(2, '0');
 

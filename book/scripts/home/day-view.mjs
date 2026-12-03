@@ -7,7 +7,7 @@
  * here is the book's own. The one thing kept is a reach the reader picks for themselves (lore.day.reach.v1, on
  * this device), never asked for and never sent. Proposed: .spw/surfaces/cadence.spw.
  */
-import { prepareDaily, today } from '../modules/daily.mjs?v=2026_12_02.A';
+import { prepareDaily, today } from '../modules/daily.mjs?v=2026_12_03.A';
 import { BANDS, CLUSTERS, combinatoricsFor } from '../modules/competency.mjs?v=2026_11_11.A';
 import { TOTAL_CHAPTERS, NEXT_STONE } from '../modules/book-extent.mjs';
 

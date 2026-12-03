@@ -303,8 +303,7 @@ export function initStoryLane({
       if (ctx.measureText(next).width > maxW && line) { lines.push(line); line = word; } else line = next;
     });
     if (line) lines.push(line);
-    const shown = lines.slice(0, 3);
-    if (lines.length > 3) shown[2] = `${shown[2].replace(/[,;:]?$/, '')}…`;
+    const shown = lines;
     const age = run.t - laneStory.shownAt;
     const y0 = Math.max(92, getGlassFoot() + 6);
     const lineH = 19.5 * size;

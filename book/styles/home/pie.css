@@ -6556,6 +6556,47 @@ html.pie-settling .pie-voyage {
 .pie-setup-exchange > summary { cursor: pointer; }
 .pie-setup-exchange[open] > summary { margin-block-end: 0.45rem; }
 
+.pie-setup-recipe-ledger {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+}
+
+.pie-setup-recipe-ledger h3 {
+  margin: 0;
+  font: 700 0.72rem var(--font-family-heading, monospace);
+}
+
+.pie-setup-recipes {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pie-setup-recipes > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 0.2rem 0.5rem;
+  padding: 0.35rem 0;
+  border-top: 1px solid var(--hub-line);
+}
+
+.pie-setup-recipes b {
+  font: 700 0.68rem var(--font-family-heading, monospace);
+}
+
+.pie-setup-recipes small {
+  grid-column: 1 / -1;
+  color: var(--hub-muted);
+  line-height: 1.4;
+}
+
+.pie-setup-recipe-chapter {
+  font-size: 0.68rem;
+}
+
 .pie-setup-rhythm {
   display: grid;
   gap: 0.4rem;
@@ -7498,4 +7539,24 @@ html.pie-settling .pie-voyage {
 .pie-setup.is-sheet .pie-setup-panel > .pie-setup-epigraph {
   font-size: 0.82rem;
   line-height: 1.35;
+}
+
+/* Where the book keeps what a choice turns. */
+.pie-setup-canon {
+  grid-column: 1 / -1;
+  margin: 0;
+  font: 0.78rem/1.4 var(--font-family-body, Georgia, serif);
+  color: var(--hub-muted);
+}
+
+.pie-setup-canon b {
+  font: 700 0.6rem var(--font-family-heading, monospace);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pie-setup-carrier-page {
+  grid-column: 1 / -1;
+  justify-self: start;
+  font: 0.68rem var(--font-family-heading, monospace);
 }

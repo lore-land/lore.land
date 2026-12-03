@@ -733,7 +733,7 @@ export function initPieCards({
       });
       return b;
     };
-    cardModes.replaceChildren(make(false, 'Play'), make(true, 'From the beginning, with introductions'));
+    cardModes.replaceChildren(make(false, 'Straight in'), make(true, 'From the beginning, with introductions'));
     cardModes.hidden = false;
   }
 

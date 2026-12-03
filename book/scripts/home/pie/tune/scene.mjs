@@ -188,6 +188,11 @@ export const HANDLES = Object.freeze({
     plain: { shelf: 'bone', teach: 'The road’s edges are bare. Nothing at the side to look at.' },
     dressed: { shelf: 'boon', teach: 'Each place dresses its roadside: grass at the field, lamps in the lanes, bunting on the plaza, a place set at the table.' }
   },
+  wildlife: {
+    none: { shelf: 'bone', teach: 'Only the wonders you can step to. The sides of the road are empty.' },
+    about: { shelf: 'boon', teach: 'The chapter’s creatures go about their business at the sides, a few at a time, and whoever the page names comes out.' },
+    teeming: { shelf: 'honk', teach: 'All of them at once, in twos. The land was always this busy; you were watching the pie.' }
+  },
   boardTrack: {
     line: { shelf: 'bone', teach: 'Every chapter of the book on one line across the top.' },
     ring: { shelf: 'boon', teach: 'Only this book’s thirteen, large enough to count. Books are rings of thirteen; the next ring begins where this one closes.' }

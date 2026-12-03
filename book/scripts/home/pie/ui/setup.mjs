@@ -6,6 +6,7 @@
 
 import { narrativeBoardSummary, SECTION_NARRATIVE } from '../menu/teach.mjs';
 import { initSetupTabs, LIVE_DIALS } from './setup-tabs.mjs';
+import { NEWCOMER } from '../sim/record.mjs';
 
 const LAYOUTS = Object.freeze([
   ['lanes', 'Lanes first', 'The screen as large as the window allows; the story as a caption in the lanes; nothing else in the way.'],
@@ -98,6 +99,7 @@ export function initPieSetup({
   root, record, W, H, LANES, clamp, nodeOf,
   SETUP, SETUP_GROUPS, SETUP_CHAPTERS, HOLDS, HEIGHTS_DEFAULTS, TUNING_DOMAINS, TUNING_KEY,
   CARRIERS, carrierStats, CHARACTERS, MODELS, portraitSVG, hasMet,
+  RECIPES, readRecipeDiscoveries, recipeLedger, getRecipeChapter,
   STAGES, getTropes, tropeStage, tropeRevealOn, drawSprite, SPRITE_KINDS,
   loadSwitches, refreshSwitches, getState, passing, boardHourSays, chapterWords, setStill, refreshColors,
   planPanels, settlePlan, suggestHold, holdMini, boardLine, readBoardLine,
@@ -136,7 +138,8 @@ export function initPieSetup({
     record, nodeOf, setting, say, cabinetVoyage,
     repaint: () => { paintSetup(); requestAnimationFrame(placeSetup); },
     CARRIERS, carrierStats, CHARACTERS, MODELS, portraitSVG, hasMet,
-    STAGES, getTropes, tropeStage, tropeRevealOn, drawSprite, SPRITE_KINDS,
+    STAGES, RECIPES, readRecipeDiscoveries, recipeLedger, getRecipeChapter,
+    getTropes, tropeStage, tropeRevealOn, drawSprite, SPRITE_KINDS,
     loadSwitches, refreshSwitches, getRun, getState, passing, boardHourSays, chapterWords
   });
 
@@ -664,7 +667,8 @@ export function initPieSetup({
               : focused?.classList?.contains('pie-setup-find') ? '.pie-setup-find' : '';
     const caret = focused?.classList?.contains('pie-setup-find') ? focused.selectionStart : null;
     const currentOf = (key) => (key === 'storyAt' && record.view.story === false ? 'off' : key === 'storyIn' ? storyInMode() : key === 'controlsPlace' ? placeNow() : setting(key));
-    const defOf = (key) => SETUP.find(([k]) => k === key)?.[3];
+    // The book's default for this reader: the table's, or what a first visit started with (record.mjs NEWCOMER).
+    const defOf = (key) => (record.view.seat === 'new' && key in NEWCOMER ? NEWCOMER[key] : SETUP.find(([k]) => k === key)?.[3]);
     // Two rows are left to the screen until chosen (the story in the lanes, where the pad sits): theirs is a choice
     // only once the reader has made it, whatever the screen resolved it to.
     const BY_SCREEN = ['storyIn', 'controlsPlace'];
@@ -679,7 +683,7 @@ export function initPieSetup({
       if (!row) return;
       if (key === 'storyAt') { record.view.story = true; record.view.storyAt = row[3]; applyView(); }
       else if (BY_SCREEN.includes(key)) record.view[key] = undefined;
-      else record.view[key] = row[3];
+      else record.view[key] = defOf(key);
       const vb = getVisitBoard();
       if (vb) delete vb.before[key];
       lastTerm = '';
@@ -688,7 +692,7 @@ export function initPieSetup({
       applySetup();
       paintSetup();
       requestAnimationFrame(placeSetup);
-      say(`${row[1]}: back to the book’s (${wordsOf(key, BY_SCREEN.includes(key) ? 'auto' : row[3])}).`);
+      say(`${row[1]}: back to the book’s (${wordsOf(key, BY_SCREEN.includes(key) ? 'auto' : defOf(key))}).`);
     };
     const undoButton = (key, label) => {
       const undo = nodeOf('button', 'pie-setup-undo', '↺');
@@ -736,6 +740,9 @@ export function initPieSetup({
         const lesson = teachLine(key, current);
         if (lesson) row.append(nodeOf('p', 'pie-setup-teach', lesson));
       }
+      // Where the book keeps what this row turns (setup-tabs.mjs), with Setup's teaching on.
+      const canon = teachOn() ? tabs.canonFor(key) : null;
+      if (canon) row.append(canon);
       // What the find field reads: the row's name, its options' words, and what each option is said to do.
       row.dataset.find = [label, key, ...options.flatMap(([value, words]) => [words, teachLine(key, value)])].join(' ').toLowerCase();
       return row;
@@ -1088,7 +1095,7 @@ export function initPieSetup({
       SETUP.forEach(([key, , , def]) => {
         if (key === 'storyAt') { record.view.story = true; record.view.storyAt = def; }
         else if (BY_SCREEN.includes(key)) record.view[key] = undefined;
-        else record.view[key] = def;
+        else record.view[key] = defOf(key) ?? def;
       });
       record.view.tropeFollow = undefined;
       record.view.layoutId = undefined;

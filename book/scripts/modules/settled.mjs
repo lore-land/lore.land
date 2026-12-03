@@ -24,7 +24,7 @@
  * changes.
  */
 
-import { biased } from './spw-bias.mjs?v=2026_11_16.B';
+import { biased } from './spw-bias.mjs?v=2026_12_03.A';
 
 const LIFETIME = 2600;
 const SWEEP = 900;

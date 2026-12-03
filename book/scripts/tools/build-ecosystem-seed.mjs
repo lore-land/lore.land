@@ -195,7 +195,9 @@ const seed = {
       name: r.name,
       short: r.short,
       formula: r.formula,
-      summary: r.summary
+      summary: r.summary,
+      firstChapter: r.chapter || null,
+      chapterEffect: r.chapterEffect || null
     };
   }),
   chapterRules: listChapterRules(),

@@ -26,9 +26,9 @@
  * Data: book/content/world/way.json, held by book:check.
  */
 
-import { settle } from './settled.mjs?v=2026_11_16.B';
-import { readSwitches, setSwitch } from './reading-switches.mjs?v=2026_11_16.B';
-import { renderSpell } from './spw-spell.mjs?v=2026_11_16.B';
+import { settle } from './settled.mjs?v=2026_12_03.A';
+import { readSwitches, setSwitch } from './reading-switches.mjs?v=2026_12_03.A';
+import { renderSpell } from './spw-spell.mjs?v=2026_12_03.A';
 import { TOTAL_CHAPTERS } from './book-extent.mjs';
 import { parseProseSpw, topExpressions, bodyExpressions, opInfo } from './spw-ast.mjs?v=2026_11_16.B';
 
@@ -66,7 +66,7 @@ export function waySpell(way) {
 
 let seedPromise = null;
 const loadSeed = () => {
-  seedPromise = seedPromise || import('../vendor/spw-seed.mjs?v=2026_11_16.B').catch(() => null);
+  seedPromise = seedPromise || import('../vendor/spw-seed.mjs?v=2026_12_03.A').catch(() => null);
   return seedPromise;
 };
 
@@ -296,7 +296,7 @@ function reasonFold(n, data) {
 let F = null;
 let forksPromise = null;
 const loadForks = () => {
-  forksPromise = forksPromise || import('./forks.mjs?v=2026_11_16.B').then((m) => { F = m; return m; }).catch(() => null);
+  forksPromise = forksPromise || import('./forks.mjs?v=2026_12_03.A').then((m) => { F = m; return m; }).catch(() => null);
   return forksPromise;
 };
 

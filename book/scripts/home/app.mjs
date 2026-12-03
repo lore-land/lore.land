@@ -23,18 +23,18 @@ import {
   initSegmentKeyboard,
   initPointerCraft,
   withViewTransition
-} from '../modules/interaction-surface.mjs?v=2026_11_16.B';
+} from '../modules/interaction-surface.mjs?v=2026_12_03.A';
 import { initProductionFlow } from '../modules/production-flow.mjs?v=2026_08_27.A';
-import { beginAgainButton, keptMarks, readingMarks } from '../modules/begin-again.mjs?v=2026_11_16.B';
-import { initBindery, nookBinding, coverForBinding } from './bindery.mjs?v=2026_11_16.B';
-import { readStory } from '../modules/story-directions.mjs?v=2026_11_16.B';
-import { chapterWords } from '../modules/pie-segues.mjs?v=2026_11_16.B';
-import { carriesSummary, readCarries, chapterList } from '../modules/pie-carries.mjs?v=2026_11_16.B';
-import { loadPalettes, reconcile, readPaletteState, layersOf } from '../modules/collection.mjs?v=2026_11_16.B';
-import { CHARACTERS, portraitSVG, hasMet } from '../modules/characters.mjs?v=2026_11_16.B';
-import { loadWay, readWay, asideNow } from '../modules/way-through.mjs?v=2026_11_16.B';
-import { bindSiteResonance, syncDerivedSparks } from '../modules/intrinsic-rewards.mjs?v=2026_11_16.B';
-import { loadLikeness, likenessItem, dressAsset, findSimilar } from '../modules/likeness.mjs?v=2026_11_16.B';
+import { beginAgainButton, keptMarks, readingMarks } from '../modules/begin-again.mjs?v=2026_12_03.A';
+import { initBindery, nookBinding, coverForBinding } from './bindery.mjs?v=2026_12_03.A';
+import { readStory } from '../modules/story-directions.mjs?v=2026_12_03.A';
+import { chapterWords } from '../modules/pie-segues.mjs?v=2026_12_03.A';
+import { carriesSummary, readCarries, chapterList } from '../modules/pie-carries.mjs?v=2026_12_03.A';
+import { loadPalettes, reconcile, readPaletteState, layersOf } from '../modules/collection.mjs?v=2026_12_03.A';
+import { CHARACTERS, portraitSVG, hasMet } from '../modules/characters.mjs?v=2026_12_03.A';
+import { loadWay, readWay, asideNow } from '../modules/way-through.mjs?v=2026_12_03.A';
+import { bindSiteResonance, syncDerivedSparks } from '../modules/intrinsic-rewards.mjs?v=2026_12_03.A';
+import { loadLikeness, likenessItem, dressAsset, findSimilar } from '../modules/likeness.mjs?v=2026_12_03.A';
 
 const RESUME_KEY = 'lore.reading.resume-chapter';
 const THEME_KEY = 'lore.monument.theme';

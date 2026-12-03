@@ -17,7 +17,7 @@
  * The page that opens after a restart says so (a settle card), because a
  * change should leave a visible mark.
  */
-import { settle } from './settled.mjs?v=2026_11_16.B';
+import { settle } from './settled.mjs?v=2026_12_03.A';
 
 const KEPT_KEY = 'lore.again.kept.v1';
 const JUST_KEY = 'lore.again.just';
@@ -37,6 +37,7 @@ export const READING_MARKS = Object.freeze([
   'lore.pie.v1',
   'lore.pie.chapters.v1',
   'lore.pie.rhythms.v1',
+  'lore.pie.recipes.v1',
   'lore.pie.finds.v1',
   'lore.texture.finds.v1',
   'lore.desk.spells.v1',
