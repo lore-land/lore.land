@@ -464,6 +464,8 @@ body[data-surface='monument'] .pie-main {
   grid-auto-rows: max-content;
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* The card's words size to the card, not the window: a phone on its side has a wide window and a narrow board. */
+  container-type: inline-size;
 }
 
 .pie-card[hidden] {
@@ -474,7 +476,10 @@ body[data-surface='monument'] .pie-main {
   margin: 0;
   font-family: var(--hub-display, Georgia, serif);
   font-size: clamp(1.1rem, 3.2vw, 1.4rem);
+  font-size: clamp(0.88rem, 8.5cqi, 1.4rem);
   letter-spacing: 0.06em;
+  overflow-wrap: anywhere;
+  hyphens: auto;
   line-height: 1.28;
   text-transform: uppercase;
 }
@@ -1897,6 +1902,15 @@ body[data-surface='monument'] .pie-main {
 /* ─── Fullscreen: the whole voyage on the whole display ──────────────── */
 html.pie-immersive {
   overflow: hidden;
+}
+
+/* The page's body is a size container and keeps a 3D perspective; any of those makes it the box that "fixed" is fixed to,
+ * so an immersive voyage (the fallback where the browser will not give an element the screen, as on an iPhone)
+ * scrolled with the page instead of covering it. While immersive, the body is only a body. */
+html.pie-immersive body[data-surface] {
+  container-type: normal;
+  perspective: none;
+  transform-style: flat;
 }
 
 .pie-voyage:is(.is-full, .is-immersive) {
@@ -4256,6 +4270,33 @@ html:not([data-chrome-hidden='true']) .pie-index {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* Setup is where every other choice is found: in a row of bare icons it keeps its word, takes the room for it, and
+ * stands on a faint gold ground, so it is not the ninth of nine equal marks. */
+.pie-cabinet.is-compact-controls .pie-tools > [data-pie-setup-toggle] {
+  grid-column: span 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  background: color-mix(in srgb, var(--hub-gold) 12%, transparent);
+}
+
+.pie-cabinet.is-compact-controls .pie-tools > [data-pie-setup-toggle] .tool-words {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+/* A very narrow phone has no room for the word: the icon alone, still on its gold ground. */
+@media (max-width: 22.5rem) {
+  .pie-cabinet.is-compact-controls .pie-tools > [data-pie-setup-toggle] { grid-column: auto; }
+  .pie-cabinet.is-compact-controls .pie-tools > [data-pie-setup-toggle] .tool-words { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 }
 
 .pie-cabinet.is-controls-bottom .pie-tools { order: 20; }

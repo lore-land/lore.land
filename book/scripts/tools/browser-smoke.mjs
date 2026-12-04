@@ -1002,6 +1002,25 @@ const SCENARIOS = [
     const remembered = await page.ev(`JSON.parse(localStorage.getItem('lore.almanac.view.v1'))`);
     if (remembered.layout !== 'shelf' || remembered.chapter !== 2) throw new Error(`the view is not kept: ${JSON.stringify(remembered)}`);
   }],
+  ['a phone on its side: a newcomer’s Play takes the whole screen, fixed to the screen and not the page, and the lanes fill it', async (page) => {
+    await page.setViewport(844, 390, { mobile: true });
+    // Headless Chrome has no coarse pointer: say there is one, as a phone would.
+    await page.beforeLoad(`(() => { const mm = window.matchMedia.bind(window); window.matchMedia = (q) => (/pointer: ?coarse/.test(q) ? mm('(min-width: 0px)') : mm(q)); })()`);
+    await seed(page, {});
+    await page.goto('/pie/');
+    await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-card-action]')`);
+    // The title card's words fit the narrow board: nothing runs past its edge.
+    const fits = await page.ev(`(() => { const t = document.querySelector('.pie-card:not([hidden]) .pie-card-title'); return !t || t.scrollWidth <= t.clientWidth + 1; })()`);
+    if (!fits) throw new Error('the title card runs past a narrow board');
+    for (let i = 0; i < 8; i += 1) {
+      if (await page.ev(`__pieTest.state === 'running'`)) break;
+      await page.ev(`document.querySelector('[data-pie-card-action]')?.click()`);
+      await new Promise((ok) => setTimeout(ok, 400));
+    }
+    await page.waitFor(`document.querySelector('.pie-voyage.is-fill:is(.is-immersive, .is-full)')`, { timeoutMs: 4000 });
+    const box = await page.ev(`(() => { const r = document.querySelector('.pie-cabinet canvas').getBoundingClientRect(); return { top: Math.round(r.top), h: Math.round(r.height), w: Math.round(r.width) }; })()`);
+    if (Math.abs(box.top) > 2 || box.h < 380 || box.w < 800) throw new Error(`the lanes do not fill the screen on its side: ${JSON.stringify(box)}`);
+  }],
   ['the day a carry is: a named day sets every dial, turning one makes it your own, and a walk home keeps score in phrases', async (page) => {
     await page.setViewport(1200, 900);
     await seed(page, { 'lore.pie.v1': PLAYER });
@@ -1016,7 +1035,13 @@ const SCENARIOS = [
     await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-card-action]')`);
     await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
     await page.waitFor(`__pieTest.state === 'running' && __pieTest.run`);
-    await page.ev(`(async () => { const r = __pieTest.run; r.things = []; for (const key of ['ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight']) { r.moveT = 1; document.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true })); await new Promise((ok) => setTimeout(ok, 220)); } })()`);
+    // Each step a moment of game time apart (a card that stops the clock would make them one gesture).
+    for (const key of ['ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight']) {
+      await page.ev(`document.querySelector('.pie-card:not([hidden]) [data-pie-card-action]')?.click()`);
+      const t0 = await page.ev(`__pieTest.run.t`);
+      await page.waitFor(`__pieTest.state === 'running' && __pieTest.run.t > ${t0} + 0.2`, { timeoutMs: 4000 });
+      await page.ev(`(() => { const r = __pieTest.run; r.things = []; r.moveT = 1; document.dispatchEvent(new KeyboardEvent('keydown', { key: '${key}', bubbles: true })); })()`);
+    }
     await page.waitFor(`(__pieTest.run.phrase || []).length + (__pieTest.run.phrases || 0) * 8 >= 3`, { timeoutMs: 4000 });
   }],
   ['the game goes out as a line of Spw and comes back: read before it is taken, part of it begun again, and all of it put back', async (page) => {

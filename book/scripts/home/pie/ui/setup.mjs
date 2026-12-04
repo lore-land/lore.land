@@ -114,7 +114,7 @@ export function initPieSetup({
   getRun, getChosenStartChapter, getBoard, getFullOn, getPanelPlan, setPanelPlan, setGlassFoot,
   getVisitBoard, setVisitBoard, getFlowProse, getFlowMeasure, setFlowMeasure,
   getCreatorStyle, getSavedTuningDomains, setSavedTuningDomains, getTuningDomains, setTuningDomains, keepTuningDomains,
-  domainTune, writeRecord, applyBoardView, applyView, applyShow, setFull, fit,
+  domainTune, writeRecord, applyBoardView, applyView, applyShow, setFull, fit, fillingNow,
   storyInMode, themesOn, teachOn, progress, say
 }) {
   const cabinetVoyage = root.closest('.pie-voyage');
@@ -123,7 +123,8 @@ export function initPieSetup({
   const flowProseBox = document.querySelector('.pie-flow-prose');
   const flowHome = flowProseBox?.parentElement;
   const setting = (key) => { const def = SETUP.find(([k]) => k === key)?.[3]; return record.view[key] ?? def; };
-  const filling = () => getFullOn() && setting('fill') === 'fill';
+  // Whether the lanes fill the screen is the game's to say (pie-game.mjs filling(): Fill chosen, or a phone on its side).
+  const filling = () => fillingNow();
   let activeGroup = record.view?.setupTab || 'layouts';
   let boardExchangeOpen = false;
   let soundPresetsOpen = true;

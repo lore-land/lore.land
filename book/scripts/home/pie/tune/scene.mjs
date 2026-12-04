@@ -246,6 +246,10 @@ export const HANDLES = Object.freeze({
     written: { shelf: 'bone', teach: 'The road as crowded as each chapter makes it.' },
     busy: { shelf: 'bane', teach: 'More in every row, sooner. The land has opinions and shares them.' }
   },
+  sideways: {
+    page: { shelf: 'bone', teach: 'On its side, the lanes stay in the page beside the story, as small as the page makes them.' },
+    full: { shelf: 'boon', teach: 'On its side, Play takes the whole screen for the lanes, with the world standing on the verges. ⛶ gives it back.' }
+  },
   pace: {
     '0.8': { shelf: 'boon', teach: 'The book goes by more slowly, and so does everything in it. Time to look up.' },
     '1': { shelf: 'bone', teach: 'The book goes by at the pace it was written to be read.' },

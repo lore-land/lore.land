@@ -114,6 +114,8 @@ const HOUR_CHOICES = HOUR_MODES.map((mode) => [mode, HOUR_WORDS[mode]]);
 export const SETUP = Object.freeze([
   ['hold', 'How you hold it', [['auto', 'Auto'], ['one_thumb', 'One thumb'], ['two_thumbs', 'Two thumbs'], ['propped', 'Propped'], ['desk', 'Desk'], ['far', 'Across room']], 'auto'],
   ['fill', 'Full screen', [['fit', 'Keep shape'], ['fill', 'Fill screen']], 'fit'],
+  // A phone on its side has room for the lanes only if they take the whole screen: Play can take it for them.
+  ['sideways', 'On its side', [['page', 'In the page'], ['full', 'Fills the screen on Play']], 'page'],
   ['share', 'Lane room', [[1, 'All room'], [0.9, 'Most'], [0.8, 'More ground']], 1],
   ['size', 'Cabinet', [['fit', 'Fit'], [0.86, 'Small'], [1, 'Medium'], [1.16, 'Large'], [1.32, 'Larger']], 'fit'],
   ['wide', 'Width', [['page', 'Column'], ['window', 'Full window']], 'page'],
@@ -189,7 +191,7 @@ export const SETUP = Object.freeze([
 /* The sheet in sections, each with its icon (icons.mjs). Every SETUP row belongs to one section. */
 /** @type {ReadonlyArray<[string, string, string, string[]]>} */
 export const SETUP_GROUPS = Object.freeze([
-  ['screen', 'Screen', 'screen', ['fill', 'share', 'size', 'wide', 'panels', 'panelsAt', 'heightsShown', 'focusOnPlay']],
+  ['screen', 'Screen', 'screen', ['fill', 'sideways', 'share', 'size', 'wide', 'panels', 'panelsAt', 'heightsShown', 'focusOnPlay']],
   ['controls', 'Buttons and arrows', 'controls', ['controls', 'controlsAt', 'arrows', 'controlsPlace', 'buttons', 'buttonsSwap', 'controlsSize']],
   ['touch', 'Taps and swipes', 'touch', ['tap', 'doubleTap', 'swipeUp']],
   ['story', 'Where the story runs', 'book', ['storyAt', 'storyIn', 'storyMotion', 'storyLine']],

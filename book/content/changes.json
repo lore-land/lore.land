@@ -2,6 +2,15 @@
   "note": "Reader-facing release notes for returning readers (modules/reading-switches.mjs). Newest first. Plain words, no internals.",
   "releases": [
     {
+      "release": "2026_12_04.C",
+      "date": "2026-12-04",
+      "notes": [
+        "On a phone turned on its side, Play can take the whole screen for the lanes, with the story and the buttons on the verges (Setup › Screen › On its side; new players start with it). Where a phone will not hand the screen to a page, as on an iPhone, the game now covers the screen as it should, instead of sitting partway up the page.",
+        "The title card’s words fit a narrow board instead of running off its edge.",
+        "Setup is easier to find: in the row of icons above the lanes it keeps its word and a faint gold ground."
+      ]
+    },
+    {
       "release": "2026_12_04.B",
       "date": "2026-12-04",
       "notes": [

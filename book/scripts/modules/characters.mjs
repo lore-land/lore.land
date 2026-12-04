@@ -453,8 +453,9 @@ export function portraitSVG(id, { size = 96, met = true, standalone = false, moo
   mode = standalone ? 'plain' : 'vars';
   palette = c.palette;
   currentMood = mood;
-  // A standalone file is the same every time it is written; in a page, each portrait needs an id of its own.
-  const clip = standalone ? `lore-portrait-clip-${id}` : `lore-portrait-clip-${id}-${(portraitCount += 1).toString(36)}`;
+  // A standalone file is the same every time it is written (at build, with no document); in a page, each portrait
+  // needs an id of its own, standalone or not, or a second one on the page clips by the first one's id.
+  const clip = standalone && typeof document === 'undefined' ? `lore-portrait-clip-${id}` : `lore-portrait-clip-${id}-${(portraitCount += 1).toString(36)}`;
   const vars = !standalone && met ? Object.entries(c.palette).map(([k, v]) => `--lp-${k}: ${v}`).join('; ') : '';
   const label = met ? c.name : `Not met yet${c.first ? `: first in Chapter ${c.first}` : ''}`;
   const body = DRAW[id](f).replace(/\s+/g, ' ');

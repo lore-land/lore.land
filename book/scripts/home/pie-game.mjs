@@ -178,16 +178,16 @@
 
 import { SEGUES, segueFor, chapterWords, safeReturn, describeReturn, leaveBackNote } from '../modules/pie-segues.mjs?v=2026_12_03.A';
 import { carryFor, keepCarry, mimesHold, readCarries, carriesSummary, chapterList, describeLean, leanOf, renderCarriesPanel, PIE_WORDS, LEAN_NAMES, activeCombine, recordHeardTelling, readLoreTies } from '../modules/pie-carries.mjs?v=2026_12_03.A';
-import { collectWonder, KIND_SIGIL } from '../modules/almanac.mjs?v=2026_12_03.A';
+import { collectWonder, KIND_SIGIL } from '../modules/almanac.mjs?v=2026_12_04.C';
 import { SIGHTINGS, readSightings, recordSighting } from '../modules/sightings.mjs?v=2026_11_05.B';
 import { TOTAL_CHAPTERS } from '../modules/book-extent.mjs';
 import { CARDS, CARD_TYPES } from './pie-cards.mjs?v=2026_12_03.E';
-import { turnCard as shelveCard, cardsTurned } from '../modules/collection.mjs?v=2026_12_03.E';
+import { turnCard as shelveCard, cardsTurned } from '../modules/collection.mjs?v=2026_12_04.C';
 import { POWER_SPELLS, WORDS, powersInPlay, takePowersFromAddress, readSpells, describePower, visitSpells, setVisitSpells, powersLink, carryProvenance } from './pie-powers.mjs?v=2026_11_09.F';
 import { loadRules, readRules, writePower, loadParser, RULES_URL } from './pie-spw.mjs?v=2026_12_03.A';
 import { onSurface } from '../modules/spw-live.mjs?v=2026_12_03.A';
-import { CHARACTERS, MODELS, REASONS, remembers, portraitSVG, hasMet, identitySpell as characterSpell } from '../modules/characters.mjs?v=2026_12_03.A';
-import { placeSVG, tropeEmblemSVG, PLACES, COLORS as PLACE_COLORS } from '../modules/panel-art.mjs?v=2026_12_03.A';
+import { CHARACTERS, MODELS, REASONS, remembers, portraitSVG, hasMet, identitySpell as characterSpell } from '../modules/characters.mjs?v=2026_12_04.C';
+import { placeSVG, tropeEmblemSVG, PLACES, COLORS as PLACE_COLORS } from '../modules/panel-art.mjs?v=2026_12_04.C';
 import { renderSpell } from '../modules/spw-spell.mjs?v=2026_12_03.A';
 import { createShow, LEGEND } from './pie-show.mjs?v=2026_11_11.A';
 import { createHeights, clearance, HEIGHTS_DEFAULTS } from './pie-heights.mjs?v=2026_12_03.E';
@@ -202,7 +202,7 @@ import { loadMotifs, readMotifs, TROPES_URL as MOTIFS_URL } from './pie-tropes.m
 import { loadWay, readWay, asideNow, pairFor, takeWayFromAddress } from '../modules/way-through.mjs?v=2026_12_03.A';
 import { loadMechanics, open as unlockOpen, earn, standing, unlockWords, mechanics as unlockMechanics, UNLOCK_EVENT } from '../modules/unlocks.mjs?v=2026_12_03.A';
 import { planPanels, settlePlan, beatOf } from './pie-panels.mjs?v=2026_11_11.A';
-import { IDENTITY, frameFor, shapeOf, SETUP, SETUP_GROUPS, SETUP_CHAPTERS, HOLDS, suggestHold, holdMini, boardLine, readBoardLine, ALLOWED } from './pie-frame.mjs?v=2026_12_04.B';
+import { IDENTITY, frameFor, shapeOf, SETUP, SETUP_GROUPS, SETUP_CHAPTERS, HOLDS, suggestHold, holdMini, boardLine, readBoardLine, ALLOWED } from './pie-frame.mjs?v=2026_12_04.C';
 import { sceneVector, handleOf } from './pie/tune/scene.mjs';
 import { voicePlan, CARRIER_TUNES } from './pie/tune/personality.mjs';
 import { warmthMark, hushMark, hushToast, voiceMark } from './pie/story/eggs.mjs';
@@ -213,7 +213,7 @@ import { vectorOf, deedsFrom, branchOdds, SCHEME_SIGNATURES, schemeChose, chainS
 import { reasonFor } from './pie-reasons.mjs?v=2026_12_03.A';
 import { createPacer, foldedWords } from './pie-pacing.mjs?v=2026_12_03.E';
 import { STAGES, revealStage, noteCrossing, tropeSignals, refrainsFor, loadRhymes } from '../modules/trope-reveal.mjs?v=2026_11_13.B';
-import { cadenceOf } from '../modules/spw-cadence.mjs?v=2026_12_03.A';
+import { cadenceOf } from '../modules/spw-cadence.mjs?v=2026_12_04.C';
 import { gossipFrom, ANT_KINDS, ANT_SAYS, antBerryGift } from './pie-ants.mjs?v=2026_12_03.A';
 import { reactionFor, powerMoments, ended as timersEnded, REACTIONS } from './pie-reactions.mjs?v=2026_12_03.A';
 import { meet as meetCallback, saving as callbacksSaving, wordsOf as callbackWords, jokeDeed, QUOTED as CALLBACK_CHAPTERS } from './pie-jokes.mjs?v=2026_12_03.A';
@@ -222,7 +222,7 @@ import { orderAsRead } from '../modules/wish-kitchen.mjs?v=2026_12_03.A';
 import { initLive, GIFT_ART, BOON_ROSE, liveFound, markLiveFound } from './pie-live.mjs?v=2026_11_13.A';
 import { initStoryLane } from './pie-story-lane.mjs?v=2026_12_04.B';
 import { initPieDraw } from './pie-draw.mjs?v=2026_12_03.E';
-import { initPieSetupUI } from './pie-setup-ui.mjs?v=2026_12_03.A';
+import { initPieSetupUI } from './pie-setup-ui.mjs?v=2026_12_04.C';
 import { FINDS, HAGGLE_BEATS, readFind, deedOf, opens as findOpens, take as takeFind } from './pie-finds.mjs?v=2026_11_13.B';
 import { icon, iconForGlyph } from '../modules/icons.mjs?v=2026_12_04.B';
 import { BIAS_EVENT, initBiasFromURL, loadRegisters, warmBiasParser, biased, setBias, readBias, activeBias, biasLayerNote, biasLink, writeBias } from '../modules/spw-bias.mjs?v=2026_12_03.A';
@@ -350,7 +350,10 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
   // The board's frame around the world (pie-frame.mjs): the world exactly, unless a full screen is filled.
   let board = IDENTITY;
   let fullOn = false;   // the voyage has the whole display (fullscreen, or the immersive fallback)
-  const filling = () => fullOn && setting('fill') === 'fill';
+  // Set when Play took the whole screen for a phone on its side (Setup › Screen › On its side): that screen fills.
+  let sidewaysFull = false;
+  const filling = () => fullOn && (setting('fill') === 'fill' || sidewaysFull);
+  const sidewaysPhone = () => window.innerHeight < 30 * 16 && window.innerWidth > window.innerHeight * 1.15 && window.matchMedia('(pointer: coarse)').matches;
   const fillFrame = () => ctx.fillRect(board.x0, board.y0, board.w, board.h);
   const setting = (key) => { const def = SETUP.find(([k]) => k === key)?.[3]; return record.view[key] ?? def; };
   const pct = (v) => `${Math.round(v * 100)}%`;
@@ -4115,6 +4118,11 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
   };
 
   const start = () => {
+    // A phone on its side (Setup › Screen › On its side): Play is the gesture that may take the whole screen.
+    if (!fullOn && setting('sideways') === 'full' && sidewaysPhone()) {
+      sidewaysFull = true;
+      root.querySelector('[data-pie-fullscreen]')?.click();
+    }
     colors = palette(voyage);
     if (record.sound) { primeAudio(); setMusicBed(setting('music') === 'full'); }
     wonderEpisodesSeen.clear();
@@ -6746,6 +6754,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     cabinetVoyage, setupOut, screenBox, holdNow,
     syncConductorSwing, applySetup, paintSetup, placeSetup, openSetupAt
   } = initPieSetup({
+    fillingNow: filling,
     root, record, W, H, LANES, clamp, nodeOf,
     SETUP, SETUP_GROUPS, SETUP_CHAPTERS, HOLDS, HEIGHTS_DEFAULTS, TUNING_DOMAINS, TUNING_KEY,
     CARRIERS, carrierStats, CHARACTERS, MODELS, portraitSVG, hasMet, STAGES,
@@ -6900,7 +6909,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     getChosenIntention: () => chosenIntention,
     setChosenIntention: (v) => { chosenIntention = v; },
     getFullOn: () => fullOn,
-    setFullOn: (v) => { fullOn = v; },
+    setFullOn: (v) => { fullOn = v; if (!v) sidewaysFull = false; },
     getBiasRegisters: () => biasRegisters,
     setting, holdNow, domainTune, writeRecord, readVisit,
     applySetup, paintSetup, placeSetup,
@@ -6913,7 +6922,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     (cat.chapters || []).forEach((c) => { if (c.rooms) ROOM_TOTALS[c.number] = c.rooms; });
     paintLore();
   }).catch(() => {}));
-  whenQuiet(() => import('../modules/likeness.mjs?v=2026_12_03.A').then(async (mod) => { await mod.loadLikeness(); likenessMod = mod; setLikenessMod(mod); paintDeck(); }).catch(() => {}));
+  whenQuiet(() => import('../modules/likeness.mjs?v=2026_12_04.C').then(async (mod) => { await mod.loadLikeness(); likenessMod = mod; setLikenessMod(mod); paintDeck(); }).catch(() => {}));
   initBiasFromURL();
   whenQuiet(() => {
     warmBiasParser();

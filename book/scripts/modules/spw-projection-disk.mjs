@@ -48,9 +48,9 @@ import { roomSentence } from './room-signature.mjs?v=2026_11_08.W';
 import {
   loadLikeness, likenessMark, discoveryOf, shownTitle, refreshDiscovery,
   SIGILS, chapterName
-} from './likeness.mjs?v=2026_12_03.A';
-import { CHARACTERS } from './characters.mjs?v=2026_12_03.A';
-import { loadAlmanac } from './almanac.mjs?v=2026_12_03.A';
+} from './likeness.mjs?v=2026_12_04.C';
+import { CHARACTERS } from './characters.mjs?v=2026_12_04.C';
+import { loadAlmanac } from './almanac.mjs?v=2026_12_04.C';
 import {
   STEP, cAbs, cArg, cTurn, cLerp, mobius, alongGeodesic, fromCentre, geodesic, layoutFrom
 } from './spw-disk/geometry.mjs';

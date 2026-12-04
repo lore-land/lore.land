@@ -30,11 +30,11 @@ import { initBindery, nookBinding, coverForBinding } from './bindery.mjs?v=2026_
 import { readStory } from '../modules/story-directions.mjs?v=2026_12_03.A';
 import { chapterWords } from '../modules/pie-segues.mjs?v=2026_12_03.A';
 import { carriesSummary, readCarries, chapterList } from '../modules/pie-carries.mjs?v=2026_12_03.A';
-import { loadPalettes, reconcile, readPaletteState, layersOf } from '../modules/collection.mjs?v=2026_12_03.E';
-import { CHARACTERS, portraitSVG, hasMet } from '../modules/characters.mjs?v=2026_12_03.A';
+import { loadPalettes, reconcile, readPaletteState, layersOf } from '../modules/collection.mjs?v=2026_12_04.C';
+import { CHARACTERS, portraitSVG, hasMet } from '../modules/characters.mjs?v=2026_12_04.C';
 import { loadWay, readWay, asideNow } from '../modules/way-through.mjs?v=2026_12_03.A';
 import { bindSiteResonance, syncDerivedSparks } from '../modules/intrinsic-rewards.mjs?v=2026_12_03.A';
-import { loadLikeness, likenessItem, dressAsset, findSimilar } from '../modules/likeness.mjs?v=2026_12_03.A';
+import { loadLikeness, likenessItem, dressAsset, findSimilar } from '../modules/likeness.mjs?v=2026_12_04.C';
 
 const RESUME_KEY = 'lore.reading.resume-chapter';
 const THEME_KEY = 'lore.monument.theme';
