@@ -7,7 +7,8 @@
  *
  *   wired := way ( " ; " way )*      way := hop ( " → " hop )*      hop := [file] name* [(gloss)]
  *
- * A file is a basename the tree has once (book/scripts/home, book/scripts/modules, book/content/world). A hop with no
+ * A file is a basename the tree has once (book/scripts/home, book/scripts/modules, book/content/world), or a path under
+ * one of them for a module in a subfolder (pie/ui/flows.mjs, the closure modules moved out of pie-game.mjs). A hop with no
  * file is in the file before it. Every hop names something:
  *   in a .mjs file, a declaration of that name (function, const, let, var, class); NAME[key] imports the module and
  *     needs the key on that export (INTRO[boon]);
@@ -44,7 +45,7 @@ export const wiredFiles = (base) => WIRED_DIRS.map((dir) => `${dir}/${base}`).fi
 /** Whether a .mjs source declares a name. @param {string} text @param {string} name */
 export const declares = (text, name) => new RegExp(`(?:^|[\\s;{(,])(?:export\\s+)?(?:async\\s+)?(?:function\\*?\\s+${escape(name)}\\b|(?:const|let|var|class)\\s+${escape(name)}\\b)`, 'm').test(text);
 
-const HOP = /^(?:([\w.-]+\.(?:mjs|json))\s*)?((?:[A-Za-z_$][\w$-]*(?:\[[\w-]+\])?\s*)*)(?:\(([^)]*)\))?$/;
+const HOP = /^(?:((?:[\w.-]+\/)*[\w.-]+\.(?:mjs|json))\s*)?((?:[A-Za-z_$][\w$-]*(?:\[[\w-]+\])?\s*)*)(?:\(([^)]*)\))?$/;
 const ONE_WORD = /^[A-Za-z_][\w-]*$/;
 
 /**

@@ -2,7 +2,7 @@
  * chapter/motifs.mjs — Optional Midjourney motif vault panel, ambient motif overlay,
  * and per-chapter sigil module mounting.
  */
-import { withCacheContext } from '../modules/cache-context.mjs?v=2026_12_04.G';
+import { withCacheContext } from '../modules/cache-context.mjs?v=2026_12_04.H';
 import { TOTAL_CHAPTERS } from '../modules/book-extent.mjs';
 import { chapterSeedMap } from '../home/seeds.mjs?v=2026_11_08.N';
 import { withSiteBase } from '../modules/spw-routing.mjs?v=2026_03_02.A';

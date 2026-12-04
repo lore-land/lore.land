@@ -2,6 +2,13 @@
   "note": "Reader-facing release notes for returning readers (modules/reading-switches.mjs). Newest first. Plain words, no internals.",
   "releases": [
     {
+      "release": "2026_12_04.H",
+      "date": "2026-12-04",
+      "notes": [
+        "Exactly One Pie’s code is arranged in smaller parts, so its words going by, its rows, recipes, steps and berries can each be tuned on their own. Nothing you play changes."
+      ]
+    },
+    {
       "release": "2026_12_04.G",
       "date": "2026-12-04",
       "notes": [

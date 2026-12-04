@@ -1,7 +1,7 @@
 // @ts-check
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readGameSource } from '../game-sources.mjs';
 import { HEART, HEART_EVENTS, edgeHolds, handsOf, heartAfter, heartDrift, moodOfHeart, stepAtEdge } from './heart.mjs';
 
 test('kindness and deftness raise the heart, a knock lowers it, and it stays between 0 and 1', () => {
@@ -13,7 +13,7 @@ test('kindness and deftness raise the heart, a knock lowers it, and it stays bet
 });
 
 test('every event the heart answers is one the game raises', () => {
-  const game = ['../../pie-game.mjs', './garden-run.mjs'].map((f) => readFileSync(new URL(f, import.meta.url), 'utf8')).join('\n');
+  const game = readGameSource();
   Object.keys(HEART_EVENTS).forEach((event) => assert.ok(game.includes(`'${event}'`), `${event} is never raised`));
 });
 

@@ -1,13 +1,13 @@
 // @ts-check
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readGameSource } from '../game-sources.mjs';
 import { CRAFTS, DRILLS, RUNGS, dareFor, dareStanding, craftOfEvent, perksOf, rungOf, standingOf, STEADY_COBBLES } from './crafts.mjs';
 import { CHARACTERS } from '../../../modules/characters.mjs';
 import { CHAPTER_SCENE } from '../../pie-world.mjs';
 
 test('every craft is taught by someone the book has, and counts an event the lanes already raise', () => {
-  const game = ['../../pie-game.mjs', './garden-run.mjs'].map((f) => readFileSync(new URL(f, import.meta.url), 'utf8')).join('\n');
+  const game = readGameSource();
   CRAFTS.forEach((craft) => {
     assert.ok(CHARACTERS[craft.teacher], `${craft.id}: ${craft.teacher} is not in the registry`);
     assert.ok(game.includes(`'${craft.event}'`), `${craft.id}: the game never raises ${craft.event}`);

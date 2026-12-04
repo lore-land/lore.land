@@ -446,7 +446,7 @@
         },
         "into_story": {
           "says": "Foiled, he blurts a line of lore that grounds itself in a chapter of the book.",
-          "wired": "pie-game.mjs foil → speak → pie-lore.json lines"
+          "wired": "pie-game.mjs foil → pie/ui/flows.mjs speak → pie-lore.json lines"
         }
       },
       "finds": [
@@ -1262,7 +1262,7 @@
         },
         "into_story": {
           "says": "Torch-ants kept in the lanes are kept in the almanac and light the chapter's inventory.",
-          "wired": "pie-game.mjs keep → almanac.mjs collectWonder → chapter-inventory.mjs initChapterInventory"
+          "wired": "pie/sim/berries-run.mjs keep → almanac.mjs collectWonder → chapter-inventory.mjs initChapterInventory"
         }
       },
       "rhymes": [

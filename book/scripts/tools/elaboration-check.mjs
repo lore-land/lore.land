@@ -12,6 +12,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { STAGES, LANES_MOMENTS, revealStage, stageWords, stageSpw, chambersOf, noteCrossing, tropeSignals, setRhymes, refrainsFor } from '../modules/trope-reveal.mjs';
+import { readGameSource } from '../home/pie/game-sources.mjs';
 import { TOTAL_CHAPTERS } from '../modules/book-extent.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -40,11 +41,11 @@ for (const t of tropes) {
 }
 
 // Every trope can be met by play: a thing of its kinds passed, or a moment of the carry the game meets it at
-// (faces.lanes.moments, held to LANES_MOMENTS, each one called in pie-game.mjs). A trope with neither could turn only at
+// (faces.lanes.moments, held to LANES_MOMENTS, each one called in the game: pie-game.mjs and its closure modules, pie/game-sources.mjs). A trope with neither could turn only at
 // the desk.
-const game = readFileSync(resolve(ROOT, 'book/scripts/home/pie-game.mjs'), 'utf8');
+const game = readGameSource();
 const metIn = (/** @type {string} */ moment) => new RegExp(`metAt\\('${moment}'\\)`).test(game);
-LANES_MOMENTS.forEach((moment) => { if (!metIn(moment)) fail(`pie-game.mjs never meets the moment ${moment} (metAt('${moment}'))`); });
+LANES_MOMENTS.forEach((moment) => { if (!metIn(moment)) fail(`the game never meets the moment ${moment} (metAt('${moment}'))`); });
 for (const t of tropes) {
   const kinds = t.faces?.lanes?.kinds || [];
   const moments = t.faces?.lanes?.moments || [];

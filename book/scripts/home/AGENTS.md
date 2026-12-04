@@ -53,11 +53,17 @@ Loaded when working on the home page or *Exactly One Pie* (`pie-game.mjs`, `pie-
 - `aria-mirror.mjs` (`// @ts-check`) — standard polite `role="status"` DOM readout mirror (`formatBoardReadout`, `createAriaMirror`, triggered on `R` or significant board shifts; zero Origin Trials).
 - `record.mjs` — board geometry constants (`W`, `H`, `LANES`, `LANE_W`, `PLAYER_Y`, `ROWS`, `rowY`), `localStorage` record helpers, discovery counts, palette/channel mixing.
 - `input.mjs` — keyboard (including `R` ARIA readout), pointer drag/flick/tap, touch buttons, `ResizeObserver`, theme `MutationObserver`, sound toggle.
+- The closure modules (2026-12-04), moved out of `pie-game.mjs` without changing behaviour, each `init…(deps)` returning the names the game calls. Values come in by value; the game’s changing state (`run`, `state`, `record`, `colors`, …) and anything made later in `pie-game.mjs` come in as getters (`getRun()`) or lazy calls. To move another section, keep that rule: nothing the module reads may be captured before it exists.
+  - `rows-run.mjs` `initRowsRun` — `difficulty`, `makeThing`, `spawnRow` (every row leaves a way through; a ditch at most once in `DITCH_EVERY` rows), `hits`.
+  - `recipes-run.mjs` `initRecipesRun` — the recipe now, the sill (`poseSill`, `answerSill`), the bowl, `catchInto`, `bakeRecipe`, `creditIngredient`, and the jazz side (`maneuver`, motif tension, `tickMotifInterpreter`).
+  - `stepping.mjs` `initStepping` — `step`, `climb`, the hop (`jump`, `hopPhase`, `inHang`, `jumpLift`, `airborne`), `shove`.
+  - `berries-run.mjs` `initBerriesRun` — `laneAt`, the berries’ foretelling (`foretell`, `tickForetold`, `FORETOLD`, `BOON_GLIMPSES`, `boneFlavour`), `applyPower`, `tickEcology`, and a wonder’s sway, reach, keeping and the Egg met.
 
 ### `pie/ui/` — Interactive chrome & workbench
 - `setup.mjs` — Setup drawer/sheet: its chapters (`SETUP_CHAPTERS` in `pie-frame.mjs`) and sections, the find field, every row with its own way back, layout presets, hold selection, `^board{}` line UI, sound clusters, cabinet/story-strip resize grips, pinch/wheel zoom. `setChoice(key, value)` is the one path a choice takes.
 - `setup-tabs.mjs` — the drawn sections: the reading specimen, palette cards and the hour's readout, the company under the hat, tropes as far as the reader has come, the trials the lanes read, and `applyLook` (the voyage's reading and palette attributes). `LIVE_DIALS` lists the tuning dials something reads; a dial with no reader is not shown.
 - `cards.mjs` — `SPRITES` legend & recipe previews, lore shelf, almanac/QA cards, Ask mode inspection, card reveal queue, start card modes.
+- `flows.mjs` `initFlows` — the chapter’s words going by and its wonders beside them (`paintFlows`, `markWonder`, `marked`), the now panel (`paintNow`, `leanWhyText`), `tickFlows`, and what a pie says next (`speak`); `flowProse` and the flow measure’s getter and setter for Setup.
 - `workbench.mjs` — Spw power-up bench, scrubbable tuning desk, universal `pasteSpell` router, thumbs pad, view/show/bias/points panels, fullscreen manager, asset manifest sheet.
 
 ### `pie/tune/`, `pie/story/`, `pie/menu/`

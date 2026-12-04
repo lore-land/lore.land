@@ -1,9 +1,9 @@
 // @ts-check
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { challengeOf, presetOf, PRESETS, DIALS } from './challenge.mjs';
 import { gradeOf, phraseAfter, TIMING } from './timing.mjs';
+import { readGameSource } from '../game-sources.mjs';
 import { SETUP } from '../../pie-frame.mjs';
 
 test('at the book’s own settings every number is what the lanes used before', () => {
@@ -60,7 +60,7 @@ test('a move is on the beat, on the and, or loose; eight make a phrase, played i
 });
 
 test('the lanes read the challenge from here, not from numbers of their own', () => {
-  const game = readFileSync(new URL('../../pie-game.mjs', import.meta.url), 'utf8');
+  const game = readGameSource();
   assert.ok(!/roadIs === 'gentle' \? 0\.7/.test(game), 'road numbers still inline');
   assert.ok(!/\{ few: 0\.45, many: 1\.9 \}/.test(game), 'clown numbers still inline');
   assert.ok(!/\broadIs\b|setting\('(road|clowns|knocks|edge|settling|motive)'\)/.test(game), 'a challenge dial read around challenge.mjs');
