@@ -171,6 +171,44 @@
   }
 }
 
+#>workbench_derivation_provenance
+^"derivation_provenance"{
+  .status: "Proposed read-only extension to the existing Workbench readers."
+  &projection: ~"./projection.spw#lore_land_surfaces_projection"
+  &walks: ~"./walk-tooling.spw#walk_intermediate_forms"
+  &pacing: ~"../caches/novel-pacing.spw#novel_pacing_expansion_review"
+
+  experiment: "Take one seed and prepare a reading route, a game rehearsal and a score cue. The seed is the shared input. A binding supplies what changes between trials. The evaluator says what each product depends on, which transformations ran, and in what order. Compare the products side by side."
+  first_slice: "Start with hydrateSnippet and expand. Return a preview and dependencies together. Include the template source revision and span, inserted binding names and their origins, and the transform version. Reuse the existing literal ranges where available. Add output spans for substitutions so inspection can point back to both the template and the supplied value."
+  composition: "Allow a checked preview to become input to another transform. Preserve the ordered steps so measure-before-action and measure-after-action keep different traces. Cache pure results by the ordered inputs, versions and resolution context. A live award goes through the host's game action path."
+  limits: "Expose citation reach in a local inspection view. A prolific seed might appear in five tools because it was easy to project. Treat that count like the prose word count. Lore.land makes the editorial decision about which examples to promote and how much of a chapter a scene deserves."
+  acceptance: [
+    "Rename a display label and see which previews change. Change a binding and trace every affected span to its input.",
+    "Swap two order-sensitive transforms and inspect the changed result and step order. Two identical trials should agree with and without a cache hit.",
+    "An unresolved anchor identifies the citing expression and leaves the last usable preview visible with its revision. A workshop preview exposes no path that writes chapter prose or a player award."
+  ]
+}
+
+#>workbench_chapter_indexing
+^"chapter_indexing"{
+  .observed_at: "39bea1be (lore.land pin)"
+  &chapter: ~"../chapters/16.spw#chapter_16"
+  &catalog: ~"../chapters/index.spw#chapter_canon_index"
+  &walks: ~"./prepositional-walks.spw#lore_land_surfaces_prepositional_walks"
+
+  expression: "Chapter 16 already has ^chapter[16] as its made-of expression. The lexer gives 16 a NUMBER token. The chapter metadata uses ^[chapter/16], the catalog row is c16, and the published anchor is chapter_16. These names serve different lookups today."
+  placement: "Bare chapter[16] puts the frame on the expression. ^chapter[16] puts the frame on the Operation. @chapter[16] puts the frame on the containing expression beside a Reference named chapter. @chapter/16 is one Reference whose path includes 16. In ^chapter(16) the Scope belongs to the expression. In ^chapter<16> the Operation holds a shell Capsule."
+  address: "A line starting #>chapter[16] reads whole and declares the anchor chapter. Repeating it with 17 makes the same name. A quoted PathRef ending in #chapter[16] keeps the full fragment, which resolveFragment cannot find. The plain #chapter_16 fragment resolves to the metadata in the existing mirror."
+  selector: "The Spw.q parser rejects bare 16 inside a frame selector. The accepted ^\"chapter\" / [\"16\"] returns the nested Frame on line 16 of the mirror. It also admits quoted 16 and deeper matching frames in the test specimen. It is a way to inspect candidates."
+  lookup: "Use chapter[16] as the authoring and display form for the chapter key. Treat the key as a chapter number in the mounted canon, with room signatures under that chapter. Keep the existing c16 registry row and #chapter_16 citation usable. Resolve the key through the mounted chapter catalog before opening a source, room or playable chapter."
+  proposal: "Give Workbench a typed match for an immediately attached frame, with the operator label and ordered typed arguments available together. Reuse the parse, exact spans and boundary owner. Start with a selector product so the comparison rules can settle before any change to the lexer or fragment syntax."
+  acceptance: [
+    "Match the unquoted decimal 16 in ^chapter[16] and reject a nested ^room[16], a quoted 16 and additional frame arguments for the single chapter key. Keep the typed argument and its source spelling.",
+    "Give chapter[016] an explicit consumer policy. Keep its source bytes. To avoid silent aliases, suggest the canonical spelling chapter[16]. Preserve 01 in file paths where padding is a routing convention.",
+    "If #>chapter[16] is meant as an anchor, diagnose the ignored index and suggest the existing chapter_16 address. If framed anchors become a later language feature, leave stable aliases and test migration in both the CLI and LSP."
+  ]
+}
+
 ^"left_right_gradient_and_step_abstraction"{
   thesis: "Unify the four competing spatial readings across factshift.center and spw-workbench (Where vs How, Opening vs Closing Brace, Objective vs Subjective, and Prefix Arms vs Postfix Discharges) into a single Contravariant-to-Covariant Frame Gradient."
   unified_polarity: {

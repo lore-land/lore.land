@@ -23,6 +23,7 @@
   record: ~"../../book/scripts/home/pie/sim/record.mjs"
   audio: ~"./sound-and-voice.spw#lore_land_surfaces_sound_and_voice"
   score: ~"../../book/scripts/home/pie/audio/scored-plans.mjs"
+  expansion_review: ~"../caches/novel-pacing.spw#novel_pacing_expansion_review"
 }
 
 #>walk_tooling_clusters
@@ -40,12 +41,15 @@
   crossing: "Return a small description for one move. Carry its edge id, the previous and next addresses, the reason that edge is available, and any choice made. A passage link, stage cue or musical answer can read the same description."
   receipt: "A completed encounter may record an id, the walk and edge, the result, the rules version and the run id. The result comes from the game's existing rules. A route preview, parsed expression or exported link carries no evidence that the move was played."
   migration: "Start from the current spw:walk JSON result. Keep the existing text and JSON output usable while adding alternate edges only when a second consumer needs the plan."
+  provenance: "Carry the source revision, expression span, transform and supplied values into each preview. A room may furnish a timing test, a route stop or a musical cue. Keep the provenance of each product available so common source material can be recognised across the workshop."
 }
 
 #>walk_readable_references
 ^"readable_references"{
   door: "Name the destination and why one might go there. Tide Sill · see how two gates share a turn tells the reader more than an id or a raw path. Use the room name in speech and on the board. Keep chapter, room label, local evidence and source revision available on inspection."
   evidence: "A citation answers where the claim comes from. Put the handle beside a short claim about the scene. Distinguish an authored parallel from a suggested resemblance and a remembered crossing."
+  emphasis: "A frequently cited room becomes more visible. Keep the reason for a workshop example with its citation. Choose the emphasis of the reader's route as an editorial decision."
+  reach: "During author review show which seed supplies a route example, a game rule or a score cue. This is the reach of a source through the tools. The maker can replace a demonstration while keeping the underlying rule and the chapter intact."
   room: "A maintainer sees ~from, &with, ~through and ~to in the route. A player sees where they are leaving, whose company helps, and what waits at the next door. The expression fits in a margin because the room carries its own description."
 }
 
@@ -95,6 +99,8 @@
   music: "Let the lockkeeper's call and the carrier's answer keep a rhythmic relationship across changes of harmony. Give the third chime a clear onset and room to decay. Leave a rest for a mime's signal. Write the cue at the crossing so the same event can cue a line reading, board feedback or musical variation."
   acoustic: "Treat an oak strike and a brass strike as different attacks and decays. Treat the lock's space as a property of how either sound carries. The score's intervals can echo the relationship later in another room. Check whether listeners hear the cue during movement and under dialogue. With the audio muted, verify the same move is clear in the board and its text."
   inspection: "A first reader gets a motive and a move. A curious player can ask why the call works. A composer or maker can inspect voicing, metre, unit assumptions, source and return. Keep those depths on one address."
+  relative_board: "Use Workbench's compare-to-region cue plan as a board preview. A retained named container can sound one familiar phrase. A change of kind can close the old material and open the new one. Compare with the last committed board or a selected rehearsal. Keep a numeric change such as closing speed in the board measurement and in any authored hazard cue."
+  spatial: "On a relation canvas such as factshift.center, show the same old and new parent paths while the shape moves. A change in physics position and a change in Spw containment need different cues. Give the player or creator a text reading and a way back to the two source regions."
 }
 
 #>walk_memory
@@ -118,6 +124,7 @@
 #>walk_tooling_experiment
 ?experiment{
   .walk: "who_can_pass"
+  .selection: "Tide Sill is a replaceable workshop example chosen for its countable timing rule."
   .question: "If timing opens the gate, whose time is the gate using?"
   .trial: "Prepare one reader cue and two short rehearsals at the Tide Sill. In one, the carrier waits for the lockkeeper to call the turn. In the other, the carrier calls it to the next boat. Rejoin at the same feast and compare what the characters know about one another."
   .evidence: "The reader can say why the detour was offered, return to the main path, and name what changed in the second rehearsal. A proof of play stays absent until the game itself records a crossing."

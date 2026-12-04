@@ -80,6 +80,46 @@
   unpublished: "the budgets, their seed tool and a chapter 16 pilot with proposed rooms stay in .studio, unpublished, until the maker moves them"
 }
 
+#>novel_pacing_expansion_review
+^"expansion_review"{
+  .date: "2026-12-04"
+  .scope: "The eleven Book Two chapters expanded in the December 1–2 passes, from chapter 16 through chapter 26."
+  .method: "Compare each expansion commit with its parent. Count paragraph and pull words inside sections, using canonicalText at variant zero and the same word boundaries on both sides. Leave titles, captions, room airs and bracework glosses out. Word counts describe the revision."
+  %prose{ before: 6272 after: 14830 added: 8558 }
+
+  labour_and_return: {
+    &setup: ~"../chapters/16.spw#chapter_16"
+    &return: ~"../chapters/26.spw#chapter_26"
+    %chapter_16{ before: 775 after: 3027 }
+    %chapter_26{ before: 675 after: 1116 }
+    reading: "Broken Crusts by the Tub gives the hidden kitchen workers a supper of their own. At the final feast the washer-up sits with dry hands while Mr. BoonWAP carries plates. Read those rooms together to see whom the town has learned to seat and who now supplies the service."
+  }
+
+  material_choice: {
+    &chapter: ~"../chapters/22.spw#chapter_22"
+    %prose{ before: 548 after: 1063 }
+    reading: "The chute offers descriptions. The porter carries the actual warm tin up three flights, which lets the night school measure a real rim. The extra scene makes somebody do the work implied by the next chapter."
+  }
+
+  rules_in_conflict: {
+    &chapter: ~"../chapters/24.spw#chapter_24"
+    %prose{ before: 530 after: 759 }
+    reading: "The new clerk scene shows that stamping four individually valid rulings would make a crossing impossible. The clerk sets down the stamp. The shutters become a problem someone has to answer for."
+  }
+
+  connective_passages: {
+    &from: ~"../chapters/17.spw#chapter_17"
+    &through: ~"../chapters/18.spw#chapter_18"
+    &to: ~"../chapters/23.spw#chapter_23"
+    reading: "Review the new exits in 17, 18 and 23 side by side. Each points the reader toward the next conceit. Keep the ones whose exit changes what Boof knows, carries or owes, or lets a needed silence land. Try the handoff at the next chapter's opening to see what would be lost if the bridge were shortened."
+  }
+
+  prominent_examples: {
+    &workshop: ~"../surfaces/walk-tooling.spw#walk_tooling_experiment"
+    reading: "Chapter 20's timing rule made it easy to demonstrate routing, arithmetic and cueing. Reusing that rule gave the scene attention across several tools. Record the reason for the example so ease of demonstration can stay visible when choosing which scenes should recur."
+  }
+}
+
 ?open[
   "How long is a book: about 52000 words (4000 a chapter) or nearer 80000 (about 6150)?"
   "Does every chapter start equal, or do some carry more?"
