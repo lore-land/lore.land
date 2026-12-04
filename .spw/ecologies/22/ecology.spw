@@ -1,4 +1,4 @@
-# Chapter 22 Ecology — Three Roofs Higher
+# Chapter 22 Ecology — The Chute That Delivers Descriptions
 # Composed by .spw/tools/ecology-compose.mjs (npm run spw:ecology) from the chapter JSON, likeness, almanac, pie levels
 # and the plates manifest. ^"biome" and ^"craft" are authored and kept; every other block is measured and rewritten.
 #>chapter_22_ecology
@@ -14,7 +14,7 @@
   chapter: 22
   book: 2
   ring: 9
-  title: "Three Roofs Higher"
+  title: "The Chute That Delivers Descriptions"
   mood: "labyrinth"
   period: "winter"
   logline: "Behind the guild basements, a sloped copper parcel chute turns every bundle into a description of what someone else packed — so the Boonberry Fool shares a word with Boof and the porter carries the warm tin by hand."

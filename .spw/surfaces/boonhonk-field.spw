@@ -1,0 +1,98 @@
+# The boonhonk field: a ring of thirteen read as arithmetic, and as music
+# Each book is thirteen chapters and thirteen is prime, so the chapters of a ring are the field of thirteen elements:
+# they add, multiply and divide, and every chapter but the last has an answer. Written 2026-12-04 from the octave-twin
+# rubric (substrate.spw titles) and the ring rule (index.spw ~direction). Nothing here changes a chapter, a level or a
+# tune; it names structure the books already have so a reading, a level or a melody can use it. Numbers checked by hand
+# and by a script on the day (the doubling walk visits all twelve; the cosets partition them).
+#>lore_land_surfaces_boonhonk_field
+#:surface #!architecture
+#:layer #!semantics
+#:status #!seeded
+
+~<rationale>{
+  The books were made rings of thirteen for the shape of a day. Thirteen is also prime, which is luckier than it sounds: the chapters of a ring can be added and multiplied, and every one but the last can be undone. Boon and honk are an opening and its answer, and in this field each chapter has an answer chapter, a mirror chapter and a place in a chord. The last chapter of each ring is the zero: the blank line, the uneven slice, the rest in the music. A dog can read it as a map, a reader as a set of rhymes, and the game as a key signature. None of it is a rule the prose must obey. A pair is a rhyme to try.
+}
+
+^"elements"{
+  .note: "which chapter is which number"
+  ring: "chapter n of any book is n mod 13; Book One is 1 to 13 and Book Two 14 to 26, so 14 is 1 again, 25 is 12, and 26 is 0"
+  octave: "the 2026-11-27 rubric already calls n and n+13 octave twins; in the field they are the same element, and in the music the same note an octave up (Thursday and Dawn, an eye and a nose, a furrow kept open and a place held open at the bakehouse door)"
+  third_book: "a third ring, 27 to 39, would be the next octave; its chords and answers are already decided by this one"
+}
+
+^"zero"{
+  chapters: [13, 26]
+  .note: "the one element with no inverse: you cannot divide by it, and adding it changes nothing"
+  reading: "The Blank Last Line and The Feast of the Uneven Slice: each ring ends where nothing can be undone and where everything is still there; the next ring starts from it"
+  music: "a rest"
+  care: "zero is not nothing: it is the place the next wish is made, the slice that spilled and was not cleaned, the line left blank on purpose"
+}
+
+^"mirrors"{
+  .note: "additive inverses: pairs that add up to the ring, n + m = 13"
+  pairs: "1 and 12 · 2 and 11 · 3 and 10 · 4 and 9 · 5 and 8 · 6 and 7"
+  reading: "the maps that will not hold the egg, and the furrow kept open for whatever arrives; the companion found, and the egg taken; the helper with a price, and the frame that bears what it is asked; the key filed too small, and the rack with an egg-shaped gap; the first WAP, and the oath"
+  music: "mirror chapters sound a tritone apart (minus one is two to the sixth), the widest distance the twelve notes allow"
+}
+
+^"answers"{
+  .note: "multiplicative inverses: pairs whose product is one, n × m ≡ 1"
+  pairs: "1 answers itself · 12 answers itself · 2 and 7 · 3 and 9 · 4 and 10 · 5 and 8 · 6 and 11"
+  reading: "The Grove Answers a Beat Late and The Shadow Price: each is something that comes back later than it was sent. A Discount Genie on the Salt-Whale Roads and Eight Honks and a Turnip: a helper who prices everything, and a fool who returns everything changed. The Largest Key Ever Cut and Nothing Painted, Nothing Glued: a law that will not fit, and a frame that holds. Forgiven into Glass and The Crown Was Wasps: a city that forgives a knock, and an empire that stings"
+  music: "an answer is the melodic inversion of its chapter around chapter one's note: the interval up becomes the same interval down (=develop already has inversion and answer as moves)"
+  self: "1 and 12, the first chapter and the wish, are each their own answer: plus and minus one"
+}
+
+^"imaginary"{
+  chapters: [5, 8]
+  .note: "five times five is twenty-five, which is twelve, which is minus one: five and eight are the field's square roots of minus one"
+  reading: "the one pair that is both mirror and answer of each other. The Crickets Who Hush at a Lie and The Well That Brings Up Faces: a hush, and a face that is not there. Imaginary things are the mime's material; this is where the arithmetic keeps them"
+  octave: "18 and 21 in Book Two: the bell that goes white with flour, and the city read from fourteen inches"
+}
+
+^"chords"{
+  .note: "cosets of the cube roots of one, {1, 3, 9}: four triads that share the twelve chapters between them"
+  triads: "1 3 9 · 2 5 6 · 4 10 12 · 7 8 11"
+  berries: "inside a triad a, 3a, 9a, a reading may lean the three chapters boon, bane, bone in that order; three is the field's own number for them"
+  music: "four augmented triads, the chords that divide the octave into three equal parts"
+}
+
+^"quarters"{
+  .note: "cosets of the fourth roots of one, {1, 5, 8, 12}, which are plus one, the two imaginary chapters and minus one"
+  quartets: "1 5 8 12 · 2 3 10 11 · 4 6 7 9"
+  music: "three diminished sevenths, the chords that divide the octave into four"
+  table: "every chapter but the zero sits in exactly one triad and one quartet, so the twelve make a table of three rows and four columns, the way the twelve notes do"
+}
+
+^"walks"{
+  .note: "reading orders the arithmetic offers; none replaces Continue"
+  doubling: "1 2 4 8 3 6 12 11 9 5 10 7: two generates the ring, so doubling from one visits every chapter once before it comes home. A honk doubles; this is the order of honks"
+  fifths: "1 11 4 5 3 7 12 2 9 8 10 6: the same walk in steps of eleven, the circle of fifths"
+}
+
+^"pitch"{
+  .note: "each chapter as a number of semitones above chapter one's note, by how many doublings reach it"
+  semitones: "1:0 2:1 3:4 4:2 5:9 6:5 7:11 8:3 9:8 10:10 11:7 12:6 13:rest"
+  rules: "multiplying chapters adds their intervals (a transposition); a mirror is a tritone; an answer is an inversion; the doubling walk is the chromatic scale"
+  levels: "the levels in pie-levels.spw keep the roots they have. A level whose root followed this table would be a trial a player turns on, so regulars keep the music they know"
+}
+
+^"depths"{
+  .note: "one wonder told at three depths, so the same share works for a child, a curious adult and someone deciding on graduate school (arcs.spw .depth_ladder)"
+  wonder: "thirteen chapters in a ring, and every chapter but the last has a partner that undoes it"
+  depth: "thirteen is prime, so the ring is a field; doubling visits every chapter once, which is why the honks can count the whole book"
+  seminar: "finite fields and Galois theory; the discrete logarithm (the same hard problem under much of modern cryptography); musical set theory and the neo-Riemannian reading of the twelve notes as a group; a thesis could ask which structures in a serial narrative survive being read as a group action, and whether readers feel them"
+}
+
+!guards[
+  "The arithmetic reads the books; it never explains the Egg, the figure or a wish"
+  "A pair is a rhyme to try in a title, a plate or a tune, never a constraint the prose must satisfy"
+  "No chapter is ranked by its number, and the zero is never called empty"
+  "Nothing here changes a level, a key or a reading order until the maker turns it on"
+]
+
+?open[
+  "Should the doubling walk be offered as a reading order, a telling a reader can choose and nobody must"
+  "Should a level take its root from the pitch table, as a Setup row that starts off"
+  "Do the four triads want plates: one picture for each chord of three chapters"
+]

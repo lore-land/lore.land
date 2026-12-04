@@ -389,7 +389,7 @@
   finish: "painterly-graphic hybrid; visible grain; edges soften into dark rather than crop — a plate is a held moment, not a screenshot"
 }
 
-^"plate"[01: "Dawn in Boon.land"]{
+^"plate"[01: "The Maps That Look Away"]{
   status: grounded
   source_scenes: "book/content/chapters/01.json — six scene blocks, all live"
   chosen_scene: "The Missing Measure (Commons Scale dawn)"
@@ -412,7 +412,7 @@
 ^"scene_seeds"[
   .note: "drafts in the ch01 scene voice — vantage/light/scent/edges/hint — one per ungrounded chamber. Staked to logline + epigraph; mood word steers the palette lean."
 
-  ^seed[02: "The Egg a Breath Behind"]{
+  ^seed[02: "The Grove Answers a Beat Late"]{
     status: grounded
     <grounded>{
       &projection: { json: ~"book/content/chapters/02.json#sections.3" mirror: ~".spw/chapters/02.spw" }
@@ -436,7 +436,7 @@
     open: "does the grove echo sound only, or scent and light too? The seed assumes all three; prose may want it narrower."
   }
 
-  ^seed[03: "The Salt-Whale Roads"]{
+  ^seed[03: "A Discount Genie on the Salt-Whale Roads"]{
     status: draft
     stakes: { logline: "Routes older than the map begin to answer.", epigraph: "A path is a promise with dust on it." }
     proposed_scene: {
@@ -474,7 +474,7 @@
     open: "is the council standing or seated? Standing reads urgent; seated reads durable. The chamber's prose should decide the plate."
   }
 
-  ^seed[05: "Still Paying the Note"]{
+  ^seed[05: "The Crickets Who Hush at a Lie"]{
     status: draft
     stakes: { logline: "Calm outside. Fracture in the ledger.", epigraph: "Silence is not empty; it is unreconciled." }
     proposed_scene: {
@@ -493,7 +493,7 @@
     open: "does the crack glow berry-dark or read as pure absence? Absence is quieter and maybe truer to 'song' mood inverted."
   }
 
-  ^seed[06: "Lanterns of Bonk City"]{
+  ^seed[06: "Forgiven into Glass"]{
     status: draft
     stakes: { logline: "Impact becomes civic light.", epigraph: "A collision is only noise until someone names what it illuminated." }
     proposed_scene: {
@@ -512,7 +512,7 @@
     open: "is the bell-lighting real Bonk City mechanics or plate poetry? If real, it belongs in prose before the plate ships."
   }
 
-  ^seed[07: "Blueberry Oath"]{
+  ^seed[07: "The Shadow Price"]{
     status: draft
     stakes: { logline: "A binding made in public, paid in private.", epigraph: "An oath is a contract that remembers your face." }
     proposed_scene: {
@@ -531,7 +531,7 @@
     open: "how overt is the shadow's misalignment? A degree reads as dread; more reads as horror. The chamber's shadow-mood should calibrate it."
   }
 
-  ^seed[08: "Songs of the Watering Eye"]{
+  ^seed[08: "The Well That Brings Up Faces"]{
     status: draft
     stakes: { logline: "Memory resonates until it names a debt.", epigraph: "Water keeps every face it has ever held, briefly." }
     proposed_scene: {
@@ -550,7 +550,7 @@
     open: "does Boof's own reflection appear among the kept faces? If yes, the plate quietly claims the dog has been here before the story says so."
   }
 
-  ^seed[09: "Shards of Nine Honks"]{
+  ^seed[09: "Eight Honks and a Turnip"]{
     status: draft
     stakes: { logline: "Signal scatters. Collection begins.", epigraph: "A broadcast that breaks is still a map of who was listening." }
     proposed_scene: {
@@ -569,7 +569,7 @@
     open: "are the honks sound-made-solid (canon-forward) or falling signal-glass (image-forward)? The prose should own this before the plate does."
   }
 
-  ^seed[10: "Bone.land Answers in Oak"]{
+  ^seed[10: "Nothing Painted, Nothing Glued"]{
     status: draft
     stakes: { logline: "Structure shakes the veil and holds.", epigraph: "Skeleton first; ornament after the load path is honest." }
     proposed_scene: {

@@ -1,4 +1,4 @@
-# Chapter 06 Ecology — Lanterns of Bonk City
+# Chapter 06 Ecology — Forgiven into Glass
 # Composed by .spw/tools/ecology-compose.mjs (npm run spw:ecology) from the chapter JSON, likeness, almanac, pie levels
 # and the plates manifest. ^"biome" and ^"craft" are authored and kept; every other block is measured and rewritten.
 #>chapter_06_ecology
@@ -14,7 +14,7 @@
   chapter: 6
   book: 1
   ring: 6
-  title: "Lanterns of Bonk City"
+  title: "Forgiven into Glass"
   mood: "labyrinth"
   period: "spring"
   logline: "In a labyrinth of lantern-light, Mr. BoonWAP — a warm pie who serves himself and is never smaller — asks Boof the one question she cannot answer yet."

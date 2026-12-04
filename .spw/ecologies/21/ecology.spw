@@ -1,4 +1,4 @@
-# Chapter 21 Ecology — At the Nose of the Work
+# Chapter 21 Ecology — Fourteen Inches Off the Cobbles
 # Composed by .spw/tools/ecology-compose.mjs (npm run spw:ecology) from the chapter JSON, likeness, almanac, pie levels
 # and the plates manifest. ^"biome" and ^"craft" are authored and kept; every other block is measured and rewritten.
 #>chapter_21_ecology
@@ -14,7 +14,7 @@
   chapter: 21
   book: 2
   ring: 8
-  title: "At the Nose of the Work"
+  title: "Fourteen Inches Off the Cobbles"
   mood: "path"
   period: "winter"
   logline: "Read strictly from fourteen inches off the cobblestones, Bonk City's warm wet rings, dropped berry crumbs, boot polish, and grate steam tell the whole civic plot tall tables hide."
@@ -92,7 +92,7 @@
   cast: "boof 5"
   tropes: "glimpse plain-lines right-angle-companion"
   wonders_echoed: "torch-ants chime-gutters build-where-it-leans found-line"
-  %title_on_page: 1
+  %title_on_page: 0.75
   %biome_on_page: 0.62
 }
 

@@ -1,10 +1,11 @@
 {
   "chapterNumber": 20,
-  "title": "Two Springs Under the Sill",
+  "title": "Every Third Chime",
   "logline": "At a swollen canal lock where sweetened brine meets bitter orchard runoff, the gates learn to share one chamber by taking turns every third chime — while a dry-bank mime and a re-sweetened Mr. BaneWAP test where courtesy ends.",
+  "hub": "Swollen lock gates let sweet brine and bitter runoff pass by taking turns every third chime, while Mr. BaneWAP sits quietly tasting bitter jam.",
   "epigraph": "Two waters need never pretend to be one in order to share a sill.",
   "inWhich": "two canal gates share a swollen sill by taking turns every third chime, while Mr. BaneWAP tastes bitter jam",
-  "description": "Chapter 20 of Lore.Land: Two Springs Under the Sill. Where Boon.land's sweet canal meets bitter orchard runoff, wet oak lock gates swell shut under a close winter moon. A dry-bank mime guards a quiet yard, seam-otters knot rush reeds, and a re-sweetened Mr. BaneWAP samples bitter orchard jam on the stone coping wall as the chamber learns to alternate every third chime.",
+  "description": "Chapter 20 of Lore.Land: Every Third Chime. Where Boon.land's sweet canal meets bitter orchard runoff, wet oak lock gates swell shut under a close winter moon. A dry-bank mime guards a quiet yard, seam-otters knot rush reeds, and a re-sweetened Mr. BaneWAP samples bitter orchard jam on the stone coping wall as the chamber learns to alternate every third chime.",
   "mood": "path",
   "period": "winter",
   "pillars": [
@@ -51,7 +52,7 @@
       "kicker": "Twinned"
     },
     {
-      "label": "Chamber 21 · At the Nose of the Work",
+      "label": "Chamber 21 · Fourteen Inches Off the Cobbles",
       "href": "/book/chapter/21/",
       "kicker": "Next"
     }
@@ -186,7 +187,7 @@
         "width": 1280,
         "height": 720
       },
-      "figcaption": "Two Springs Under the Sill: alternating gates every third chime lets both waters pass without blending."
+      "figcaption": "Every Third Chime: alternating gates every third chime lets both waters pass without blending."
     },
     {
       "type": "custom-mirror",

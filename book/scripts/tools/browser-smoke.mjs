@@ -880,7 +880,7 @@ const SCENARIOS = [
     await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
     await page.waitFor(`__pieTest.state === 'running' && __pieTest.run?.leg`);
     const sill = await page.ev(`__pieTest.run.rules.find((r) => r.chapter === 6)?.title`);
-    if (sill !== 'Lanterns of Bonk City') throw new Error(`Chapter Six laid no doorstep with its name (${sill})`);
+    if (sill !== 'Forgiven into Glass') throw new Error(`Chapter Six laid no doorstep with its name (${sill})`);
     // Six opens on a sketched section: "deep blue dusk; every lantern along the winding alleys glows".
     await page.waitFor(`__pieTest.run.lastHour != null`, { timeoutMs: 15000 });
     const hour = await page.ev(`__pieTest.run.lastHour`);
@@ -1544,13 +1544,13 @@ const SCENARIOS = [
       await page.ev(`(async () => {
         const pages = await caches.open('lore-pages-v1');
         const kept = (title) => new Response('<title>' + title + ' · Lore.Land</title>', { headers: { 'content-type': 'text/html' } });
-        await pages.put('/book/chapter/01/', kept('Dawn in Boon.land'));
+        await pages.put('/book/chapter/01/', kept('The Maps That Look Away'));
         await pages.put('/pie/', kept('Exactly One Pie'));
       })()`);
       await page.goto('/book/pwa/offline.html');
       await page.waitFor(`!document.getElementById('rooms').hidden`);
       const shelf = await page.ev(`({ chapters: document.getElementById('shelf').textContent, rooms: document.getElementById('rooms').textContent })`);
-      if (!shelf.chapters.includes('Dawn in Boon.land') || !shelf.rooms.includes('Exactly One Pie')) throw new Error(`the offline shelf missed a kept page: ${JSON.stringify(shelf)}`);
+      if (!shelf.chapters.includes('The Maps That Look Away') || !shelf.rooms.includes('Exactly One Pie')) throw new Error(`the offline shelf missed a kept page: ${JSON.stringify(shelf)}`);
     } finally {
       await page.ev(`(async () => { for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); for (const k of await caches.keys()) await caches.delete(k); })()`);
     }

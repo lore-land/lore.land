@@ -5,8 +5,8 @@
 #:chapter-canon #!reference
 
 ^[chapter/08]{
-  title: "Songs of the Watering Eye"
-  description: "Chapter 8 of Lore.Land: Songs of the Watering Eye. A tavern leans over a well that folds every face it has held, where pale remembrancers tuck the kept faces so they fit. The Off-Season Genie runs his negotiation game, pricing wishes for..."
+  title: "The Well That Brings Up Faces"
+  description: "Chapter 8 of Lore.Land: The Well That Brings Up Faces. A tavern leans over a well that folds every face it has held, where pale remembrancers tuck the kept faces so they fit. The Off-Season Genie runs his negotiation game, pricing wishes..."
   mood: "game"
   period: "spring"
   chapter_path: "/book/chapter/08/"

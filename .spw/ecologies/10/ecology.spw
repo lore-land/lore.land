@@ -1,4 +1,4 @@
-# Chapter 10 Ecology — Bone.land Answers in Oak
+# Chapter 10 Ecology — Nothing Painted, Nothing Glued
 # Composed by .spw/tools/ecology-compose.mjs (npm run spw:ecology) from the chapter JSON, likeness, almanac, pie levels
 # and the plates manifest. ^"biome" and ^"craft" are authored and kept; every other block is measured and rewritten.
 #>chapter_10_ecology
@@ -14,7 +14,7 @@
   chapter: 10
   book: 1
   ring: 10
-  title: "Bone.land Answers in Oak"
+  title: "Nothing Painted, Nothing Glued"
   mood: "bonk"
   period: "spring"
   logline: "In Bone.land's timber hall, a pie of clean-boiled honesty sets the Egg on the great frame and listens to what it will bear — and the answer, rung through every beam, ends BaneWAP's patience: the smallest wishes have the longest arcs."

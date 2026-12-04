@@ -19,6 +19,7 @@
   data: "book/content/world/almanac.json (83 collectible wonders: id, name, kind, region, terms, note, hint, home, echoes; a creature's motion and misread, an antique's provenance, an artifact's residue and made_by)"
   kinds: "book/scripts/modules/kinds.mjs — the one registry every feature reads (sigil, shelf, ink token, motion in the lanes, how it is found, art fields, badge); how the kinds live across the site: .spw/surfaces/ecology.spw"
   runtime: "chapter-render.mjs marks the first naming of each wonder per chapter (.wonder-mark); almanac.mjs collects on tap (lore.almanac.v1); /almanac/ shows the collection and the combining bench; desk ?[almanac]; switch wonders"
+  provenance: "2026-12-04, the maker: the bestiary was not actively designed by the maker, except the ants, a little of the bees, crows and ravens, and lightly the slow-wishing beavers. Every other creature here is an agent draft the maker may redesign, rename or retire (locales.spw creatures)"
   revisit: "Every wonder has a home chapter and at least one echo; a reader's entry fills in place by place."
 }
 

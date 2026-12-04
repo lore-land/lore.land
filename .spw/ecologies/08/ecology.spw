@@ -1,4 +1,4 @@
-# Chapter 08 Ecology — Songs of the Watering Eye
+# Chapter 08 Ecology — The Well That Brings Up Faces
 # Composed by .spw/tools/ecology-compose.mjs (npm run spw:ecology) from the chapter JSON, likeness, almanac, pie levels
 # and the plates manifest. ^"biome" and ^"craft" are authored and kept; every other block is measured and rewritten.
 #>chapter_08_ecology
@@ -14,7 +14,7 @@
   chapter: 8
   book: 1
   ring: 8
-  title: "Songs of the Watering Eye"
+  title: "The Well That Brings Up Faces"
   mood: "game"
   period: "spring"
   logline: "At a tavern leaning over a well that folds every face it has held, the Genie prices wishes for locals — and Boof's small asks come back unpriceable."
@@ -91,7 +91,7 @@
   cast: "boof 1, genie 1"
   tropes: "slow-gift missing-day"
   wonders_echoed: "torch-ants want-needle resolution-glass listen-before-you-mend"
-  %title_on_page: 0.67
+  %title_on_page: 0.75
   %biome_on_page: 0.46
 }
 

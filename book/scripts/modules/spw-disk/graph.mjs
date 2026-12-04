@@ -5,9 +5,9 @@
  * Host-neutral: scripts, tests, and the Scriptorium Poincaré disk all call the same functions.
  */
 import { readRoom, roomKeeper, ROOM_RESERVED_WORDS } from '../room-signature.mjs?v=2026_11_08.W';
-import { likenessScore, whyWords, DIMENSIONS, SET_VALENCE, chapterName } from '../likeness.mjs?v=2026_12_04.C';
-import { CHARACTERS, identitySpell } from '../characters.mjs?v=2026_12_04.C';
-import { KIND_SIGIL } from '../almanac.mjs?v=2026_12_04.C';
+import { likenessScore, whyWords, DIMENSIONS, SET_VALENCE, chapterName } from '../likeness.mjs?v=2026_12_04.G';
+import { CHARACTERS, identitySpell } from '../characters.mjs?v=2026_12_04.G';
+import { KIND_SIGIL } from '../almanac.mjs?v=2026_12_04.G';
 import { buildPortableDoorUrl, encodeSpwFragment, projectCrossHostSlot } from '../spw-portable.mjs';
 
 export const HUB = 14;          // a thing with more neighbours than this is a crowd, not a turn in a loop

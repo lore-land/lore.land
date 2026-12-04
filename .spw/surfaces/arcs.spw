@@ -1,0 +1,77 @@
+# Arcs: customizable walks through the books, written as one Spw line, shareable as a screenshot
+# A design surface (2026-12-04) for arcs a reader can make, find and pass on, and for highlights that can say why they
+# are lit. Builds on the fold address (?fold=<expression>, fold-and-materials.spw), the share-a-section infrastructure,
+# the boonhonk field (boonhonk-field.spw), the material model and the depth ladder in every new surface. Nothing here is
+# built yet: it names the grammar and the guards so a slice can build it.
+#>lore_land_surfaces_arcs
+#:surface #!mechanic
+#:layer #!pragmatics
+#:status #!seeded
+
+~<rationale>{
+  A reader who shares a passage should be sharing a doorway, not a quotation. The line that travels in a screenshot or a post should be short enough to read in the picture, strange enough to make someone ask what it is, and exact enough to open the same walk for whoever types it in. Spw already does this for questions on the round map. An arc is the same idea for reading: a short line that names a walk through the chapters by what joins them, a material, a creature, a troupe, a chord of the field, a lean. A highlight is the visible end of an arc. When something on the page is lit, a reader should be able to ask why and get an experience back, not a tooltip: the next course of the meal.
+}
+
+^"arc_line"{
+  .note: "proposed grammar, kept inside what the reader already parses; every arc fits on one line of a phone screenshot"
+  material: "$glass   every chapter where the glass returns, in order, strongest chamber first"
+  creature: "@hum_crickets   every hush, from the hall to the booth"
+  troupe: "@whiteface &auguste   where the two households meet, and who got the pie"
+  chord: "^chord[2 5 6]   a triad of the field, read as one short story of three chapters"
+  walk: "~honk[2]   the doubling walk: 1 2 4 8 3 6 12 11 9 5 10 7"
+  mirror: "~mirror[3]   chapter 3 and the chapter that adds up to the ring with it"
+  lean: "=bane $flour   the flour, read leaning bane"
+  combined: "&[$glass, @pane_snails]   only where both run together, as the fold already combines"
+  address: "?arc=<line> opens it on arrival, and walking it writes the line back to the address, so a link and a screenshot carry the same thing"
+}
+
+^"why_lit"{
+  .note: "the answer to why something is highlighted is the first step of an arc, never a definition"
+  chain: "a lit word carries its because: the material it is made of, the creature or troupe that keeps it, the field pair it rhymes with, and the arc line that would walk from it"
+  gesture: "tap the light to taste it (one line, the wonder depth); hold to be served the next course (the chapter where it returns, with its sound in the lanes if the game has one); the arc line is always at the bottom, ready to copy"
+  multimodal: "the same because can be read as words, heard as the chapter note (boonhonk-field.spw pitch), seen as the material tokens (--mat-*), and played as the lane where the thing first appears"
+  hierarchy: "brightness is earned by how many arcs pass through a word, not by how important an editor thinks it is; the most travelled words glow a little, and the rest wait to be found"
+}
+
+^"courses"{
+  .note: "lore.land as a narrative cuisine: one share served at the depth the reader is hungry for"
+  amuse: "the wonder: one line anyone can enjoy in a screenshot, read aloud or not"
+  main: "the depth: the mechanism, the rhyme across chapters, the material and who keeps it"
+  digestif: "the seminar: the field of study the wonder belongs to, and one question a graduate thesis could ask"
+  house_dish: "a lasagna: every layer at once, which is also the oldest rumour in the land (bazongas.spw)"
+  pairing: "each course names the next arc it pairs with, so a reader who is still hungry knows where to go"
+}
+
+^"depth_ladder"{
+  .note: "every surface written in this pass carries a depths block with these three rungs"
+  wonder: "for anyone, any age: delight first, no prerequisites"
+  depth: "for a curious adult: how it works, in plain words"
+  seminar: "for a graduate deciding on graduate school: the discipline, its names, and an open question worth years"
+  rhythm: "wonder, then mechanism, then question, then the line to share; the practice is to keep that rhythm entertaining at every rung"
+}
+
+^"shareable"{
+  screenshot: "the arc line, the chapter number and one sentence fit in a phone screenshot without cropping; the line is set in the Spw type so a stranger can tell it is something to type"
+  social: "a share opens with the amuse course and the arc line; the depth and seminar courses are one tap further, so nobody is lectured in a feed"
+  discoverable: "the desk spells and the round map accept an arc line pasted from anywhere; a line nobody has walked before is welcomed, not refused"
+  credit: "an arc line can carry who drew it, at the scope they chose (theory.spw conversation .keep)"
+}
+
+^"depths"{
+  wonder: "a tiny line of symbols that opens a whole walk through a book"
+  depth: "the line names what joins the chapters, so anyone who types it walks the same path"
+  seminar: "hypertext narrative and reader-constructed paths; graph walks and recommendation; information scent and visual salience in interface design; a thesis could ask whether readers who build and share their own paths read more deeply than readers who follow one"
+}
+
+!guards[
+  "Continue stays the normal route; an arc is offered, never required"
+  "A highlight never defines a character or the Egg; the because names joins, never meanings"
+  "Shares carry no reading history, marks or identity unless the reader adds credit on purpose"
+  "No arc names the figure in plain lines as its subject"
+]
+
+?open[
+  "Should arcs ride the fold address (?fold=) or have their own (?arc=)"
+  "Which arc ships first: the material walk (materials.mjs already scores every chamber) or the doubling walk"
+  "Is the glow by arc traffic a reading switch with per-cohort defaults, so regulars keep the page they know"
+]

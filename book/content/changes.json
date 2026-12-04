@@ -2,6 +2,14 @@
   "note": "Reader-facing release notes for returning readers (modules/reading-switches.mjs). Newest first. Plain words, no internals.",
   "releases": [
     {
+      "release": "2026_12_04.G",
+      "date": "2026-12-04",
+      "notes": [
+        "Book One is now called Boof and the Boonberry Fool, and sixteen chapters have new names that say what happens in them: The Maps That Look Away, The Grove Answers a Beat Late, A Discount Genie on the Salt-Whale Roads, The Crickets Who Hush at a Lie, Forgiven into Glass, The Shadow Price, The Well That Brings Up Faces, Eight Honks and a Turnip, Nothing Painted, Nothing Glued, The Blank Last Line, Behind the Baize Curtain, Payable on Arrival, Every Third Chime, Fourteen Inches Off the Cobbles, The Chute That Delivers Descriptions and The Clowns Wait Politely. The chapters, their addresses and the places in them are the same.",
+        "Each chapter’s share card carries its new name."
+      ]
+    },
+    {
       "release": "2026_12_04.F",
       "date": "2026-12-04",
       "notes": [

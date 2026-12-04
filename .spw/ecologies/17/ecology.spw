@@ -1,4 +1,4 @@
-# Chapter 17 Ecology — Ledger of Unasked Questions
+# Chapter 17 Ecology — Payable on Arrival
 # Composed by .spw/tools/ecology-compose.mjs (npm run spw:ecology) from the chapter JSON, likeness, almanac, pie levels
 # and the plates manifest. ^"biome" and ^"craft" are authored and kept; every other block is measured and rewritten.
 #>chapter_17_ecology
@@ -14,7 +14,7 @@
   chapter: 17
   book: 2
   ring: 4
-  title: "Ledger of Unasked Questions"
+  title: "Payable on Arrival"
   mood: "inquiry"
   period: "winter"
   logline: "In the checkered inquiry pavilion, clerks file every answer before anyone poses a question, and an unspent coincidence from the market stone turns up in a tray nobody owns."
@@ -91,7 +91,7 @@
   cast: "boof 2"
   tropes: "plain-lines records right-angle-companion"
   wonders_echoed: "weathercocks oath-moths shelf-owls a-box-for-what-you-do-not-know"
-  %title_on_page: 0.67
+  %title_on_page: 1
   %biome_on_page: 0.52
 }
 

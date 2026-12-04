@@ -1,10 +1,11 @@
 {
   "chapterNumber": 16,
-  "title": "The Second Place",
+  "title": "Behind the Baize Curtain",
   "logline": "Boof wears the city's chosen title for one supper at Mr. BoonWAP's long table, while behind the baize curtain the unnamed figure dries plates beside the washer-up nobody has asked the name of.",
+  "hub": "Boof wears the chosen title for one supper at Mr. BoonWAP’s long table; behind the curtain, the figure dries plates beside the unnamed washer-up.",
   "epigraph": "A pie may stay whole all evening. A plate never washes itself.",
   "inWhich": "Boof wears the chosen title for one supper, and the figure dries plates behind the curtain beside the unnamed washer-up",
-  "description": "Chapter 16 of Lore.Land: The Second Place. At Mr. BoonWAP's long trestle table, Boof endures a brass place marker and a city convinced the destined one is a dog. Behind the baize curtain, cold spring water meets hot plates in stacks taller than the meal, and the figure in plain lines stands drying saucers beside the washer-up nobody has thought to introduce.",
+  "description": "Chapter 16 of Lore.Land: Behind the Baize Curtain. At Mr. BoonWAP's long trestle table, Boof endures a brass place marker and a city convinced the destined one is a dog. Behind the baize curtain, cold spring water meets hot plates in stacks taller than the meal, and the figure in plain lines stands drying saucers beside the washer-up nobody has thought to introduce.",
   "mood": "boon",
   "period": "winter",
   "pillars": [
@@ -56,7 +57,7 @@
       "kicker": "Twinned"
     },
     {
-      "label": "Chamber 17 · Ledger of Unasked Questions",
+      "label": "Chamber 17 · Payable on Arrival",
       "href": "/book/chapter/17/",
       "kicker": "Next"
     }
@@ -240,7 +241,7 @@
         "width": 1280,
         "height": 720
       },
-      "figcaption": "The Second Place: arithmetic at the head of the table, and a stack of wet plates behind the curtain."
+      "figcaption": "Behind the Baize Curtain: arithmetic at the head of the table, and a stack of wet plates behind the curtain."
     },
     {
       "type": "custom-boof",

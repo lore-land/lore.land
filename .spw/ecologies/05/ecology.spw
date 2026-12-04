@@ -1,4 +1,4 @@
-# Chapter 05 Ecology — Still Paying the Note
+# Chapter 05 Ecology — The Crickets Who Hush at a Lie
 # Composed by .spw/tools/ecology-compose.mjs (npm run spw:ecology) from the chapter JSON, likeness, almanac, pie levels
 # and the plates manifest. ^"biome" and ^"craft" are authored and kept; every other block is measured and rewritten.
 #>chapter_05_ecology
@@ -14,7 +14,7 @@
   chapter: 5
   book: 1
   ring: 5
-  title: "Still Paying the Note"
+  title: "The Crickets Who Hush at a Lie"
   mood: "song"
   period: "spring"
   logline: "Two claims pull at one warm egg until the floor itself parts — and the crack beneath the hall is still singing the price of a grand wish granted centuries ago."
@@ -91,7 +91,7 @@
   cast: "boof 2, genie 1"
   tropes: "missing-day"
   wonders_echoed: "door-rule"
-  %title_on_page: 1
+  %title_on_page: 0.67
   %biome_on_page: 0.52
 }
 

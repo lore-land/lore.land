@@ -1,4 +1,4 @@
-# Chapter 03 Ecology — The Salt-Whale Roads
+# Chapter 03 Ecology — A Discount Genie on the Salt-Whale Roads
 # Composed by .spw/tools/ecology-compose.mjs (npm run spw:ecology) from the chapter JSON, likeness, almanac, pie levels
 # and the plates manifest. ^"biome" and ^"craft" are authored and kept; every other block is measured and rewritten.
 #>chapter_03_ecology
@@ -14,7 +14,7 @@
   chapter: 3
   book: 1
   ring: 3
-  title: "The Salt-Whale Roads"
+  title: "A Discount Genie on the Salt-Whale Roads"
   mood: "paradox"
   period: "spring"
   logline: "Where two old routes want to be one turn, Boof digs up a Discount Genie who can grant anything — except see what she wants."
@@ -91,7 +91,7 @@
   cast: "boof 2, genie 2"
   tropes: "plain-lines missing-day"
   wonders_echoed: "struck-price-tag"
-  %title_on_page: 1
+  %title_on_page: 0.75
   %biome_on_page: 0.5
 }
 

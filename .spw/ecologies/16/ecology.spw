@@ -1,4 +1,4 @@
-# Chapter 16 Ecology — The Second Place
+# Chapter 16 Ecology — Behind the Baize Curtain
 # Composed by .spw/tools/ecology-compose.mjs (npm run spw:ecology) from the chapter JSON, likeness, almanac, pie levels
 # and the plates manifest. ^"biome" and ^"craft" are authored and kept; every other block is measured and rewritten.
 #>chapter_16_ecology
@@ -14,7 +14,7 @@
   chapter: 16
   book: 2
   ring: 3
-  title: "The Second Place"
+  title: "Behind the Baize Curtain"
   mood: "boon"
   period: "winter"
   logline: "Boof wears the city's chosen title for one supper at Mr. BoonWAP's long table, while behind the baize curtain the unnamed figure dries plates beside the washer-up nobody has asked the name of."

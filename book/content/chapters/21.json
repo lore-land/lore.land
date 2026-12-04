@@ -1,10 +1,11 @@
 {
   "chapterNumber": 21,
-  "title": "At the Nose of the Work",
+  "title": "Fourteen Inches Off the Cobbles",
   "logline": "Read strictly from fourteen inches off the cobblestones, Bonk City's warm wet rings, dropped berry crumbs, boot polish, and grate steam tell the whole civic plot tall tables hide.",
+  "hub": "Seen strictly from fourteen inches off the cobblestones, guild boots, grate steam, and berry crumbs tell the whole civic plot tall tables hide.",
   "epigraph": "Above the cloth they debate who leads the feast; below it, every crumb already points to the ovens.",
   "inWhich": "the whole city is read from fourteen inches above the cobblestones, where crumbs tell what tall tables hide",
-  "description": "Chapter 21 of Lore.Land: At the Nose of the Work. Seen entirely from Boof's own vantage fourteen inches above Bonk City's paving slabs, the civic lanes become a bright map of shoe polish, drain-grate steam, warm wet rings, torch-ant detours, and dropped berry crumbs. Tall tables hide polite faces above the linen, while boot-heels and puddles tell the plain truth underneath.",
+  "description": "Chapter 21 of Lore.Land: Fourteen Inches Off the Cobbles. Seen entirely from Boof's own vantage fourteen inches above Bonk City's paving slabs, the civic lanes become a bright map of shoe polish, drain-grate steam, warm wet rings, torch-ant detours, and dropped berry crumbs. Tall tables hide polite faces above the linen, while boot-heels and puddles tell the plain truth underneath.",
   "mood": "path",
   "period": "winter",
   "pillars": [
@@ -36,7 +37,7 @@
   ],
   "relatedRoutes": [
     {
-      "label": "Chamber 20 · Two Springs Under the Sill",
+      "label": "Chamber 20 · Every Third Chime",
       "href": "/book/chapter/20/",
       "kicker": "Prev"
     },
@@ -51,7 +52,7 @@
       "kicker": "Twinned"
     },
     {
-      "label": "Chamber 22 · Three Roofs Higher",
+      "label": "Chamber 22 · The Chute That Delivers Descriptions",
       "href": "/book/chapter/22/",
       "kicker": "Next"
     }
@@ -183,7 +184,7 @@
         "width": 1280,
         "height": 720
       },
-      "figcaption": "At the Nose of the Work: fourteen inches above the slabs, every crumb and boot-heel tells the civic plot."
+      "figcaption": "Fourteen Inches Off the Cobbles: fourteen inches above the slabs, every crumb and boot-heel tells the civic plot."
     },
     {
       "type": "custom-boof",

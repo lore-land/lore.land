@@ -1,0 +1,92 @@
+# Bazongas, the Honk line, and the first rumour: why one door in Boon.land is closed
+# The maker's first premise (2023): keep Honk Bazongas out of Boon Land, because I heard Honk Bazongas boofs lasagnas.
+# The maker's later precedent: Honk Bazongas is a line of shoe; Bazongas is the house, Honk is one of its lines.
+# Seeded 2026-12-04 beside locales.spw (stakes, unsolved), troupes.spw and the jest ledger. Proposals for the books are
+# marked as such; the rumour is never confirmed, never explained, and nobody is ever shown doing it.
+#>lore_land_surfaces_bazongas
+#:surface #!story
+#:layer #!semantics
+#:status #!seeded
+
+~<rationale>{
+  The oldest premise in the land is a rumour, and it is the right kind of first premise: a closed door in the one land where every door is open, standing on nothing but something somebody heard. It also turns out that nobody is sure what Honk Bazongas is. Bazongas makes shoes, and the Honk line honks at every step, so the whole town has been honked at and nobody has ever seen him, because there is no him to see, probably. A rumour that fits a person and a pair of shoes equally well travels twice as far. The child hears slapstick: a loud shoe, a lasagna, a squelch. The adult hears what the adult hears. Nobody on the page explains either.
+}
+
+^"the_house"{
+  bazongas: "a shoemaking house older than any troupe that wears it; every pair carries the name inside the tongue, and the house has never once advertised"
+  honk: "the loudest line: a small brass reed sits in each heel, so every step honks. The cart-lane clowns wear them so that anything frightened can hear them coming (troupes.spw, the street and the ward)"
+  material: "leather, a little rubber, and brass (fold-and-materials.spw material_model: brass carries sound a long way and costs quiet)"
+  rivals: "the felt hush-slippers of the hall clerks (05) are not Bazongas, and both houses would like that understood"
+  person_or_shoe: "the town has never settled whether Honk Bazongas is a person or a pair of shoes. Asked, the clowns honk, the mimes shrug, and the ants change the subject"
+}
+
+^"the_first_rumour"{
+  words: "I heard Honk Bazongas boofs lasagnas"
+  who_says_it: "the torch-ants at the anthills, who gossip (memory canon: ants gossip and pass fragments to crows); it reaches Boon.land by the warm furrow, at dawn, as everything does"
+  pg_reading: "to boof is what Boof does, putting her nose right into a thing to read it honestly; and a honking shoe stepping squarely into a lasagna is the oldest slapstick there is: one step, one honk, one squelch, one very long silence"
+  layers: "a lasagna is a dish of layers, and the rumour is about something that goes through every layer at once; it is the house dish of the narrative cuisine (arcs.spw courses), and the reason nobody can say what the rumour is really about"
+  adult_reading: "discoverable as understood, never pointed at, never explained (audience care: innuendo layered, PG gate holds)"
+}
+
+^"the_closed_door"{
+  rule: "boon.land keeps every door open and has decided nothing, except this: a small sign in the hedge says no Honk Bazongas"
+  who_keeps_it: "the sign was put up by the welcome committee, who are very sorry about it and repaint it every spring"
+  stake: "the only closed door in the land of open doors stands on hearsay. A land that keeps a furrow open for whatever arrives without a receipt has let a rumour serve as one (locales.spw stakes)"
+  thursday: "proposed: on a Thursday nobody keeps, nobody keeps the sign either (14)"
+  unsolved: "never settled in the books, and held rather than lurking: the committee keeps the sign, the ants keep the rumour, and anyone may ask either of them (locales.spw unsolved)"
+}
+
+^"the_detective"{
+  .source: "the maker precedent: Honk Bazongas has a story line as a mediocre detective"
+  premise: "when Honk Bazongas is a person, he is a detective, and a mediocre one: the only detective in the land who can be heard coming. Every step honks, so suspects tidy up, witnesses rehearse, and the guilty have usually left by the time he knocks"
+  name: "nobody can say whether the detective is named after the shoes or the shoes after the detective, and he has never been able to find out, which tells you something about him as a detective"
+  method: "he follows every clue loudly and in order, reaches a confident conclusion, announces it to the plaza, and is wrong in a way that turns out to be useful to somebody else. Boof, meanwhile, has read the answer off the ground and does not mention it; she does not carry gossip, and she does not carry verdicts either"
+  heart: "he is bad at solving and very good at asking. Everyone he questions ends up saying something true they had not told anyone, and he writes it down, and files it under the wrong case"
+  genre: "the cozy mystery and the procedural, played as civic comedy: the case is never the point, the town that answers the questions is. Book Two gains a detective strand without a crime anybody would mind"
+  casebook: "proposed open cases, each set against a chapter that already exists: the missing Thursday (14, conclusion: stolen; by whom, pending); the stranger written three ways (15, he files a fourth receipt, marked suspect); the footprints in the belfry flour (18, he follows them up ninety treads and they are his own); the eaten prices (19, the snails confess by not hurrying); and the longest, the lasagna rumour, in which he is investigating who started a rumour about himself, and has narrowed it down to everyone"
+  figure_file: "he keeps a file on the figure in plain lines. It holds a drawing of a hat and the word tall. Every attempt to explain the figure is a joke about the one trying, and this is the most thorough attempt in the land"
+  unsolved: "his cases stay open on purpose and are held, not lurking: each has a folder, a desk and a detective who is very sure he is close (locales.spw unsolved). No case is ever about harm to a child, a home or a pet"
+}
+
+^"not_yet"{
+  .source: "the maker precedent: Honk Bazongas is the only clown in all of lore who cannot seem to wonder about pi(e), yet"
+  premise: "every clown in the land can stand in front of a pie and wonder at it: a thin clown at the bakehouse door can wonder for two minutes and go home content. Honk Bazongas is the only one who cannot, yet"
+  why_the_body: "wonder needs a moment of standing still, and every time he shifts his weight his heels honk. The moment breaks, a pigeon leaves, and he is back to looking at a pie"
+  why_the_mind: "a detective wants the case closed, and pi does not close: the night school measures the circle and there is always a sliver left (23), and the feast ring closes a little uneven (26). He keeps trying to solve the pie, and a pie is not a case"
+  the_shoes: "to stand still he would have to take the shoes off, and nobody knows what is left of Honk Bazongas without them, least of all him"
+  yet: "the yet is the whole of it. It is held, not lurking: the clowns save him a seat at the night school, the mimes stand very still beside him so he can see how it is done, and nobody minds waiting (locales.spw unsolved)"
+  chapters: "proposed: 23, he interrogates the circle and it does not confess; 25, he watches forty clowns wonder at the bakehouse and takes notes; 26, the maker decides whether he gets as close as one held breath, which honks"
+}
+
+^"in_the_books"{
+  .status: "proposed, in the jest ledger as lasagna_rumour; the maker places it"
+  plant: "01: at dawn the torch-ants are passing something along under the berry rows. Boof hears the word lasagna and has no opinion, which in a dog is a strong position"
+  twist: "21: from fourteen inches off the cobbles every boot smells of its trade; one pair honks as it passes and smells faintly of baked cheese. Boof says nothing. Boof does not carry gossip; she only reads it"
+  pay: "26: a lasagna comes to the Great Table, every layer intact. Somewhere under the table a step honks. Nobody looks. The lasagna is eaten one layer at a time, and the sign in the Boon.land hedge is still there in the morning, freshly painted"
+}
+
+^"depths"{
+  wonder: "a pair of shoes so loud that everybody thinks it is a person, and the person is a detective everyone can hear coming, and the only clown who cannot wonder about a pie, yet"
+  depth: "a rumour spreads furthest when it fits two things at once, and a land that keeps every door open can still be closed by something nobody saw"
+  seminar: "folklore and rumour studies (friend-of-a-friend legends, how a rumour mutates as it is retold); brand studies (a house and its lines, and how a product name becomes a character); the sociology of exclusion by hearsay; detective fiction and its theory (the Golden Age fair-play rules, the anti-detective novel, the evidential paradigm of clues, abductive reasoning); a thesis could ask why ambiguity helps a rumour travel, who pays for a rule nobody remembers making, what a mystery is for when its detective never solves it, or how wonder differs from the need for closure (philosophy beginning in wonder; negative capability; the psychology of needing an answer; irrational numbers and the circle that never closes)"
+}
+
+!guards[
+  "The rumour is never confirmed, never explained, and nobody is ever shown doing it"
+  "Boof is never the subject of the rumour; her name is the verb, and she does not carry gossip"
+  "No child says, asks about or repeats the rumour on the page; ants, committees and clowns may"
+  "The figure in plain lines is not Honk Bazongas, and nobody on the page suggests it; the detective may try to explain the figure, and the joke is always on the detective"
+  "He is never mocked for not wondering, and the yet is never closed except by the maker"
+  "The detective never solves the Egg, the figure or a wish, and no case is about harm to a child, a home or a pet"
+  "Bazongas is a shoemaking house in the land; it imitates no real brand, name or mark"
+]
+
+?open[
+  "Which other lines does the house of Bazongas make, if any"
+  "Is the sign a fourth sign on the hub map edge, beside the three that point to the lands"
+  "Does the Honk line belong in the lanes: a clown whose steps honk on the beat"
+  "Is Honk Bazongas ever a person, or is the not knowing the whole of him"
+  "Does the detective get a chapter, a casebook in the almanac, or only cameos at the edge of other cases"
+  "Does he ever solve one case, by accident, at the feast"
+  "Does he ever wonder about pi(e), and if he does, are the shoes on or off"
+]

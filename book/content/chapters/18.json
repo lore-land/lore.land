@@ -2,6 +2,7 @@
   "chapterNumber": 18,
   "title": "Flour in the Bell-Tower",
   "logline": "Up steep wooden stairs dusted in feast flour, one misplaced step lifts a white cloud that muffles Bonk City's loudest bell into an irreversible hush.",
+  "hub": "One misplaced step fills the belfry loft with sifted wheat, turning Bonk City’s loudest bronze bell into a white hush everyone hears at once.",
   "epigraph": "A bell does not need to ring to make the whole square look up.",
   "inWhich": "one misplaced step fills the belfry with flour, and the city’s loudest bell strikes in white silence",
   "description": "Chapter 18 of Lore.Land: Flour in the Bell-Tower. High above Bonk City's square, porters stack dry feast flour beneath the belfry louvres where chimney-swifts and rehearsal moths shelter. One loose plank turns the whole timber loft into suspended white haze, a mime leans against an invisible bell rope, and the great bronze clapper lands in soft flour-hushed silence.",
@@ -36,7 +37,7 @@
   ],
   "relatedRoutes": [
     {
-      "label": "Chamber 17 · Ledger of Unasked Questions",
+      "label": "Chamber 17 · Payable on Arrival",
       "href": "/book/chapter/17/",
       "kicker": "Prev"
     },

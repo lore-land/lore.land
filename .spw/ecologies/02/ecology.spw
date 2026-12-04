@@ -1,4 +1,4 @@
-# Chapter 02 Ecology — The Egg a Breath Behind
+# Chapter 02 Ecology — The Grove Answers a Beat Late
 # Composed by .spw/tools/ecology-compose.mjs (npm run spw:ecology) from the chapter JSON, likeness, almanac, pie levels
 # and the plates manifest. ^"biome" and ^"craft" are authored and kept; every other block is measured and rewritten.
 #>chapter_02_ecology
@@ -14,7 +14,7 @@
   chapter: 2
   book: 1
   ring: 2
-  title: "The Egg a Breath Behind"
+  title: "The Grove Answers a Beat Late"
   mood: "grove"
   period: "spring"
   logline: "The grove repeats the egg a beat late — the wish rehearsing futures it has not decided to grant."

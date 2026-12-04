@@ -1,10 +1,11 @@
 {
   "chapterNumber": 22,
-  "title": "Three Roofs Higher",
+  "title": "The Chute That Delivers Descriptions",
   "logline": "Behind the guild basements, a sloped copper parcel chute turns every bundle into a description of what someone else packed — so the Boonberry Fool shares a word with Boof and the porter carries the warm tin by hand.",
+  "hub": "A copper parcel chute behind the kitchens turns bundles into descriptions of someone else’s packing while pink receipts blow back up the return duct.",
   "epigraph": "Never camp inside a chute; gravity takes the bundle, and the draft keeps the paper.",
   "inWhich": "parcels slide down a copper chute as descriptions of someone else’s bundle while receipts blow up the return duct",
-  "description": "Chapter 22 of Lore.Land: Three Roofs Higher. Twisting behind Bonk City's kitchen walls and guild cellars runs a riveted copper parcel chute humming with brass static and warm cinnamon air. Cellar mice ride ribbon ends, the Boonberry Fool steps out of an unmarked hatch to trade irreverent clown lore and a roasted boneberry with Boof, bundles emerge described as somebody else's packing, and the porter chooses to carry the warm pie tin up three flights by hand.",
+  "description": "Chapter 22 of Lore.Land: The Chute That Delivers Descriptions. Twisting behind Bonk City's kitchen walls and guild cellars runs a riveted copper parcel chute humming with brass static and warm cinnamon air. Cellar mice ride ribbon ends, the Boonberry Fool steps out of an unmarked hatch to trade irreverent clown lore and a roasted boneberry with Boof, bundles emerge described as somebody else's packing, and the porter chooses to carry the warm pie tin up three flights by hand.",
   "mood": "labyrinth",
   "period": "winter",
   "pillars": [
@@ -36,7 +37,7 @@
   ],
   "relatedRoutes": [
     {
-      "label": "Chamber 21 · At the Nose of the Work",
+      "label": "Chamber 21 · Fourteen Inches Off the Cobbles",
       "href": "/book/chapter/21/",
       "kicker": "Prev"
     },
@@ -182,7 +183,7 @@
         "width": 1280,
         "height": 720
       },
-      "figcaption": "Three Roofs Higher: gravity moves parcels down, and the return duct blows paper back up."
+      "figcaption": "The Chute That Delivers Descriptions: gravity moves parcels down, and the return duct blows paper back up."
     },
     {
       "type": "custom-fool",

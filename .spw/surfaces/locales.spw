@@ -1,0 +1,88 @@
+# Locales, creatures and stakes: where each genre lives, who keeps it, and what the land can lose
+# A retune toward the jest pass (2026-12-04). Each locale is a genre with a rule of the place, a troupe and a creature that
+# keeps it. The creatures are retuned as the land's theatre: every species is already an audience, a crew or a player.
+# The stakes say what this universe can lose, and the care rule says how an unsolved problem is left. Grounded in the
+# chapter text and in three-lands.spw, troupes.spw and the memory canon on ants, bees and mimes; no creature speaks.
+#>lore_land_surfaces_locales
+#:surface #!story
+#:layer #!semantics
+#:status #!seeded
+
+~<rationale>{
+  A reader trusts a genre when its places keep their promises. A quest needs a road that argues back, a bargain needs a hall where a lie is audible, a hearth needs a table with a worse seat that turns out to be the best one, and a civic farce needs a city where every system has one sensible rule that is absurd in practice. The land already has these places. What it lacked was a reason they feel like one world. The answer is that the whole land is a theatre that never closes: the crickets are its critics, the bees its band, the ants its lighting crew, the snails its slowest editors. Everything performs, everything is an audience, and every creature answers in its own way, which is the stake of the books in miniature.
+}
+
+^"creatures"{
+  .note: "each species keeps a practice it already has in the text, read as a role in the land theatre. The roles are proposals of 2026-12-04, not designs"
+  from_the_maker: "the ants are the maker design (torch-lit root cities, warmth, gossip, lore gifts to crows and ravens, picking fights); the bees (jazz first), the crows and the ravens a little (the maker, 2026-12-04: a bit with the bees, crows, ravens); and the clowns and mimes"
+  lightly: "the slow-wishing beavers were lightly designed by the maker (2026-09-27 corrections; confirmed 2026-12-04)"
+  drafted: "every other creature here, and the creatures of the almanac, were written into the chapters and the almanac by agents; the maker has not designed them. They are drafts the maker may redesign, rename or retire, and nothing new should be built on one until the maker takes it"
+  hum_crickets: "the critics. They keep the pitch of the hall and go silent near a lie, so a hush is a review (05, 17, 24)"
+  bees: "the band. Mostly motivated by jazz, then pollen, then the flight outside the hive (memory canon); they play under the clowns brass and never on the beat"
+  torch_ants: "the lighting crew and the gossip columnists. They keep the roots warm, light their own cities, thaw berries for the bakehouse and trade lore fragments to crows; small, with outsized nerve"
+  crows: "the archivists. They take what the ants gossip and keep it somewhere high, unsorted, forever"
+  pane_snails: "the slowest editors in the land. They graze chalk prices off glass, never hurry, and always win (19)"
+  gate_pigeons: "the couriers. They take any slice thrown past them and deliver it to someone, which is not always someone who ordered it (15, 22)"
+  slow_beavers: "the notaries. They take a whole evening over the wording of a dam and keep the well full while they do (08)"
+  seam_otters: "the referees. They swim exactly on the line between two waters and will not choose one, and both crews trust them for it (12, 20)"
+  wasps: "the court. The only species that takes a crown literally (11)"
+  echo_wrens: "the prompters. A wren-call means anything that comes back to you, a beat late (02)"
+  signal_skinks: "the claque. They applaud by flicking their tongues, and only for the eighth thing in a set (09)"
+  weathercocks: "the press. The wind follows them, not the other way round, and twice in living memory all seven agreed (04)"
+  shelf_owl: "the house manager. It keeps an open gap on the shelf clear so an unasked question has somewhere to land (17)"
+}
+
+^"locales"[
+  { place: "the warm furrow" land: "boon.land" genre: "quest, at its doorstep" rule: "one furrow is kept open, always, for whatever arrives without a receipt" keeps: "torch_ants" chapters: [1, 12, 14] }
+  { place: "the grove that answers late" land: "bane.land" genre: "quest, the companion met" rule: "everything said here comes back a beat late, sneezes included" keeps: "echo_wrens" chapters: [2] }
+  { place: "the salt-whale roads" land: "the flats between" genre: "road comedy" rule: "two old roads want to be one turn, and a helper with a price list is always just off them" keeps: "the Salt-Whale Company" chapters: [3] }
+  { place: "Council Hill" land: "bane.land" genre: "civic comedy" rule: "the wind follows the weathercocks, and the clerks file answers before the questions arrive" keeps: "weathercocks" chapters: [4, 17] }
+  { place: "the hall of the singing crack" land: "bane.land" genre: "bargain" rule: "the floor still sings the price of an old wish, and a cricket goes quiet near a lie" keeps: "hum_crickets" chapters: [5] }
+  { place: "Bonk City" land: "between all three" genre: "civic farce and hearth" rule: "the glass is poured from forgiven knocks, every lane winds to the plaza, and the pie at the table is never smaller" keeps: "every troupe" chapters: [6, 15, 16, 18, 19, 21, 22, 23, 24, 25, 26] }
+  { place: "the market stone" land: "boon.land" genre: "bargain" rule: "an oath is paid in fruit, and every spent wish owes a coincidence to a stranger" keeps: "the Genie, chewing" chapters: [7] }
+  { place: "the Watering Eye" land: "bone.land" genre: "hearth" rule: "the well keeps every face it has held, and the bucket sometimes brings one up" keeps: "slow_beavers" chapters: [8] }
+  { place: "the ridge of shards" land: "the flats between" genre: "quest, the price raised" rule: "every sampled honk must be returned changed, with interest" keeps: "signal_skinks" chapters: [9] }
+  { place: "the oak hall" land: "bone.land" genre: "wonder" rule: "nothing painted, nothing glued; a beam that does not answer when tapped is asked again tomorrow" keeps: "the joiners" chapters: [10] }
+  { place: "the bloom garden" land: "bane.land" genre: "satire" rule: "a wish granted at once is granted minimum-viable" keeps: "wasps" chapters: [11] }
+  { place: "the confluence" land: "between two waters" genre: "hearth, the wish said" rule: "two waters meet and do not mix, and the otter swims the line" keeps: "seam_otters" chapters: [12, 20] }
+  { place: "the shell room" land: "bone.land" genre: "wonder, the ring closed" rule: "the last line of the record is left blank on purpose" keeps: "nobody, which is the point" chapters: [13] }
+]
+
+^"stakes"{
+  .note: "what this universe can lose. Nothing ends the world here; what can be lost is an answer"
+  universe: "every gesture in the land is half of a pair: an opening and its answer, a knock and the glass that forgives it, a honk and whoever turns round. The land does not end if the answers stop. It goes quiet the wrong way, like the maps that look away: whatever no record will hold is not destroyed, only left alone"
+  book_one: "a wish nobody may choose for you, and a shadow price that falls on a stranger who never agreed to it. If Boof wishes big, someone she will never meet pays; if she wishes nothing, the furrow closes"
+  book_two: "whether a town that has learned to welcome a stranger can still do it when the people who hold the welcome together are off duty, unnamed or asleep under the tub"
+  long: "the clowns and the mimes are the two oldest ways of answering. A town that keeps only one of them is deafening or lonely; the bargain between them is what keeps both answers in the street"
+  poignant: "the cost is always somebody in particular: the washer-up, the stranger owed a coincidence, the neighbour caught halfway through her errand by an empire. The jest never erases that person (late-table measure)"
+}
+
+^"unsolved"{
+  .note: "the imaginative consequence of a problem the books leave open, minded on purpose"
+  rule: "an unsolved problem is left held, not lurking: someone keeps it, it has a place and an hour, and a child reading can tell who is looking after it"
+  held_examples: "the furrow kept open (12), the Second Place kept for a witness who has not arrived (16), the Thursday with its own room in every land (three-lands.spw), the ring that closes a little uneven (26)"
+  never: "no open threat to a home, a parent, a pet or a child is left at a chapter end; no mystery is left as a wound"
+  mysteries: "the Egg and the figure in plain lines are open the way a door is open: something may come through, and nobody is waiting in fear of it"
+  adults: "an adult reader may carry the cost away from the table (late-table.spw); the cost is kept, the dread is not"
+}
+
+^"depths"{
+  wonder: "the whole land is a theatre that never closes, and the crickets are the critics"
+  depth: "every genre has a place that keeps its promise, and every creature answers in its own way"
+  seminar: "genre theory and reader expectation; the ecology of attention; narrative ethics and who bears the cost of a comic resolution; children's literature and how an open ending is held for a young reader; a thesis could ask how a serial leaves problems unsolved without leaving its youngest readers afraid"
+}
+
+!guards[
+  "No creature speaks. A creature is seen doing what it does, and the role is a reading, never a line"
+  "A drafted creature stays a draft until the maker designs it; its role here is a proposal, not canon"
+  "One rule per place, stated and never explained"
+  "No child is placed in a locale as a resident, a type or a collectible"
+  "A stake is always a particular person or practice, never an abstraction the reader is asked to fear"
+]
+
+?open[
+  "Which drafted creatures does the maker want to design, which to keep as they are, and which to retire"
+  "Should each creature carry its role into the lanes as a reaction (the cricket hush already would read as a review)"
+  "Is Bonk City one locale, or should its quarters each be one (the plaza, the glaziers alley, the gate, the night school)"
+  "Which stake belongs on the back cover of each book"
+]

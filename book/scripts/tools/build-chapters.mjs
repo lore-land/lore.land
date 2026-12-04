@@ -15,7 +15,7 @@ const TOOL_DIR = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(TOOL_DIR, '../../..');
 const CONTENT_DIR = resolve(ROOT, 'book/content/chapters');
 const TEMPLATE_PATH = resolve(ROOT, 'book/templates/chapter.html');
-const RELEASE = '2026_12_04.F';
+const RELEASE = '2026_12_04.G';
 const REFERENCES_PATH = resolve(ROOT, 'book/content/world/references.json');
 const SHELF_LIST_PATH = resolve(ROOT, 'book/content/world/shelf-list.json');
 const SERIAL_PATH = resolve(ROOT, 'book/content/serial.json');
@@ -270,6 +270,32 @@ const extent = [
   ''
 ].join('\n');
 await writeFile(EXTENT_PATH, extent);
+
+/* The home page's Contents (index.html, between its markers): each book's name from serial.json and each
+ * chapter's title and hub line from its own JSON, so a retitle is made in one file and nowhere else. */
+const HOME = resolve(ROOT, 'index.html');
+const home = await readFile(HOME, 'utf8');
+const escText = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const bookWord = (n) => ['Zero', 'One', 'Two', 'Three'][n] || String(n);
+const contents = serial.books.map((book) => {
+  const list = chapters.filter((c) => c.chapterNumber >= book.first && (book.last == null || c.chapterNumber <= book.last));
+  const span = `${padChapterNumber(book.first)}–${padChapterNumber(book.last ?? list.at(-1)?.chapterNumber ?? book.first)}${book.last != null && list.length === book.last - book.first + 1 ? ' · complete' : ''}`;
+  const ol = book.number === 1
+    ? '<ol class="hub-chapter-list" id="chapter-list">'
+    : `<ol class="hub-chapter-list hub-chapter-list--book-${bookWord(book.number).toLowerCase()}" start="${book.first}">`;
+  return [
+    `        <h3 class="hub-book-title"><span class="hub-book-label">Book ${bookWord(book.number)}</span> ${escText(book.title)} <span class="hub-book-span">${span}</span></h3>`,
+    `        ${ol}`,
+    ...list.map((c) => {
+      const nn = padChapterNumber(c.chapterNumber);
+      return `          <li><a href="/book/chapter/${nn}/"><span class="hub-ch-num">${nn}</span><span class="hub-ch-thumb"><img src="/book/images/thumbs/${nn}.webp" width="384" height="216" alt="" loading="lazy" decoding="async"></span><span class="hub-ch-title">${escText(c.title)}</span><span class="hub-ch-log">${escText(c.hub || c.logline || '')}</span></a></li>`;
+    }),
+    '        </ol>'
+  ].join('\n');
+}).join('\n');
+const nextHome = home.replace(/(        <!-- contents: written by build-chapters\.mjs from each chapter's title and hub line -->\n)[\s\S]*?(        <!-- \/contents -->)/, `$1${contents}\n$2`);
+if (!nextHome.includes('<!-- contents: written by build-chapters.mjs')) throw new Error('index.html has lost its contents markers');
+if (nextHome !== home) await writeFile(HOME, nextHome);
 
 /* The search index: one entry per chamber of prose, addressed the way the
  * reader's browser will address it — a title slug for titled sections, the

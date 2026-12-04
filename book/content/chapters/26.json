@@ -2,6 +2,7 @@
   "chapterNumber": 26,
   "title": "The Feast of the Uneven Slice",
   "logline": "At the Turning of the Year, Bonk City's Great Table spans plaza, gate, and river mist — and asks for exactly one spill so an unclosed circle can turn onward without resetting.",
+  "hub": "Bonk City’s Great Table gathers every voice from both books, one uneven slice spills honestly, and the ring turns onward with the furrow still warm.",
   "epigraph": "Exactly one pie spills, the sliver stays unrounded, and the ring turns cleanly on.",
   "inWhich": "Bonk City’s Great Table gathers every voice, exactly one slice spills, and the ring closes whole without resetting",
   "description": "Chapter 26 of Lore.Land: The Feast of the Uneven Slice. Stretching from Bonk City's plaza past the parcel gate into the winter river mist, the Great Table gathers every neighbour across Books One and Two while confetti cut from voided Thursday slips drifts overhead. The unnamed figure stands ninety degrees to the seating plan, one slice spills cleanly to satisfy the prophecy without erasing its mystery, and in the quiet furrow beyond the town the warm Egg remains unexplained.",
@@ -36,7 +37,7 @@
   ],
   "relatedRoutes": [
     {
-      "label": "Chamber 25 · Before the Vault Opens Itself",
+      "label": "Chamber 25 · The Clowns Wait Politely",
       "href": "/book/chapter/25/",
       "kicker": "Prev"
     },
@@ -46,7 +47,7 @@
       "kicker": "Rings"
     },
     {
-      "label": "Book One · Dawn in Boon.land",
+      "label": "Book One · The Maps That Look Away",
       "href": "/book/chapter/01/",
       "kicker": "Begin Again"
     },

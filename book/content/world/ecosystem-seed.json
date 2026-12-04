@@ -17,7 +17,7 @@
   "books": [
     {
       "number": 1,
-      "title": "The Unspent Wish",
+      "title": "Boof and the Boonberry Fool",
       "first": 1,
       "last": 13
     },
@@ -1245,7 +1245,7 @@
         "carries": "The balance between sweet brine and bitter orchard runoff.",
         "hands_on": "Every third chime, alternating the gates with seam-otters knotting the reeds.",
         "eased": "A jar of honest bitter jam shared on the coping wall.",
-        "ground": "Chapter 20, Two Springs Under the Sill"
+        "ground": "Chapter 20, Every Third Chime"
       },
       "ties": [
         {
@@ -1339,7 +1339,7 @@
         "carries": "Every unfinished ingredient of Book Two under one warm brick vault.",
         "hands_on": "Through the open damper before the crust scorches.",
         "eased": "Forty hungry clowns waiting politely outdoors while the bake finishes.",
-        "ground": "Chapter 25, Before the Vault Opens Itself"
+        "ground": "Chapter 25, The Clowns Wait Politely"
       },
       "ties": [
         {
@@ -3485,7 +3485,7 @@
     {
       "number": 1,
       "book": 1,
-      "title": "Dawn in Boon.land",
+      "title": "The Maps That Look Away",
       "inWhich": "",
       "epigraph": "A wish is not a thing. It is a direction the world has not agreed to turn yet.",
       "mood": "boon",
@@ -3618,7 +3618,7 @@
     {
       "number": 2,
       "book": 1,
-      "title": "The Egg a Breath Behind",
+      "title": "The Grove Answers a Beat Late",
       "inWhich": "",
       "epigraph": "An echo is a wish practicing. Practice is not a granting.",
       "mood": "grove",
@@ -3746,7 +3746,7 @@
     {
       "number": 3,
       "book": 1,
-      "title": "The Salt-Whale Roads",
+      "title": "A Discount Genie on the Salt-Whale Roads",
       "inWhich": "",
       "epigraph": "Perfect version costs a miracle. Mediocre version costs one coincidence and a Thursday.",
       "mood": "paradox",
@@ -3995,7 +3995,7 @@
     {
       "number": 5,
       "book": 1,
-      "title": "Still Paying the Note",
+      "title": "The Crickets Who Hush at a Lie",
       "inWhich": "",
       "epigraph": "Silence is not empty. It is two wants holding the same breath.",
       "mood": "song",
@@ -4120,7 +4120,7 @@
     {
       "number": 6,
       "book": 1,
-      "title": "Lanterns of Bonk City",
+      "title": "Forgiven into Glass",
       "inWhich": "",
       "epigraph": "A wish you can't say yet is still proofing.",
       "mood": "labyrinth",
@@ -4251,7 +4251,7 @@
     {
       "number": 7,
       "book": 1,
-      "title": "Blueberry Oath",
+      "title": "The Shadow Price",
       "inWhich": "",
       "epigraph": "Every wish is paid twice: once by the wisher, once by someone who never hears about it.",
       "mood": "shadow",
@@ -4371,7 +4371,7 @@
     {
       "number": 8,
       "book": 1,
-      "title": "Songs of the Watering Eye",
+      "title": "The Well That Brings Up Faces",
       "inWhich": "",
       "epigraph": "The well keeps every face; the tavern keeps every round. Between them, all debts are known.",
       "mood": "game",
@@ -4491,7 +4491,7 @@
     {
       "number": 9,
       "book": 1,
-      "title": "Shards of Nine Honks",
+      "title": "Eight Honks and a Turnip",
       "inWhich": "",
       "epigraph": "An unspent wish is an unsounded note. Everything else in the set was arranged around its silence.",
       "mood": "puzzle",
@@ -4611,7 +4611,7 @@
     {
       "number": 10,
       "book": 1,
-      "title": "Bone.land Answers in Oak",
+      "title": "Nothing Painted, Nothing Glued",
       "inWhich": "",
       "epigraph": "Skeleton first. A wish, like a roof, is only as grand as the spine that must hold it.",
       "mood": "bonk",
@@ -4990,7 +4990,7 @@
     {
       "number": 13,
       "book": 1,
-      "title": "The Shell-Shaped Door",
+      "title": "The Blank Last Line",
       "inWhich": "",
       "epigraph": "Every trope you sample must be returned changed, with interest.",
       "mood": "reflection",
@@ -5403,7 +5403,7 @@
     {
       "number": 16,
       "book": 2,
-      "title": "The Second Place",
+      "title": "Behind the Baize Curtain",
       "inWhich": "Boof wears the chosen title for one supper, and the figure dries plates behind the curtain beside the unnamed washer-up",
       "epigraph": "A pie may stay whole all evening. A plate never washes itself.",
       "mood": "boon",
@@ -5538,7 +5538,7 @@
     {
       "number": 17,
       "book": 2,
-      "title": "Ledger of Unasked Questions",
+      "title": "Payable on Arrival",
       "inWhich": "clerks file answers before anyone asks a question, and an unspent coincidence turns up as a form nobody owns",
       "epigraph": "An answer filed early has nowhere to put the stranger who arrives with four corners.",
       "mood": "inquiry",
@@ -5900,7 +5900,7 @@
     {
       "number": 20,
       "book": 2,
-      "title": "Two Springs Under the Sill",
+      "title": "Every Third Chime",
       "inWhich": "two canal gates share a swollen sill by taking turns every third chime, while Mr. BaneWAP tastes bitter jam",
       "epigraph": "Two waters need never pretend to be one in order to share a sill.",
       "mood": "path",
@@ -6026,7 +6026,7 @@
     {
       "number": 21,
       "book": 2,
-      "title": "At the Nose of the Work",
+      "title": "Fourteen Inches Off the Cobbles",
       "inWhich": "the whole city is read from fourteen inches above the cobblestones, where crumbs tell what tall tables hide",
       "epigraph": "Above the cloth they debate who leads the feast; below it, every crumb already points to the ovens.",
       "mood": "path",
@@ -6152,7 +6152,7 @@
     {
       "number": 22,
       "book": 2,
-      "title": "Three Roofs Higher",
+      "title": "The Chute That Delivers Descriptions",
       "inWhich": "parcels slide down a copper chute as descriptions of someone else’s bundle while receipts blow up the return duct",
       "epigraph": "Never camp inside a chute; gravity takes the bundle, and the draft keeps the paper.",
       "mood": "labyrinth",
@@ -6542,7 +6542,7 @@
     {
       "number": 25,
       "book": 2,
-      "title": "Before the Vault Opens Itself",
+      "title": "The Clowns Wait Politely",
       "inWhich": "every unfinished ingredient from the season simmers under one bakehouse vault while hungry clowns wait politely outside",
       "epigraph": "Open nothing before it has filled; wait one breath too long, and the vault opens itself.",
       "mood": "boon",

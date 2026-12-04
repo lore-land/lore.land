@@ -16,7 +16,7 @@ import {
   remembers,
   portraitSVG,
   identitySpell
-} from '../modules/characters.mjs?v=2026_12_04.C';
+} from '../modules/characters.mjs?v=2026_12_04.G';
 import { encodeSpwFragment, projectCrossHostSlot } from '../modules/spw-portable.mjs?v=2026_12_03.A';
 
 const CARRIER_IDS = new Set(['figure', 'porter', 'clerk', 'genie', 'clown', 'washer']);

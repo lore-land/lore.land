@@ -1,4 +1,4 @@
-# Chapter 07 Ecology — Blueberry Oath
+# Chapter 07 Ecology — The Shadow Price
 # Composed by .spw/tools/ecology-compose.mjs (npm run spw:ecology) from the chapter JSON, likeness, almanac, pie levels
 # and the plates manifest. ^"biome" and ^"craft" are authored and kept; every other block is measured and rewritten.
 #>chapter_07_ecology
@@ -14,7 +14,7 @@
   chapter: 7
   book: 1
   ring: 7
-  title: "Blueberry Oath"
+  title: "The Shadow Price"
   mood: "shadow"
   period: "spring"
   logline: "At the market stone Boof swears the only oath a wish allows: to spend it when the want is true — and learns the shadow price, that every spent wish owes a coincidence to a stranger."
@@ -91,7 +91,7 @@
   cast: "boof 2, genie 1"
   tropes: "right-angle-companion"
   wonders_echoed: "weathercocks key-file-bench open-nothing-before-it-has-filled"
-  %title_on_page: 1
+  %title_on_page: 0.5
   %biome_on_page: 0.51
 }
 

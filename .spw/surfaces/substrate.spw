@@ -26,6 +26,16 @@
   gap: "frost: no title names it, and no Book One room carries it though the book opens in a frozen furrow"
 }
 
+^"titles_2026_12_04"{
+  .note: "the second title pass, on 2026-12-04, made toward the jest and genre pass; the 2026-11-27 pass above is kept so a regular who knew either set of names can find them"
+  rubric: "the 2026-11-27 rubric stands (a wonder the page holds, in its own words; octave twins rhyme). Added: a title is a promise a reader can say aloud: the set piece, the rule of the place or the cost, not the procedure. Book One reads as a quest comedy for two and is named for them; Book Two as a civic farce"
+  book_one: "The Unspent Wish → Boof and the Boonberry Fool (serial.json); Book Two stays Wonder About Pi(e)"
+  changed: "1 Dawn in Boon.land → The Maps That Look Away · 2 The Egg a Breath Behind → The Grove Answers a Beat Late · 3 The Salt-Whale Roads → A Discount Genie on the Salt-Whale Roads · 5 Still Paying the Note → The Crickets Who Hush at a Lie · 6 Lanterns of Bonk City → Forgiven into Glass · 7 Blueberry Oath → The Shadow Price · 8 Songs of the Watering Eye → The Well That Brings Up Faces · 9 Shards of Nine Honks → Eight Honks and a Turnip · 10 Bone.land Answers in Oak → Nothing Painted, Nothing Glued · 13 The Shell-Shaped Door → The Blank Last Line · 16 The Second Place → Behind the Baize Curtain · 17 Ledger of Unasked Questions → Payable on Arrival · 20 Two Springs Under the Sill → Every Third Chime · 21 At the Nose of the Work → Fourteen Inches Off the Cobbles · 22 Three Roofs Higher → The Chute That Delivers Descriptions · 25 Before the Vault Opens Itself → The Clowns Wait Politely"
+  octave_rhymes: "1 and 14 records that leave something out (the maps, the week) · 2 and 15 an arrival heard or written more than once · 3 and 16 who cannot be seen (what Boof wants, who washes up) · 5 and 18 a hush · 6 and 19 glass · 8 and 21 a vantage (down a well, up from the cobbles) · 9 and 22 stand-ins (a turnip, a description) · 10 and 23 honest measure · 12 and 25 a place held open for whoever arrives · 13 and 26 the zero of each ring"
+  kept: "4, 11, 12, 14, 15, 18, 19, 23, 24 and 26 keep their names; the rooms keep theirs, so The Second Place is still the brass marker at the table and the Blueberry Oath is still what Boof swore"
+  &field: ~"./boonhonk-field.spw#lore_land_surfaces_boonhonk_field"
+}
+
 ^"genie_interpreter"{
   .note: "extends genie-practice.spw, whose guards stand. Not a feature added on top: the path the site already takes when it reads a spell, under a name the book already has"
   &practice: ~".spw/surfaces/genie-practice.spw#lore_land_surfaces_genie_practice"
@@ -58,6 +68,9 @@
   "Do the eleven new titles stand? Each is one edit in the chapter JSON, then npm run assets:brand for its card"
   ~#answer(2026-11-27): "the maker: the titles are okay. They stand"
   "Ledger of Unasked Questions: the page never says ledger or unasked. Change the title, or let the prose earn it?"
+  "Do the sixteen titles of 2026-12-04 stand?"
+  ~#answer(2026-12-04): "the maker: the titles are good so far"
+  ~#answer(2026-12-04): "proposed: change it. Chapter Seventeen is now Payable on Arrival, the words on the form nobody owns (titles_2026_12_04)"
   "Book Two from Sixteen: grow each chapter toward its twin, or keep it a short winter book on purpose and say so where readers see it?"
   "The five counter-paced legs: counterpoint, or retune?"
   ~#retired(2026-11-27): "the question compared room words with pace, which is not how the lanes read; measured as the game reads (paragraphs, leg length, paceAt), the strained legs were others, and they were retuned (mechanics, above)"

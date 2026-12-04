@@ -36,6 +36,20 @@
   wearing: "the entrance's route cards and the topic board wear materials: Read steam, Boof frost, the round map ink, the commons berry, civic magic brass, the scriptorium oak, folios and the almanac glass, the broadside ink, Exactly One Pie flour"
 }
 
+^"material_model"{
+  .note: "2026-12-04: the eight materials as the physics of the land. Each carries some signals and stops others, keeps something, costs someone, and suits a troupe; an arc ($glass) walks it, and a highlight made of it can say why (arcs.spw)"
+  glass: "carries sight and stops sound; keeps every knock it was poured from; costs the glazier the view; the screen mimes perform behind it"
+  flour: "muffles sound and shows every step; keeps the shape of whoever walked through it; costs whoever sweeps; the whiteface and auguste households settled the pie in it"
+  berry: "carries a little time (boon foresees, bane foretells itself true, bone feeds); keeps summer; costs whoever picks, and nobody picks in boon.land"
+  frost: "holds things still and carries scent badly; keeps the field as it was; costs warmth, which the ants supply"
+  ink: "carries meaning and stops scent; keeps what is written and refuses what is not (the maps that look away); costs the thing left off the page; the road companies travel on it"
+  brass: "carries sound a long way and measures; keeps time; costs quiet; the licensed fools ring it"
+  steam: "carries warmth and scent upward; keeps nothing for long; costs fuel and somebody up early; the hearth company bows to it"
+  oak: "carries load and answers when tapped; keeps a frame true; costs patience; the cart-lane clowns stand on it"
+  answers: "every gesture travels through a material, and the material decides who can receive it: a mime wave through glass reaches the eye and misses the ear, a honk through brass reaches the night shift and wakes it (long bargain, signals that reach)"
+  depths: "wonder: the land is made of eight things and each one remembers something different · depth: a material decides which answers can pass through it · seminar: materials science and the semiotics of matter, media theory (the medium shapes the message), acoustics and optics as narrative constraints; a thesis could ask how the physical medium of a story decides who can receive it"
+}
+
 ^"undercurrent"{
   .note: "Book Two (Wonder About Pi(e)) runs on mathematics without saying so; three wonders carry it, each named in the prose and kept in the almanac"
   frill_lichen: "Fourteen, the old stone with the iron ring: more edge than room (hyperbolic growth, the crocheted reef)"

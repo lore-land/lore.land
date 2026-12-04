@@ -2,6 +2,7 @@
   "chapterNumber": 23,
   "title": "Pi at the Night School",
   "logline": "After the day's work, grown-up porters, lamplighters, and laundresses gather by tallow light to measure a pie tin with string and dividers — refusing to fudge the stubborn sliver while hallway rumours of Gravy Davis steady their hands.",
+  "hub": "After dark, adult workers measure a pie tin with string and dividers, steadying tired hands with unison fourths while leaving the circle’s sliver open.",
   "epigraph": "Three widths and a stubborn sliver: a circle does not ask to be rounded off.",
   "inWhich": "grown-ups gather by tallow light to measure a circle with string and dividers that refuses to close evenly",
   "description": "Chapter 23 of Lore.Land: Pi at the Night School. In Bonk City's after-hours adult classroom, Clem Furrow, Ida Bell, the Kettle twins, Noor of the mill, and the quiet new pupil drawn in plain lines sit at one oak bench with wooden pie-dividers, twine, and chalk. Measuring a pie tin proves pi refuses an integer, load-beetles click in the timber, table talk recalls old Gravy Davis and the winter moon, and unison humming steadies shaky hands enough to meet at the center.",
@@ -36,7 +37,7 @@
   ],
   "relatedRoutes": [
     {
-      "label": "Chamber 22 · Three Roofs Higher",
+      "label": "Chamber 22 · The Chute That Delivers Descriptions",
       "href": "/book/chapter/22/",
       "kicker": "Prev"
     },

@@ -1,10 +1,11 @@
 {
   "chapterNumber": 17,
-  "title": "Ledger of Unasked Questions",
+  "title": "Payable on Arrival",
   "logline": "In the checkered inquiry pavilion, clerks file every answer before anyone poses a question, and an unspent coincidence from the market stone turns up in a tray nobody owns.",
+  "hub": "In the checkered inquiry pavilion, clerks file every answer early while a shelf-owl guards an open slot for an unspent coincidence.",
   "epigraph": "An answer filed early has nowhere to put the stranger who arrives with four corners.",
   "inWhich": "clerks file answers before anyone asks a question, and an unspent coincidence turns up as a form nobody owns",
-  "description": "Chapter 17 of Lore.Land: Ledger of Unasked Questions. Beneath the checkered tiles of the inquiry pavilion on Council Hill, clerks sort pre-stamped replies into yes-and-no boxes while shelf-owls guard empty pigeonholes. When the figure submits a four-cornered drawing and a blue-inked coincidence from the market stone resurfaces, municipal questionnaires meet a question they cannot fold in half.",
+  "description": "Chapter 17 of Lore.Land: Payable on Arrival. Beneath the checkered tiles of the inquiry pavilion on Council Hill, clerks sort pre-stamped replies into yes-and-no boxes while shelf-owls guard empty pigeonholes. When the figure submits a four-cornered drawing and a blue-inked coincidence from the market stone resurfaces, municipal questionnaires meet a question they cannot fold in half.",
   "mood": "inquiry",
   "period": "winter",
   "pillars": [
@@ -36,7 +37,7 @@
   ],
   "relatedRoutes": [
     {
-      "label": "Chamber 16 · The Second Place",
+      "label": "Chamber 16 · Behind the Baize Curtain",
       "href": "/book/chapter/16/",
       "kicker": "Prev"
     },
@@ -203,7 +204,7 @@
         "width": 1280,
         "height": 720
       },
-      "figcaption": "Ledger of Unasked Questions: two boxes on the desk, and a four-cornered sheet that refuses to fold."
+      "figcaption": "Payable on Arrival: two boxes on the desk, and a four-cornered sheet that refuses to fold."
     },
     {
       "type": "custom-labyrinth",

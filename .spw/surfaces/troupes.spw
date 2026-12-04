@@ -1,0 +1,68 @@
+# The troupes: clowns and mimes as the long human story of making each other laugh and making room
+# Lore.land tells human history through its clowns and mimes, and they are not one people. They are many troupes from
+# many ages, each keeping a practice that rhymes with one that people in our world have kept. Written 2026-12-04 toward
+# the jest pass. Builds on mimes-former-lives (memory canon: mimes remember, bakery mimes give flour), the lanes (the
+# clown apologises with the whole body; the mime accepts with one hand) and three-lands.spw. No mime ever speaks.
+#>lore_land_surfaces_troupes
+#:surface #!story
+#:layer #!semantics
+#:status #!seeded
+
+~<rationale>{
+  Clowns and mimes are the oldest two ways people have of answering each other: aloud, with a honk, a pratfall or a pie, and in silence, with a wall that is not there and a door held open for whoever needs it. Every age of human history has had both, and every people has kept them differently. So in the land they are not a costume and not a nation. They are lineages of practice, and anyone who keeps the practice belongs. The history shows in their manners: how long they have rehearsed a courtesy, which hour they claim, which troupe married into which. Nobody gives the lecture. A child sees two kinds of clown being polite at each other; an adult sees neighbours, generations and cultures sharing a street with style.
+}
+
+^"premise"{
+  answers: "a clown answers aloud and a mime answers in silence; boon..honk is the interval between an opening and its answer, and the troupes are the two oldest ways of filling it"
+  lineage: "a troupe is a practice handed down, never a people sorted; a clown can be born into a mime household and cross back, and each troupe keeps a place for the one who crosses (the belonging tension in the jest long bargain)"
+  diversity: "the troupes came to the land in different ages, by different roads, with different masks, hours and manners; what they share is the street, and the argument about it"
+  stake: "a town that keeps only its clowns is deafening, and a town that keeps only its mimes is lonely; the land needs both answers and has never once decided which comes first"
+}
+
+^"ages"[
+  { age: "the hearth" world: "before writing: whoever could become the deer for the people round the fire, and whoever fell over on purpose after a hard day so everybody laughed" land: "the Hearth Company performs only by firelight and only things everybody in the circle has already seen; they are the reason every troupe still bows to the fire before a show" material: "steam and warmth" }
+  { age: "the licensed fool" world: "courts where one person could tell a ruler the truth if it was funny: the vidushaka of Sanskrit drama, the jester of medieval courts, the chou of Chinese opera who may speak the common tongue among the courtly" land: "the Fools of the Hill are allowed one true sentence per session of the council; the weathercocks turn to listen, and the wind follows them" material: "brass and bronze" }
+  { age: "the road company" world: "travelling troupes with stock characters and masks, licensed in one town and banned in the next: commedia dell'arte, the skomorokhi of old Rus, the Yoruba alarinjo travelling theatre, kyogen played between the solemn pieces" land: "the Salt-Whale Company carries masks for the same twelve characters on every road and changes only the jokes; the roads remember them by the dents" material: "ink and line" }
+  { age: "the shadow screen" world: "a light, a screen and figures in outline: wayang kulit, whose clown-servants may joke straight to the audience; Karagoz and Hacivat; the shadow plays of China" land: "the Screen Mimes of Bonk City perform behind panes of forgiven glass with a lamp at their backs, so the street sees only their outline. They do not claim the figure in plain lines; he is not one of theirs, and they are polite about it" material: "glass" }
+  { age: "the white face and the auguste" world: "Pierrot of the boulevard theatres, the whiteface clown of the ring, the auguste who gets the pie: the elegant one and the one it happens to" land: "the Whiteface and Auguste households of Bonk City have married into each other for so long that nobody can say which is which. The only way to tell is who ends up with the pie, and the WAP was settled between them" material: "flour" }
+  { age: "the silent screen" world: "film: a whole century of clowns and mimes projected larger than life onto a flat wall, who did their own falls" land: "the Lantern Players perform only in lantern light, on a wall, twice life size; children wave at the wall and the wall, somehow, waves back" material: "glass" }
+  { age: "the street and the ward" world: "buskers and plaza mimes; the clown who visits a hospital ward; the rodeo clown who steps between a frightened animal and a fallen rider" land: "the Cart-Lane Clowns step into the path of anything frightened and bow until it calms; the plaza mimes keep the quiet hours, and a mime who wants to laugh out loud is given a whole afternoon of politely not being heard" material: "oak and frame" }
+]
+
+^"in_the_land"{
+  bonk_city: "every troupe has a house there. The plaza is shared by the hour: fanfare in the morning, quiet after supper, and a long argument at noon that both troupes call rehearsal"
+  roads: "the road companies keep the old routes; where two roads want to be one turn, it is usually because two troupes once argued about which way the show went"
+  council_hill: "one licensed fool sits in every session. BaneWAP keeps an hourglass for the true sentence and has never once turned it over on time"
+  bone_land: "Bone.land does not do theatre, which makes it the only land where a clown is paid by the peg"
+  boon_land: "the fields have no troupes, only rehearsals; everything happens there once before it happens anywhere else (three-lands.spw rehearsal square)"
+}
+
+^"manners"{
+  .note: "what centuries of sharing a street look like without anyone saying so"
+  courtesy: "the mime punchline is courtesy; the clown punchline is gratitude for something that was not offered"
+  walls: "each takes the other imaginary thing completely seriously, and one real object ruins it politely"
+  hours: "a clown reads the quiet hours to the square at full volume, every evening; the mimes applaud without a sound"
+  inheritance: "a mime remembers a broken pane and forgives it late (the mimes-remember trial); a clown forgets the knock and remembers the laugh"
+  nobody_wins: "every gag between them ends with both still at it"
+}
+
+^"depths"{
+  wonder: "two kinds of clown share one town, one loud and one silent, and they have been politely arguing for a thousand years"
+  depth: "every age of human history kept both, differently: the fire, the court, the road, the screen, the ring, the street; the land keeps one troupe for each"
+  seminar: "performance studies and theatre history (commedia, Sanskrit dramaturgy, wayang, the silent film clowns); the anthropology of joking relationships; the sociology of shared public space and noise; a thesis could ask how licensed transgression (the fool allowed the true sentence) survives when the court becomes a platform"
+}
+
+!guards[
+  "Sacred clowns are not material. Some peoples keep clowns whose work is ceremony; the land never borrows a sacred role, name, mask or rite, and never parodies one"
+  "A tradition built on mocking a people is not a rhyme the land keeps, in any age"
+  "A troupe is a practice, never a race, nation or type; nobody is sorted into one, and anyone may cross"
+  "The history shows in manners and is never told as a lecture; the world rhymes are for the maker and the curious, and stay out of the prose"
+  "No mime ever speaks. A clown may be heard, but what a clown says is the maker to choose"
+  "The figure in plain lines belongs to no troupe and is never explained by one"
+]
+
+?open[
+  "Which troupes are on the page in Book Two, and which stay in the lanes and the almanac"
+  "Does each troupe want a sigil and a colour in kinds.mjs, so the lanes can show which house a clown comes from"
+  "Should the ages be a reading order: one chapter for each age, discoverable as an arc"
+]

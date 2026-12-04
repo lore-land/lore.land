@@ -1,4 +1,4 @@
-# Chapter 20 Ecology — Two Springs Under the Sill
+# Chapter 20 Ecology — Every Third Chime
 # Composed by .spw/tools/ecology-compose.mjs (npm run spw:ecology) from the chapter JSON, likeness, almanac, pie levels
 # and the plates manifest. ^"biome" and ^"craft" are authored and kept; every other block is measured and rewritten.
 #>chapter_20_ecology
@@ -14,7 +14,7 @@
   chapter: 20
   book: 2
   ring: 7
-  title: "Two Springs Under the Sill"
+  title: "Every Third Chime"
   mood: "path"
   period: "winter"
   logline: "At a swollen canal lock where sweetened brine meets bitter orchard runoff, the gates learn to share one chamber by taking turns every third chime — while a dry-bank mime and a re-sweetened Mr. BaneWAP test where courtesy ends."

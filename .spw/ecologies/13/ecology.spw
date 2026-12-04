@@ -1,4 +1,4 @@
-# Chapter 13 Ecology — The Shell-Shaped Door
+# Chapter 13 Ecology — The Blank Last Line
 # Composed by .spw/tools/ecology-compose.mjs (npm run spw:ecology) from the chapter JSON, likeness, almanac, pie levels
 # and the plates manifest. ^"biome" and ^"craft" are authored and kept; every other block is measured and rewritten.
 #>chapter_13_ecology
@@ -14,7 +14,7 @@
   chapter: 13
   book: 1
   ring: 13
-  title: "The Shell-Shaped Door"
+  title: "The Blank Last Line"
   mood: "reflection"
   period: "spring"
   logline: "The spent wish sounds as the ninth honk; the maps take the ink at last, and the empty shell waits beside a blank last line — for the next wish, and for whoever is coming to make it."

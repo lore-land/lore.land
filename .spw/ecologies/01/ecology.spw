@@ -1,4 +1,4 @@
-# Chapter 01 Ecology — Dawn in Boon.land
+# Chapter 01 Ecology — The Maps That Look Away
 # Composed by .spw/tools/ecology-compose.mjs (npm run spw:ecology) from the chapter JSON, likeness, almanac, pie levels
 # and the plates manifest. ^"biome" and ^"craft" are authored and kept; every other block is measured and rewritten.
 #>chapter_01_ecology
@@ -14,7 +14,7 @@
   chapter: 1
   book: 1
   ring: 1
-  title: "Dawn in Boon.land"
+  title: "The Maps That Look Away"
   mood: "boon"
   period: "spring"
   logline: "At dawn, Boof digs a warm egg out of a frozen furrow — an unspent wish, humming like a held breath, that every map in Boon.land refuses to write down."

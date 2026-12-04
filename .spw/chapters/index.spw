@@ -4,19 +4,19 @@
 
 &[chapters][
   c01: {
-    title: "Dawn in Boon.land"
+    title: "The Maps That Look Away"
     &file: ~".spw/chapters/01.spw"
     &ecology: ~".spw/ecologies/01/ecology.spw"
     sections: 7
   }
   c02: {
-    title: "The Egg a Breath Behind"
+    title: "The Grove Answers a Beat Late"
     &file: ~".spw/chapters/02.spw"
     &ecology: ~".spw/ecologies/02/ecology.spw"
     sections: 7
   }
   c03: {
-    title: "The Salt-Whale Roads"
+    title: "A Discount Genie on the Salt-Whale Roads"
     &file: ~".spw/chapters/03.spw"
     &ecology: ~".spw/ecologies/03/ecology.spw"
     sections: 6
@@ -28,37 +28,37 @@
     sections: 6
   }
   c05: {
-    title: "Still Paying the Note"
+    title: "The Crickets Who Hush at a Lie"
     &file: ~".spw/chapters/05.spw"
     &ecology: ~".spw/ecologies/05/ecology.spw"
     sections: 6
   }
   c06: {
-    title: "Lanterns of Bonk City"
+    title: "Forgiven into Glass"
     &file: ~".spw/chapters/06.spw"
     &ecology: ~".spw/ecologies/06/ecology.spw"
     sections: 6
   }
   c07: {
-    title: "Blueberry Oath"
+    title: "The Shadow Price"
     &file: ~".spw/chapters/07.spw"
     &ecology: ~".spw/ecologies/07/ecology.spw"
     sections: 6
   }
   c08: {
-    title: "Songs of the Watering Eye"
+    title: "The Well That Brings Up Faces"
     &file: ~".spw/chapters/08.spw"
     &ecology: ~".spw/ecologies/08/ecology.spw"
     sections: 6
   }
   c09: {
-    title: "Shards of Nine Honks"
+    title: "Eight Honks and a Turnip"
     &file: ~".spw/chapters/09.spw"
     &ecology: ~".spw/ecologies/09/ecology.spw"
     sections: 6
   }
   c10: {
-    title: "Bone.land Answers in Oak"
+    title: "Nothing Painted, Nothing Glued"
     &file: ~".spw/chapters/10.spw"
     &ecology: ~".spw/ecologies/10/ecology.spw"
     sections: 6
@@ -76,7 +76,7 @@
     sections: 6
   }
   c13: {
-    title: "The Shell-Shaped Door"
+    title: "The Blank Last Line"
     &file: ~".spw/chapters/13.spw"
     &ecology: ~".spw/ecologies/13/ecology.spw"
     sections: 6
@@ -94,13 +94,13 @@
     sections: 7
   }
   c16: {
-    title: "The Second Place"
+    title: "Behind the Baize Curtain"
     &file: ~".spw/chapters/16.spw"
     &ecology: ~".spw/ecologies/16/ecology.spw"
     sections: 8
   }
   c17: {
-    title: "Ledger of Unasked Questions"
+    title: "Payable on Arrival"
     &file: ~".spw/chapters/17.spw"
     &ecology: ~".spw/ecologies/17/ecology.spw"
     sections: 6
@@ -118,19 +118,19 @@
     sections: 7
   }
   c20: {
-    title: "Two Springs Under the Sill"
+    title: "Every Third Chime"
     &file: ~".spw/chapters/20.spw"
     &ecology: ~".spw/ecologies/20/ecology.spw"
     sections: 7
   }
   c21: {
-    title: "At the Nose of the Work"
+    title: "Fourteen Inches Off the Cobbles"
     &file: ~".spw/chapters/21.spw"
     &ecology: ~".spw/ecologies/21/ecology.spw"
     sections: 7
   }
   c22: {
-    title: "Three Roofs Higher"
+    title: "The Chute That Delivers Descriptions"
     &file: ~".spw/chapters/22.spw"
     &ecology: ~".spw/ecologies/22/ecology.spw"
     sections: 7
@@ -148,7 +148,7 @@
     sections: 7
   }
   c25: {
-    title: "Before the Vault Opens Itself"
+    title: "The Clowns Wait Politely"
     &file: ~".spw/chapters/25.spw"
     &ecology: ~".spw/ecologies/25/ecology.spw"
     sections: 7

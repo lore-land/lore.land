@@ -5,8 +5,8 @@
 #:chapter-canon #!reference
 
 ^[chapter/01]{
-  title: "Dawn in Boon.land"
-  description: "Chapter 1 of Lore.Land: Dawn in Boon.land. Boof—a dog who works for the land and trusts an honest scent—unearths a warm egg in a frozen furrow: an unspent wish a genie never finished granting, which the maps cannot hold because it has no..."
+  title: "The Maps That Look Away"
+  description: "Chapter 1 of Lore.Land: The Maps That Look Away. Boof—a dog who works for the land and trusts an honest scent—unearths a warm egg in a frozen furrow: an unspent wish a genie never finished granting, which the maps cannot hold because it ..."
   mood: "boon"
   period: "spring"
   chapter_path: "/book/chapter/01/"

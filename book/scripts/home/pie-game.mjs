@@ -178,16 +178,16 @@
 
 import { SEGUES, segueFor, chapterWords, safeReturn, describeReturn, leaveBackNote } from '../modules/pie-segues.mjs?v=2026_12_03.A';
 import { carryFor, keepCarry, mimesHold, readCarries, carriesSummary, chapterList, describeLean, leanOf, renderCarriesPanel, PIE_WORDS, LEAN_NAMES, activeCombine, recordHeardTelling, readLoreTies } from '../modules/pie-carries.mjs?v=2026_12_03.A';
-import { collectWonder, KIND_SIGIL } from '../modules/almanac.mjs?v=2026_12_04.C';
+import { collectWonder, KIND_SIGIL } from '../modules/almanac.mjs?v=2026_12_04.G';
 import { SIGHTINGS, readSightings, recordSighting } from '../modules/sightings.mjs?v=2026_11_05.B';
 import { TOTAL_CHAPTERS } from '../modules/book-extent.mjs';
 import { CARDS, CARD_TYPES } from './pie-cards.mjs?v=2026_12_04.F';
-import { turnCard as shelveCard, cardsTurned } from '../modules/collection.mjs?v=2026_12_04.F';
+import { turnCard as shelveCard, cardsTurned } from '../modules/collection.mjs?v=2026_12_04.G';
 import { POWER_SPELLS, WORDS, powersInPlay, takePowersFromAddress, readSpells, describePower, visitSpells, setVisitSpells, powersLink, carryProvenance } from './pie-powers.mjs?v=2026_11_09.F';
 import { loadRules, readRules, writePower, loadParser, RULES_URL } from './pie-spw.mjs?v=2026_12_03.A';
 import { onSurface } from '../modules/spw-live.mjs?v=2026_12_03.A';
-import { CHARACTERS, MODELS, REASONS, remembers, portraitSVG, hasMet, identitySpell as characterSpell } from '../modules/characters.mjs?v=2026_12_04.C';
-import { placeSVG, tropeEmblemSVG, PLACES, COLORS as PLACE_COLORS } from '../modules/panel-art.mjs?v=2026_12_04.C';
+import { CHARACTERS, MODELS, REASONS, remembers, portraitSVG, hasMet, identitySpell as characterSpell } from '../modules/characters.mjs?v=2026_12_04.G';
+import { placeSVG, tropeEmblemSVG, PLACES, COLORS as PLACE_COLORS } from '../modules/panel-art.mjs?v=2026_12_04.G';
 import { renderSpell } from '../modules/spw-spell.mjs?v=2026_12_03.A';
 import { createShow, LEGEND } from './pie-show.mjs?v=2026_11_11.A';
 import { createHeights, clearance, HEIGHTS_DEFAULTS } from './pie-heights.mjs?v=2026_12_04.F';
@@ -213,7 +213,7 @@ import { vectorOf, deedsFrom, branchOdds, SCHEME_SIGNATURES, schemeChose, chainS
 import { reasonFor } from './pie-reasons.mjs?v=2026_12_03.A';
 import { createPacer, foldedWords } from './pie-pacing.mjs?v=2026_12_03.E';
 import { STAGES, revealStage, noteCrossing, tropeSignals, refrainsFor, loadRhymes } from '../modules/trope-reveal.mjs?v=2026_11_13.B';
-import { cadenceOf } from '../modules/spw-cadence.mjs?v=2026_12_04.C';
+import { cadenceOf } from '../modules/spw-cadence.mjs?v=2026_12_04.G';
 import { gossipFrom, ANT_KINDS, ANT_SAYS, antBerryGift } from './pie-ants.mjs?v=2026_12_03.A';
 import { reactionFor, powerMoments, ended as timersEnded, REACTIONS } from './pie-reactions.mjs?v=2026_12_03.A';
 import { meet as meetCallback, saving as callbacksSaving, wordsOf as callbackWords, jokeDeed, QUOTED as CALLBACK_CHAPTERS } from './pie-jokes.mjs?v=2026_12_03.A';
@@ -222,7 +222,7 @@ import { orderAsRead } from '../modules/wish-kitchen.mjs?v=2026_12_03.A';
 import { initLive, GIFT_ART, BOON_ROSE, liveFound, markLiveFound } from './pie-live.mjs?v=2026_11_13.A';
 import { initStoryLane } from './pie-story-lane.mjs?v=2026_12_04.B';
 import { initPieDraw } from './pie-draw.mjs?v=2026_12_03.E';
-import { initPieSetupUI } from './pie-setup-ui.mjs?v=2026_12_04.C';
+import { initPieSetupUI } from './pie-setup-ui.mjs?v=2026_12_04.G';
 import { FINDS, HAGGLE_BEATS, readFind, deedOf, opens as findOpens, take as takeFind } from './pie-finds.mjs?v=2026_11_13.B';
 import { icon, iconForGlyph } from '../modules/icons.mjs?v=2026_12_04.B';
 import { BIAS_EVENT, initBiasFromURL, loadRegisters, warmBiasParser, biased, setBias, readBias, activeBias, biasLayerNote, biasLink, writeBias } from '../modules/spw-bias.mjs?v=2026_12_03.A';
@@ -7165,7 +7165,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     (cat.chapters || []).forEach((c) => { if (c.rooms) ROOM_TOTALS[c.number] = c.rooms; });
     paintLore();
   }).catch(() => {}));
-  whenQuiet(() => import('../modules/likeness.mjs?v=2026_12_04.C').then(async (mod) => { await mod.loadLikeness(); likenessMod = mod; setLikenessMod(mod); paintDeck(); }).catch(() => {}));
+  whenQuiet(() => import('../modules/likeness.mjs?v=2026_12_04.G').then(async (mod) => { await mod.loadLikeness(); likenessMod = mod; setLikenessMod(mod); paintDeck(); }).catch(() => {}));
   initBiasFromURL();
   whenQuiet(() => {
     warmBiasParser();

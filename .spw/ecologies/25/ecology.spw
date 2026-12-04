@@ -1,4 +1,4 @@
-# Chapter 25 Ecology — Before the Vault Opens Itself
+# Chapter 25 Ecology — The Clowns Wait Politely
 # Composed by .spw/tools/ecology-compose.mjs (npm run spw:ecology) from the chapter JSON, likeness, almanac, pie levels
 # and the plates manifest. ^"biome" and ^"craft" are authored and kept; every other block is measured and rewritten.
 #>chapter_25_ecology
@@ -14,7 +14,7 @@
   chapter: 25
   book: 2
   ring: 12
-  title: "Before the Vault Opens Itself"
+  title: "The Clowns Wait Politely"
   mood: "boon"
   period: "winter"
   logline: "Inside Bonk City's crowded bakehouse vault, every unfinished ingredient from Book Two simmers under one brick arch while hungry clowns wait with startling politeness outside the doors."
@@ -92,7 +92,7 @@
   cast: "boof 1, boon 1"
   tropes: "never-smaller wap silent-protest said-so glimpse plain-lines forgiving-glass beyond-the-frame right-angle-companion"
   wonders_echoed: "early-bees bonk-kiln hearth-drift open-nothing-before-it-has-filled bitter-orchard-jam bakehouse-vault"
-  %title_on_page: 1
+  %title_on_page: 0.67
   %biome_on_page: 0.67
 }
 

@@ -21,30 +21,30 @@
 }
 
 &[ecologies][
-  c01: { title: "Dawn in Boon.land" book: 1 ring: 1 construct: "~" %words: 1894 %minutes: 8.2 shape: "█▃▅▇▃▃" status: "live" &ecology: ~"./01/ecology.spw" }
-  c02: { title: "The Egg a Breath Behind" book: 1 ring: 2 construct: "#" %words: 1657 %minutes: 7.2 shape: "▇▄▄▃█▅" status: "live" &ecology: ~"./02/ecology.spw" }
-  c03: { title: "The Salt-Whale Roads" book: 1 ring: 3 construct: "." %words: 1486 %minutes: 6.5 shape: "▇▄▂█▄" status: "live" &ecology: ~"./03/ecology.spw" }
+  c01: { title: "The Maps That Look Away" book: 1 ring: 1 construct: "~" %words: 1894 %minutes: 8.2 shape: "█▃▅▇▃▃" status: "live" &ecology: ~"./01/ecology.spw" }
+  c02: { title: "The Grove Answers a Beat Late" book: 1 ring: 2 construct: "#" %words: 1657 %minutes: 7.2 shape: "▇▄▄▃█▅" status: "live" &ecology: ~"./02/ecology.spw" }
+  c03: { title: "A Discount Genie on the Salt-Whale Roads" book: 1 ring: 3 construct: "." %words: 1486 %minutes: 6.5 shape: "▇▄▂█▄" status: "live" &ecology: ~"./03/ecology.spw" }
   c04: { title: "The Largest Key Ever Cut" book: 1 ring: 4 construct: "?" %words: 1557 %minutes: 6.8 shape: "█▂▂▅▃" status: "live" &ecology: ~"./04/ecology.spw" }
-  c05: { title: "Still Paying the Note" book: 1 ring: 5 construct: "!" %words: 1249 %minutes: 5.4 shape: "▆▂▂█▅" status: "live" &ecology: ~"./05/ecology.spw" }
-  c06: { title: "Lanterns of Bonk City" book: 1 ring: 6 construct: "*" %words: 1631 %minutes: 7.1 shape: "▄▂▁█▃" status: "live" &ecology: ~"./06/ecology.spw" }
-  c07: { title: "Blueberry Oath" book: 1 ring: 7 construct: "&" %words: 1274 %minutes: 5.5 shape: "█▂▂▄▁" status: "live" &ecology: ~"./07/ecology.spw" }
-  c08: { title: "Songs of the Watering Eye" book: 1 ring: 8 construct: "@" %words: 1427 %minutes: 6.2 shape: "▆█▂▇▃" status: "live" &ecology: ~"./08/ecology.spw" }
-  c09: { title: "Shards of Nine Honks" book: 1 ring: 9 construct: "<>" %words: 1163 %minutes: 5.1 shape: "▇▃▂█▃" status: "live" &ecology: ~"./09/ecology.spw" }
-  c10: { title: "Bone.land Answers in Oak" book: 1 ring: 10 construct: "()" %words: 1435 %minutes: 6.2 shape: "█▄▁▇▃" status: "live" &ecology: ~"./10/ecology.spw" }
+  c05: { title: "The Crickets Who Hush at a Lie" book: 1 ring: 5 construct: "!" %words: 1249 %minutes: 5.4 shape: "▆▂▂█▅" status: "live" &ecology: ~"./05/ecology.spw" }
+  c06: { title: "Forgiven into Glass" book: 1 ring: 6 construct: "*" %words: 1631 %minutes: 7.1 shape: "▄▂▁█▃" status: "live" &ecology: ~"./06/ecology.spw" }
+  c07: { title: "The Shadow Price" book: 1 ring: 7 construct: "&" %words: 1274 %minutes: 5.5 shape: "█▂▂▄▁" status: "live" &ecology: ~"./07/ecology.spw" }
+  c08: { title: "The Well That Brings Up Faces" book: 1 ring: 8 construct: "@" %words: 1427 %minutes: 6.2 shape: "▆█▂▇▃" status: "live" &ecology: ~"./08/ecology.spw" }
+  c09: { title: "Eight Honks and a Turnip" book: 1 ring: 9 construct: "<>" %words: 1163 %minutes: 5.1 shape: "▇▃▂█▃" status: "live" &ecology: ~"./09/ecology.spw" }
+  c10: { title: "Nothing Painted, Nothing Glued" book: 1 ring: 10 construct: "()" %words: 1435 %minutes: 6.2 shape: "█▄▁▇▃" status: "live" &ecology: ~"./10/ecology.spw" }
   c11: { title: "The Crown Was Wasps" book: 1 ring: 11 construct: "[]" %words: 1385 %minutes: 6 shape: "█▂▂▅▁" status: "live" &ecology: ~"./11/ecology.spw" }
   c12: { title: "One Furrow Kept Open" book: 1 ring: 12 construct: "{}" %words: 1516 %minutes: 6.6 shape: "▆▃▂█▂" status: "live" &ecology: ~"./12/ecology.spw" }
-  c13: { title: "The Shell-Shaped Door" book: 1 ring: 13 construct: "^" %words: 1602 %minutes: 7 shape: "█▂▂▄▃" status: "live" &ecology: ~"./13/ecology.spw" }
+  c13: { title: "The Blank Last Line" book: 1 ring: 13 construct: "^" %words: 1602 %minutes: 7 shape: "█▂▂▄▃" status: "live" &ecology: ~"./13/ecology.spw" }
   c14: { title: "The Thursday Nobody Kept" book: 2 ring: 1 construct: "~" %words: 2826 %minutes: 12.3 shape: "▃▄▂▄▃█▅▂" status: "live" &ecology: ~"./14/ecology.spw" }
   c15: { title: "Pupil, Parcel, or Door" book: 2 ring: 2 construct: "#" %words: 2570 %minutes: 11.2 shape: "▄▇▄█▅▆" status: "live" &ecology: ~"./15/ecology.spw" }
-  c16: { title: "The Second Place" book: 2 ring: 3 construct: "." %words: 3015 %minutes: 13.1 shape: "█▅▄█▇▃▅" status: "live" &ecology: ~"./16/ecology.spw" }
-  c17: { title: "Ledger of Unasked Questions" book: 2 ring: 4 construct: "?" %words: 1424 %minutes: 6.2 shape: "██▇▆▃" status: "live" &ecology: ~"./17/ecology.spw" }
+  c16: { title: "Behind the Baize Curtain" book: 2 ring: 3 construct: "." %words: 3015 %minutes: 13.1 shape: "█▅▄█▇▃▅" status: "live" &ecology: ~"./16/ecology.spw" }
+  c17: { title: "Payable on Arrival" book: 2 ring: 4 construct: "?" %words: 1424 %minutes: 6.2 shape: "██▇▆▃" status: "live" &ecology: ~"./17/ecology.spw" }
   c18: { title: "Flour in the Bell-Tower" book: 2 ring: 5 construct: "!" %words: 1209 %minutes: 5.3 shape: "███▆▃" status: "live" &ecology: ~"./18/ecology.spw" }
   c19: { title: "The Snails Who Ate the Prices" book: 2 ring: 6 construct: "*" %words: 1724 %minutes: 7.5 shape: "█▇█▇▆▃" status: "live" &ecology: ~"./19/ecology.spw" }
-  c20: { title: "Two Springs Under the Sill" book: 2 ring: 7 construct: "&" %words: 1368 %minutes: 5.9 shape: "▆▇█▆▃▃" status: "live" &ecology: ~"./20/ecology.spw" }
-  c21: { title: "At the Nose of the Work" book: 2 ring: 8 construct: "@" %words: 1002 %minutes: 4.4 shape: "▆█▇▆▃▃" status: "live" &ecology: ~"./21/ecology.spw" }
-  c22: { title: "Three Roofs Higher" book: 2 ring: 9 construct: "<>" %words: 1063 %minutes: 4.6 shape: "▇█▆▆▃▃" status: "live" &ecology: ~"./22/ecology.spw" }
+  c20: { title: "Every Third Chime" book: 2 ring: 7 construct: "&" %words: 1368 %minutes: 5.9 shape: "▆▇█▆▃▃" status: "live" &ecology: ~"./20/ecology.spw" }
+  c21: { title: "Fourteen Inches Off the Cobbles" book: 2 ring: 8 construct: "@" %words: 1002 %minutes: 4.4 shape: "▆█▇▆▃▃" status: "live" &ecology: ~"./21/ecology.spw" }
+  c22: { title: "The Chute That Delivers Descriptions" book: 2 ring: 9 construct: "<>" %words: 1063 %minutes: 4.6 shape: "▇█▆▆▃▃" status: "live" &ecology: ~"./22/ecology.spw" }
   c23: { title: "Pi at the Night School" book: 2 ring: 10 construct: "()" %words: 1009 %minutes: 4.4 shape: "▆▇█▅▄▂" status: "live" &ecology: ~"./23/ecology.spw" }
   c24: { title: "Four Windows in One Wall" book: 2 ring: 11 construct: "[]" %words: 758 %minutes: 3.3 shape: "█▇▆▇▄▃" status: "live" &ecology: ~"./24/ecology.spw" }
-  c25: { title: "Before the Vault Opens Itself" book: 2 ring: 12 construct: "{}" %words: 1118 %minutes: 4.9 shape: "▇▆█▇▅▄" status: "live" &ecology: ~"./25/ecology.spw" }
+  c25: { title: "The Clowns Wait Politely" book: 2 ring: 12 construct: "{}" %words: 1118 %minutes: 4.9 shape: "▇▆█▇▅▄" status: "live" &ecology: ~"./25/ecology.spw" }
   c26: { title: "The Feast of the Uneven Slice" book: 2 ring: 13 construct: "^" %words: 1115 %minutes: 4.8 shape: "▆▇▇█▆▅" status: "live" &ecology: ~"./26/ecology.spw" }
 ]

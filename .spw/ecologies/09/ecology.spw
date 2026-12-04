@@ -1,4 +1,4 @@
-# Chapter 09 Ecology — Shards of Nine Honks
+# Chapter 09 Ecology — Eight Honks and a Turnip
 # Composed by .spw/tools/ecology-compose.mjs (npm run spw:ecology) from the chapter JSON, likeness, almanac, pie levels
 # and the plates manifest. ^"biome" and ^"craft" are authored and kept; every other block is measured and rewritten.
 #>chapter_09_ecology
@@ -14,7 +14,7 @@
   chapter: 9
   book: 1
   ring: 9
-  title: "Shards of Nine Honks"
+  title: "Eight Honks and a Turnip"
   mood: "puzzle"
   period: "spring"
   logline: "On the ridge, eight honks lie out as shards of sound — and the pieces assemble into a shape with one hole, exactly egg-sized."
