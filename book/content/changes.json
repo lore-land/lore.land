@@ -2,6 +2,15 @@
   "note": "Reader-facing release notes for returning readers (modules/reading-switches.mjs). Newest first. Plain words, no internals.",
   "releases": [
     {
+      "release": "2026_12_04.B",
+      "date": "2026-12-04",
+      "notes": [
+        "Choose what kind of day the carry is in Setup, under Company: a walk home, the book as written, a busy day or a rush. Each sets the road, the knocks, the edge and what the carry counts; each choice can still be adjusted on its own.",
+        "A walk can be kept in phrases: eight moves make a phrase, and five on the beat or the swung and play it. The carry sheet keeps the phrases played. Practice still leaves room for the carrier's own way of seeing and for the other things along the road.",
+        "Open the pantry to inspect the ingredients, the pie and its remaining special slices, and any charm carried. The pantry updates after eating, stirring or trading."
+      ]
+    },
+    {
       "release": "2026_12_04.A",
       "date": "2026-12-04",
       "notes": [

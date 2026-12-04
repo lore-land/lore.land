@@ -246,6 +246,31 @@ export const HANDLES = Object.freeze({
     written: { shelf: 'bone', teach: 'The road as crowded as each chapter makes it.' },
     busy: { shelf: 'bane', teach: 'More in every row, sooner. The land has opinions and shares them.' }
   },
+  pace: {
+    '0.8': { shelf: 'boon', teach: 'The book goes by more slowly, and so does everything in it. Time to look up.' },
+    '1': { shelf: 'bone', teach: 'The book goes by at the pace it was written to be read.' },
+    '1.2': { shelf: 'bonk', teach: 'Everything a little brisker, the music too: the pace of a day with somewhere to be.' }
+  },
+  knocks: {
+    '0.75': { shelf: 'boon', teach: 'Bumps land soft. Everyone on the road is having a forgiving sort of day.' },
+    '1': { shelf: 'bone', teach: 'A knock tips the pie as far as the thing that knocked it means to.' },
+    '1.25': { shelf: 'bane', teach: 'Everything lands harder than it needs to. You know the kind of day.' }
+  },
+  settling: {
+    '1.25': { shelf: 'boon', teach: 'The pie comes back to level quickly, and a step barely stirs it: hands that have slept.' },
+    '1': { shelf: 'bone', teach: 'The pie settles as the one under the hat settles it.' },
+    '0.8': { shelf: 'bane', teach: 'Slow to settle, quick to stir: too much coffee, or not enough.' }
+  },
+  edge: {
+    long: { shelf: 'boon', teach: 'At the edge of a spill there is a good long moment to catch it, and it is soon ready to hold again.' },
+    written: { shelf: 'bone', teach: 'At the edge the pie teeters a moment, as long as the carrier’s heart allows; a step toward the lean catches it.' },
+    brief: { shelf: 'bonk', teach: 'The edge holds only a moment, and takes a while to hold again.' },
+    off: { shelf: 'bane', teach: 'No edge: tipped all the way, it spills, as it always used to.' }
+  },
+  motive: {
+    carry: { shelf: 'bone', teach: 'The carry keeps score of how far the pie went.' },
+    song: { shelf: 'boon', teach: 'The carry keeps score in song: every step, hop and throw is a note, eight make a phrase, and a phrase played in time adds to the music. How far still counts; it is not the point.' }
+  },
   clowns: {
     few: { shelf: 'bane', teach: 'Clowns are rare. A quieter road, and fewer faces that want what you are carrying.' },
     written: { shelf: 'bone', teach: 'Clowns come as the chapter sends them, and flock when Mr. BoonWAP holds court.' },

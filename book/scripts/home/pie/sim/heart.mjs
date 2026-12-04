@@ -30,7 +30,7 @@ export const HEART = Object.freeze({
 /** What each event of the carry does to the heart. Events the lanes already raise (lean in pie-game.mjs). */
 export const HEART_EVENTS = Object.freeze({
   satisfied: 0.1, kept: 0.1, caught: 0.06, edge_caught: 0.12, in_time: 0.05, perfect: 0.05, hop_clear: 0.02,
-  pollinated: 0.04, chorus: 0.08, boof: 0.08, egg: 0.15, shared: 0.06, deft: 0.03, foiled: 0.08,
+  pollinated: 0.04, chorus: 0.08, phrase: 0.06, boof: 0.08, egg: 0.15, shared: 0.06, deft: 0.03, foiled: 0.08,
   knocked: -0.12, boxed: -0.04, flinched: -0.05
 });
 

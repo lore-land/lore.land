@@ -15,6 +15,8 @@ import { SHELF_LABEL, mirrored } from '../modules/kept-lines.mjs';
 import { readFileSync } from 'node:fs';
 import { forksOfChapter } from '../modules/forks.mjs';
 import { TOTAL_CHAPTERS } from '../modules/book-extent.mjs';
+import { boardLine } from '../home/pie-frame.mjs';
+import { PRESETS } from '../home/pie/sim/challenge.mjs';
 
 /** @typedef {import('../../../tools/browser-harness/index.mjs').Page} Page */
 
@@ -76,6 +78,21 @@ async function setupAt(page, id) {
 
 /** @type {[string, (page: Page) => Promise<void>][]} */
 const SCENARIOS = [
+  ['a chosen day persists every dial even when a shared board is visiting', async (page) => {
+    await seed(page, { 'lore.pie.v1': PLAYER });
+    const rush = /** @type {Record<string, string | number>} */ (PRESETS.rush.view);
+    const shared = boardLine((key) => rush[key]);
+    await page.goto(`/pie/?board=${encodeURIComponent(shared)}`);
+    await setupAt(page, 'challenge');
+    await page.ev(`document.querySelector('[data-day=walk]').click()`);
+    const saved = await page.ev(`JSON.parse(localStorage.getItem('lore.pie.v1')).view`);
+    for (const [key, value] of Object.entries(PRESETS.walk.view)) {
+      if (saved[key] !== value) throw new Error(`${key} was not kept: ${JSON.stringify(saved)}`);
+    }
+    await page.goto('/pie/');
+    await setupAt(page, 'challenge');
+    if (!(await page.ev(`document.querySelector('[data-day=walk]')?.getAttribute('aria-pressed') === 'true'`))) throw new Error('the chosen day was not restored');
+  }],
   ['berries are gathered and a pantry trade buys the chosen pie', async (page) => {
     await seed(page, { 'lore.pie.v1': PLAYER, 'lore.switches.v1': { cohort: 'returning', choices: { 'chapter-tuned': 'on' }, tried: [], resolved: { 'chapter-tuned': 'on' } } });
     await page.goto('/pie/');
@@ -99,6 +116,8 @@ const SCENARIOS = [
     await page.ev(`__pieTest.run.recipe = { id: 'tempered', charges: 3 }; Array.from(document.querySelectorAll('.pie-pantry button')).find((b) => b.textContent.includes('Furrow-Caramel Tart')).click()`);
     const traded = await page.ev(`({ id: __pieTest.run.recipe?.id, charges: __pieTest.run.recipe?.charges, crust: __pieTest.run.aura, filling: __pieTest.run.filling })`);
     if (traded.id !== 'blistered' || traded.charges !== 3 || Math.abs(traded.crust - 0.85) > 0.001 || Math.abs(traded.filling - 0.85) > 0.001) throw new Error(`the trade did not buy the named recipe: ${JSON.stringify(traded)}`);
+    const inventory = await page.ev(`document.querySelector('.pie-pantry-status').textContent`);
+    if (!inventory.includes('Furrow-Caramel Tart: 3 slices remain') || !inventory.includes('No charm carried')) throw new Error(`the pantry did not describe what is carried: ${inventory}`);
     const recipes = await page.ev(`JSON.parse(localStorage.getItem('lore.pie.recipes.v1') || '{}')`);
     if (recipes.blistered?.chapter !== 1) throw new Error(`the trade did not record its recipe: ${JSON.stringify(recipes)}`);
     await page.ev(`__pieTest.run.banePinches = 1; Array.from(document.querySelectorAll('.pie-pantry button')).find((b) => b.textContent.includes('baneberry pinch')).click()`);
@@ -815,14 +834,14 @@ const SCENARIOS = [
     await seed(page, { 'lore.pie.v1': PLAYER });
     await page.goto('/pie/');
     // The tropes load beside the game.
-    await setupAt(page, 'cast');
-    await page.waitFor(`(() => { document.querySelector('[data-chapter=company]').click(); return Boolean(document.querySelector('[data-row=clowns] .pie-setup-canon')); })()`);
+    await setupAt(page, 'challenge');
+    await page.waitFor(`(() => { document.querySelector('[data-tab=challenge]').click(); return Boolean(document.querySelector('[data-row=clowns] .pie-setup-canon')); })()`);
     const unread = await page.ev(`document.querySelector('[data-row=clowns] .pie-setup-canon').textContent`);
     if (/WAP/.test(unread) || !/not crossed yet, first in Chapter 6/.test(unread)) throw new Error(`an uncrossed trope was named: ${unread}`);
     await page.ev(`localStorage.setItem('lore.tropes.v1', JSON.stringify({ wap: { crossed: { lanes: 3, read: 2, desk: 0 }, seen: 5 } }))`);
     await page.goto('/pie/');
-    await setupAt(page, 'cast');
-    await page.waitFor(`(() => { document.querySelector('[data-chapter=company]').click(); return /WAP:/.test(document.querySelector('[data-row=clowns] .pie-setup-canon')?.textContent || ''); })()`);
+    await setupAt(page, 'challenge');
+    await page.waitFor(`(() => { document.querySelector('[data-tab=challenge]').click(); return /WAP:/.test(document.querySelector('[data-row=clowns] .pie-setup-canon')?.textContent || ''); })()`);
     const href = await page.ev(`document.querySelector('[data-row=clowns] .pie-setup-canon a').getAttribute('href')`);
     if (href !== '/book/chapter/06/') throw new Error(`the line does not lead to the chapter: ${href}`);
   }],
@@ -982,6 +1001,23 @@ const SCENARIOS = [
     if (!tile.folded || !tile.opened) throw new Error(`a tile does not fold and open: ${JSON.stringify(tile)}`);
     const remembered = await page.ev(`JSON.parse(localStorage.getItem('lore.almanac.view.v1'))`);
     if (remembered.layout !== 'shelf' || remembered.chapter !== 2) throw new Error(`the view is not kept: ${JSON.stringify(remembered)}`);
+  }],
+  ['the day a carry is: a named day sets every dial, turning one makes it your own, and a walk home keeps score in phrases', async (page) => {
+    await page.setViewport(1200, 900);
+    await seed(page, { 'lore.pie.v1': PLAYER });
+    await page.goto('/pie/?chapter=3');
+    await setupAt(page, 'challenge');
+    await page.ev(`document.querySelector('[data-pie-setup] [data-day=walk]').click()`);
+    await page.waitFor(`document.querySelector('[data-pie-setup] [data-day=walk][aria-pressed=true]')`);
+    const view = await page.ev(`JSON.parse(localStorage.getItem('lore.pie.v1')).view`);
+    if (view.motive !== 'song' || view.edge !== 'long' || view.pace !== 0.8 || view.knocks !== 0.75) throw new Error(`a walk home did not set its dials: ${JSON.stringify(view)}`);
+    // The carry keeps a phrase: each move is graded and counted under the carrier's feet.
+    await page.ev(`document.querySelector('[data-pie-setup-toggle]').click()`);
+    await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-card-action]')`);
+    await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
+    await page.waitFor(`__pieTest.state === 'running' && __pieTest.run`);
+    await page.ev(`(async () => { const r = __pieTest.run; r.things = []; for (const key of ['ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight']) { r.moveT = 1; document.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true })); await new Promise((ok) => setTimeout(ok, 220)); } })()`);
+    await page.waitFor(`(__pieTest.run.phrase || []).length + (__pieTest.run.phrases || 0) * 8 >= 3`, { timeoutMs: 4000 });
   }],
   ['the game goes out as a line of Spw and comes back: read before it is taken, part of it begun again, and all of it put back', async (page) => {
     const GAME = { ...PLAYER, best: 41, runs: 12, crafts: { poise: 31, garden: 9 }, dares: { 3: 'plaza_kind' } };

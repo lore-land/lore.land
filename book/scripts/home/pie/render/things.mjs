@@ -9,6 +9,7 @@
  */
 
 import { BODIES, drawCreature } from './fauna.mjs';
+import { raised } from '../sim/record.mjs';
 
 export const HAZARD_SCALE = 1.2;
 export const SEAL_SIZE = Object.freeze({ creature: 25, antique: 19, artifact: 18, contrivance: 21, bracework: 21 });
@@ -558,7 +559,7 @@ export function initThingsRenderer({
       // A creature comes up the lanes as itself (fauna.mjs), on the gold ring that says it can be kept; everything
       // else the land keeps is framed in its kind's shape, with its seal.
       const body = wk === 'creature' ? BODIES[thing.wonder.id] : null;
-      ctx.fillStyle = mix(colors.paper, 'rgb(255, 255, 255)', 0.4);
+      ctx.fillStyle = raised(colors, 0.4);
       ctx.strokeStyle = colors.gold;
       ctx.lineWidth = 2.5;
       if (body) {
@@ -614,7 +615,7 @@ export function initThingsRenderer({
         const ly = y + bob - 23;
         ctx.save();
         ctx.globalAlpha *= 0.9;
-        ctx.fillStyle = mix(colors.paper, 'rgb(255, 255, 255)', 0.25);
+        ctx.fillStyle = raised(colors, 0.25);
         ctx.beginPath(); ctx.roundRect(lx - wide / 2, ly - 7.5, wide, 11, 3); ctx.fill();
         ctx.restore();
         ctx.fillStyle = colors.ink;

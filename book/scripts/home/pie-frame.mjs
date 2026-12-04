@@ -172,9 +172,14 @@ export const SETUP = Object.freeze([
   // The company on the road: who is under the hat, and how crowded the way is.
   ['carrier', 'Under the hat', [['lot', 'By lot'], ['figure', 'The figure'], ['porter', 'Porter'], ['clerk', 'Clerk'], ['genie', 'Genie'], ['clown', 'Clown'], ['washer', 'Washer-up']], 'lot'],
   ['hat', 'The hat', [['moves', 'May move on'], ['stays', 'Stays put'], ['turns', 'Every chapter']], 'moves'],
+  ['garden', 'The garden', [['off', 'Off'], ['on', 'Ants plant']], 'off'],
+  // The day a carry is (pie/sim/challenge.mjs): how busy, how hard things land, how much give there is, what is counted.
   ['road', 'The road', [['gentle', 'Gentle'], ['written', 'As written'], ['busy', 'Busy']], 'written'],
   ['clowns', 'Clowns', [['few', 'A few'], ['written', 'As written'], ['many', 'A crowd']], 'written'],
-  ['garden', 'The garden', [['off', 'Off'], ['on', 'Ants plant']], 'off'],
+  ['knocks', 'Knocks', [[0.75, 'Soft'], [1, 'As written'], [1.25, 'Hard']], 1],
+  ['settling', 'Settling', [[1.25, 'Steady'], [1, 'As written'], [0.8, 'Restless']], 1],
+  ['edge', 'The edge', [['long', 'Generous'], ['written', 'As written'], ['brief', 'Brief'], ['off', 'None']], 'written'],
+  ['motive', 'Kept score of', [['carry', 'How far'], ['song', 'In time']], 'carry'],
   // Practice: what the road asks of you, and what it bends toward.
   ['dares', 'Dares', [['off', 'Off'], ['on', 'One a chapter']], 'off'],
   ['drill', 'Drill', [['none', 'None'], ['poise', 'Poise'], ['aim', 'Aim'], ['footwork', 'Footwork'], ['garden', 'Garden'], ['rhythm', 'Rhythm'], ['kindness', 'Kindness']], 'none'],
@@ -184,7 +189,7 @@ export const SETUP = Object.freeze([
 /* The sheet in sections, each with its icon (icons.mjs). Every SETUP row belongs to one section. */
 /** @type {ReadonlyArray<[string, string, string, string[]]>} */
 export const SETUP_GROUPS = Object.freeze([
-  ['screen', 'Screen and pace', 'screen', ['fill', 'share', 'size', 'wide', 'pace', 'panels', 'panelsAt', 'heightsShown', 'focusOnPlay']],
+  ['screen', 'Screen', 'screen', ['fill', 'share', 'size', 'wide', 'panels', 'panelsAt', 'heightsShown', 'focusOnPlay']],
   ['controls', 'Buttons and arrows', 'controls', ['controls', 'controlsAt', 'arrows', 'controlsPlace', 'buttons', 'buttonsSwap', 'controlsSize']],
   ['touch', 'Taps and swipes', 'touch', ['tap', 'doubleTap', 'swipeUp']],
   ['story', 'Where the story runs', 'book', ['storyAt', 'storyIn', 'storyMotion', 'storyLine']],
@@ -192,7 +197,8 @@ export const SETUP_GROUPS = Object.freeze([
   ['cards', 'Cards and captions', 'cards', ['cardPace', 'caption']],
   ['board', 'The board', 'panels', ['boardInk', 'boardHour', 'boardEdge', 'wildlife', 'boardTrack', 'boardSill', 'motion']],
   ['music', 'Music and rhythm', 'sound', ['music', 'themes', 'glow', 'feel', 'swing', 'voicing', 'motifCues', 'songSpace', 'mix', 'ear', 'cues', 'wap', 'steps', 'hopSound']],
-  ['cast', 'The company', 'hands', ['carrier', 'hat', 'road', 'clowns', 'garden']],
+  ['cast', 'The company', 'hands', ['carrier', 'hat', 'garden']],
+  ['challenge', 'The day', 'day', ['pace', 'road', 'clowns', 'knocks', 'settling', 'edge', 'motive']],
   ['practice', 'Practice', 'play', ['dares', 'drill', 'practice']]
 ]);
 
@@ -203,7 +209,7 @@ export const SETUP_CHAPTERS = Object.freeze([
   ['seat', 'Seat', 'How you sit at it', ['layouts', 'screen', 'controls', 'touch']],
   ['telling', 'Telling', 'How the book reads', ['story', 'reading', 'cards']],
   ['room', 'Room', 'How the board looks and sounds', ['board', 'music', 'tuning']],
-  ['company', 'Company', 'Who and what is on the road', ['cast', 'tropes', 'trials']],
+  ['company', 'Company', 'Who and what is on the road, and what kind of day it is', ['cast', 'challenge', 'tropes', 'trials']],
   ['ledger', 'Ledger', 'What you practise, what you changed, and the guide', ['practice', 'yours', 'guide']]
 ]);
 

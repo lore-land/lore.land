@@ -5,6 +5,7 @@
  */
 import { drawSpecimen } from './fauna.mjs';
 import { medallionPath } from './things.mjs';
+import { raised } from '../sim/record.mjs';
 
 export const SPECIMEN_HOLD = 2.6;
 
@@ -32,7 +33,8 @@ export function drawSpecimenCard(ctx, card, { colors, mix, W, reduced }) {
   ctx.shadowColor = 'rgba(18, 16, 22, 0.22)';
   ctx.shadowBlur = 12;
   ctx.shadowOffsetY = 3;
-  ctx.fillStyle = gold ? mix(colors.gold, colors.paper, 0.72) : mix(colors.paper, 'rgb(255, 255, 255)', 0.45);
+  // The board's own paper (lifted a touch toward its ink), so the card's ink reads on every palette, dark ones too.
+  ctx.fillStyle = gold ? mix(colors.gold, colors.paper, 0.72) : raised(colors, 0.45);
   ctx.strokeStyle = gold ? colors.gold : mix(colors.ink, colors.paper, 0.45);
   ctx.lineWidth = gold ? 2.4 : 1.2;
   ctx.beginPath(); ctx.roundRect(x, y, w, h, 9); ctx.fill(); ctx.stroke();
@@ -45,7 +47,7 @@ export function drawSpecimenCard(ctx, card, { colors, mix, W, reduced }) {
   ctx.beginPath(); ctx.arc(px, py - 2, 27, 0, Math.PI * 2); ctx.fill();
   const drawn = card.kind === 'creature' && drawSpecimen(ctx, card.id, { x: px, y: py - 4, s: 1.15, t: still ? 1.3 : t * 3, kept: true, colors, mix });
   if (!drawn) {
-    ctx.fillStyle = mix(colors.paper, 'rgb(255, 255, 255)', 0.4);
+    ctx.fillStyle = colors.paper;
     ctx.strokeStyle = colors.gold;
     ctx.lineWidth = 2.2;
     medallionPath(ctx, card.kind, px, py - 2);

@@ -544,8 +544,16 @@ export function initSetupTabs({
     const lentNote = nodeOf('p', 'pie-setup-note', grows
       ? `Practice grows: ${Object.values(lent).filter((v, i) => v !== Object.values(perksOf({}))[i]).length ? 'the rungs reached lend the carry a little of their teacher’s knack.' : 'nothing is lent yet; the third rung of any craft is the first that lends.'}`
       : 'Practice is counted. Set it to grow below, and the third and fourth rungs lend the carry a little of each teacher’s knack.');
+    const carried = /** @type {{ carrier?: { id?: string } } | null} */ (getRun());
+    const carrierId = getState() !== 'title' ? carried?.carrier?.id : String(setting('carrier'));
+    const carrier = CARRIERS.find((c) => c.id === carrierId);
+    const known = carrier && (getState() !== 'title' || hasMet(carrier.id) || (record.carriers?.[carrier.id] || 0) > 0 || (record.cards || []).includes(`carrier-${carrier.id}`));
+    const perspective = known && carrier
+      ? `${CHARACTERS[carrier.id]?.name || carrier.name} carries this way: ${MODELS[carrier.id]?.temperament || carrier.says || carrier.knack.says}`
+      : 'The carrier brings a way of seeing the road as well as a knack. Give someone the hat, or let it choose.';
     return [
       nodeOf('p', 'pie-setup-subhead', 'Crafts'),
+      nodeOf('p', 'pie-setup-note', `A drill gives one craft more room on the road. The passage, its creatures and the other crafts still have their own stories. ${perspective}`),
       lentNote,
       list,
       nodeOf('p', 'pie-setup-subhead', 'Dares'),

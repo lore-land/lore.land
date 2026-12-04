@@ -5,6 +5,7 @@
  */
 
 import { hourWash } from './hour.mjs';
+import { raised } from '../sim/record.mjs';
 import { DENSITY, drawFauna, namedBy, planFauna } from './fauna.mjs';
 
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII'];
@@ -493,7 +494,7 @@ export function initHudRenderer({
       if (rule.chapter) {
         // The doorstep: a band of the page's paper, ruled above and below in gold.
         ctx.globalAlpha = 0.8;
-        ctx.fillStyle = rgba(mix(colors.paper, 'rgb(255, 255, 255)', 0.25), 0.86);
+        ctx.fillStyle = rgba(raised(colors, 0.25), 0.86);
         ctx.fillRect(0, rule.y - 11, W, 22);
         ctx.strokeStyle = colors.gold;
         ctx.lineWidth = 1.4;
@@ -545,7 +546,7 @@ export function initHudRenderer({
     ctx.font = '700 12px "JetBrainsMono", ui-monospace, monospace';
     const w = ctx.measureText(text).width + 14;
     const left = align === 'left' ? x : align === 'right' ? x - w : x - w / 2;
-    ctx.fillStyle = mix(colors.paper, 'rgb(255, 255, 255)', 0.3).replace('rgb(', 'rgba(').replace(')', ', 0.86)');
+    ctx.fillStyle = raised(colors, 0.3).replace('rgb(', 'rgba(').replace(')', ', 0.86)');
     ctx.strokeStyle = mix(colors.ink, colors.paper, 0.75);
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -633,7 +634,7 @@ export function initHudRenderer({
       }
       if (closes && i !== at) {
         // The thirteenth closes the ring: an open mark, where the others are full.
-        ctx.fillStyle = mix(colors.paper, 'rgb(255, 255, 255)', 0.3);
+        ctx.fillStyle = raised(colors, 0.3);
         ctx.beginPath(); ctx.arc(x0 + step * i, y, 1.7, 0, Math.PI * 2); ctx.fill();
       }
     }

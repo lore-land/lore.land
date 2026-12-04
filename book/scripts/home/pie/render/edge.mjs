@@ -9,10 +9,30 @@
 /**
  * @param {CanvasRenderingContext2D} ctx
  * @param {any} run
- * @param {{ colors: any, mix: (a: string, b: string, t: number) => string, W: number, H: number, board: any, reduced?: { matches: boolean } | null, maxTeeter: number }} paint
+ * @param {{ colors: any, mix: (a: string, b: string, t: number) => string, W: number, H: number, board: any, reduced?: { matches: boolean } | null, maxTeeter: number, song?: boolean }} paint
  */
-export function drawEdge(ctx, run, { colors, mix, W, H, board, reduced, maxTeeter }) {
+/* Every colour here comes from the board's own palette (record.mjs palette(), set by the cover and Setup › Board ›
+ * Palette), so the edge reads on dawn paper and lantern night alike: the warning is the hearth, its words are the
+ * hearth taken toward the ink, and their halo is the paper. */
+const rgba = (/** @type {string} */ rgb, /** @type {number} */ a) => rgb.replace(/^rgb\(/, 'rgba(').replace(/\)$/, `, ${a})`);
+
+export function drawEdge(ctx, run, { colors, mix, W, H, board, reduced, maxTeeter, song = false }) {
   if (!run) return;
+  // A song carry's phrase (timing.mjs): eight places under the feet, gold on the beat, teal on the and, hollow if loose.
+  if (song) {
+    const moves = run.phrase || [];
+    ctx.save();
+    for (let i = 0; i < 8; i += 1) {
+      const x = run.x - 31.5 + i * 9;
+      const y = run.y + 50;
+      const g = moves[i];
+      ctx.beginPath(); ctx.arc(x, y, 3.2, 0, Math.PI * 2);
+      if (g === 'on') { ctx.fillStyle = colors.gold; ctx.fill(); }
+      else if (g === 'and') { ctx.fillStyle = mix(colors.accent, colors.paper, 0.15); ctx.fill(); }
+      else { ctx.strokeStyle = mix(colors.ink, colors.paper, g === 'loose' ? 0.25 : 0.6); ctx.lineWidth = 1; ctx.stroke(); }
+    }
+    ctx.restore();
+  }
   const still = Boolean(reduced?.matches);
   const heart = Math.max(0, Math.min(1, run.heart ?? 0.5));
   ctx.save();
@@ -30,14 +50,8 @@ export function drawEdge(ctx, run, { colors, mix, W, H, board, reduced, maxTeete
   const left = Math.max(0, edge.t / Math.max(0.01, maxTeeter));
   const pulse = still ? 0.5 : 0.5 + 0.5 * Math.sin(run.t * 26);
   ctx.save();
-  // The lanes darken at their edges.
-  const g = ctx.createRadialGradient(run.x, run.y - 40, 60, run.x, run.y - 40, Math.max(W, H) * 0.75);
-  g.addColorStop(0, 'rgba(120, 20, 20, 0)');
-  g.addColorStop(1, `rgba(120, 20, 20, ${0.22 + 0.12 * pulse})`);
-  ctx.fillStyle = g;
-  ctx.fillRect(board.x0, board.y0, board.w, board.h);
   // The moment, running down, round the pie.
-  ctx.strokeStyle = mix(colors.gold, 'rgb(214, 71, 62)', 1 - left);
+  ctx.strokeStyle = mix(colors.gold, colors.hearth, 1 - left);
   ctx.lineWidth = 4;
   ctx.beginPath(); ctx.arc(run.x, run.y - 18, 30, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left); ctx.stroke();
   // The way to step is the lanes' own CATCH mark, already drawn on the side the pie leans.
@@ -45,9 +59,27 @@ export function drawEdge(ctx, run, { colors, mix, W, H, board, reduced, maxTeete
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.lineWidth = 3;
-  ctx.strokeStyle = mix(colors.paper, 'rgb(255, 255, 255)', 0.3);
+  ctx.strokeStyle = colors.paper;
   ctx.strokeText('AT THE EDGE · STEP', run.x, run.y - 66);
-  ctx.fillStyle = 'rgb(160, 40, 34)';
+  ctx.fillStyle = mix(colors.hearth, colors.ink, 0.35);
   ctx.fillText('AT THE EDGE · STEP', run.x, run.y - 66);
+  ctx.restore();
+}
+
+/**
+ * The lanes darkening at their edges while the pie teeters: drawn under the road's words (drawRoadWords), so the
+ * lane caption keeps its contrast on every palette.
+ * @param {CanvasRenderingContext2D} ctx @param {any} run
+ * @param {{ colors: any, W: number, H: number, board: any, reduced?: { matches: boolean } | null }} paint
+ */
+export function drawEdgeShade(ctx, run, { colors, W, H, board, reduced }) {
+  if (!run?.teeter) return;
+  const pulse = reduced?.matches ? 0.5 : 0.5 + 0.5 * Math.sin(run.t * 26);
+  ctx.save();
+  const g = ctx.createRadialGradient(run.x, run.y - 40, 60, run.x, run.y - 40, Math.max(W, H) * 0.75);
+  g.addColorStop(0, rgba(colors.hearth, 0));
+  g.addColorStop(1, rgba(colors.hearth, 0.24 + 0.12 * pulse));
+  ctx.fillStyle = g;
+  ctx.fillRect(board.x0, board.y0, board.w, board.h);
   ctx.restore();
 }

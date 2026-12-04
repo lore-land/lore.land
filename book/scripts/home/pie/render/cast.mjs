@@ -814,6 +814,7 @@ export function initCastRenderer({
     const ctx = getCtx();
     const run = getRun();
     if (!run) return;
+    const colors = getColors();
     run.rings.forEach((ring) => {
       const k = clamp(ring.t / ring.dur, 0, 1);
       ctx.save();
@@ -877,7 +878,9 @@ export function initCastRenderer({
         ? (tag.t < 0.18 ? tag.t / 0.18 : tag.t > 1.35 ? Math.max(0, 1 - (tag.t - 1.35) / 0.55) : 1)
         : Math.max(0, 1 - tag.t);
       ctx.globalAlpha = alpha;
-      ctx.fillStyle = tag.text === 'TAX' || tag.hurt ? '#c0392b' : '#b8860b';
+      // The board's own colours, taken toward its ink so they read on light and dark palettes alike; a hurt is the
+      // hearth. Each word wears a halo of the board's paper, so it reads over the caption, a card, or the road.
+      ctx.fillStyle = tag.text === 'TAX' || tag.hurt ? mix(colors.hearth, colors.ink, 0.3) : mix(colors.gold, colors.ink, 0.32);
       ctx.font = '800 11px "JetBrainsMono", ui-monospace, monospace';
       ctx.textAlign = 'center';
       if (tag.trope) {
@@ -896,6 +899,10 @@ export function initCastRenderer({
         ctx.fillStyle = '#fff4da';
         ctx.fillText(tag.text, tag.x + 4, y, width - 20);
       } else {
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = colors.paper;
+        ctx.strokeText(tag.text, tag.x, y);
         ctx.fillText(tag.text, tag.x, y);
       }
       ctx.restore();

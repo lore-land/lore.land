@@ -251,6 +251,15 @@ export function palette(from = null) {
 
 export const channels = (rgb) => (rgb.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number);
 
+const luma = (rgb) => { const [r, g, b] = channels(rgb); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+
+/** A surface raised off the board, for words or marks to sit on: lighter on a light board (toward white, as these
+ * surfaces always were); on a dark board (lantern, night covers) a little toward its ink, so it stays dark and the
+ * ink on it still reads. Light itself (a star, the moon, a highlight) is not a surface: mix it toward white. */
+export const raised = (colors, t) => (luma(colors.paper) >= luma(colors.ink)
+  ? mix(colors.paper, 'rgb(255, 255, 255)', t)
+  : mix(colors.paper, colors.ink, t * 0.16));
+
 export function mix(a, b, t) {
   const x = channels(a);
   const y = channels(b);

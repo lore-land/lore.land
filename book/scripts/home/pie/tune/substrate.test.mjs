@@ -38,7 +38,7 @@ test('Setup shows no dial that nothing reads', () => {
 
 /* Rows whose options explain themselves, or are explained by their own section, and so keep no teaching lines. */
 const UNTAUGHT = [
-  'hold', 'fill', 'share', 'size', 'wide', 'pace', 'controlsAt', 'buttonsSwap', 'controlsSize', 'panels', 'cardPace', 'glow', 'motifCues', 'mix', 'panelsAt', 'storyAt', 'storyIn', 'storyMotion', 'storyLine', 'flowSize', 'caption', 'heightsShown', 'focusOnPlay'
+  'hold', 'fill', 'share', 'size', 'wide', 'controlsAt', 'buttonsSwap', 'controlsSize', 'panels', 'cardPace', 'glow', 'motifCues', 'mix', 'panelsAt', 'storyAt', 'storyIn', 'storyMotion', 'storyLine', 'flowSize', 'caption', 'heightsShown', 'focusOnPlay'
 ];
 
 test('every Setup row says what its options do, or is on the list of those that do not', () => {

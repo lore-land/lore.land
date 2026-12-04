@@ -8,6 +8,7 @@ import { narrativeBoardSummary, SECTION_NARRATIVE } from '../menu/teach.mjs';
 import { initSetupTabs, LIVE_DIALS } from './setup-tabs.mjs';
 import { NEWCOMER, freezeRecord } from '../sim/record.mjs';
 import { ledgerIO } from './ledger-io.mjs';
+import { PRESETS, presetOf } from '../sim/challenge.mjs';
 import { DEFAULT_CACHE_RELEASE } from '../../../modules/cache-context.mjs';
 
 const LAYOUTS = Object.freeze([
@@ -79,7 +80,7 @@ const DRAWN = Object.freeze({
   yours: ['What you changed', 'begin', 'Yours'],
   guide: ['Guide', 'book', 'Guide']
 });
-const TAB_WORDS = Object.freeze({ practice: 'Practice', screen: 'Screen', controls: 'Buttons', touch: 'Touch', story: 'Story', reading: 'Reading', cards: 'Cards', board: 'Board', music: 'Sound', cast: 'Cast' });
+const TAB_WORDS = Object.freeze({ practice: 'Practice', screen: 'Screen', controls: 'Buttons', touch: 'Touch', story: 'Story', reading: 'Reading', cards: 'Cards', board: 'Board', music: 'Sound', cast: 'Cast', challenge: 'The day' });
 /* Words a drawn section answers to in the find field, beside its own title. */
 const FIND_WORDS = Object.freeze({
   layouts: 'layout hold thumb desk tablet phone reader comic tactician arranged large print book first board line link share',
@@ -1009,6 +1010,36 @@ export function initPieSetup({
       say(id ? `Following ${name}: its things come up the lanes a little more often.` : `No longer following ${name}.`);
     };
     /* The ledger: every choice that is not the book's, where it lives, and its own way back. */
+    /* The day a carry is (challenge.mjs): its presets, each setting every dial at once; the dial rows follow. */
+    const challengeDays = () => {
+      const box = nodeOf('div', 'pie-setup-days');
+      const now = presetOf(record.view);
+      box.setAttribute('role', 'group');
+      box.setAttribute('aria-label', 'What kind of day the carry is');
+      Object.entries(PRESETS).forEach(([id, p]) => {
+        const b = nodeOf('button', 'pie-setup-day');
+        b.type = 'button';
+        b.dataset.day = id;
+        b.setAttribute('aria-pressed', String(now === id));
+        b.append(nodeOf('strong', '', p.name), nodeOf('small', '', p.says));
+        b.addEventListener('click', () => {
+          const visit = getVisitBoard();
+          Object.entries(p.view).forEach(([key, value]) => {
+            record.view[key] = value;
+            if (visit) delete visit.before[key];
+          });
+          setChoice('pace', p.view.pace);
+          say(`${p.name}: ${p.says}`);
+        });
+        box.append(b);
+      });
+      const note = nodeOf('p', 'pie-setup-note', now
+        ? 'Each day sets every dial below at once; turn any of them after, and the day is your own.'
+        : 'A day of your own: the dials below are set as no named day sets them.');
+      const wrap = nodeOf('div', 'pie-setup-days-wrap');
+      wrap.append(box, note);
+      return wrap;
+    };
     const yoursBody = () => {
       const changed = SETUP.filter(([key]) => isCustomized(key));
       const list = nodeOf('ul', 'pie-setup-ledger');
@@ -1083,6 +1114,7 @@ export function initPieSetup({
       tropes: () => tabs.tropesBody(followTrope), trials: () => tabs.trialsBody(),
       music: () => musicBody(section.keys), touch: () => touchBody(section.keys), reading: () => readingBody(section.keys),
       board: () => boardBody(section.keys), cast: () => castBody(section.keys),
+      challenge: () => [challengeDays(), ...listed(section.keys)],
       practice: () => [...tabs.practiceBody((id) => setChoice('drill', id)), nodeOf('p', 'pie-setup-subhead', 'How practice works'), ...listed(section.keys)]
     }[section.id] || (() => listed(section.keys)))();
     if (!SECTIONS.some((section) => section.id === activeGroup)) activeGroup = 'layouts';

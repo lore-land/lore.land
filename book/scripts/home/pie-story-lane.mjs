@@ -2,6 +2,7 @@
  * pie-story-lane.mjs — the story in the lanes: captions, road words, found lines, and story-to-character cues.
  * Extracted from pie-game.mjs so story pacing, road typography, and character reactions live in one readable place.
  */
+import { raised } from './pie/sim/record.mjs';
 import { CAPTION, captionsOf, captionSeconds, skipAhead } from './pie-pacing.mjs?v=2026_12_03.E';
 
 /**
@@ -232,7 +233,7 @@ export function initStoryLane({
     if (!run?.roadWords?.length) return;
     const ctx = getCtx();
     const colors = getColors();
-    const halo = mix(colors.paper, 'rgb(255, 255, 255)', 0.45);
+    const halo = raised(colors, 0.45);
     ctx.save();
     ctx.font = '600 13.5px Georgia, serif';
     ctx.textAlign = 'center';
@@ -316,7 +317,7 @@ export function initStoryLane({
     ctx.shadowColor = 'rgba(18, 16, 22, 0.14)';
     ctx.shadowBlur = 10;
     ctx.shadowOffsetY = 2;
-    ctx.fillStyle = mix(colors.paper, 'rgb(255, 255, 255)', 0.38).replace('rgb(', 'rgba(').replace(')', ', 0.94)');
+    ctx.fillStyle = raised(colors, 0.38).replace('rgb(', 'rgba(').replace(')', ', 0.94)');
     ctx.strokeStyle = mix(colors.ink, colors.paper, 0.62);
     ctx.lineWidth = 1.1;
     ctx.beginPath(); ctx.roundRect(10, y0, W - 20, h, 7); ctx.fill(); ctx.stroke();
