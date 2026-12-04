@@ -366,3 +366,40 @@ export function drawFauna(ctx, sprites, { colors, mix }) {
     ctx.restore();
   });
 }
+
+/**
+ * A creature as a specimen on a card: drawn large, standing on a short ground line, in the page's own colours once
+ * kept; before that, only its shape in the ground's shadow, a clue to look for. False if the almanac has no body for it.
+ * @param {CanvasRenderingContext2D} ctx
+ * @param {string} id
+ * @param {{ x: number, y: number, s?: number, t?: number, kept: boolean, colors: Palette, mix: (a: string, b: string, t: number) => string }} how
+ */
+export function drawSpecimen(ctx, id, { x, y, s = 2, t = 1.3, kept, colors, mix }) {
+  const body = BODIES[id];
+  if (!body) return false;
+  const [shape, tone] = body;
+  const sky = ['goose', 'swift', 'moth', 'bee', 'wasp'].includes(shape);
+  const under = shape === 'whale' || shape === 'fish';
+  ctx.save();
+  // Its ground: a short line, a shadow under it, or water for those that swim.
+  ctx.strokeStyle = mix(colors.ink, colors.paper, 0.7);
+  ctx.lineWidth = 1;
+  if (under) {
+    ctx.setLineDash([3, 4]);
+    [-6, 6].forEach((dy) => { ctx.beginPath(); ctx.moveTo(x - 16 * s, y + dy - 10 * s); ctx.lineTo(x + 16 * s, y + dy - 10 * s); ctx.stroke(); });
+    ctx.setLineDash([]);
+  } else {
+    ctx.fillStyle = mix(colors.ink, colors.paper, kept ? 0.86 : 0.9);
+    ctx.beginPath(); ctx.ellipse(x, y + 11 * s + (sky ? 6 * s : 0), 13 * s, 2.4 * s, 0, 0, Math.PI * 2); ctx.fill();
+  }
+  const ink = colors[tone];
+  const paint = kept
+    ? { fill: mix(ink, colors.paper, 0.3), line: mix(ink, colors.ink, 0.55), glow: mix(colors.gold, 'rgb(255, 244, 214)', 0.35), light: mix(colors.paper, 'rgb(255, 255, 255)', 0.5) }
+    : { fill: mix(colors.ink, colors.paper, 0.72), line: mix(colors.ink, colors.paper, 0.62), glow: 'rgba(0, 0, 0, 0)', light: mix(colors.ink, colors.paper, 0.78) };
+  drawCreature(ctx, shape, { x, y: y - (sky ? 4 * s : 0), s: shape === 'whale' ? s * 0.9 : s, t, ...paint });
+  ctx.restore();
+  return true;
+}
+
+/** Whether the almanac draws this creature. @param {string} id */
+export const hasSpecimen = (id) => Boolean(BODIES[id]);

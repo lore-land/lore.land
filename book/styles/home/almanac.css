@@ -1090,3 +1090,153 @@ body[data-surface='monument'] .almanac-bench-canon {
   color: color-mix(in srgb, var(--hub-berry) 60%, var(--hub-ink));
   font-size: 0.95rem;
 }
+
+/* ─── Looking through the almanac (almanac-shelf.mjs): chapter sets, the view bar, tiles, specimens ─── */
+body[data-surface='monument'] .almanac-sets {
+  margin-block: 1.6rem 0.4rem;
+}
+
+body[data-surface='monument'] .almanac-sets-list {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 0.3rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 40rem) {
+  body[data-surface='monument'] .almanac-sets-list { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+}
+
+body[data-surface='monument'] .almanac-set button {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  width: 100%;
+  min-height: 3.4rem;
+  padding: 0.35rem 0.15rem;
+  border: 1px dashed color-mix(in srgb, var(--hub-ink) 30%, transparent);
+  border-radius: 0.45rem;
+  background: color-mix(in srgb, var(--hub-panel) 70%, transparent);
+  color: var(--hub-muted);
+  font-family: var(--font-family-mono, monospace);
+  cursor: pointer;
+}
+
+body[data-surface='monument'] .almanac-set.is-begun button { border-style: solid; color: var(--hub-ink); }
+
+body[data-surface='monument'] .almanac-set.is-complete button {
+  border: 1px solid var(--hub-gold);
+  background: color-mix(in srgb, var(--hub-gold) 26%, var(--hub-panel));
+  color: var(--hub-ink);
+}
+
+body[data-surface='monument'] .almanac-set.is-chosen button { outline: 2px solid var(--hub-ink); outline-offset: 1px; }
+body[data-surface='monument'] .almanac-set button:focus-visible { outline: 2px solid var(--hub-accent); outline-offset: 2px; }
+body[data-surface='monument'] .almanac-set b { font-size: 0.78rem; }
+body[data-surface='monument'] .almanac-set small { font-size: 0.6rem; }
+
+body[data-surface='monument'] .almanac-set-pips { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; max-width: 2.6rem; }
+body[data-surface='monument'] .almanac-set-pips i { width: 0.32rem; height: 0.32rem; border-radius: 50%; border: 1px solid currentColor; opacity: 0.6; }
+body[data-surface='monument'] .almanac-set-pips i.is-kept { background: var(--hub-gold); border-color: var(--hub-gold); opacity: 1; }
+
+body[data-surface='monument'] .almanac-view {
+  position: sticky;
+  top: 0.5rem;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.7rem;
+  margin-block: 1.2rem 0.6rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--hub-line);
+  border-radius: 0.7rem;
+  background: color-mix(in srgb, var(--hub-paper) 92%, transparent);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--hub-ink) 10%, transparent);
+}
+
+body[data-surface='monument'] .almanac-view-seg {
+  display: inline-flex;
+  padding: 0.15rem;
+  border: 1px solid var(--hub-line);
+  border-radius: 999px;
+}
+
+body[data-surface='monument'] .almanac-view-seg button,
+body[data-surface='monument'] .almanac-view-chapter {
+  min-height: 2rem;
+  padding: 0.15rem 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--hub-muted);
+  font: 600 0.72rem var(--font-family-mono, monospace);
+  cursor: pointer;
+}
+
+body[data-surface='monument'] .almanac-view-seg button[aria-pressed='true'] { background: var(--hub-ink); color: var(--hub-panel); }
+body[data-surface='monument'] .almanac-view-chapter { border: 1px solid var(--hub-line); background: var(--hub-panel); color: var(--hub-ink); }
+
+body[data-surface='monument'] .almanac-shelf-empty {
+  margin: 0.4rem 0;
+  font: italic 0.9rem/1.4 var(--font-family-body, Georgia, serif);
+  color: var(--hub-muted);
+}
+
+/* A specimen: the creature drawn at the head of its card; only its shape until it is kept. */
+body[data-surface='monument'] .almanac-specimen {
+  display: block;
+  align-self: center;
+  width: 7.5rem;
+  height: 5.25rem;
+  margin: -0.2rem auto 0.1rem;
+}
+
+body[data-surface='monument'] .almanac-card.is-unfound .almanac-specimen { opacity: 0.75; }
+
+/* Tiles: a card folded to its picture, its name (or its hint) and its kind; a tap opens it in place. */
+body[data-surface='monument'] .almanac-cards.is-shelf {
+  grid-template-columns: repeat(auto-fill, minmax(min(46%, 9.5rem), 1fr));
+  gap: 0.5rem;
+}
+
+body[data-surface='monument'] .almanac-cards.is-shelf > .almanac-card:not(.is-open) {
+  gap: 0.15rem;
+  padding: 0.55rem 0.6rem 0.65rem;
+  cursor: pointer;
+}
+
+body[data-surface='monument'] .almanac-cards.is-shelf > .almanac-card:not(.is-open) > :not(.almanac-specimen, .almanac-card-kicker, .almanac-card-name, .almanac-card-hint, .almanac-likeness-seal, .almanac-card-plate) {
+  display: none;
+}
+
+body[data-surface='monument'] .almanac-cards.is-shelf > .almanac-card:not(.is-open) .almanac-card-hint {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 0.82rem;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+body[data-surface='monument'] .almanac-cards.is-shelf > .almanac-card:not(.is-open) .almanac-card-name { font-size: 1rem; }
+body[data-surface='monument'] .almanac-cards.is-shelf > .almanac-card:not(.is-open) .almanac-card-plate { max-height: 5.5rem; overflow: hidden; }
+body[data-surface='monument'] .almanac-cards.is-shelf > .almanac-card:not(.is-open) .almanac-specimen { width: 5.5rem; height: 3.85rem; }
+body[data-surface='monument'] .almanac-cards.is-shelf > .almanac-card.is-open { grid-column: 1 / -1; }
+body[data-surface='monument'] .almanac-cards.is-shelf > .almanac-card:focus-visible { outline: 2px solid var(--hub-accent); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  body[data-surface='monument'] .almanac-cards.is-shelf > .almanac-card { transition: transform 160ms ease, box-shadow 160ms ease; }
+  body[data-surface='monument'] .almanac-cards.is-shelf > .almanac-card:not(.is-open):hover { transform: translateY(-2px); box-shadow: 0 6px 14px color-mix(in srgb, var(--hub-ink) 14%, transparent); }
+}
+
+/* In the shelf of tiles the page stays compact: the seed-atlas strip waits for the cards, and a tile's kind is its
+ * frame's colour, so the badge in its kicker steps aside. */
+body[data-surface='monument'] .almanac-shelf:has(> .almanac-cards.is-shelf) > .likeness-atlas-strip { display: none; }
+body[data-surface='monument'] .almanac-cards.is-shelf > .almanac-card:not(.is-open) .almanac-card-kicker svg { display: none; }
+
+@media (max-width: 40rem) {
+  body[data-surface='monument'] .almanac-view { position: static; }
+}

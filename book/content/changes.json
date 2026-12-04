@@ -2,6 +2,14 @@
   "note": "Reader-facing release notes for returning readers (modules/reading-switches.mjs). Newest first. Plain words, no internals.",
   "releases": [
     {
+      "release": "2026_12_03.D",
+      "date": "2026-12-03",
+      "notes": [
+        "Collecting. Every creature in the almanac is drawn on its card: in colour once you have kept it, only its shape until then. Each chapter keeps a set, the wonders that live there, and a wonder counts toward a chapter once you have kept it in that chapter, so going back is worth it. The almanac shows the sets at the top, can fold into a shelf of small tiles (where it opens on a phone), and can show only what you have kept, only what is still to find, or one chapter’s set.",
+        "In the pie game, keeping something shows its card for a moment: the thing itself, how many the almanac now holds, and how far along the chapter’s set is. Completing a chapter’s set turns the card gold. The creatures waiting in a chapter, beside the lanes, are drawn too."
+      ]
+    },
+    {
       "release": "2026_12_03.C",
       "date": "2026-12-03",
       "notes": [

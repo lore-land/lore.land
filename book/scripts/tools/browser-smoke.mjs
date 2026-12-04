@@ -948,6 +948,41 @@ const SCENARIOS = [
     const panel = await page.ev(`(() => ({ crafts: document.querySelectorAll('.pie-setup-craft').length, dares: document.querySelectorAll('.pie-setup-dares li').length, rows: [...document.querySelectorAll('.pie-setup-panel [data-row]')].map((r) => r.dataset.row) }))()`);
     if (panel.crafts !== 6 || panel.dares < 26 || !['dares', 'drill', 'practice'].every((k) => panel.rows.includes(k))) throw new Error(`Setup's Practice is not whole: ${JSON.stringify(panel)}`);
   }],
+  ['collecting: a kept wonder shows its specimen and its chapter’s set, and the almanac draws, sorts and filters what is kept', async (page) => {
+    await page.setViewport(1200, 900);
+    await seed(page, { 'lore.pie.v1': PLAYER });
+    await page.goto('/pie/?chapter=2');
+    await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-card-action]')`);
+    await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
+    await page.waitFor(`__pieTest.state === 'running' && __pieTest.run?.leg?.wonders?.length`);
+    // A creature of Two's comes up the lanes and is stepped into.
+    await page.ev(`(() => { const r = __pieTest.run; const w = r.leg.wonders.find((x) => x.kind === 'creature'); r.wonderQueue = [{ ...w, at: 0 }]; r.things = r.things.filter((t) => t.y < 0); })()`);
+    await page.waitFor(`__pieTest.run.things.some((t) => t.kind === 'wonder')`, { timeoutMs: 15000 });
+    await page.ev(`(() => { const r = __pieTest.run; const t = r.things.find((x) => x.kind === 'wonder'); t.hover = null; t.stay = 0; t.x = r.x; t.home = r.x; t.y = r.y - 18; t.wonder.motion = 'stays'; })()`);
+    await page.waitFor(`__pieTest.run.specimen`, { timeoutMs: 5000 });
+    const card = await page.ev(`(() => { const s = __pieTest.run.specimen; return { id: s.id, isNew: s.isNew, have: s.set.have, need: s.set.need, total: s.total, of: s.of }; })()`);
+    if (!card.isNew || card.have !== 1 || !(card.need >= 3) || card.total !== 1 || !(card.of > 90)) throw new Error(`the specimen card says the wrong thing: ${JSON.stringify(card)}`);
+    // The almanac: the creature drawn in colour, the others as shapes; Two's set begun; filters that hide and show.
+    await page.goto('/almanac/');
+    await page.waitFor(`document.querySelector('.almanac-sets-list li') && document.querySelectorAll('.almanac-specimen').length >= 20`);
+    const shelf = await page.ev(`(() => {
+      const two = document.querySelector('.almanac-set:nth-child(2)');
+      const kept = document.querySelector('#wonder-${card.id}');
+      return { twoBegun: two.classList.contains('is-begun'), keptDrawn: Boolean(kept?.querySelector('.almanac-specimen')), keptFound: kept?.classList.contains('is-found') };
+    })()`);
+    if (!shelf.twoBegun || !shelf.keptDrawn || !shelf.keptFound) throw new Error(`the almanac does not show the keep: ${JSON.stringify(shelf)}`);
+    await page.ev(`document.querySelector('[data-view-key=show][data-view-value=kept]').click()`);
+    const kept = await page.ev(`[...document.querySelectorAll('.almanac-card')].filter((c) => !c.hidden).map((c) => c.id)`);
+    if (kept.length !== 1 || kept[0] !== `wonder-${card.id}`) throw new Error(`Kept shows ${kept.join(', ')}`);
+    await page.ev(`document.querySelector('[data-view-key=show][data-view-value=all]').click(); document.querySelector('.almanac-set:nth-child(2) button').click()`);
+    const two = await page.ev(`[...document.querySelectorAll('.almanac-card')].filter((c) => !c.hidden).length`);
+    if (two !== card.need) throw new Error(`Chapter Two's set shows ${two} cards, not its ${card.need}`);
+    await page.ev(`document.querySelector('[data-view-key=layout][data-view-value=shelf]').click()`);
+    const tile = await page.ev(`(() => { const c = document.querySelector('#wonder-${card.id}'); const folded = c.querySelector('.almanac-card-note')?.offsetParent === null; c.click(); return { folded, opened: c.classList.contains('is-open') && c.querySelector('.almanac-card-note')?.offsetParent !== null }; })()`);
+    if (!tile.folded || !tile.opened) throw new Error(`a tile does not fold and open: ${JSON.stringify(tile)}`);
+    const remembered = await page.ev(`JSON.parse(localStorage.getItem('lore.almanac.view.v1'))`);
+    if (remembered.layout !== 'shelf' || remembered.chapter !== 2) throw new Error(`the view is not kept: ${JSON.stringify(remembered)}`);
+  }],
   ['a chain acts out its edge: a march called, glass ahead', async (page) => {
     await page.setViewport(1200, 900);
     await seed(page, { 'lore.switches.v1': { cohort: 'returning', choices: { shelves: 'on' }, tried: [], resolved: { shelves: 'on' } }, 'lore.pie.v1': PLAYER });

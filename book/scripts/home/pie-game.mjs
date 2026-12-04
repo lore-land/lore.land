@@ -256,6 +256,9 @@ import { herdOf, residentsOf } from './pie/render/fauna.mjs';
 import { initGardenRun, drawSprout, drawPollen } from './pie/sim/garden-run.mjs';
 import { initPracticeRun } from './pie/sim/practice-run.mjs';
 import { DRILLS, drillWeight } from './pie/sim/crafts.mjs';
+import { drawSpecimenCard, SPECIMEN_HOLD } from './pie/render/specimen-card.mjs';
+import { setAfterKeep } from '../modules/almanac-sets.mjs';
+import { drawSpecimen } from './pie/render/fauna.mjs';
 import { initPieSetup } from './pie/ui/setup.mjs';
 import { initPantry } from './pie/ui/pantry.mjs';
 import { initPieCards, SPRITES } from './pie/ui/cards.mjs';
@@ -4621,7 +4624,21 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     sfx(powerFor(w.id)?.refs?.sound || 'wonder', { kind: w.kind, id: w.id, found: true, movement: mov });
     spawnRing(thing.x, thing.y, 34, colors.gold, 0.55);
     let isNew = false;
-    try { isNew = Boolean(collectWonder(w.id, run.chapter)?.isNew); } catch { /* kept in the run, if not the almanac */ }
+    let kept = null;
+    try { kept = collectWonder(w.id, run.chapter); isNew = Boolean(kept?.isNew); } catch { /* kept in the run, if not the almanac */ }
+    // The specimen card (specimen-card.mjs): the thing as the almanac draws it, the almanac's count, the chapter's set.
+    loadAlmanacData().then((data) => {
+      const all = data?.wonders || [];
+      if (!kept || !all.length || !run) return;
+      const set = setAfterKeep(w.id, run.chapter, all, kept.state, kept.newPlace);
+      run.specimen = { id: w.id, kind: w.kind, name: w.name, sigil: KIND_SIGIL[w.kind] || '@', isNew, total: Object.keys(kept.state).length, of: all.length, set, chapterWords: chapterWords(run.chapter), t: 0 };
+      if (set.completed) {
+        sfx('pantry', 'berry', run.x, run.y);
+        spawnRing(run.x, run.y - 30, 60, colors.gold, 0.9);
+        setTimeout(() => showToast(`${chapterWords(run.chapter)} · its set complete`, `Every wonder that lives in this chapter, kept here. ${set.need} of ${set.need}: the almanac marks the chapter.`, 4200, 'wonder', 2), 1400);
+        say(`${chapterWords(run.chapter)}: every wonder that lives here, kept here.`);
+      }
+    });
     // A wonder already in your almanac knows you and gives a little more; a [window] charm extends its light.
     const boost = w.known ? 1.2 : 1;
     const charmLit = run.charm?.bracket === '[]' ? 1.5 : 0;
@@ -4784,6 +4801,20 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
         sigil.className = 'pie-flow-sigil';
         sigil.setAttribute('aria-hidden', 'true');
         sigil.textContent = KIND_SIGIL[w.kind] || '@';
+        // A creature waits as itself: drawn in colour once in the almanac, its shape alone while still ahead.
+        if (w.kind === 'creature') {
+          const art = document.createElement('canvas');
+          const ratio = Math.min(window.devicePixelRatio || 1, 2);
+          art.width = 40 * ratio;
+          art.height = 40 * ratio;
+          const c = art.getContext('2d');
+          c?.scale(ratio, ratio);
+          if (c && drawSpecimen(c, w.id, { x: 20, y: 22, s: 0.95, kept: Boolean(known[w.id]), colors, mix })) {
+            sigil.textContent = '';
+            sigil.classList.add('has-specimen');
+            sigil.append(art);
+          }
+        }
         const name = document.createElement('strong');
         name.textContent = w.name;
         const note = document.createElement('span');
@@ -5492,6 +5523,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
         if (!vane.said) { vane.said = true; run.tags.push({ x: vane.x, y: vane.y - 40, t: 0, text: 'THE VANE TURNS YOU' }); }
       }
       if (run.escort) run.escort.t -= dt;
+      if (run.specimen) { run.specimen.t += dt; if (run.specimen.t > SPECIMEN_HOLD) run.specimen = null; }
       // Track crisp near-miss poise recoveries toward the 3.14 Uneven Sliver recipe.
       if (run.wobble > 0.62) run.highWobbleSeen = true;
       else if (run.highWobbleSeen && run.wobble < 0.22 && !run.spill) {
@@ -6460,6 +6492,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     drawGiftArt();
     drawMoments();
     drawWhimsy();
+    drawSpecimenCard(ctx, run?.specimen || null, { colors, mix, W, reduced });
     drawRain();
     drawDust();
     drawCarrierTune();

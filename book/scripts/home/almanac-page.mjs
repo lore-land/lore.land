@@ -13,6 +13,8 @@ import { loadLikeness, likenessItem, likenessMark, findSimilar, dressAsset, atla
 import { wonderLine, explainThing, shelfLine, readShelfLine, compareShelves, sealedByWorkbench, benchCanon, wordOf, SHELF_LABEL, mirrored, markHoles, sayLinesIn } from '../modules/kept-lines.mjs?v=2026_11_13.B';
 import { noteSpark, syncDerivedSparks, bindSiteResonance } from '../modules/intrinsic-rewards.mjs?v=2026_12_03.A';
 
+import { initShelf } from './almanac-shelf.mjs';
+import { TOTAL_CHAPTERS } from '../modules/book-extent.mjs';
 const COMBINES_KEY = 'lore.almanac.combines.v1';
 // The series look, as chapter-render.mjs PLATE_PROMPT_STYLE / _FLAGS (kept in step by hand).
 const PLATE_STYLE = 'lore.land, teal and amber lit from within, leaf-dark ground, vignette and grain';
@@ -706,6 +708,8 @@ Promise.all([loadAlmanac(), loadLikeness()]).then(([data]) => {
     return;
   }
   paintShelves(data);
+  // Chapter sets, tiles or cards, what is shown, and the creatures drawn (almanac-shelf.mjs).
+  initShelf({ data, readAlmanac, el, total: TOTAL_CHAPTERS }).dress();
   paintPalettes(data);
   initBench(data);
   landOnHash();

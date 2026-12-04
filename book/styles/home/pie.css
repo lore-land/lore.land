@@ -7566,3 +7566,16 @@ html.pie-settling .pie-voyage {
 
 .pie-setup-dares li.is-kept { background: var(--hub-gold); border-color: var(--hub-gold); color: var(--hub-ink); }
 .pie-setup-dares li.is-here { outline: 2px solid var(--hub-ink); outline-offset: 1px; color: var(--hub-ink); }
+
+/* A creature waiting in the chapter, drawn (fauna.mjs drawSpecimen), in place of its sigil. */
+.pie-flow-sigil.has-specimen {
+  width: 2.5rem;
+  height: 2.5rem;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--hub-paper) 80%, transparent);
+}
+
+.pie-flow-sigil.has-specimen canvas {
+  width: 2.5rem;
+  height: 2.5rem;
+}
