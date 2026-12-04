@@ -4,6 +4,7 @@
  */
 import { GIFT_ART } from './pie-live.mjs?v=2026_11_13.A';
 import { HAGGLE_BEATS } from './pie-finds.mjs?v=2026_11_13.B';
+import { moodOfHeart } from './pie/sim/heart.mjs';
 
 /**
  * Initialize canvas drawing helpers for Exactly One Pie.
@@ -320,10 +321,12 @@ export function initPieDraw({
     const run = getRun();
     if (!run || getState() === 'title') return 'calm';
     if (run.spill || run.hurtT > 0) return 'ouch';
+    if (run.teeter) return 'worried';
     if (run.wobble > 0.62) return 'worried';
     if (run.gladT > 0 || (run.combo >= 2 && run.comboT > 0)) return 'glad';
     if (run.aimFocusT > 0) return 'focused';
-    return 'calm';
+    // Left to itself, the face is the heart's (heart.mjs): content, middling, or low.
+    return moodOfHeart(run.heart ?? 0.5);
   }
 
   function drawFace(x, y, mood, who, alpha = 1) {

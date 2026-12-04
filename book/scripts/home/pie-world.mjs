@@ -40,7 +40,7 @@ export const KNOCKS = Object.freeze({
   mime: { tilt: 0.3, label: 'MIMED AT' },
   mimewall: { tilt: 0.45, label: 'INVISIBLE WALL' },
   march: { tilt: 0.45, label: 'MIMES AGAINST WAP' },
-  ditch: { tilt: 0.6, drop: true, label: 'IN THE DITCH' },
+  ditch: { tilt: 0.5, drop: true, label: 'IN THE DITCH' },   // across every lane: the one knock with no way round, so a little gentler
   pane: { tilt: 0.45, label: 'GLASS' },
   throne: { tilt: 0.55 },
   chair: { tilt: 0.45 },
@@ -166,11 +166,11 @@ export const CARRIERS = Object.freeze([
     knack: { id: 'fine_aim', name: 'Fine hands', says: 'The needle turns a finer notch in his hands, and every stroke noticed steadies them more.' } },
   { id: 'porter', name: 'the porter from the parcel gate', weight: 2, step: 0.13, wobble: 0.12, hurried: 0.22, settle: 0.56, width: 28, says: 'Steady as a sack of flour, and as quick.',
     knack: { id: 'long_hold', name: 'Long hold', says: 'An arrow on the track holds the needle half as long again for him.' } },
-  { id: 'clerk', name: 'a feast clerk', weight: 1.5, step: 0.065, wobble: 0.23, hurried: 0.36, settle: 0.46, width: 19, says: 'Quick, precise, and nervous about the paperwork.',
+  { id: 'clerk', name: 'a feast clerk', weight: 1.5, step: 0.065, wobble: 0.2, hurried: 0.32, settle: 0.5, width: 19, says: 'Quick, precise, and nervous about the paperwork.',
     knack: { id: 'quick_feet', name: 'Quick feet', says: 'A wider moment to chain one hop into the next: the clerk is always halfway to the next thing.' } },
   { id: 'genie', name: 'the Genie, off-season', weight: 1.5, step: 0.15, wobble: 0.16, hurried: 0.26, settle: 0.7, width: 24, says: 'Glides. Settles a pie the way he settles a price.',
     knack: { id: 'true_after', name: 'True after a WAP', says: 'Each clown satisfied, the needle points true for two seconds.' } },
-  { id: 'clown', name: 'a clown', weight: 1, step: 0.09, wobble: 0.25, hurried: 0.4, settle: 0.42, width: 24, says: 'A clown, carrying a pie. Everyone is nervous.',
+  { id: 'clown', name: 'a clown', weight: 1, step: 0.09, wobble: 0.22, hurried: 0.35, settle: 0.46, width: 24, says: 'A clown, carrying a pie. Everyone is nervous.',
     knack: { id: 'big_feelings', name: 'Big feelings', says: 'Everything lands bigger: a third more drama in every pop, splat and bonk.' } },
   { id: 'washer', name: 'the washer-up from behind the curtain', weight: 1.8, step: 0.11, wobble: 0.14, hurried: 0.24, settle: 0.62, width: 24, says: 'Cold spring water, dry towels, and stoneware hands.',
     knack: { id: 'steady_stack', name: 'Steady stack', says: 'Puddles wipe clean with no slip tilt, and every satisfied WAP steadies the plate twice as smoothly.' } }

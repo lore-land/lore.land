@@ -852,9 +852,9 @@
       ],
       "playableCarrier": {
         "step": 0.065,
-        "wobble": 0.23,
-        "hurried": 0.36,
-        "settle": 0.46,
+        "wobble": 0.2,
+        "hurried": 0.32,
+        "settle": 0.5,
         "knack": {
           "id": "quick_feet",
           "name": "Quick feet",
@@ -996,9 +996,9 @@
       ],
       "playableCarrier": {
         "step": 0.09,
-        "wobble": 0.25,
-        "hurried": 0.4,
-        "settle": 0.42,
+        "wobble": 0.22,
+        "hurried": 0.35,
+        "settle": 0.46,
         "knack": {
           "id": "big_feelings",
           "name": "Big feelings",

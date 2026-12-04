@@ -983,6 +983,33 @@ const SCENARIOS = [
     const remembered = await page.ev(`JSON.parse(localStorage.getItem('lore.almanac.view.v1'))`);
     if (remembered.layout !== 'shelf' || remembered.chapter !== 2) throw new Error(`the view is not kept: ${JSON.stringify(remembered)}`);
   }],
+  ['the edge: a pie tilted all the way teeters, a step toward the lean catches it, a step away spills it, and the edge needs time to hold again', async (page) => {
+    await page.setViewport(1200, 900);
+    const begin = async () => {
+      await seed(page, { 'lore.pie.v1': PLAYER });
+      await page.goto('/pie/?chapter=3');
+      await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-card-action]')`);
+      await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
+      await page.waitFor(`__pieTest.state === 'running' && __pieTest.run`);
+      await page.ev(`(() => { const r = __pieTest.run; r.things = []; r.lane = 2; r.x = __pieTest.laneX(2); r.moveT = 1; r.hurtT = 0; r.tiltDir = 0.8; r.wobble = 1.05; })()`);
+      await page.waitFor(`__pieTest.run.teeter`, { timeoutMs: 3000 });
+    };
+    await begin();
+    const caught = await page.ev(`(async () => { const r = __pieTest.run; r.moveT = 1; document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })); await new Promise((ok) => setTimeout(ok, 300)); return { state: __pieTest.state, wobble: r.wobble, teeter: Boolean(r.teeter), cool: r.edgeCool, heart: r.heart }; })()`);
+    if (caught.state !== 'running' || caught.teeter || !(caught.wobble < 0.8) || !(caught.cool > 0)) throw new Error(`a step toward the lean did not catch the pie at the edge: ${JSON.stringify(caught)}`);
+    // Tipped again while the edge is cooling: it spills at once.
+    await page.ev(`(() => { const r = __pieTest.run; r.hurtT = 0; r.wobble = 1.05; })()`);
+    await page.waitFor(`__pieTest.state !== 'running'`, { timeoutMs: 3000 });
+    // A step the wrong way at the edge spills it.
+    await begin();
+    await page.ev(`(() => { __pieTest.run.moveT = 1; document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true })); })()`);
+    await page.waitFor(`__pieTest.state !== 'running'`, { timeoutMs: 3000 });
+    // Left alone, the moment runs out and it spills.
+    await begin();
+    await page.waitFor(`__pieTest.state !== 'running'`, { timeoutMs: 5000 });
+    const cause = await page.ev(`__pieTest.run.spill?.cause`);
+    if (!cause) throw new Error('a spill at the edge kept no cause');
+  }],
   ['a chain acts out its edge: a march called, glass ahead', async (page) => {
     await page.setViewport(1200, 900);
     await seed(page, { 'lore.switches.v1': { cohort: 'returning', choices: { shelves: 'on' }, tried: [], resolved: { shelves: 'on' } }, 'lore.pie.v1': PLAYER });

@@ -77,7 +77,7 @@ export const CARDS = Object.freeze({
     lanes: 'Knocks +55% and drops you a step back down the lanes. Low: hop it.' },
   ditch: { name: 'A ditch', type: 'knock', sprite: 'ditch', chapter: null,
     story: 'Across every lane, in the field and at the gate. It wanted a hop.',
-    lanes: 'No way round. Knocks +60% and a step back. A hop is airborne for about half a second: time it.' },
+    lanes: 'No way round. Knocks +50% and a step back. A hop is airborne for about half a second: time it.' },
   post: { name: 'A bronze post', type: 'knock', sprite: 'post', chapter: 6,
     story: 'Curves for everyone. One leaned for two hundred years and stood upright after the figure passed.',
     lanes: 'Knocks +50%. Bends a thrown slice toward the nearest face (Perfect).' },
