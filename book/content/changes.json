@@ -2,6 +2,15 @@
   "note": "Reader-facing release notes for returning readers (modules/reading-switches.mjs). Newest first. Plain words, no internals.",
   "releases": [
     {
+      "release": "2026_12_04.A",
+      "date": "2026-12-04",
+      "notes": [
+        "Your game, as a line. In the pie game, Setup › Ledger › Yours shows everything this browser keeps of the game as one line of Spw: carries, practice, dares, the almanac, recipes, what you have met, and how the board is set. Copy it to keep, or to carry to another browser; paste one anywhere on the page and it is read there, saying what it holds and what it cannot take, before you choose to take it.",
+        "Begin again, in part: practice, carries, the almanac, recipes, or the whole game. Whatever is cleared or replaced is set aside first, and one tap puts it back exactly as it was. Setup’s choices always stay.",
+        "In the almanac, what you have kept stands clearer from what is still to find, in every cover: kept cards take their kind’s colour all round, the places still empty are quieter, and in the night and slate covers a kept creature stands in a little lamplight so a dark one still shows."
+      ]
+    },
+    {
       "release": "2026_12_03.E",
       "date": "2026-12-03",
       "notes": [

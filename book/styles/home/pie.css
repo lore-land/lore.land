@@ -7193,6 +7193,61 @@ html.pie-settling .pie-voyage {
   outline-offset: 2px;
 }
 
+/* Ledger › Yours: the game as a line, and beginning again in part (pie/ui/ledger-io.mjs). */
+.pie-setup-save {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: flex-start;
+  margin: 0.3rem 0 0.5rem;
+}
+
+.pie-setup-save-line,
+.pie-setup-save-field {
+  flex: 1 1 100%;
+  max-height: 6.5rem;
+  overflow: auto;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--hub-line);
+  border-radius: 0.4rem;
+  background: color-mix(in srgb, var(--hub-panel) 82%, var(--hub-ink) 4%);
+  color: var(--hub-ink);
+  font: 500 0.66rem/1.45 var(--font-family-mono, ui-monospace, monospace);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.pie-setup-save-field {
+  resize: vertical;
+  user-select: text;
+}
+
+.pie-setup-again {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.pie-setup-again-row,
+.pie-setup-aside {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.5rem;
+  align-items: center;
+  margin: 0;
+}
+
+.pie-setup-again-row small {
+  color: color-mix(in srgb, var(--hub-ink) 68%, transparent);
+  font-size: 0.7rem;
+}
+
+.pie-setup-aside {
+  padding: 0.4rem 0.55rem;
+  border-left: 3px solid var(--hub-gold);
+  background: color-mix(in srgb, var(--hub-gold) 10%, transparent);
+  font-size: 0.74rem;
+}
+
 .pie-setup-others {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(8.4rem, 1fr));

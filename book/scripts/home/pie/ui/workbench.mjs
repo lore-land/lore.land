@@ -40,7 +40,7 @@ export function initPieWorkbench({
   getCreatorStyle, setCreatorStyle, getChosenIntention, setChosenIntention,
   getFullOn, setFullOn, getBiasRegisters,
   setting, holdNow, domainTune, writeRecord, readVisit,
-  applySetup, paintSetup, placeSetup, getSetupOut,
+  applySetup, paintSetup, placeSetup, getSetupOut, openSetupAt,
   paintProvenance, paintNow, start, jump, throwSlice, fit, draw, sfx, say
 }) {
   /* ─── Power-up bench ─── */
@@ -329,6 +329,12 @@ export function initPieWorkbench({
     const text = raw.replace(/#from\["[^"]*"\]/g, '').trim();
     const say2 = (msg) => { if (pasteNote) pasteNote.textContent = msg; say(msg); };
     const cardKind = (/card:([a-z-]+)/.exec(from) || [])[1] || (Object.keys(CARDS).find((k) => new RegExp(`^@${k.replace(/-/g, '_')}\\{`).test(text)));
+    // A saved game (save-line.mjs): read it in Setup › Ledger › Yours, where taking it is a choice, never a paste.
+    if (/^\^save\s*\{/.test(text)) {
+      openSetupAt?.('yours', text);
+      say2('A saved game: read in Setup › Ledger › Yours. Nothing is taken until you choose to.');
+      return;
+    }
     if (/^!tune_domains\{/.test(text)) {
       const parsed = parseTuningDomains(text);
       const next = { ...getTuningDomains(), ...parsed };

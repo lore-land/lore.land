@@ -6,7 +6,9 @@
 
 import { narrativeBoardSummary, SECTION_NARRATIVE } from '../menu/teach.mjs';
 import { initSetupTabs, LIVE_DIALS } from './setup-tabs.mjs';
-import { NEWCOMER } from '../sim/record.mjs';
+import { NEWCOMER, freezeRecord } from '../sim/record.mjs';
+import { ledgerIO } from './ledger-io.mjs';
+import { DEFAULT_CACHE_RELEASE } from '../../../modules/cache-context.mjs';
 
 const LAYOUTS = Object.freeze([
   ['lanes', 'Lanes first', 'The screen as large as the window allows; the story as a caption in the lanes; nothing else in the way.'],
@@ -126,6 +128,7 @@ export function initPieSetup({
   let soundPresetsOpen = true;
   let findQuery = '';
   let inkShown = 'cover';
+  let pastedSave = '';   // a ^save{ … } pasted on the page, waiting for Ledger › Yours to read it
   // Every section, in the order a hand walks them: its chapter, its names, and the rows it lists (none if drawn).
   const SECTIONS = SETUP_CHAPTERS.flatMap(([chapter, , , ids]) => ids.map((id) => {
     const group = SETUP_GROUPS.find(([gid]) => gid === id);
@@ -1065,7 +1068,13 @@ export function initPieSetup({
           : 'Nothing here differs from the book’s own board. Every choice you make is listed here, with its own way back.'),
         ...(count ? [list] : []),
         nodeOf('p', 'pie-setup-subhead', 'The board as a line'),
-        boardBlock()
+        boardBlock(),
+        // The whole game as a line, and beginning again in part (ledger-io.mjs, save-line.mjs).
+        ...ledgerIO({
+          nodeOf, boardLineNow: lineNow, readBoardLine, release: DEFAULT_CACHE_RELEASE, total: totalChapters,
+          freeze: () => { if (getState() === 'running') document.querySelector('[data-pie-pause]')?.click(); freezeRecord(); },
+          pasted: () => { const t = pastedSave; pastedSave = ''; return t; }
+        })
       ];
     };
     const guideBody = () => [viewsMatrix(), nodeOf('p', 'pie-setup-note', 'By hand: pinch the story to size its words; pinch the cabinet’s frame (not the lanes), or drag its corner ◢, to size the cabinet. On a trackpad, ctrl and scroll does the same.')];
@@ -1510,6 +1519,12 @@ export function initPieSetup({
     paintSetup,
     placeSetup,
     closeSetup,
+    /** Open Setup at a section, with a saved game pasted elsewhere waiting in Ledger › Yours. */
+    openSetupAt: (id, pasted = '') => {
+      if (pasted) pastedSave = pasted;
+      activeGroup = id;
+      if (setupOut?.hidden) setupBtn?.click(); else paintSetup();
+    },
     fitCabinet
   };
 }

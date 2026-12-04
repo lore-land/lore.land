@@ -259,6 +259,7 @@ import { DRILLS, drillWeight } from './pie/sim/crafts.mjs';
 import { drawSpecimenCard, SPECIMEN_HOLD } from './pie/render/specimen-card.mjs';
 import { HEART, heartAfter, heartDrift, handsOf, edgeHolds, stepAtEdge } from './pie/sim/heart.mjs';
 import { drawEdge } from './pie/render/edge.mjs';
+import { ledgerNote } from './pie/ui/ledger-io.mjs';
 import { setAfterKeep } from '../modules/almanac-sets.mjs';
 import { drawSpecimen } from './pie/render/fauna.mjs';
 import { initPieSetup } from './pie/ui/setup.mjs';
@@ -6700,12 +6701,14 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     met, meet: (key) => { record.met.push(key); writeRecord(record); }, scene, reduced
   });
   registerThingRenderer('sprout', drawSprout);
+  // A saved game taken, or part of the game begun again, says so when the page opens after it (ledger-io.mjs).
+  { const note = ledgerNote(); if (note) setTimeout(() => say(note), 600); }
   registerThingRenderer('pollen', drawPollen);
 
   /* ─── ⚙ Setup drawer, panel layout, grips & pinch scaling (pie/ui/setup.mjs) ─── */
   const {
     cabinetVoyage, setupOut, screenBox, holdNow,
-    syncConductorSwing, applySetup, paintSetup, placeSetup
+    syncConductorSwing, applySetup, paintSetup, placeSetup, openSetupAt
   } = initPieSetup({
     root, record, W, H, LANES, clamp, nodeOf,
     SETUP, SETUP_GROUPS, SETUP_CHAPTERS, HOLDS, HEIGHTS_DEFAULTS, TUNING_DOMAINS, TUNING_KEY,
@@ -6832,6 +6835,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     paintBias, paintPointsSoon, paintPoints, paintPointsRules,
     paintFull, setFull
   } = initPieWorkbench({
+    openSetupAt,
     root, voyage, record, reduced,
     W, H, LANES, LANE_W, ROWS, AIM_MAX,
     CARDS, KNOCKS, LOW, SLIPS, WIDE, INTRO, SCENES, CHAPTER_SCENE, SCENE_WHIMSY_DEFAULTS,

@@ -154,7 +154,20 @@ body[data-surface='monument'] .almanac-card {
 body[data-surface='monument'] .almanac-card.is-unfound {
   border-style: dashed;
   border-top-style: dashed;
+  /* Still to find: the outline of a place on the shelf, quieter than anything kept, in every cover. */
+  border-color: color-mix(in srgb, var(--hub-ink) 20%, transparent);
+  border-top-color: color-mix(in srgb, var(--kind-ink) 40%, transparent);
   background: transparent;
+}
+
+/* Kept: the whole edge takes the kind's colour, and the card is lifted off the page a little. */
+body[data-surface='monument'] .almanac-card.is-found {
+  border-color: color-mix(in srgb, var(--kind-ink) 38%, var(--hub-line));
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--kind-ink) 18%, transparent), 0 4px 12px color-mix(in srgb, var(--hub-ink) 8%, transparent);
+}
+
+html:is([data-theme='night'], [data-theme='slate']) body[data-surface='monument'] .almanac-card.is-found {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--kind-ink) 22%, transparent), 0 6px 18px color-mix(in srgb, var(--kind-ink) 12%, transparent);
 }
 
 body[data-surface='monument'] .almanac-card p {
@@ -1196,6 +1209,12 @@ body[data-surface='monument'] .almanac-specimen {
 }
 
 body[data-surface='monument'] .almanac-card.is-unfound .almanac-specimen { opacity: 0.75; }
+
+/* In the dark covers a kept creature stands on a pool of lamplight, so a dark one (the lag-stag's eyes) still shows. */
+html:is([data-theme='night'], [data-theme='slate']) body[data-surface='monument'] .almanac-card.is-found .almanac-specimen {
+  border-radius: 50%;
+  background: radial-gradient(ellipse 48% 46% at 50% 54%, rgb(246 236 214 / 0.82) 0 55%, rgb(246 236 214 / 0) 100%);
+}
 
 /* Tiles: a card folded to its picture, its name (or its hint) and its kind; a tap opens it in place. */
 body[data-surface='monument'] .almanac-cards.is-shelf {

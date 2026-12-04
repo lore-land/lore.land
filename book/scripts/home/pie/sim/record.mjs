@@ -138,7 +138,13 @@ export function readRecord({ TEXTURES, ALLOWED }) {
   }
 }
 
+/* Frozen once a saved game is taken or part of the game begun again (pie/ui/ledger-io.mjs): the page reloads, and the
+ * record in memory must not be written back over the one just put in its place. */
+let frozen = false;
+export const freezeRecord = () => { frozen = true; };
+
 export function writeRecordWithVisit(record, visitBoard) {
+  if (frozen) return;
   let out = record;
   if (visitBoard && Object.keys(visitBoard.before).length) {
     const view = { ...record.view };

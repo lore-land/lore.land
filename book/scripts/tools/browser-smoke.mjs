@@ -983,6 +983,30 @@ const SCENARIOS = [
     const remembered = await page.ev(`JSON.parse(localStorage.getItem('lore.almanac.view.v1'))`);
     if (remembered.layout !== 'shelf' || remembered.chapter !== 2) throw new Error(`the view is not kept: ${JSON.stringify(remembered)}`);
   }],
+  ['the game goes out as a line of Spw and comes back: read before it is taken, part of it begun again, and all of it put back', async (page) => {
+    const GAME = { ...PLAYER, best: 41, runs: 12, crafts: { poise: 31, garden: 9 }, dares: { 3: 'plaza_kind' } };
+    await seed(page, { 'lore.pie.v1': GAME, 'lore.almanac.v1': { 'torch-ants': { first: '2026-11-02', places: [1, 3] } } });
+    await page.goto('/pie/?chapter=3');
+    await setupAt(page, 'yours');
+    const line = await page.ev(`document.querySelector('.pie-setup-save-line')?.textContent || ''`);
+    if (!/^\^save\{/.test(line) || !/%poise\[31\]/.test(line) || !/torch__ants_1_3/.test(line)) throw new Error(`the line does not hold the game: ${line}`);
+    const whole = await page.ev(`(async () => { const seed = await import('/book/scripts/vendor/spw-seed.mjs'); const c = seed.parse(${JSON.stringify(line)}, { lexProfile: 'prose' }).completeness; return c.complete && !c.proseFallback; })()`);
+    if (!whole) throw new Error(`the line does not read whole with the parser: ${line}`);
+    const press = (/** @type {string} */ words) => page.ev(`(() => { const b = [...document.querySelectorAll('[data-pie-setup] .pie-setup-give')].find((x) => x.textContent.trim() === ${JSON.stringify(words)}); if (!b) return false; b.click(); b.click(); return true; })()`);
+    // Practice begun again: crafts and dares go, the rest stays, and the page says so when it opens again.
+    if (!(await press('Begin practice again'))) throw new Error('no way to begin practice again');
+    await page.waitFor(`document.readyState === 'complete' && !JSON.parse(localStorage.getItem('lore.pie.v1')).crafts && localStorage.getItem('lore.pie.setaside.v1')`, { timeoutMs: 8000 });
+    const after = await page.ev(`JSON.parse(localStorage.getItem('lore.pie.v1'))`);
+    if (after.best !== 41 || after.dares) throw new Error(`beginning practice again took the wrong things: ${JSON.stringify(after)}`);
+    // A pasted line is read in Ledger › Yours, and nothing is taken until it is chosen.
+    await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-setup-toggle]')`);
+    await page.ev(`(() => { const d = new DataTransfer(); d.setData('text', '^save{ *crafts{ %aim[90] } }'); document.body.dispatchEvent(new ClipboardEvent('paste', { clipboardData: d, bubbles: true })); })()`);
+    await page.waitFor(`/90 turns of practice/.test(document.querySelector('[data-pie-setup] .pie-setup-save .pie-setup-note')?.textContent || '')`, { timeoutMs: 4000 });
+    if ((await page.ev(`JSON.parse(localStorage.getItem('lore.pie.v1')).crafts`)) != null) throw new Error('a pasted line was taken before it was chosen');
+    // Put back: the game returns exactly as it was before practice was begun again.
+    if (!(await press('Put it back'))) throw new Error('nothing offered to put back');
+    await page.waitFor(`document.readyState === 'complete' && JSON.parse(localStorage.getItem('lore.pie.v1')).crafts?.poise === 31 && !localStorage.getItem('lore.pie.setaside.v1')`, { timeoutMs: 8000 });
+  }],
   ['the edge: a pie tilted all the way teeters, a step toward the lean catches it, a step away spills it, and the edge needs time to hold again', async (page) => {
     await page.setViewport(1200, 900);
     const begin = async () => {
