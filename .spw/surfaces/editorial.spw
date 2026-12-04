@@ -23,7 +23,7 @@
     domains: ~"./domains.spw"
     projection: ~"./projection.spw"
     chapter_contract: ~"book/content/chapters"
-    scene_sketches: ~"book/scripts/modules/chapter-render.mjs#renderSceneSketch"
+    scene_sketches: { module: ~"../../book/scripts/modules/chapter-render.mjs" symbol: "renderSceneSketch" }
     language_explore: ~"book/scripts/modules/language-exploration.mjs"
   }
   cadence: "public ship windows on the 13th and 26th"
@@ -136,7 +136,7 @@
       "chapter .spw title matches book/content/chapters/*.json",
       "changed surfaces carry no undeclared misalignment (alignment ledger reviewed)"
     ]
-    platform_refs: [~".spw/surfaces/platform.spw#seal_checklist_additions"]
+    platform_refs: [~"./platform.spw#seal_checklist_additions"]
     atelier_refs: [".spw/state/alignment-ledger.spw", ~".spw/surfaces/atelier.spw#alignment_ledger"]
   }
   set_stone: {
@@ -164,7 +164,8 @@
   ^phase[00: "Contract freeze"]{
     task: "Document scene + lexicon fields in README chapter contract; keep optional"
     verify: "chapters without scene/lexicon still build"
-    ={ ~"README.md#Chapter JSON contract" }
+    heading: "Chapter JSON contract"
+    ={ ~"../../README.md" }
   }
 
   ^phase[01: "Read-time language explore (shipped seed)"]{

@@ -25,9 +25,9 @@
   probe_evidence: ".spw/audits/alignment-probes-2026-07-22.spw#probe.plate_weight — all 13 plates under threshold, review-class per .spw/state/plates-manifest.spw gate"
   related: {
     atelier: ~".spw/surfaces/atelier.spw#media_production"
-    platform: ~".spw/surfaces/platform.spw#phase.04"
+    platform: ~"./platform.spw#phase_04"
     ledger: ".spw/state/alignment-ledger.spw#AL-001"
-    scene_schema: ~"book/scripts/modules/chapter-render.mjs#renderSceneSketch"
+    scene_schema: { module: ~"../../book/scripts/modules/chapter-render.mjs" symbol: "renderSceneSketch" }
     prose_sot: "book/content/chapters/*.json"
   }
   review_protocol: [
@@ -415,7 +415,7 @@
   ^seed[02: "The Grove Answers a Beat Late"]{
     status: grounded
     <grounded>{
-      &projection: { json: ~"book/content/chapters/02.json#sections.3" mirror: ~".spw/chapters/02.spw" }
+      &projection: { json: ~"../../book/content/chapters/02.json" room: "forked_path" mirror: ~"../chapters/02.spw#chapter_02" }
       %facets:     [vantage, light, scent, edges, hint]
       when:        "2026-07-23"
     }
@@ -751,7 +751,7 @@
     relation: "owns what truly happened; this surface may propose but cannot legislate alone"
   }
   &platform{
-    href: ~".spw/surfaces/platform.spw#phase.04"
+    href: ~"./platform.spw#phase_04"
     relation: "carries plates into OG/Twitter metadata, crop behavior, weight, and delivery"
   }
   &ledger{
@@ -763,7 +763,8 @@
     relation: "asks how a held scene becomes public intrigue without becoming advertisement"
   }
   &scene_runtime{
-    href: ~"book/scripts/modules/chapter-render.mjs#renderSceneSketch"
+    href: ~"../../book/scripts/modules/chapter-render.mjs"
+    symbol: "renderSceneSketch"
     relation: "turns vantage / light / scent / edges / hint into inspectable reading affordance"
   }
 }

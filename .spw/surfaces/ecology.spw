@@ -27,21 +27,21 @@
   saying: "# ribbon · the makers' philosophy in a phrase · said in the prose · steadies the pie · has its craft reading"
 }
 
-~"discovery"{
+~discovery{
   .note: "How a reader comes to find things: every wonder has a door in the book (its dotted word), most have one in the lanes, and the almanac lets each unrecorded one slip a clue by its kind."
   clues: "an unrecorded creature says how it moves (look up the lanes for a flier, from a hop); an antique, who keeps it; an artifact, what left it; one made in the lanes, the deed that makes it, with a door to the pie"
   made: "artifacts made in the lanes are kept when the carries' deeds reach them, said in the lanes and filled in on the shelf: the almanac fills by play as well as by reading"
   echoes: "a wonder's card says where else it lives, so a reader has a reason to go back; an antique made in one chapter and kept in another is a trail"
 }
 
-~"physics"{
+~physics{
   .note: "In the lanes the land's own wait a moment up the lanes, then go about their business; their kind and motion say how (pie-game.mjs wonderSway, reachable, medallionPath)."
   height: "a flier rides at hat height with its shadow on the road (kept from a hop); a burrower shows half above the road (kept from the ground); the rest at the carrier's height"
   motion: "roams across the lanes · swims on the seam between two · lags toward where the carrier was a beat ago · stays · hums (contrivance) · keeps still (antique, artifact)"
   frames: "the medallion takes its kind's frame, as the badges draw it, so a kind is read at a glance in the lanes and on the page alike"
 }
 
-~"art_hooks"{
+~art_hooks{
   .note: "Every wonder can carry a plate prompt (vantage, light, scent, hint, edges); the almanac card shows it and copies it in the series look. The kinds say which fields each needs (kinds.mjs art), and each kind's frame is a template for its plate's border."
   studies: "the artifacts have drawn studies (2026_11_09.G): one object in one light, cream line over the series ground (leaf-dark, amber lit from within, a teal rim, grain, vignette), drawn by book/scripts/tools/assets/artifact-studies.mjs (npm run assets:studies) into book/images/studies/artifact-<id>-vN.svg; almanac.json `plate` {src, state: study | public} points to it, the almanac card and the chapter's wonder card show it (unrecorded, only a shape in the dark), and book:check holds the file to be there"
   next: "paint the artifacts' plates from their prompts (state public); antiques as still lifes with their keepers' hands; the bestiary as field studies at a dog's height"

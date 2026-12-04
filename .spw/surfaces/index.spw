@@ -14,7 +14,9 @@
 
 ^"surfaces"{
   start_here: {
-    &joinery: ~"./joinery.spw"
+    &joinery: ~"./joinery.spw#lore_land_surfaces_joinery"
+    &room_signatures: ~"./rooms.spw#room_signature"
+    &prepositional_walks: ~"./prepositional-walks.spw#lore_land_surfaces_prepositional_walks"
   }
   platform_and_publish: {
     &publish: ~"./publish.spw"
@@ -23,7 +25,7 @@
     &plugin_protocol: ~"./plugin-protocol.spw"
     &atelier: ~"./atelier.spw"
     &plates: ~"./plates.spw"
-    &projection: ~"./projection.spw"
+    &projection: ~"./projection.spw#lore_land_surfaces_projection"
     &site_clusters: ~"./site-clusters.spw"
     &autonomous_feedback: ~"./autonomous-feedback.spw"
     &layers: ~"./layers.spw"
@@ -38,8 +40,7 @@
     &locales: ~"./locales.spw"
     &troupes: ~"./troupes.spw"
     &boonhonk_field: ~"./boonhonk-field.spw"
-    &arcs: ~"./arcs.spw"
-    &prepositional_walks: ~"./prepositional-walks.spw#lore_land_surfaces_prepositional_walks"
+    &arcs: ~"./arcs.spw#lore_land_surfaces_arcs"
     &bazongas: ~"./bazongas.spw"
     &realm_powers: ~"./realm-powers.spw"
     &dragon_egg: ~"./dragon-egg.spw"
@@ -54,7 +55,7 @@
     &hospitality: ~"./hospitality.spw"
     &fold_and_materials: ~"./fold-and-materials.spw"
     &likeness: ~"./likeness.spw"
-    &rooms: ~"./rooms.spw"
+    &rooms: ~"./rooms.spw#lore_land_surfaces_rooms"
     &tropes: ~"./tropes.spw"
     &cullet_deck: ~"./cullet-deck.spw"
     &domains: ~"./domains.spw"

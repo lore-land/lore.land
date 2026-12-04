@@ -56,7 +56,7 @@
   records: "hand-chosen, ids are the archive's source ids; add one by hand when a new scan stands near a chapter"
 }
 
-~"metaphysics"{
+~metaphysics{
   .source: "the maker, 2026-09-27: imagine the plastic as a fluid that can turn into glass; open to exploring the metaphysics; Apple's Liquid Glass as a reason to explore shaders"
   fluid: "before it sets, the glassing is a liquid — it runs, it refracts, it bends the page under it; while it moves, the page can still change"
   setting: "it sets by attention, not by cooling: a page someone has sat with goes clear; a page rushed goes cloudy. Bonk glass is old impact clarified, so a folio made from a hard season sets clearer, not darker"
@@ -99,7 +99,7 @@
   { stage: "circulate" what: "digital folios travel to readers who have no physical space; a folio that arrives by screen is not a lesser folio" }
 ]
 
-~"folio_house"{
+~folio_house{
   #status: "seed — bane register"
   .source: "the maker, 2026-09-27"
   premise: "A company that sells glassed folios by the gross: records, ledgers, keepsakes, all pressed clear and guaranteed against weather. Its catalogue calls the process lamination and prices it per sheet."
@@ -114,7 +114,7 @@
   ]
 }
 
-~"not_yet_built"{
+~not_yet_built{
   desk_spell: "*[folio]{scan} — add a folio to your shelf from the Scriptorium desk (a proposal; the desk has no upload surface yet)"
   gallery: "readers' folios on the folio wall; the wall itself is built (/folios/, book/scripts/modules/folio-wall.mjs) and shows only the maker's so far"
   canon_rule: "a folio may propose a scene; only a written chamber can make it happen — same as the Egg's unknowns"

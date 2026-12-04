@@ -10,7 +10,7 @@
 #>cullet_unfired_deck
 #:worldseed #!spiral
 
-~"recast"{
+~recast{
   .note: "the arc is specified at the engine, not at the cast — swap the surface freely, keep the mechanism"
   ~mutable: [
     "name — Cullet is a trade word chosen so the character is named after her own mercy; any name that means salvaged-and-remelted works"
@@ -232,7 +232,7 @@
 
 ^"wonder_contract"{
   .note: "this arc spends from the same budget as every other surface — c012 applies"
-  &contract: ~".spw/workspace.spw#contracts"
+  &contract: ~"../workspace.spw#contracts"
   rules: [
     "every signature degrades to calm reading under reduced-motion, no-JS and print"
     "the spiral's wonder must never make the spiral look good — beauty is reserved for m7"
@@ -240,7 +240,7 @@
   ]
 }
 
-~"adaptation"{
+~adaptation{
   recast_rule: "Change the cast freely; if a change touches the ~\"recast\" invariant list, it is a different story and needs its own seed."
   intent: "A companion spiral to build chambers against — seven movements, not a numbered chapter; the bound serial's plot does not move."
   mark_adoption: "First real adopter of data-motif / data-trope / data-foreshadow in chapter prose — see AL-010, which retires them if nothing ever uses them."

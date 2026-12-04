@@ -20,7 +20,7 @@
 &refs{
   index: ~"../index.spw#lore_land_spw_index"
   surfaces: ~"./index.spw#lore_land_surfaces_index"
-  plugin_protocol: ~"./plugin-protocol.spw#lore_land_surfaces_plugin_protocol"
+  plugin_protocol: ~"./plugin-protocol.spw#lore_land_plugin_protocol"
   spw_proposals: ~"./spw-proposals.spw#spw_proposals"
   workbench_direction: ~"../caches/workbench-direction.spw#lore_land_workbench_direction"
   factshift_quest_navigation: ~"../caches/factshift-quest-navigation.spw#lore_land_factshift_quest_navigation"

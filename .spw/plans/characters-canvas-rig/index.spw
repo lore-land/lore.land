@@ -20,7 +20,7 @@
   draw_helpers: ~"../../../book/scripts/home/pie-draw.mjs"
   portraits_svg: ~"../../../book/scripts/modules/characters.mjs"
   canon_characters: ~"../../surfaces/characters.spw#lore_land_surfaces_characters"
-  tuning: ~"../../surfaces/knobs.spw#lore_land_surfaces_knobs"
+  tuning: ~"../../surfaces/knobs.spw#knobs"
 }
 
 &diagnosis{

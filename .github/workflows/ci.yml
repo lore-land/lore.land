@@ -23,6 +23,9 @@ jobs:
       - name: spw:lint (parse every .spw file with the real spw-workbench grammar)
         run: npm run spw:lint -- --strict
 
+      - name: spw:routes (resolve canon and plan citations)
+        run: npm run spw:routes
+
       - name: spw:plans (what the plans claim, held against the tree)
         run: npm run spw:plans -- --strict
 

@@ -38,6 +38,7 @@
     "spw:probes": "node .spw/tools/alignment-probes.mjs",
     "spw:plates": "node .spw/tools/plates-manifest.mjs",
     "spw:lint": "tsx .spw/tools/spw-lint.mjs",
+    "spw:routes": "node .spw/tools/spw-cli.mjs resolve --from .spw/index.spw,.spw/workspace.spw,.spw/surfaces,.spw/plans",
     "spw:walk": "node .spw/tools/prepositional-walks.mjs",
     "spw:seed-bundle": "node book/scripts/tools/bundle-spw-seed.mjs",
     "spw:seed-bundle:verify": "node book/scripts/tools/bundle-spw-seed.mjs --verify",

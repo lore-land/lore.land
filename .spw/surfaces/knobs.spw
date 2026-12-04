@@ -59,7 +59,7 @@
   write_back: "Copy this telling (Other tellings) writes the edition, lens, binding and every turned phrase; Copy stage link carries the visit's story with the stage"
 }
 
-~"guards"{
+~guards{
   reading: "Nothing here moves text. Light, grain and edge sit over or behind the page; the words stay where they are."
   motion: "Reduced motion: no glide, no flare, no carried trail — every knob still works."
   continuity: "Switch scene-light (default on) removes the tools; the scenes keep lighting themselves."

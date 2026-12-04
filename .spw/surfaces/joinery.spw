@@ -1,9 +1,8 @@
 # Joinery — how the systems of the land are joined: nodes, edges, walks, crossroads and seams
 # A map drawn 2026-11-16 from the surfaces as they stand. It adds no canon: every node is a passage a surface already
 # writes, every edge a sentence one already says, every seam a question one already asks.
-# Walk it: npm run spw -- resolve --from .spw/surfaces/joinery.spw --warn (every node should resolve), and
-# spw say --line '=kept@find{ @deed }' (an edge said in the names of its parts; the workbench CLI run directly,
-# since npm run spw keeps a shorter read list).
+# Check the nodes with npm run spw -- resolve --from .spw/surfaces/joinery.spw.
+# Hear an edge with npm run spw -- say --line '=kept@find{ @deed }'.
 #>lore_land_surfaces_joinery
 #:surface #!map
 #:layer #!pragmatics

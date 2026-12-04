@@ -56,7 +56,7 @@
   mark: "the page that opens after a restart says what happened"
 }
 
-~"guards"{
+~guards{
   reading: "Nothing here moves a line: a telling rolls in place, a binding repaints, a restart reloads."
   motion: "Reduced motion: no roll, no flip, no sweep; every telling and every binding is still a tap away."
   continuity: "Every new control is additive. Phrases look like words until a reader turns one; a binding defaults to rag; nothing is cleared without being set aside."

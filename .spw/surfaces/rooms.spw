@@ -23,12 +23,12 @@
   .unit: "a room is one section of the flow: a titled section or a voice block; plates (figures) hang in the room they introduce and are not rooms"
   .source: "book/content/chapters/NN.json sections[].room = { spw, air }; sections[].status (set | drafting) and sections[].due (YYYY-MM-DD)"
   .count: "81 rooms across 15 chapters at seeding (2026-11-08), five to eight a chapter; room n of m counts every room, drafting doors included, so places never shift when a room is set"
-  &reader: ~"book/scripts/modules/room-signature.mjs"
-  &renderer: ~"book/scripts/modules/chapter-render.mjs"
-  &runtime: ~"book/scripts/modules/rooms.mjs"
-  &styles: ~"book/styles/components/rooms.css"
-  &check: ~"book/scripts/tools/book-check.mjs"
-  &bench: ~"book/scripts/home/almanac-page.mjs"
+  &reader: ~"../../book/scripts/modules/room-signature.mjs"
+  &renderer: ~"../../book/scripts/modules/chapter-render.mjs"
+  &runtime: ~"../../book/scripts/modules/rooms.mjs"
+  &styles: ~"../../book/styles/components/rooms.css"
+  &check: ~"../../book/scripts/tools/book-check.mjs"
+  &bench: ~"../../book/scripts/home/almanac-page.mjs"
 }
 
 ^"kinds"{
@@ -39,6 +39,7 @@
   passage: "< > you may go through it, never stay: a slope, a stair, a road out"
 }
 
+#>room_signature
 ^"signature"{
   grammar: "op + container(name) + @keeper, as in ~{warm_furrow}@boof"
   op: "one of the twelve sigils, the motion of the room: ~ potential, & confluence, ! action, ? probe, ^ integration, # annotation, . ground, = lean, * value, % measure, $ substrate, @ perspective"
@@ -125,9 +126,10 @@
 }
 
 &canon{
-  bench: ~"./almanac.spw"
-  collecting: ~"./collecting.spw"
-  stress: ~"./spw-stress.spw"
-  ecologies: ~"../ecologies/index.spw"
+  bench: ~"./almanac.spw#almanac"
+  collecting: ~"./collecting.spw#lore_land_surfaces_collecting"
+  stress: ~"./spw-stress.spw#lore_land_surfaces_spw_stress"
+  ecologies: ~"../ecologies/index.spw#lore_land_ecologies_index"
+  walks: ~"./prepositional-walks.spw#lore_land_surfaces_prepositional_walks"
   continuity: "reading-switches.mjs trials, contract c019"
 }

@@ -70,7 +70,7 @@
   }
 }
 
-^"domains"[
+^"domains"{
 
   ^domain["webdev_mpa"]{
     must: [
@@ -87,6 +87,7 @@
     files: ["vite.config.js", "package.json", "book/scripts/tools/build-chapters.mjs"]
   }
 
+  #>pwa_policy
   ^domain["pwa"]{
     must: [
       "CACHE_VERSION tied to release token or content hash",
@@ -175,7 +176,7 @@
     public_tool: ".spw/tools/project-public-spw.mjs"
     never_public: ["_workbench/", "tools/"]
   }
-]
+}
 
 ^"modern_web_guidance"{
   .reviewed: "2026-11-14 via modern-web-guidance@latest"
@@ -190,7 +191,8 @@
   ]
 }
 
-^"phases"[
+# Phase numbers preserve the order. The body lets Workbench bind individual phase anchors.
+^"phases"{
   .note: "implementation order — each phase leaves the monument usable; maps to audit P0–P2"
 
   ^phase[00: "Audit freeze"]{
@@ -221,6 +223,7 @@
     status: "done 2026-07-18 — zine + offline in rollup; dist:static copies sw/manifest/seeds/images"
   }
 
+  #>phase_04
   ^phase[04: "Social meta pack"]{
     task: "Uniform OG+Twitter blocks; zine og:image; replace empty chapter OG plates"
     verify: "manual share debugger on /, /zine/, /book/chapter/01/, /topics/"
@@ -258,14 +261,16 @@
     status: "self-hosted jetbrains-mono WOFF2 + pre-paint theme + font-size-adjust + sections.css :first-of-type visible override + contentvisibilityautostatechange pause live (f35)"
   }
 
+  #>phase_09
   ^phase[09: "Share + view transitions (delight)"]{
     task: "navigator.share/copy-link; View Transitions between chambers with render-blocking snapshot anchor"
     deferred: false
     verify: "reduced-motion still calm; link[rel=expect][href=#chapter-title][blocking=render] keeps transitions free of partial-parse flash"
     status: "live in reading.css §9 + chapter.html pagereveal + link[rel=expect][blocking=render] + speculationrules (f35)"
   }
-]
+}
 
+#>seal_checklist_additions
 ^"seal_checklist_additions"[
   "SW precache URLs exist at HEAD of deploy",
   "Vite dist includes every public door linked from hub nav",

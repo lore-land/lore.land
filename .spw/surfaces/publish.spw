@@ -101,7 +101,7 @@
         "dist-.spw-excludes-workbench-and-tools"
       ]
       refs: [
-        ~".spw/surfaces/platform.spw#seal_checklist_additions",
+        ~"./platform.spw#seal_checklist_additions",
         ~".spw/state/alignment-ledger.spw",
         ~".spw/surfaces/publish.spw#spw_public_projection"
       ]
@@ -222,5 +222,5 @@
     "navigate network-first; offline.html fallback",
     "icon purpose any and maskable as separate assets"
   ]
-  refs: [~".spw/surfaces/platform.spw#domain.pwa", ~".spw/audits/platform-ship-audit-2026-07-16.spw"]
+  refs: [~"./platform.spw#pwa_policy", ~".spw/audits/platform-ship-audit-2026-07-16.spw"]
 }
