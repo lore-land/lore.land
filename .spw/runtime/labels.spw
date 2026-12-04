@@ -1,0 +1,46 @@
+# Labels: the words on the book's own chrome, as a tunable copy ontology
+# Read at runtime by book/scripts/modules/labels.mjs. An element that carries data-chrome-label="<id>" says its plain words as
+# the page renders them; when the reader's switch "The land's own words" is on (reading-switches.mjs land-words, on for
+# new readers, off for returning ones), it says the land words written here instead. A label is one line: its frame
+# (frames.spw), its Spw shape, the words from ^lexicon it is made of, and its two registers. A new label is a new line
+# and a data-chrome-label on the element; a word changed here changes every label made of it on the next visit.
+#>lore_land_runtime_labels
+#:surface #!runtime
+#:layer #!pragmatics
+#:status #!live
+
+~<rationale>{
+  A page has two kinds of words: the story, and the chrome around it that says what a control does. The chrome is usually written in the language of software (sections, settings, text size) and the story in the language of the land. This seed lets the chrome speak the land's language too, without losing the plain words, and keeps both in one place a maker can tune. Each label is shaped for where it lives: a panel heading is a body, a chip is a capsule, a dial tray is a grouping, an act is a gate. The words come from one lexicon, so the same word means the same thing wherever it appears: a room is a room in the aside, in the lanes and on the desk.
+}
+
+^lexicon{
+  .note: "the words labels are made of; each means one thing everywhere it is used"
+  room: "a part of a chapter you can stand in; every chapter is a house of rooms"
+  resume: "going back to where you stopped; the desk spell ~[resume] says the same"
+  warm_spot: "where Boof left off: the place still warm from her"
+  print: "the size of the words on the page"
+  glass: "keeping a passage under glass, the way a folio is laminated"
+  lean: "tilting a reading toward boon, bane or bone; the bias spells lean the same way"
+  telling: "one way a phrase can be told; a slot can hold several"
+}
+
+!labels{
+  *sections{ .frame: "panel" .spw: "{room}" .words: "room" plain: "Sections" land: "Rooms" }
+  *resume{ .frame: "capsule" .spw: "~[resume]<warm_spot>" .words: "resume warm_spot" plain: "Pick up where you left off" land: "Back to your warm spot" }
+  *text_size{ .frame: "nook" .spw: "(print)%[size]" .words: "print" plain: "Text size" land: "Print size" }
+  *frame_this{ .frame: "capsule" .spw: "!glass[passage]" .words: "glass" plain: "Frame this" land: "Keep it under glass" }
+  *read_as{ .frame: "capsule" .spw: "<lean>=[boon, bane, bone]" .words: "lean" plain: "Read as" land: "Read leaning" }
+  *tellings{ .frame: "panel" .spw: "?telling{room}" .words: "telling room" plain: "Other tellings" land: "Heard other ways" }
+}
+
+!guards[
+  "A label never changes what a control does, only what it is called"
+  "The plain words are what the page renders; the land words are offered, never forced: the switch is the reader's"
+  "A land word must be one a reader can guess the meaning of in context; if it needs explaining, it is the wrong word"
+  "No label puts a word in a character's mouth"
+]
+
+?open[
+  "Which chrome should speak next: the lanes' Setup, the desk, or the entrance"
+  "Should the lens (boon, bane, bone) tint the land words too, so a bane reading's chrome is a little drier"
+]

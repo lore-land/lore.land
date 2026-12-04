@@ -105,6 +105,12 @@ export const SWITCHES = Object.freeze([
     defaults: { returning: 'on', new: 'on' }
   },
   {
+    id: 'land-words', attribute: 'data-switch-land-words', stage: 'stable', layer: 'reader', label: 'The land’s own words',
+    hint: 'The book’s controls speak the way the land does: Rooms for sections, your warm spot for where you stopped, a passage kept under glass. The words are kept in one seed (.spw/runtime/labels.spw).',
+    effect: { on: 'The controls speak the land’s words.', off: 'The controls keep their plain words.' },
+    defaults: { returning: 'off', new: 'on' }
+  },
+  {
     id: 'reasons', attribute: 'data-switch-reasons', stage: 'trial', layer: 'trial', label: 'Why each chapter is here',
     hint: 'At each chapter\u2019s end, a closed fold: why the book has this chapter, and one line a single edit away from it to guess about.',
     effect: { on: 'Each chapter ends with a fold saying why it is here.', off: 'Chapters end without the fold.' }, region: '.way-why',

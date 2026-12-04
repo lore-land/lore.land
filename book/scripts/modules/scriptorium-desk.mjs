@@ -17,10 +17,10 @@
  */
 
 import { OPERATOR_RESONANCE } from './spw-resonance.mjs?v=2026_09_26.C';
-import { SWITCHES, readSwitches, setSwitch, keepChapters } from './reading-switches.mjs?v=2026_12_03.A';
-import { readHeard, heardCount, loadTellingTotals } from './tellings.mjs?v=2026_12_03.A';
+import { SWITCHES, readSwitches, setSwitch, keepChapters } from './reading-switches.mjs?v=2026_12_04.I';
+import { readHeard, heardCount, loadTellingTotals } from './tellings.mjs?v=2026_12_04.I';
 import { openBeginAgain, fromTheTop } from './begin-again.mjs?v=2026_12_03.A';
-import { BINDINGS } from './reading-nook.mjs?v=2026_12_03.A';
+import { BINDINGS } from './reading-nook.mjs?v=2026_12_04.I';
 import { readStory, describeStory, hasStory } from './story-directions.mjs?v=2026_12_03.A';
 import { constellationFor, semanticIndex } from './constellation.mjs?v=2026_11_08.J';
 import { TOTAL_CHAPTERS, NEXT_STONE } from './book-extent.mjs';

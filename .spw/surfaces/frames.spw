@@ -1,0 +1,65 @@
+# Frames and panels: one vocabulary for how every surface holds what it shows
+# The book, the game, the desk and the entrance each hold things in frames: plates for pictures, panels for regions,
+# nooks for controls, capsules for chips, cards for doors. Written 2026-12-04 with book/styles/components/frames.css,
+# which gives each frame a default look from tokens and lets a material colour it from inside (materials.css). First
+# adopted by the entrance's Read it your way cards; the other surfaces keep their own classes until a pass moves them.
+#>lore_land_surfaces_frames
+#:surface #!architecture
+#:layer #!pragmatics
+#:status #!seeded
+
+~<rationale>{
+  A reader learns a site the way they learn a house: by where things are kept. If a picture is always held the same way, a control always sits in the same kind of tray, and a door always lifts a little when reached for, then a new page is already half familiar. Spw has four containers, and they already say how something is held: a frame selects, a body scopes, a grouping gathers, a capsule points. So the frames of every surface are named for them. A frame is not decoration. It is the answer to the question of what kind of thing this is and what it will do if touched.
+}
+
+^"frames"{
+  .note: "each frame, the Spw container it behaves like, what it holds, and how it answers a touch"
+  plate: "[ ] a frame. Holds something chosen and shown: a chapter plate, a specimen, a share card, the board. It answers a touch by showing more of itself, never by going somewhere"
+  panel: "{ } a body. Holds a region with its own contents: a chapter aside, a Setup section, the now panel beside the lanes. It answers by scrolling or folding, and keeps its place"
+  nook: "( ) a grouping. An inset tray of controls inside a panel: the reading dials, the reader scale, the board line. It belongs to the surface it sits in, the way a paint-mixing tray belongs to the easel"
+  capsule: "< > a capsule. A chip or pill that points somewhere or says what kind of thing is near: a room chip, a read-as chip, a sigil and its word. It answers by going, or by turning one thing on"
+  card: "{ } that is also a door. A panel you open: a route, a chapter, a feature. It lifts toward the reader when reached for, and its one link opens all of it"
+}
+
+^"tokens"{
+  .note: "frames.css; a page tunes a frame by setting these, not by restyling it"
+  look: "--frame-ink, --frame-muted, --frame-paper, --frame-edge, --frame-ground, --frame-accent, --frame-radius, --frame-pad, --frame-depth (0 to 3)"
+  material: "data-material sets --mat-edge, --mat-ground, --mat-ink and --mat-sheen, and a frame reads them first, so a glass card looks like Bonk glass in every binding"
+  layer: "frames sit in the base layer, so every page rule wins over them: a frame gives a default, never a verdict"
+  markup: "data-frame names the frame; data-frame-kicker names what kind of thing it holds, sigil first; data-frame-door marks the one link that opens a card"
+}
+
+^"arrangement"{
+  .note: "a question borrowed from feng shui, the Chinese practice of arranging a room so that what moves through it moves well; borrowed as a way of looking, not as a system"
+  precipitated: "a Spw expression is shaped by the forces of the place it has to live in, and a frame is placed the same way: where it sits settles out of what flows past it, so arrangement is precipitated rather than imposed"
+  the_door: "the one thing a reader came to do is visible from where they first look, and nothing stands in front of it"
+  the_path: "no frame blocks the way through a page; the eye moves from title to text to the next door without stepping over a panel"
+  at_hand: "nooks sit within reach of the thing they tune, never in a room of their own"
+  facing: "plates face the reader: a picture is never cropped by a panel or half hidden by a chip"
+  rest: "every surface keeps somewhere to rest: a band with nothing to do, the way a room keeps a chair by the window"
+}
+
+^"surfaces"{
+  .note: "where each frame lives today, and its class until a pass moves it to data-frame"
+  entrance: "the Read it your way cards are data-frame card with a material; route cards (.route-rail-card), the chapter list and the serial stones keep their own classes"
+  chapter: "the plates are plates; the aside's panels are panels; the reading nook and the reader scale are nooks; room and read-as chips are capsules"
+  lanes: "the board is a plate; the cabinet, the pantry and Setup are panels; Setup rows are nooks; tickets and bubbles are capsules"
+  desk: "the Scriptorium desk is a panel of nooks; the spell chips are capsules"
+}
+
+^"depths"{
+  wonder: "every page keeps its things in the same five kinds of frame, so a new page already feels like a room you know"
+  depth: "the frames are named for how Spw holds things (frame, body, grouping, capsule), and each answers a touch the way its container would"
+  seminar: "interface semiotics and affordance theory; environmental psychology and wayfinding; the history of the picture frame and the book page as interfaces; a thesis could ask whether a consistent containment grammar across a site lowers what a reader has to learn on each new page"
+}
+
+!guards[
+  "A frame never hides or crops the prose; reading comes first on every surface"
+  "Frames are defaults in the base layer; nothing here overrides a page that has chosen otherwise"
+  "A card has one door; a frame with two primary actions is two frames"
+]
+
+?open[
+  "Which surface moves to data-frame next: the chapter aside, the lanes cabinet, or the route cards"
+  "Should a frame show its container sigil faintly at a corner, so the grammar is visible to a reader who looks for it"
+]

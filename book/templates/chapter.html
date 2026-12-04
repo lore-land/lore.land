@@ -110,6 +110,7 @@
         story.binding ? { binding: story.binding } : {});
       const root = document.documentElement;
       if (Number.isFinite(nook.cozy)) root.style.setProperty('--cozy', String(nook.cozy));
+      if (Number.isFinite(nook.measure)) root.style.setProperty('--reader-measure', String(nook.measure));
       const texture = Number.isFinite(nook.texture) ? nook.texture : 0.6;
       root.style.setProperty('--nook-texture', String(texture));
       root.dataset.nookTexture = texture < 0.15 ? 'plain' : texture > 0.8 ? 'lively' : 'soft';

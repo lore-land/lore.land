@@ -468,7 +468,7 @@ function renderHead(h, data, inWhich, rooms = []) {
   // Read as boon, bane or bone (lens-control.mjs wakes this; hidden without script).
   head.append(h('div', { className: 'chapter-lens', hidden: '' },
     h('button', { type: 'button', className: 'chapter-lens-toggle', 'aria-expanded': 'false' },
-      h('span', { className: 'chapter-lens-label' }, 'Read as'),
+      h('span', { className: 'chapter-lens-label', dataset: { chromeLabel: 'read_as' } }, 'Read as'),
       h('b', { className: 'chapter-lens-current' }, 'Balanced'),
       h('span', { className: 'chapter-lens-caret', 'aria-hidden': 'true' }, '▾')
     ),

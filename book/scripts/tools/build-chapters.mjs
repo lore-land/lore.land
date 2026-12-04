@@ -15,7 +15,7 @@ const TOOL_DIR = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(TOOL_DIR, '../../..');
 const CONTENT_DIR = resolve(ROOT, 'book/content/chapters');
 const TEMPLATE_PATH = resolve(ROOT, 'book/templates/chapter.html');
-const RELEASE = '2026_12_04.H';
+const RELEASE = '2026_12_04.I';
 const REFERENCES_PATH = resolve(ROOT, 'book/content/world/references.json');
 const SHELF_LIST_PATH = resolve(ROOT, 'book/content/world/shelf-list.json');
 const SERIAL_PATH = resolve(ROOT, 'book/content/serial.json');
@@ -293,7 +293,15 @@ const contents = serial.books.map((book) => {
     '        </ol>'
   ].join('\n');
 }).join('\n');
-const nextHome = home.replace(/(        <!-- contents: written by build-chapters\.mjs from each chapter's title and hub line -->\n)[\s\S]*?(        <!-- \/contents -->)/, `$1${contents}\n$2`);
+const titleOf = (n) => chapters.find((c) => c.chapterNumber === n)?.title;
+const nextHome = home
+  .replace(/(        <!-- contents: written by build-chapters\.mjs from each chapter's title and hub line -->\n)[\s\S]*?(        <!-- \/contents -->)/, `$1${contents}\n$2`)
+  // Anywhere else on the page that names a book or a chapter says which with a data attribute, and is filled here.
+  .replace(/(<[a-z]+[^>]*\sdata-book-line="(\d+)"[^>]*>)[^<]*(<\/[a-z]+>)/g, (all, open, n, close) => {
+    const book = serial.books.find((b) => b.number === Number(n));
+    return book ? `${open}${escText(book.title)} · Chapters ${padChapterNumber(book.first)}–${padChapterNumber(book.last ?? book.first)}${close}` : all;
+  })
+  .replace(/(<[a-z]+[^>]*\sdata-chapter-title="(\d+)"[^>]*>)[^<]*(<\/[a-z]+>)/g, (all, open, n, close) => (titleOf(Number(n)) ? `${open}${escText(titleOf(Number(n)))}${close}` : all));
 if (!nextHome.includes('<!-- contents: written by build-chapters.mjs')) throw new Error('index.html has lost its contents markers');
 if (nextHome !== home) await writeFile(HOME, nextHome);
 

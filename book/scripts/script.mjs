@@ -1,7 +1,7 @@
 // scripts/script.mjs
-import { withCacheContext } from './modules/cache-context.mjs?v=2026_12_04.H';
-import { createLoadLifecycle } from './modules/load-lifecycle.mjs?v=2026_11_16.B';
-import { renderChapterBody, renderChapterCoda, padChapterNumber } from './modules/chapter-render.mjs?v=2026_12_03.A';
+import { withCacheContext } from './modules/cache-context.mjs?v=2026_12_04.I';
+import { createLoadLifecycle } from './modules/load-lifecycle.mjs?v=2026_12_04.I';
+import { renderChapterBody, renderChapterCoda, padChapterNumber } from './modules/chapter-render.mjs?v=2026_12_04.I';
 import { TOTAL_CHAPTERS } from './modules/book-extent.mjs';
 import {
   bootstrapExperience,
@@ -14,8 +14,8 @@ import {
   registerStoryServiceWorker
 } from './modules/experience-core.mjs?v=2026_08_27.A';
 import { initChapterProgression } from './modules/chapter-progression.mjs?v=2026_02_28.I';
-import { initEbookNavigation } from './modules/ebook-navigation.mjs?v=2026_12_03.A';
-import { initReadingScale, initReadingGestures } from './modules/reading-gestures.mjs?v=2026_12_03.A';
+import { initEbookNavigation } from './modules/ebook-navigation.mjs?v=2026_12_04.I';
+import { initReadingScale, initReadingGestures } from './modules/reading-gestures.mjs?v=2026_12_04.I';
 import { initPinchPacking } from './modules/viewport-packing.mjs?v=2026_09_16.A';
 import { deriveChapterLinks } from './modules/chapter-links.mjs?v=2026_11_10.A';
 import { withSiteBase } from './modules/spw-routing.mjs?v=2026_03_02.A';
@@ -41,25 +41,26 @@ import {
 import { initProductionFlow } from './modules/production-flow.mjs?v=2026_08_27.A';
 import { initAlmanac } from './modules/almanac.mjs?v=2026_12_04.G';
 import { initLiving } from './modules/living.mjs?v=2026_12_04.G';
-import { initTellings } from './modules/tellings.mjs?v=2026_12_03.A';
+import { initTellings } from './modules/tellings.mjs?v=2026_12_04.I';
 import { initStoryDirections } from './modules/story-directions.mjs?v=2026_12_03.A';
 import { initPieSegues } from './modules/pie-segues.mjs?v=2026_12_03.A';
 import { initPieProjection } from './modules/pie-projection.mjs?v=2026_12_03.A';
-import { initWayThrough } from './modules/way-through.mjs?v=2026_12_03.A';
-import { initDrawnPlaces } from './modules/drawn-places.mjs?v=2026_12_04.G';
+import { initWayThrough } from './modules/way-through.mjs?v=2026_12_04.I';
+import { initDrawnPlaces } from './modules/drawn-places.mjs?v=2026_12_04.I';
 import { initMaterialPaths } from './modules/material-paths.mjs?v=2026_12_03.A';
 import { bindSiteResonance, syncDerivedSparks } from './modules/intrinsic-rewards.mjs?v=2026_12_03.A';
-import { initProjectionSpell } from './modules/projection.mjs?v=2026_12_03.A';
+import { initProjectionSpell } from './modules/projection.mjs?v=2026_12_04.I';
 import { initBeginAgain } from './modules/begin-again.mjs?v=2026_12_03.A';
 import { initCollection } from './modules/collection.mjs?v=2026_12_04.G';
-import { initChapterInventory } from './modules/chapter-inventory.mjs?v=2026_12_04.G';
+import { initChapterInventory } from './modules/chapter-inventory.mjs?v=2026_12_04.I';
 import { initLanesLore } from './modules/lanes-lore.mjs?v=2026_12_04.G';
 import { initBracework } from './modules/bracework.mjs?v=2026_12_03.A';
-import { initSceneLight } from './modules/scene-light.mjs?v=2026_12_03.A';
+import { initSceneLight } from './modules/scene-light.mjs?v=2026_12_04.I';
 import { initLineShare } from './modules/line-share.mjs?v=2026_09_26.A';
 import { initRoomShare } from './modules/room-share.mjs?v=2026_12_03.A';
-import { initReadingNook } from './modules/reading-nook.mjs?v=2026_12_03.A';
-import { initReadingSwitches } from './modules/reading-switches.mjs?v=2026_12_03.A';
+import { initReadingNook } from './modules/reading-nook.mjs?v=2026_12_04.I';
+import { initReadingSwitches } from './modules/reading-switches.mjs?v=2026_12_04.I';
+import { initLabels } from './modules/labels.mjs?v=2026_12_04.I';
 import { initResonanceLayer } from './modules/resonance-layer.mjs?v=2026_12_03.A';
 import { initLensControl } from './modules/lens-control.mjs?v=2026_12_03.A';
 import { initXrayReading } from './modules/xray-reading.mjs?v=2026_12_03.A';
@@ -171,6 +172,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const destroySettled = initSettled();
     const destroyNook = initReadingNook({ announce });
     const destroySwitches = initReadingSwitches({ announce });
+    // The chrome speaks plain or the land's own words (labels.mjs, .spw/runtime/labels.spw; switch land-words).
+    const destroyLabels = initLabels();
     // Rooms: progress by room, and the room-by-room trial (after the switches, so its attribute is set).
     const destroyRooms = initRooms({ chapterData, nav: ebookNav, announce });
     const destroyResonance = initResonanceLayer();
@@ -254,7 +257,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           import('./modules/language-exploration.mjs?v=2026_11_08.N'),
           import('./modules/sightings.mjs?v=2026_11_05.B'),
           import('./modules/references.mjs?v=2026_12_03.A'),
-          import('./modules/trope-strip.mjs?v=2026_12_04.G'),
+          import('./modules/trope-strip.mjs?v=2026_12_04.I'),
           import('./modules/glyph-discovery.mjs?v=2026_03_02.A'),
           import('./modules/chamber-seed.mjs'),
           import('./modules/margin-notes.mjs')
@@ -327,6 +330,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (destroyNook) destroyNook();
       if (destroySettled) destroySettled();
       if (destroySwitches) destroySwitches();
+      if (destroyLabels) destroyLabels();
       if (destroyRooms) destroyRooms();
       if (destroyResonance) destroyResonance();
       if (destroyLens) destroyLens();

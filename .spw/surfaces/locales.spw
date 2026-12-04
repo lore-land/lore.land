@@ -48,6 +48,28 @@
   { place: "the shell room" land: "bone.land" genre: "wonder, the ring closed" rule: "the last line of the record is left blank on purpose" keeps: "nobody, which is the point" chapters: [13] }
 ]
 
+^"regions_and_cultures"{
+  .note: "proposed 2026-12-04: the land is several regions with cultures of their own, not one place in three moods. A culture here is a practice a place keeps"
+  boon_land: "the fields and the orchard: a culture of rehearsal and invitation. Everything happens here once before it happens anywhere, nobody picks the best berry yet, and every door is open and undecided"
+  bane_land: "the hill, the hall and the garden: a culture of receipts. A wish is stamped on arrival, a price arrives later in another register, and a bowl of baneberries sits on whichever desk is in charge"
+  bone_land: "the oak hall and the bench: a culture of frames. Nothing painted, nothing glued; a beam that does not answer is asked again tomorrow, and a frame that holds is the only applause"
+  the_flats_between: "the salt flats, the old roads and the ridge: a road culture of travelling companies, helpers with price lists, and fools who return everything changed"
+  the_waters: "the confluence and the canals: a culture of taking turns, where two waters share a channel by the chime and an otter swims the line"
+  bonk_city: "the crossroads: glass poured from forgiven knocks, every troupe with a house, guilds with a smell each, and a plaza shared by the hour"
+  characters_carry: "a character is how a region's tropes travel. Mr. BaneWAP carries bane.land's receipts wherever he goes and is surprised when they are read; Mr. BoonWAP carries the promised pie; Mx. BoneWAP carries the load test; the Genie carries the price tag off the salt roads; the Fool carries the road companies' law of returning things changed. When a character elaborates a trope, it is the trope of their home, told in a place that does not share it, and the gap between the two is the joke. On the page they show it by what they do; their spoken words stay the maker's to choose"
+}
+
+^"emergence"{
+  .note: "proposed 2026-12-04: why some flora and fauna exist at all. The boon..honk interval is also a linguistic matrix: a phrase said often enough in one place begins to live there. The three stages follow the RPG Wednesday card (spwashi.com): boon · nucleation, bone · lattice, honk · propagation"
+  nucleation: "boon: an opening said again and again in the same place condenses, the way frost starts from one speck; something is about to be there"
+  lattice: "bone: it finds a structure to hold it, a habit, a shape, a body that bears the load of being said"
+  propagation: "honk: it is answered, and once answered it carries; a creature is a phrase that has learned to travel on its own"
+  drafted_creatures: "proposed reasons for the drafted creatures, each the maker's to keep, change or drop. Echo-wrens: the grove repeated every sound a beat late for so long that the repeat grew wings (02). Hum-crickets: the hush that falls around a lie, kept in a hall where an old price is still being sung, condensed into crickets (05). Pane-snails: prices chalked on glass long enough grew patient mouths (19). Seam-otters: neither, said at the line between two waters often enough, learned to swim (12). Signal-skinks: applause for a sampled honk, given eight times, found a tongue (09)"
+  flora: "plants come the same way, more slowly: a phrase planted in a field grows roots before it grows a voice. The bloom garden that opens on demand (11) is what a demand looks like after it has been said in one place too often"
+  old_kinds: "the maker's own creatures are older than the words and are not born from them: the ants carry the matrix (lore fragments, rolled home and gifted to crows and ravens), the bees play under it, the beavers word it slowly and exactly. They keep the matrix; they did not come out of it"
+  care: "nothing emerges from cruelty, and no creature is a word used against someone; the Egg and the figure in plain lines are not explained by any of this"
+}
+
 ^"stakes"{
   .note: "what this universe can lose. Nothing ends the world here; what can be lost is an answer"
   universe: "every gesture in the land is half of a pair: an opening and its answer, a knock and the glass that forgives it, a honk and whoever turns round. The land does not end if the answers stop. It goes quiet the wrong way, like the maps that look away: whatever no record will hold is not destroyed, only left alone"

@@ -520,7 +520,7 @@ export function initTellings({ chapterData, announce } = {}) {
     });
 
     panel = el('section', { className: 'tellings-panel', 'aria-label': 'Other tellings' },
-      el('h2', {}, 'Other tellings'),
+      el('h2', { 'data-chrome-label': 'tellings' }, 'Other tellings'),
       el('p', { className: 'tellings-count' }),
       dial,
       el('p', { className: 'tellings-dial-note' }, 'Turn the hour: the phrases and the light follow it. Past midnight it is the next day.'),

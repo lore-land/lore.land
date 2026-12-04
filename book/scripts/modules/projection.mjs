@@ -36,7 +36,7 @@
 import { readStory, storyLink } from './story-directions.mjs?v=2026_12_03.A';
 import { readCarries, leanOf, projectionOn } from './pie-carries.mjs?v=2026_12_03.A';
 import { renderSpell } from './spw-spell.mjs?v=2026_12_03.A';
-import { readWay, waySpell } from './way-through.mjs?v=2026_12_03.A';
+import { readWay, waySpell } from './way-through.mjs?v=2026_12_04.I';
 import { parseProseSpw, walkAst, frameItems, opInfo, bindingInfo, bodyExpressions } from './spw-ast.mjs?v=2026_11_16.B';
 
 const NOOK_KEY = 'lore.nook.v1';

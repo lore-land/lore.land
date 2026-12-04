@@ -118,8 +118,10 @@ html[data-nook-texture="soft"] main.chapter > [data-ebook-section].is-ebook-acti
 
 main.chapter {
   --flow-pad: calc(clamp(0.6rem, 1.6vw, 1.1rem) * var(--cozy, 1));
-  --flow-width: min(100%, calc(var(--chapter-measure, 66ch) + var(--flow-pad) * 2));
-  --flow-wide: min(100%, calc(var(--chapter-measure, 66ch) + 10rem));
+  /* --reader-measure is the reader's own line length (the nook's Line length dial, 0.85…1.15): it scales whatever
+   * measure this layout chose, so every breakpoint keeps its proportions and the reader keeps their preference. */
+  --flow-width: min(100%, calc(var(--chapter-measure, 66ch) * var(--reader-measure, 1) + var(--flow-pad) * 2));
+  --flow-wide: min(100%, calc(var(--chapter-measure, 66ch) * var(--reader-measure, 1) + 10rem));
 }
 
 main.chapter > * {

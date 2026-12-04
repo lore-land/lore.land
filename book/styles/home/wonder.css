@@ -7,7 +7,8 @@ body[data-surface='monument'] {
 }
 body[data-surface='monument'] .hub-hero #hub-title {
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(2.35rem, 4.2vw, 3.7rem);
+  /* Fluid from phone to desk: a tablet gets a heading its width can hold (about 50px at 820px), not the phone's. */
+  font-size: clamp(2.35rem, 1.4rem + 3.4vw, 3.7rem);
   font-weight: 400;
   line-height: 1.08;
   letter-spacing: -0.045em;
@@ -241,7 +242,7 @@ body[data-surface='monument'] .hub-main :is(.hub-section-lede, .hub-steps) {
 }
 
 /* Section titles: the cabinet's voice, everywhere. */
-body[data-surface='monument'] .hub-main :is(.hub-section-head, .hub-onboard, .hub-aside-band) > h2 {
+body[data-surface='monument'] .hub-main :is(.hub-section-head, .hub-onboard, .hub-onboard-head, .hub-aside-band) > h2 {
   font-family: var(--hub-display);
   font-weight: 400;
   font-size: clamp(1.8rem, 3vw, 2.6rem);
@@ -454,8 +455,70 @@ body[data-surface='monument'] .hub-main > .hub-aside-band {
   padding-top: 1.35rem;
   border-top: 1px solid var(--hub-line);
 }
-body[data-surface='monument'] .hub-main :is(.hub-onboard, .hub-aside-band) > h2 {
+body[data-surface='monument'] .hub-main :is(.hub-onboard, .hub-onboard-head, .hub-aside-band) > h2 {
   margin-bottom: 0.75rem;
+}
+
+/* Read it your way: each setting a card that opens itself for one visit (frames.css: the frame is a door, the
+ * material colours it). The cards fill the band in as many columns as fit at 17rem, so a phone gets a stack, a
+ * tablet two and a desk three; the door sits at the foot of each card so the doors in a row line up. */
+body[data-surface='monument'] .hub-onboard:has(> .hub-features) {
+  display: block;
+}
+body[data-surface='monument'] .hub-onboard-head {
+  max-inline-size: 62ch;
+}
+body[data-surface='monument'] .hub-onboard-lede {
+  margin: 0;
+  color: var(--hub-muted);
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+body[data-surface='monument'] .hub-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: clamp(0.8rem, 1.6vw, 1.2rem);
+  margin: clamp(1.1rem, 2vw, 1.6rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 64rem) {
+  /* Six settings read as two rows of three on a desk, not a row of four and a remainder. */
+  body[data-surface='monument'] .hub-features { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+body[data-surface='monument'] .hub-features > li {
+  max-width: none;
+  margin: 0;
+}
+body[data-surface='monument'] .hub-features h3 {
+  margin: 0;
+  font-family: var(--hub-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+body[data-surface='monument'] .hub-features p {
+  margin: 0;
+  color: var(--frame-muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+body[data-surface='monument'] .hub-features .hub-feature-try {
+  margin-top: auto;
+  padding-top: 0.4rem;
+}
+body[data-surface='monument'] .hub-feature-try a {
+  color: var(--frame-accent);
+  font-family: var(--font-family-mono, ui-monospace, monospace);
+  font-size: 0.8rem;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+body[data-surface='monument'] .hub-feature-try a::after {
+  content: ' \2192';
+}
+body[data-surface='monument'] .hub-onboard:has(> .hub-features) > .hub-onboard-cta {
+  margin-top: clamp(1.1rem, 2vw, 1.6rem);
 }
 
 /* Theme-true surfaces: these panels mixed literal white, which read as a

@@ -199,7 +199,7 @@ import { BUILTIN_STYLES, parseCreatorStyle, formatCreatorStyle, allCreatorStyles
 import { noteSpark, syncDerivedSparks, bindSiteResonance } from '../modules/intrinsic-rewards.mjs?v=2026_12_03.A';
 import { loadLevels, readLevels, LEVELS_URL, createConductor, foundRhythms, meetsOf, paceAt, BEATS } from './pie-rhythm.mjs?v=2026_12_03.A';
 import { loadMotifs, readMotifs, TROPES_URL as MOTIFS_URL } from './pie-tropes.mjs';
-import { loadWay, readWay, asideNow, pairFor, takeWayFromAddress } from '../modules/way-through.mjs?v=2026_12_03.A';
+import { loadWay, readWay, asideNow, pairFor, takeWayFromAddress } from '../modules/way-through.mjs?v=2026_12_04.I';
 import { loadMechanics, open as unlockOpen, earn, standing, unlockWords, mechanics as unlockMechanics, UNLOCK_EVENT } from '../modules/unlocks.mjs?v=2026_12_03.A';
 import { planPanels, settlePlan, beatOf } from './pie-panels.mjs?v=2026_11_11.A';
 import { IDENTITY, frameFor, shapeOf, SETUP, SETUP_GROUPS, SETUP_CHAPTERS, HOLDS, suggestHold, holdMini, boardLine, readBoardLine, ALLOWED } from './pie-frame.mjs?v=2026_12_04.F';
@@ -5707,7 +5707,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     drawSprite: (target, kind, size) => drawSprite(target, kind, size),
     SPRITE_KINDS: new Set([...Object.keys(SPRITES), 'boon', 'bane', 'boof', ...CARRIERS.map((c) => `carrier-${c.id}`)]),
     // The reader's switches (reading-switches.mjs), fetched when Setup's Trials are opened; the lanes read them again after.
-    loadSwitches: () => import('../modules/reading-switches.mjs?v=2026_12_03.A'),
+    loadSwitches: () => import('../modules/reading-switches.mjs?v=2026_12_04.I'),
     refreshSwitches: () => { switchValues = null; },
     getState: () => state,
     passing,

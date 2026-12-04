@@ -144,6 +144,7 @@ export function initReadingScale(options = {}) {
 
     const heading = document.createElement('h2');
     heading.textContent = 'Text size';
+    heading.dataset.chromeLabel = 'text_size';
 
     const row = document.createElement('div');
     row.className = 'reader-scale-row';

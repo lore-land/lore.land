@@ -30,7 +30,7 @@
  * Switch: `scene-light` (default on).
  */
 import { readStage, stageLink } from './stage-directions.mjs?v=2026_11_06.F';
-import { cueForHour } from './tellings.mjs?v=2026_12_03.A';
+import { cueForHour } from './tellings.mjs?v=2026_12_04.I';
 import { readStory, storyParams } from './story-directions.mjs?v=2026_12_03.A';
 
 const KNOBS_URL = '/book/content/world/knobs.json';
@@ -282,7 +282,7 @@ export function initSceneLight({ chapterData, announce } = {}) {
     };
     const carry = el('button', { type: 'button', className: 'light-action' }, 'Carry the light');
     const release = el('button', { type: 'button', className: 'light-action is-quiet' }, 'Let the scene light itself');
-    const framer = el('button', { type: 'button', className: 'light-action' }, 'Frame this');
+    const framer = el('button', { type: 'button', className: 'light-action', 'data-chrome-label': 'frame_this' }, 'Frame this');
     const linker = el('button', { type: 'button', className: 'light-action is-quiet' }, 'Copy stage link');
     linker.addEventListener('click', () => copyStage(linker, { section: section.id || null }));
     table = el('div', { className: 'light-table', role: 'dialog', 'aria-label': 'The light table' },

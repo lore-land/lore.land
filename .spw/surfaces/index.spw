@@ -54,6 +54,7 @@
     &folios: ~"./folios.spw"
     &hospitality: ~"./hospitality.spw"
     &fold_and_materials: ~"./fold-and-materials.spw"
+    &frames: ~"./frames.spw#lore_land_surfaces_frames"
     &likeness: ~"./likeness.spw"
     &rooms: ~"./rooms.spw#lore_land_surfaces_rooms"
     &tropes: ~"./tropes.spw"

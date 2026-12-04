@@ -32,7 +32,7 @@ import { chapterWords } from '../modules/pie-segues.mjs?v=2026_12_03.A';
 import { carriesSummary, readCarries, chapterList } from '../modules/pie-carries.mjs?v=2026_12_03.A';
 import { loadPalettes, reconcile, readPaletteState, layersOf } from '../modules/collection.mjs?v=2026_12_04.G';
 import { CHARACTERS, portraitSVG, hasMet } from '../modules/characters.mjs?v=2026_12_04.G';
-import { loadWay, readWay, asideNow } from '../modules/way-through.mjs?v=2026_12_03.A';
+import { loadWay, readWay, asideNow } from '../modules/way-through.mjs?v=2026_12_04.I';
 import { bindSiteResonance, syncDerivedSparks } from '../modules/intrinsic-rewards.mjs?v=2026_12_03.A';
 import { loadLikeness, likenessItem, dressAsset, findSimilar } from '../modules/likeness.mjs?v=2026_12_04.G';
 

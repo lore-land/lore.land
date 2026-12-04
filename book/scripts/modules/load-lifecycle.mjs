@@ -15,9 +15,12 @@ function ensureLifecycleHud(id, skeletonLines) {
     el('span', { style: { width: `${90 - (i % 3) * 15}%` } })
   );
 
-  const hud = el('aside', {
+  // A status, not a complementary region: an <aside> on <body> was taken by the chapter grid for a second rail
+  // (body:has(> aside) > aside) and stuck over the real one on a desk.
+  const hud = el('div', {
     id: domId,
     className: 'lifecycle-hud',
+    role: 'status',
     dataset: { component: 'load-lifecycle', settled: 'false' },
     'aria-live': 'polite',
     'aria-atomic': 'true',

@@ -27,7 +27,7 @@
  */
 
 import { settle } from './settled.mjs?v=2026_12_03.A';
-import { readSwitches, setSwitch } from './reading-switches.mjs?v=2026_12_03.A';
+import { readSwitches, setSwitch } from './reading-switches.mjs?v=2026_12_04.I';
 import { renderSpell } from './spw-spell.mjs?v=2026_12_03.A';
 import { TOTAL_CHAPTERS } from './book-extent.mjs';
 import { parseProseSpw, topExpressions, bodyExpressions, opInfo } from './spw-ast.mjs?v=2026_11_16.B';

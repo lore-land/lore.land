@@ -156,7 +156,7 @@ export function initEbookNavigation(chapterData, options = {}) {
     className: 'ebook-rail-zone ebook-rail-zone--reading',
     dataset: { railZone: 'reading' }
   },
-    el('h2', { textContent: 'Sections' }),
+    el('h2', { textContent: 'Sections', dataset: { chromeLabel: 'sections' } }),
     status,
     progress,
     controls,
@@ -897,7 +897,7 @@ export function initEbookNavigation(chapterData, options = {}) {
       className: 'resume-offer',
       'aria-label': `Resume reading at section ${resumeIndex}: ${target.label}`
     },
-      el('span', { className: 'resume-offer-kicker', textContent: 'Pick up where you left off' }),
+      el('span', { className: 'resume-offer-kicker', textContent: 'Pick up where you left off', dataset: { chromeLabel: 'resume' } }),
       el('span', { className: 'resume-offer-target', textContent: `§${String(resumeIndex).padStart(2, '0')} · ${target.label}` })
     );
     resumeOffer.addEventListener('click', () => {

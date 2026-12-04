@@ -1,7 +1,8 @@
 /**
- * reading-nook.mjs — three dials for the room the reader sits in.
+ * reading-nook.mjs — the dials for the room the reader sits in.
  *
  *   coziness  --cozy          0.6 snug … 1.5 roomy   every gap, pad and the leading
+ *   line length --reader-measure 0.85 short … 1.15 long   scales the measure each layout chose
  *   texture   --nook-texture  0 plain paper … 1 lively   grain, glows, tints, vignette
  *   light     data-nook-light day · dusk · lamp          the room's own light
  *   hearth    (Web Audio)     0 silent … 1 rain & embers   synthesized, no files
@@ -24,7 +25,7 @@ import { settle } from './settled.mjs?v=2026_12_03.A';
 import { readStory, dropStory } from './story-directions.mjs?v=2026_12_03.A';
 
 const NOOK_KEY = 'lore.nook.v1';
-const DEFAULTS = Object.freeze({ cozy: 1, texture: 0.6, light: 0, hearth: 0, binding: 'rag' });
+const DEFAULTS = Object.freeze({ cozy: 1, texture: 0.6, light: 0, hearth: 0, measure: 1, binding: 'rag' });
 
 /** The bindings on the shelf: paper, ink and the room each brings. `tone` dark keeps its own night. */
 export const BINDINGS = Object.freeze([
@@ -42,6 +43,11 @@ const DIALS = Object.freeze([
     id: 'cozy', label: 'Coziness', min: 0.6, max: 1.5, step: 0.05,
     words: [[0.8, 'snug'], [1.15, 'cozy'], [Infinity, 'roomy']],
     effect: (v) => v < 0.8 ? 'Lines sit closer; more story per screen.' : v < 1.15 ? 'The page breathes at its usual pace.' : 'Wide margins and air between the lines.'
+  },
+  {
+    id: 'measure', label: 'Line length', min: 0.85, max: 1.15, step: 0.05,
+    words: [[0.93, 'short lines'], [1.07, 'book lines'], [Infinity, 'long lines']],
+    effect: (v) => v < 0.93 ? 'Shorter lines: the eye travels less from end to start.' : v < 1.07 ? 'Lines as long as this page was set.' : 'Longer lines: more of a paragraph at a glance.'
   },
   {
     id: 'texture', label: 'Texture', min: 0, max: 1, step: 0.05,
@@ -115,6 +121,7 @@ function applyRoom(state) {
   const root = document.documentElement;
   root.style.setProperty('--cozy', String(state.cozy));
   root.style.setProperty('--nook-texture', String(state.texture));
+  root.style.setProperty('--reader-measure', String(state.measure));
   root.dataset.nookTexture = textureBand(state.texture);
   root.dataset.nookLight = lightBand(state.light);
   const binding = bindingFor(shownBinding(state));

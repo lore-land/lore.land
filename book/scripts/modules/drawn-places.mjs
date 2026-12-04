@@ -4,7 +4,7 @@
  * Which place comes from the game's own map of chapters to places, so the book and the lanes agree. The panel links to a
  * carry starting there. It is added after the chapter's words and changes none of them.
  */
-import { readSwitches } from './reading-switches.mjs?v=2026_12_03.A';
+import { readSwitches } from './reading-switches.mjs?v=2026_12_04.I';
 import { placeSVG, PLACES } from './panel-art.mjs?v=2026_12_04.G';
 import { CHAPTER_SCENE } from '../home/pie-world.mjs?v=2026_12_04.F';
 

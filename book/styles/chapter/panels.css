@@ -421,7 +421,7 @@ main.chapter p,
 main.chapter li,
 main.chapter blockquote {
   color: var(--chapter-reading-ink);
-  max-width: var(--chapter-measure);
+  max-width: calc(var(--chapter-measure) * var(--reader-measure, 1));
   line-height: var(--chapter-line-height);
   letter-spacing: var(--chapter-letter-spacing);
   text-wrap: pretty;
@@ -435,7 +435,7 @@ main.chapter p+p {
 
 main.chapter ul,
 main.chapter ol {
-  max-width: var(--chapter-measure);
+  max-width: calc(var(--chapter-measure) * var(--reader-measure, 1));
   padding-inline-start: 1.3em;
 }
 
