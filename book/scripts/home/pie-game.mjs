@@ -190,9 +190,9 @@ import { CHARACTERS, MODELS, REASONS, remembers, portraitSVG, hasMet, identitySp
 import { placeSVG, tropeEmblemSVG, PLACES, COLORS as PLACE_COLORS } from '../modules/panel-art.mjs?v=2026_12_04.C';
 import { renderSpell } from '../modules/spw-spell.mjs?v=2026_12_03.A';
 import { createShow, LEGEND } from './pie-show.mjs?v=2026_11_11.A';
-import { createHeights, clearance, HEIGHTS_DEFAULTS } from './pie-heights.mjs?v=2026_12_03.E';
-import { primeAudio, wapSound, playTone, setSoundPlace, setSoundMood, setSoundRoom, setSoundTilt, markBeat, rhythmHit, rhythmFound, chapterIncipit, chapterCadence, leitmotif, setMusicBed, landQuality, landPulse, approachCue, characterMotif, dimensionFanfare, characterTheme, mimeRest, curtainCall, setThemes, setSoundCarrier, setSoundConfig, setBoardHarmonicState, playBoardMotifCue, setBoardPosition } from './pie-sound.mjs?v=2026_12_03.A';
-import { shelfColor, chainSting, tropeMotif, cadenceVoice, foreshadowHear, setSoundScene, setAmbience, sceneMaterial, laneWarning, powerEnding, TEXTURES, setSoundTextures, setSoundFeel, feelSample, auditionChapterProgression } from './pie-sound.mjs?v=2026_12_03.A';
+import { createHeights, clearance, HEIGHTS_DEFAULTS } from './pie-heights.mjs?v=2026_12_04.D';
+import { primeAudio, wapSound, playTone, setSoundPlace, setSoundMood, setSoundRoom, setSoundTilt, markBeat, rhythmHit, rhythmFound, chapterIncipit, chapterCadence, leitmotif, setMusicBed, landQuality, landPulse, approachCue, characterMotif, dimensionFanfare, characterTheme, mimeRest, curtainCall, setThemes, setSoundCarrier, setSoundConfig, setBoardHarmonicState, playBoardMotifCue, setBoardPosition } from './pie-sound.mjs?v=2026_12_04.D';
+import { shelfColor, chainSting, tropeMotif, cadenceVoice, foreshadowHear, setSoundScene, setAmbience, sceneMaterial, laneWarning, powerEnding, TEXTURES, setSoundTextures, setSoundFeel, feelSample, auditionChapterProgression } from './pie-sound.mjs?v=2026_12_04.D';
 import { TUNING_DOMAINS, DOMAIN_ORDER, patternStep, loadAudioTropes, parseAudioTropes, TROPES_URL as AUDIO_TROPES_URL, parseTuningDomains, writeTuningDomains, effectiveDomain } from '../modules/pie-tuning.mjs';
 import { VALUE_DEFS, VALUE_IDS, newValueState, noteValueEvent, rankValues, valueBlessing, parallelReflection, recordChapterParallel, readChapterParallels } from '../modules/pie-values.mjs';
 import { BUILTIN_STYLES, parseCreatorStyle, formatCreatorStyle, allCreatorStyles, saveCreatorStyle, activeCreatorStyle, setActiveCreatorStyle, styleLineForProvenance } from '../modules/creator-styles.mjs';
@@ -202,7 +202,7 @@ import { loadMotifs, readMotifs, TROPES_URL as MOTIFS_URL } from './pie-tropes.m
 import { loadWay, readWay, asideNow, pairFor, takeWayFromAddress } from '../modules/way-through.mjs?v=2026_12_03.A';
 import { loadMechanics, open as unlockOpen, earn, standing, unlockWords, mechanics as unlockMechanics, UNLOCK_EVENT } from '../modules/unlocks.mjs?v=2026_12_03.A';
 import { planPanels, settlePlan, beatOf } from './pie-panels.mjs?v=2026_11_11.A';
-import { IDENTITY, frameFor, shapeOf, SETUP, SETUP_GROUPS, SETUP_CHAPTERS, HOLDS, suggestHold, holdMini, boardLine, readBoardLine, ALLOWED } from './pie-frame.mjs?v=2026_12_04.C';
+import { IDENTITY, frameFor, shapeOf, SETUP, SETUP_GROUPS, SETUP_CHAPTERS, HOLDS, suggestHold, holdMini, boardLine, readBoardLine, ALLOWED } from './pie-frame.mjs?v=2026_12_04.D';
 import { sceneVector, handleOf } from './pie/tune/scene.mjs';
 import { voicePlan, CARRIER_TUNES } from './pie/tune/personality.mjs';
 import { warmthMark, hushMark, hushToast, voiceMark } from './pie/story/eggs.mjs';
@@ -230,7 +230,7 @@ import {
   BIT_COLORS, CAUSES, CARRIERS, CHAPTER_SCENE, DIMENSIONS_GAINED, EGG_ODDS, HIGH_CLEARS,
   HOP_HANG, hopCurve, INTRO, JUMP_DUR, KNOCKS, LOW, MEET, MINIS, SCENES, SCENE_WHIMSY_DEFAULTS, SCHEMES, SLIPS,
   WHIMSY_DEFAULTS, WIDE, Z, carrierById, carrierStats, drawCarrierLot, pad2,
-} from './pie-world.mjs?v=2026_12_03.E';
+} from './pie-world.mjs?v=2026_12_04.D';
 import {
   W, H, LANES, LANE_W, PLAYER_Y, COBBLE, PRESENCE_Y, ROWS, ROW_H, rowY,
   SLICE_COST, WASTE_COST, FLOUR_GIVES, BERRY_GIVES,
@@ -246,6 +246,8 @@ import {
 import { keepRecipeDiscovery, readRecipeDiscoveries, RECIPE_LEDGER_THRESHOLD } from './pie/sim/recipe-book.mjs';
 import { boofInteractionFor } from './pie/story/boof-beats.mjs';
 import { PANTRY_TRADES, planPantryTrade, planBerryMeal, pantryNeeds } from './pie/sim/pantry.mjs';
+import { createSupply, laneFor } from './pie/sim/supply.mjs';
+import { TASTES, tasteFor, deliveryOf, tasteOfRecipe } from './pie/sim/tastes.mjs';
 import { wonderEpisodeFor } from './pie/story/wonder-episodes.mjs';
 import { createAriaMirror } from './pie/sim/aria-mirror.mjs';
 import { initThingsRenderer, registerThingRenderer, unregisterThingRenderer } from './pie/render/things.mjs';
@@ -938,6 +940,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     berriesEaten: { boon: 0, bone: 0 },
     boonberriesHeld: 0,
     banePinches: 0,
+    // The road's goods come by credit, not by a coin each row (pie/sim/supply.mjs): as often, and never in a flood.
+    supply: createSupply(Math.random),
     baneScent: 0,
     furrowWarmth: false,
     townShares: 0,
@@ -2092,6 +2096,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     return thing;
   };
 
+  /** Rows a ditch needs between it and the last one. */
+  const DITCH_EVERY = 10;
   const spawnRow = () => {
     // Each chapter builds toward its end; a section break in the words is a breath in the lanes.
     // (With the chapter-tuned trial, the leg's own ~pace: a chapter that peaks early is busiest early.)
@@ -2120,12 +2126,16 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     }
     // Now and then a whole row with one opening, on the way through (at the table, the empty place).
     // Mr. BaneWAP's march brings Mimes Against WAP, whatever the place.
-    const wide = kinds.filter((kind) => WIDE.has(kind));
+    // A ditch is the one row with no way round: it comes at most once in DITCH_EVERY rows, and a row it would have
+    // been sooner is an ordinary row.
+    const ditchRested = run.rows - (run.lastDitchRow ?? -DITCH_EVERY) >= DITCH_EVERY;
+    const wide = kinds.filter((kind) => WIDE.has(kind) && (kind !== 'ditch' || ditchRested));
     const marching = run.pendingMarch && run.bane?.id === 'march' && !calm;
     if (marching || (!calm && wide.length && run.rows > 4 && Math.random() < 0.1 + d * 0.12)) {
       run.pendingMarch = false;
       const thing = makeThing(marching ? 'march' : pick(wide), run.safe);
       if (thing.kind === 'march') run.tally.mawSeen = true;
+      if (thing.kind === 'ditch') run.lastDitchRow = run.rows;
       thing.gap = thing.kind === 'ditch' ? -1 : run.safe;   // a ditch has no way round: only over
       thing.x = W / 2;
       thing.w = W;
@@ -2181,15 +2191,30 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     }
     // Puddles (frost and furrows, in the field) and clowns in what is left; low things may lie on the way through.
     const free = lanes.filter((lane) => !blocked.has(lane));
+    // Goods take lanes no other good took this row, and most often a step from the way through.
+    const goodsTaken = new Set();
+    const goodLane = (good) => {
+      const lane = laneFor(good, free, goodsTaken, run.safe, Math.random);
+      if (lane == null) { run.supply.owe(good); return null; }
+      goodsTaken.add(lane);
+      return lane;
+    };
+    // Whatever else comes to be met or taken keeps to a lane of its own in its row, where one is left.
+    const spareLane = () => {
+      const open = free.filter((lane) => !goodsTaken.has(lane));
+      const lane = pick(open.length ? open : free);
+      goodsTaken.add(lane);
+      return lane;
+    };
     const low = (s.low || ['puddle']).filter(allowed);
     if (low.length && Math.random() < 0.14 + d * 0.12 + (s.low ? 0.12 : 0)) run.things.push(makeThing(pick(low), pick(free)));
     // Pollen, now and then (garden-run.mjs), with the garden on or a garden drill.
-    garden?.inRow({ free, calm, weight: follows('pollen'), makeThing });
+    garden?.inRow({ free, calm, weight: follows('pollen'), makeThing, place: (chance) => (run.supply.due('pollen', chance) ? goodLane('pollen') : null) });
     // The room passing leans the lanes its way (and, near its end, toward the next room's way).
     if (!calm) { const roomish = roomThing(free.filter((lane) => !run.things.some((t) => t.y < 0 && t.lane === lane))); if (roomish) run.things.push(roomish); }
     // This chapter's wonders, in the order the leg reaches them. Ones already in your almanac wait a little longer.
     if (run.wonderQueue.length && progress() >= run.wonderQueue[0].at) {
-      const wonder = makeThing('wonder', pick(free));
+      const wonder = makeThing('wonder', spareLane());
       wonder.wonder = run.wonderQueue.shift();
       if (wonder.wonder.known) wonder.stay = 3.5;
       // Its kind (kinds.mjs): an antique waits longest; a creature that stays, longer; an artifact lies on the road
@@ -2205,20 +2230,22 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     // The Egg, now and then. It is not for taking.
     if (progress() >= run.eggAt) {
       run.eggAt = Infinity;
-      const egg = makeThing('egg', pick(free));
+      const egg = makeThing('egg', spareLane());
       egg.y -= 70;
       run.things.push(egg);
     }
     // Piles of flour: a little crust underfoot, and a ramp for a thrown slice.
-    if (Math.random() < (0.16 + d * 0.06) * inKind('bone') * follows('pile')) {
-      const pile = makeThing('pile', pick(free));
+    const pileLane = run.supply.due('pile', (0.16 + d * 0.06) * inKind('bone') * follows('pile')) ? goodLane('pile') : null;
+    if (pileLane != null) {
+      const pile = makeThing('pile', pileLane);
       pile.y -= 20;
       run.things.push(pile);
     }
     // Baneberries: what Mr. BaneWAP is made of. Thicker on the ground while he is about, and where mimes are.
     const mimesAbout = run.things.some((other) => !other.wapped && (other.kind === 'mime' || other.kind === 'march'));
-    if (allowed('baneberry') && Math.random() < (0.05 + (run.bane ? 0.16 : 0) + (mimesAbout ? 0.14 : 0) + (run.baneScent > 0 ? 0.1 : 0)) * inKind('bane') * follows('baneberry')) {
-      const bane = makeThing('baneberry', pick(free));
+    const baneLane = allowed('baneberry') && run.supply.due('baneberry', (0.05 + (run.bane ? 0.16 : 0) + (mimesAbout ? 0.14 : 0) + (run.baneScent > 0 ? 0.1 : 0)) * inKind('bane') * follows('baneberry')) ? goodLane('baneberry') : null;
+    if (baneLane != null) {
+      const bane = makeThing('baneberry', baneLane);
       bane.y -= 50;
       run.things.push(bane);
     }
@@ -2266,26 +2293,28 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     }
     // A slow beaver, now and then: they keep their own time, and lend it.
     if (allowed('beaver') && Math.random() < (0.06 + d * 0.04) * follows('beaver')) {
-      const beaver = makeThing('beaver', pick(free));
+      const beaver = makeThing('beaver', spareLane());
       beaver.y -= 40;
       run.things.push(beaver);
     }
     // Boonberries, the filling: more often when the filling runs low.
-    if (Math.random() < (run.filling < 0.3 ? 0.34 : 0.2) * inKind('boon') * follows('berry')) {
-      const berry = makeThing('berry', pick(free));
+    const berryLane = run.supply.due('berry', (run.filling < 0.3 ? 0.34 : 0.2) * inKind('boon') * follows('berry')) ? goodLane('berry') : null;
+    if (berryLane != null) {
+      const berry = makeThing('berry', berryLane);
       berry.y -= 60;
       run.things.push(berry);
     }
     // Boneberries, savoury: rare in most places, common in Bone.land, where they were first grown.
-    if (allowed('boneberry') && Math.random() < (run.chapter === 10 ? 0.16 : 0.05) + (run.aura < 0.3 && run.filling < 0.3 ? 0.08 : 0)) {
-      const bone = makeThing('boneberry', pick(free));
+    const boneLane = allowed('boneberry') && run.supply.due('boneberry', (run.chapter === 10 ? 0.16 : 0.05) + (run.aura < 0.3 && run.filling < 0.3 ? 0.08 : 0)) ? goodLane('boneberry') : null;
+    if (boneLane != null) {
+      const bone = makeThing('boneberry', boneLane);
       bone.y -= 70;
       run.things.push(bone);
     }
     // The land points: arrows on the track and vanes by the lanes (from Four, where the weathercocks
     // vote), and now and then a horn that starts a game.
     if (allowed('arrow') && Math.random() < (run.mini?.id === 'alley' ? 0.85 : 0.06)) {
-      const arrow = makeThing('arrow', pick(free));
+      const arrow = makeThing('arrow', spareLane());
       arrow.y -= 30;
       run.things.push(arrow);
     }
@@ -2295,7 +2324,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
       run.things.push(vane);
     }
     if (allowed('horn') && !run.mini && Math.random() < TUNE.horn_chance) {
-      const horn = makeThing('horn', pick(free));
+      const horn = makeThing('horn', spareLane());
       horn.y -= 40;
       run.things.push(horn);
     }
@@ -2306,6 +2335,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
       clown.y -= 30;
       // An appetite: one slice, or seconds, more often further into the book.
       clown.want = Math.random() < 0.18 + d * 0.45 ? (Math.random() < d * 0.4 ? 3 : 2) : 1;
+      // And, with tastes (Setup › The company), what kind: only a kind that can be baked in this chapter.
+      if (setting('tastes') === 'own') clown.taste = tasteFor(Math.random, (id) => !tunedOn() || recipeAvailableInChapter(id, run.chapter));
       run.things.push(clown);
     }
     run.rows += 1;
@@ -3321,7 +3352,18 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     const perfect = how === 'perfect';
     // Satisfaction: a whole slice fills a pip — a pip and a half, rich; two, a full pie — and a Perfect
     // twice that; a slice short of crust or filling half a pip, crumbs a quarter.
-    const portion = missing ? (missing === 'everything' ? 0.25 : 0.5) : size * (perfect ? 2 : 1);
+    const plain = missing ? (missing === 'everything' ? 0.25 : 0.5) : size * (perfect ? 2 : 1);
+    // A clown with a taste (pie/sim/tastes.mjs): a slice of its own kind fills half again; any other, as it always did.
+    const sliceOf = manners?.recipe || recipeIdNow();
+    const { own, portion } = deliveryOf(thing.taste, sliceOf, plain);
+    if (own) {
+      run.tasteMet = (run.tasteMet || 0) + 1;
+      run.tags.push({ x: thing.x, y: thing.y - 100, t: 0, text: `JUST RIGHT · ${TASTES[thing.taste].name.toUpperCase()}` });
+      if (!run.tasteSaid) { run.tasteSaid = true; say(`Just what it wanted: ${TASTES[thing.taste].wants}. A slice of a clown’s own kind fills half again.`); }
+    } else if (thing.taste && !run.tasteMissSaid) {
+      run.tasteMissSaid = true;
+      say(`That clown wanted ${TASTES[thing.taste].wants}. Any slice counts; its own kind counts for more.`);
+    }
     if (!missing && size > 1) run.tags.push({ x: thing.x, y: thing.y - 86, t: 0, text: size >= 2 ? 'A FULL PIE' : 'A BIG SLICE' });
     thing.fed = (thing.fed || 0) + portion;
     thing.fedT = 0.8;
@@ -3375,7 +3417,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
       // A thin pie, and the clown is satisfied anyway: it counts once, never twice.
       run.tags.push({ x: thing.x, y: thing.y - 40, t: 0, text: missing === 'everything' ? 'WAP · CRUMBS' : `WAP · NO ${missing.toUpperCase()}` });
       run.bursts.push({ x: thing.x, y: thing.y - 14, t: 0, size: 0.8 });
-      if (record.sound) wapSound(run.combo, panOf(thing.x), depthOf(thing.y), { recipe: manners?.recipe || recipeIdNow() });
+      if (record.sound) wapSound(run.combo, panOf(thing.x), depthOf(thing.y), { recipe: manners?.recipe || recipeIdNow(), satisfied, own });
       say(`WAP, thin: ${missing === 'everything' ? 'crumbs, mostly' : `no ${missing}`}. ${satisfied ? 'Enough, just: the clown is satisfied.' : 'It helps; the clown wants more.'}`);
       return;
     }
@@ -3400,7 +3442,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     run.bursts.push({ x: thing.x, y: thing.y - 14, t: 0, size: ((perfect ? 1.25 : 1) + Math.min(run.combo, 6) * 0.06) * (0.85 + Math.min(1, TUNE.drama) * 0.3) });
     impact(perfect ? 'perfect' : 'clown', thing.x, thing.y - 52);
     if (run.combo >= 3) impact('combo', thing.x, thing.y - 84, { scale: 0.5 + run.combo * 0.15, word: `COMBO ×${run.combo}!` });
-    if (record.sound) wapSound(run.combo, panOf(thing.x), depthOf(thing.y), { recipe: manners?.recipe || recipeIdNow(), perfect: perfect || Boolean(manners?.trueLine), satisfied });
+    if (record.sound) wapSound(run.combo, panOf(thing.x), depthOf(thing.y), { recipe: manners?.recipe || recipeIdNow(), perfect: perfect || Boolean(manners?.trueLine), satisfied, own });
     const by = how === 'boon' ? ' Mr. BoonWAP threw that one.' : manners?.trueLine ? ' Dead centre. It counts twice, and the pie is ready for another.' : perfect ? ' Perfectly timed: it counts twice, and the pie steadies.' : how === 'near' ? ' Close: the pie steadies a little.' : '';
     say(run.waps === 1
       ? `WAP. A clown got the pie in the eye, and loved it. The pie on the plate is no smaller.${by}`
@@ -4382,9 +4424,11 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     run.wobble = Math.min(1.2, run.wobble + tilt);
     run.stillT = 0;
     run.cleanSteps = 0;
-    run.tiltDir = clamp(run.tiltDir + (thing.x < run.x ? 0.65 : -0.65), -1, 1);
+    // A thing to one side tips the pie away from it. A ditch has no side: it tips the pie further the way it leans.
+    const away = thing.kind === 'ditch' ? (Math.sign(run.tiltDir) || pick([-1, 1])) : thing.x < run.x ? 1 : -1;
+    run.tiltDir = clamp(run.tiltDir + away * 0.65, -1, 1);
     // A knock turns the carrier, and the needle turns with them, away from what hit.
-    if (!(run.aimLock > 0)) run.aim.a = clamp(run.aim.a + (thing.x < run.x ? TUNE.knock_swing : -TUNE.knock_swing), -AIM_MAX, AIM_MAX);
+    if (!(run.aimLock > 0)) run.aim.a = clamp(run.aim.a + away * TUNE.knock_swing, -AIM_MAX, AIM_MAX);
     run.hurtT = 0.9;
     run.rattled = 0.6;
     run.shake = 0.28;
@@ -6695,7 +6739,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
       return {
         live,
         brief: live ? [berries && `${berries} boonberr${berries === 1 ? 'y' : 'ies'}`, pinches && `${pinches} pinch${pinches === 1 ? '' : 'es'}`].filter(Boolean).join(', ') : '',
-        stock: live ? [['Boonberries', String(berries)], ['Bane pinches', String(pinches)], ['Flour', pct(run.aura)], ['Filling', pct(run.filling)], ['Slices', slices], ['Room', roomNow()?.sigil || '—']] : [],
+        stock: live ? [['Boonberries', String(berries)], ['Bane pinches', String(pinches)], ['Flour', pct(run.aura)], ['Filling', pct(run.filling)], ['Slices', slices], ...(setting('tastes') === 'own' ? [['A slice now is', TASTES[tasteOfRecipe(recipeIdNow())].name.toLowerCase()]] : []), ['Room', roomNow()?.sigil || '—']] : [],
         needs: pantryNeeds({ live, berries, pinches, crust: live ? run.aura : 0, filling: live ? run.filling : 0, sigil: live ? roomNow()?.sigil : null, minimum: SLICE_COST,
           lockedUntil: (id) => (live && tunedOn() && !recipeAvailableInChapter(id, run.chapter) ? Number(RECIPES[id]?.chapter) || 0 : 0) })
       };

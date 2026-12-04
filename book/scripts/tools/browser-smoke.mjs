@@ -132,6 +132,33 @@ const SCENARIOS = [
     const warmth = await page.ev(`({ crust: __pieTest.run.aura, filling: __pieTest.run.filling })`);
     if (Math.abs(warmth.crust - 0.26) > 0.001 || Math.abs(warmth.filling - 0.26) > 0.001) throw new Error(`furrow warmth did not travel to the next chapter: ${JSON.stringify(warmth)}`);
   }],
+  ['a ditch tips the pie where it leans and leaves the carrier where they stood', async (page) => {
+    await seed(page, { 'lore.pie.v1': PLAYER });
+    await page.goto('/pie/?chapter=2');
+    await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-card-action]')`);
+    await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
+    await page.waitFor(`window.__pieTest.state === 'running'`);
+    const got = await page.ev(`(() => { const t = __pieTest; const r = t.run; r.row = 2; r.tiltDir = -0.3; r.wobble = 0; const d = t.makeThing('ditch', r.lane); Object.assign(d, { x: 400, w: 9999, gap: -1, y: r.y }); const before = { row: r.row }; t.knock(d); return { before: before.row, after: r.row, tilt: r.tiltDir }; })()`);
+    if (got.after !== got.before) throw new Error(`a ditch moved the carrier from row ${got.before} to ${got.after}`);
+    if (!(got.tilt < -0.3)) throw new Error(`a ditch did not tip the pie further the way it leaned: ${got.tilt}`);
+    // Ditches rest between them: a field's rows bring one at most every ten.
+    const rows = await page.ev(`(() => { const t = __pieTest; const r = t.run; const at = []; for (let i = 0; i < 300; i += 1) { r.breath = 0; const n = r.things.length; t.spawnRow(); if (r.things.slice(n).some((x) => x.kind === 'ditch')) at.push(r.rows); r.things = []; } return at; })()`);
+    const at = /** @type {number[]} */ (rows);
+    const tight = at.slice(1).map((n, i) => n - at[i]).filter((gap) => gap < 10);
+    if (!rows.length || tight.length) throw new Error(`ditches came too close: ${JSON.stringify(rows)}`);
+  }],
+  ['clowns come with a taste when tastes are on, and the pantry says what kind a slice is', async (page) => {
+    await seed(page, { 'lore.pie.v1': { ...PLAYER, view: { ...PLAYER.view, tastes: 'own' } } });
+    await page.goto('/pie/?chapter=1');
+    await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-card-action]')`);
+    await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
+    await page.waitFor(`window.__pieTest.state === 'running'`);
+    // A clown spawned with tastes on carries one; the pantry names what kind a slice is now.
+    const spawned = await page.ev(`(() => { const t = __pieTest; const r = t.run; r.boon = true; const seen = new Set(); for (let i = 0; i < 200; i += 1) { r.breath = 0; const n = r.things.length; t.spawnRow(); r.things.slice(n).filter((x) => x.kind === 'clown').forEach((x) => seen.add(x.taste)); r.things = []; } return [...seen]; })()`);
+    if (!spawned.includes('sweet') || spawned.includes(undefined) || spawned.includes(null)) throw new Error(`clowns came without tastes: ${JSON.stringify(spawned)}`);
+    await page.ev(`document.querySelector('[data-pie-pause]').click(); document.querySelector('.pie-pantry').open = true`);
+    await page.waitFor(`document.querySelector('.pie-pantry-stock')?.textContent.includes('A slice now is')`);
+  }],
   ['existing recipes stay available when chapter tuning is off', async (page) => {
     await seed(page, { 'lore.pie.v1': PLAYER, 'lore.switches.v1': { cohort: 'returning', choices: { 'chapter-tuned': 'off' }, tried: [], resolved: { 'chapter-tuned': 'off' } } });
     await page.goto('/pie/?chapter=1');
@@ -911,6 +938,7 @@ const SCENARIOS = [
     await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
     await page.waitFor(`__pieTest.state === 'running' && __pieTest.run?.leg`);
     // The ants come of their own accord.
+    await page.waitFor(`__pieTest.run.garden`, { timeoutMs: 8000 });
     await page.ev(`(() => { const r = __pieTest.run; r.breath = 0; r.garden.plantIn = 0; })()`);
     await page.waitFor(`__pieTest.run.things.some((t) => t.kind === 'sprout')`, { timeoutMs: 8000 });
     // One sprout tended, one not: the carrier dusted and walked past the first; the second planted far off and left.

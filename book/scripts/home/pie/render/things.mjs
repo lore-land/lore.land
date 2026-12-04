@@ -1145,7 +1145,7 @@ export function initThingsRenderer({
         ctx.fillRect(wx - 1.15, wy + 1.1, 2.3, 1);
       }
     },
-    clown(ctx, thing, { run }) {
+    clown(ctx, thing, { run, colors }) {
       const { x, y } = thing;
       if (thing.wapped) {
         ctx.translate(x, y);
@@ -1171,8 +1171,20 @@ export function initThingsRenderer({
           drawClown(x, y - lift * 3, Boolean(thing.pied), lift ? lift * 2 - 1 : Math.sin((run.t + thing.honk) * 6), thing.missing);
         }
         const want = thing.want || 1;
+        // Its order, on a ticket that reads on any board: how many slices (the pips), and with tastes on, what kind
+        // (a berry for sweet, a sprig for savoury, a fluted crust for crisp: told apart by shape, not only colour).
+        const glyph = thing.taste ? 13 : 0;
+        const tw = want * 12 + glyph + 6;
+        const tx = x - tw / 2;
+        ctx.save();
+        ctx.fillStyle = raised(colors, 0.2);
+        ctx.strokeStyle = 'rgba(184, 134, 11, 0.85)';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.roundRect(tx, y - 38, tw, 16, 5); ctx.fill(); ctx.stroke();
+        ctx.restore();
+        if (thing.taste) drawTaste(ctx, thing.taste, tx + 9, y - 30, colors);
         for (let i = 0; i < want; i += 1) {
-          const px = x - (want - 1) * 6 + i * 12;
+          const px = tx + glyph + 9 + i * 12;
           const py = y - 30;
           const fill = clamp((thing.fed || 0) - i, 0, 1);
           ctx.fillStyle = 'rgba(255, 252, 240, 0.95)';
@@ -1236,6 +1248,36 @@ export function initThingsRenderer({
     banner(ctx, thing, helpers) { drawWideSurface(ctx, thing, helpers); },
     table(ctx, thing, helpers) { drawWideSurface(ctx, thing, helpers); }
   };
+
+  /* A taste, small enough for a ticket: sweet a berry, savoury a sprig, crisp a fluted crust. */
+  function drawTaste(ctx, taste, x, y, colors) {
+    ctx.save();
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = '#2a2026';
+    if (taste === 'sweet') {
+      ctx.fillStyle = colors.berry || '#3d8a8a';
+      ctx.beginPath(); ctx.arc(x, y + 0.5, 4.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+      ctx.beginPath(); ctx.arc(x - 1.4, y - 1, 1.2, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#4f6b2a';
+      ctx.beginPath(); ctx.moveTo(x, y - 3.6); ctx.lineTo(x + 1.6, y - 6); ctx.stroke();
+    } else if (taste === 'savoury') {
+      ctx.strokeStyle = '#4f5a23';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(x - 3.5, y + 5); ctx.quadraticCurveTo(x, y, x + 1, y - 5.5); ctx.stroke();
+      ctx.fillStyle = '#7d8f3c';
+      [[-1.5, 1.5, -0.9], [0.6, -1.6, 0.8], [-0.2, -4, -0.6]].forEach(([dx, dy, a]) => {
+        ctx.beginPath(); ctx.ellipse(x + dx + (a > 0 ? 2 : -2), y + dy, 2.6, 1.3, a, 0, Math.PI * 2); ctx.fill();
+      });
+    } else {
+      // A slice seen from above: the point toward the clown, and a fluted crust edge along the back.
+      ctx.fillStyle = '#f0c27a';
+      ctx.beginPath(); ctx.moveTo(x - 1, y + 5); ctx.lineTo(x - 5, y - 3.5); ctx.lineTo(x + 5, y - 3.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#b8742e';
+      for (let k = 0; k < 4; k += 1) { ctx.beginPath(); ctx.arc(x - 3.9 + k * 2.6, y - 3.8, 1.35, Math.PI, 0); ctx.fill(); }
+    }
+    ctx.restore();
+  }
 
   function drawWideSurface(ctx, thing, { colors }) {
     const { y } = thing;

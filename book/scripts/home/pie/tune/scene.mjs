@@ -246,6 +246,10 @@ export const HANDLES = Object.freeze({
     written: { shelf: 'bone', teach: 'The road as crowded as each chapter makes it.' },
     busy: { shelf: 'bane', teach: 'More in every row, sooner. The land has opinions and shares them.' }
   },
+  tastes: {
+    any: { shelf: 'bone', teach: 'A clown wants pie, any pie: how many slices is on its ticket.' },
+    own: { shelf: 'boon', teach: 'A clown’s ticket says how many slices and what kind: a berry for sweet, a sprig for savoury, a fluted crust for crisp. A slice of its own kind fills half again. Bake for who is coming.' }
+  },
   sideways: {
     page: { shelf: 'bone', teach: 'On its side, the lanes stay in the page beside the story, as small as the page makes them.' },
     full: { shelf: 'boon', teach: 'On its side, Play takes the whole screen for the lanes, with the world standing on the verges. ⛶ gives it back.' }

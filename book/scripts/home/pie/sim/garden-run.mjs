@@ -19,11 +19,14 @@ export function initGardenRun({
   };
 
   /** Pollen in a row, now and then, in a free lane: more in the field, more in a garden drill. */
-  function inRow({ free, calm, weight, makeThing }) {
+  function inRow({ free, calm, weight, makeThing, place = null }) {
     const run = getRun();
     if (!gardenOn() || calm || !free.length) return;
-    if (Math.random() < (POLLEN_ODDS[scene().id] ?? 0.05) * weight) {
-      const pollen = makeThing('pollen', pick(free));
+    // The game's supply (pie/sim/supply.mjs) says when and where: as often as the odds, never two in a flood.
+    const chance = (POLLEN_ODDS[scene().id] ?? 0.05) * weight;
+    const lane = place ? place(chance) : Math.random() < chance ? pick(free) : null;
+    if (lane != null) {
+      const pollen = makeThing('pollen', lane);
       pollen.y -= 24;
       run.things.push(pollen);
     }
@@ -174,7 +177,18 @@ export function initGardenRun({
       ctx.beginPath(); ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     });
-    st.bees.forEach((bee) => drawCreature(ctx, 'bee', { x: bee.x, y: bee.y, s: 0.6, t: bee.t * 3, flip: Boolean(bee.target && bee.target.x > bee.x), ...paint(colors.gold) }));
+    // Where each bee is taking its pollen: a faint dotted line to the sapling it has chosen.
+    st.bees.forEach((bee) => {
+      const to = bee.target;
+      if (!to || to.pollinated || to.withered || to.ripe) return;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(242, 201, 76, 0.55)';
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([2, 4]);
+      ctx.beginPath(); ctx.moveTo(bee.x, bee.y); ctx.lineTo(to.x, to.y - 6); ctx.stroke();
+      ctx.restore();
+    });
+    st.bees.forEach((bee) => drawCreature(ctx, 'bee', { x: bee.x, y: bee.y, s: 0.75, t: bee.t * 3, flip: Boolean(bee.target && bee.target.x > bee.x), ...paint(colors.gold) }));
   }
 
   return { inRow, dusted, step, draw };
@@ -195,6 +209,14 @@ export function drawSprout(ctx, thing, { colors, mix }) {
   ctx.beginPath(); ctx.moveTo(x, y + 8); ctx.quadraticCurveTo(x - 3, y + 8 - 10 * k, x, y + 8 - 18 * k); ctx.stroke();
   ctx.fillStyle = thing.withered ? mix(colors.muted, colors.paper, 0.4) : mix(colors.accent, colors.paper, 0.2);
   [-1, 1].forEach((side) => { ctx.beginPath(); ctx.ellipse(x + side * 5 * k, y + 8 - 9 * k, 4.5 * k, 2.2 * k, side * 0.6, 0, Math.PI * 2); ctx.fill(); });
+  // Grown past two thirds, the sprout is a sapling: a second, higher pair of leaves, and a bark-dark lower stem.
+  if ((thing.growth || 0) > 0.66 && !thing.withered) {
+    ctx.strokeStyle = mix(colors.hearth, colors.ink, 0.35);
+    ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(x, y + 8); ctx.lineTo(x - 1, y + 8 - 8 * k); ctx.stroke();
+    ctx.fillStyle = mix(colors.accent, colors.paper, 0.05);
+    [-1, 1].forEach((side) => { ctx.beginPath(); ctx.ellipse(x + side * 4.2 * k, y + 8 - 14.5 * k, 3.8 * k, 1.9 * k, side * 0.9, 0, Math.PI * 2); ctx.fill(); });
+  }
   const bud = 2.5 + 4 * k;
   ctx.fillStyle = thing.withered ? mix(colors.hearth, colors.muted, 0.6) : thing.pollinated ? '#f2c94c' : mix(colors.berry, colors.paper, 0.35);
   ctx.beginPath(); ctx.arc(x, y + 8 - 18 * k, bud, 0, Math.PI * 2); ctx.fill();
@@ -206,19 +228,28 @@ export function drawSprout(ctx, thing, { colors, mix }) {
   ctx.restore();
 }
 
-/** A pile of pollen: a soft gold mound with a few grains in the air above it. */
+/** A pile of pollen: three soft gold heaps, the middle one highest, a few grains in the air; trodden, a footprint. */
 export function drawPollen(ctx, thing, { run, reduced }) {
   const { x, y } = thing;
   ctx.save();
-  ctx.globalAlpha = thing.trodden ? 0.35 : 1;
-  ctx.fillStyle = '#f2c94c';
-  ctx.strokeStyle = 'rgba(160, 120, 20, 0.55)';
-  ctx.lineWidth = 1.2;
-  ctx.beginPath(); ctx.ellipse(x, y + 3, 18, 6, 0, Math.PI, 0); ctx.lineTo(x + 18, y + 4); ctx.lineTo(x - 18, y + 4); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = 'rgba(242, 201, 76, 0.8)';
-  for (let i = 0; i < 5; i += 1) {
+  ctx.globalAlpha = thing.trodden ? 0.4 : 1;
+  ctx.strokeStyle = 'rgba(140, 100, 14, 0.7)';
+  ctx.lineWidth = 1.1;
+  // Back heaps first, then the high one in front of them, each with a lit crown.
+  [[-9, 5, 9, 6], [9, 5, 9, 5.5], [0, 4, 11, 9]].forEach(([dx, base, rx, ry]) => {
+    ctx.fillStyle = '#e8b93a';
+    ctx.beginPath(); ctx.ellipse(x + dx, y + base, rx, ry, 0, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#f7da7a';
+    ctx.beginPath(); ctx.ellipse(x + dx - rx * 0.2, y + base - ry * 0.55, rx * 0.45, ry * 0.3, -0.2, 0, Math.PI * 2); ctx.fill();
+  });
+  if (thing.trodden) {
+    ctx.fillStyle = 'rgba(90, 64, 10, 0.55)';
+    ctx.beginPath(); ctx.ellipse(x + 1, y + 2, 3.2, 5, 0.1, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.fillStyle = 'rgba(242, 201, 76, 0.85)';
+  for (let i = 0; i < 6; i += 1) {
     const drift = reduced?.matches ? 0 : Math.sin((run?.t || 0) * 2 + i) * 3;
-    ctx.beginPath(); ctx.arc(x - 12 + i * 6 + drift, y - 6 - (i % 2) * 5, 1.3, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(x - 13 + i * 5.2 + drift, y - 8 - (i % 3) * 4, 1.2, 0, Math.PI * 2); ctx.fill();
   }
   ctx.restore();
 }

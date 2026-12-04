@@ -175,6 +175,8 @@ export const SETUP = Object.freeze([
   ['carrier', 'Under the hat', [['lot', 'By lot'], ['figure', 'The figure'], ['porter', 'Porter'], ['clerk', 'Clerk'], ['genie', 'Genie'], ['clown', 'Clown'], ['washer', 'Washer-up']], 'lot'],
   ['hat', 'The hat', [['moves', 'May move on'], ['stays', 'Stays put'], ['turns', 'Every chapter']], 'moves'],
   ['garden', 'The garden', [['off', 'Off'], ['on', 'Ants plant']], 'off'],
+  // A clown's appetite in two dimensions (pie/sim/tastes.mjs): how many slices, and with tastes, what kind.
+  ['tastes', 'Clowns’ tastes', [['any', 'Any slice will do'], ['own', 'Each its own']], 'any'],
   // The day a carry is (pie/sim/challenge.mjs): how busy, how hard things land, how much give there is, what is counted.
   ['road', 'The road', [['gentle', 'Gentle'], ['written', 'As written'], ['busy', 'Busy']], 'written'],
   ['clowns', 'Clowns', [['few', 'A few'], ['written', 'As written'], ['many', 'A crowd']], 'written'],
@@ -199,7 +201,7 @@ export const SETUP_GROUPS = Object.freeze([
   ['cards', 'Cards and captions', 'cards', ['cardPace', 'caption']],
   ['board', 'The board', 'panels', ['boardInk', 'boardHour', 'boardEdge', 'wildlife', 'boardTrack', 'boardSill', 'motion']],
   ['music', 'Music and rhythm', 'sound', ['music', 'themes', 'glow', 'feel', 'swing', 'voicing', 'motifCues', 'songSpace', 'mix', 'ear', 'cues', 'wap', 'steps', 'hopSound']],
-  ['cast', 'The company', 'hands', ['carrier', 'hat', 'garden']],
+  ['cast', 'The company', 'hands', ['carrier', 'hat', 'garden', 'tastes']],
   ['challenge', 'The day', 'day', ['pace', 'road', 'clowns', 'knocks', 'settling', 'edge', 'motive']],
   ['practice', 'Practice', 'play', ['dares', 'drill', 'practice']]
 ]);

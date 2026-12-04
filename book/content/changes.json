@@ -2,6 +2,17 @@
   "note": "Reader-facing release notes for returning readers (modules/reading-switches.mjs). Newest first. Plain words, no internals.",
   "releases": [
     {
+      "release": "2026_12_04.D",
+      "date": "2026-12-04",
+      "notes": [
+        "The pantry keeps count while it is folded, shows what you have saved at a glance, and says beside each choice what it still needs before you tap it.",
+        "Boonberries, flour, baneberries and pollen come along the road more evenly: no long stretches without a berry, and no longer piled into one lane. They lie most often a step from the way through.",
+        "Clowns can have a taste: a berry, a sprig or a fluted crust on a clown’s ticket says it wants something sweet, savoury or crisp, and a slice of its own kind fills half again (Setup › Company › Clowns’ tastes; new players start with it).",
+        "A ditch is clearer: it comes less often, never moves you back down the lanes, and tips the pie the way it was already leaning. The parcel gate has no ditches; its sorting table takes their place.",
+        "Pollen lies in heaps, a sprout grown tall enough becomes a sapling, and each bee shows which sapling it is flying to."
+      ]
+    },
+    {
       "release": "2026_12_04.C",
       "date": "2026-12-04",
       "notes": [

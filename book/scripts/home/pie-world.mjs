@@ -18,7 +18,7 @@
 export const SCENES = Object.freeze([
   { id: 'field', card: 'The field, frost in the furrows.', tint: 'frost', rain: false, kinds: ['stone', 'hole', 'stone', 'hole', 'pigeon', 'snail', 'ditch'], low: ['frost', 'frost', 'furrow'],
     acoustic: { ground: 'field', room: { secs: 1.9, early: [[0.052, 0.22]], damp: 0.85 }, ambience: 'wind' } },
-  { id: 'gate', card: 'The parcel gate, in a storm.', tint: 'night', rain: true, kinds: ['sack', 'sack', 'pigeon', 'post', 'ditch'],
+  { id: 'gate', card: 'The parcel gate, in a storm.', tint: 'night', rain: true, kinds: ['sack', 'sack', 'pigeon', 'post'],
     acoustic: { ground: 'city', room: { secs: 0.7, early: [[0.011, 0.45], [0.023, 0.3]], damp: 0.3 }, ambience: 'rain' } },
   { id: 'lanes', card: 'The lanes, which curve for everyone.', tint: 'bronze', rain: false, kinds: ['post', 'post', 'snail', 'spool', 'pigeon', 'pane', 'hole', 'mime'],
     acoustic: { ground: 'city', room: { secs: 1.1, early: [[0.007, 0.4], [0.014, 0.33], [0.021, 0.27], [0.028, 0.21], [0.035, 0.16], [0.042, 0.12]], damp: 0.25 }, ambience: 'lane' } },
@@ -40,7 +40,9 @@ export const KNOCKS = Object.freeze({
   mime: { tilt: 0.3, label: 'MIMED AT' },
   mimewall: { tilt: 0.45, label: 'INVISIBLE WALL' },
   march: { tilt: 0.45, label: 'MIMES AGAINST WAP' },
-  ditch: { tilt: 0.5, drop: true, label: 'IN THE DITCH' },   // across every lane: the one knock with no way round, so a little gentler
+  // Across every lane: the one knock with no way round, so a little gentler. It tips the pie where it already leans
+  // and leaves the carrier where they stood (it used to set them a row back, which read as the ditch jumping).
+  ditch: { tilt: 0.5, label: 'IN THE DITCH' },
   pane: { tilt: 0.45, label: 'GLASS' },
   throne: { tilt: 0.55 },
   chair: { tilt: 0.45 },

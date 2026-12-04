@@ -1434,7 +1434,7 @@ export function auditionChapterProgression(feel = sound.jazz ? 'jazz' : 'written
 
 /* ─── WAP & playTone tactile cues ────────────────────────────────────── */
 
-export function wapSound(combo = 1, pan = 0, depth = 0, { recipe = '', perfect = false, satisfied = false } = {}) {
+export function wapSound(combo = 1, pan = 0, depth = 0, { recipe = '', perfect = false, satisfied = false, own = false } = {}) {
   try {
     if (!context()) return;
     const t = audio.currentTime + 0.005;
@@ -1479,6 +1479,11 @@ export function wapSound(combo = 1, pan = 0, depth = 0, { recipe = '', perfect =
       const after = pulseFrom(t, 0.15);
       if (perfect) ting(hz(sungTone(6) + 12), 0.5, 0.03, after(2));
       if (satisfied) [2, 4, 7].forEach((i, n) => ring(hz(sungTone(i)), 0.7 - n * 0.1, 0.022, after(2) + n * sixteenth(), (n - 1) * 0.15));
+    }
+    // A slice of the clown's own taste: a small rising answer that lands on the key's home, heard on top of the WAP.
+    if (own) {
+      const after = pulseFrom(t, 0.15);
+      [0, 2, 4].forEach((i, n) => celesta(hz(sungTone(i) + 12), 0.32, 0.02 - n * 0.003, after(1) + n * sixteenth(), (n - 1) * 0.12));
     }
     swellPad(t, WORTH.wap);
   } catch { /* silent WAP is still a WAP */ }
