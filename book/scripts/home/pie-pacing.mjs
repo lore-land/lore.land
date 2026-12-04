@@ -140,7 +140,7 @@ export const CAPTION = Object.freeze({
   least: 2,
   most: 6,
   waitsForRoad: 3,      // seconds a caption may stay unread while the road is busy
-  behind: 6             // waiting captions beyond this skip ahead, to where the newest sentence opens
+  behind: 6             // skim optional captions beyond this backlog
 });
 
 /** Words a long clause may be turned at, when it has no comma to turn at. */
@@ -206,13 +206,14 @@ export const captionSeconds = (text) => Math.min(CAPTION.most, Math.max(CAPTION.
 
 /**
  * When captions have fallen behind, how many to let go from the front. The carry passes a chapter several times
- * faster than its captions can be read, so what is shown is a skim: it picks up where the newest passage waiting
- * opens, and failing that where the newest sentence opens, never in the middle of one.
+ * faster than its captions can be read. Keep passage openings in order; otherwise resume at a sentence boundary.
  * @param {ReadonlyArray<{ opens: boolean, leads?: boolean }>} waiting
+ * @param {number} [behind]
  */
 export function skipAhead(waiting, behind = CAPTION.behind) {
   if (waiting.length <= behind) return 0;
-  for (let i = waiting.length - 1; i > 0; i -= 1) if (waiting[i].leads) return i;
+  const firstLead = waiting.findIndex((line) => line.leads);
+  if (firstLead !== -1) return firstLead;
   let start = waiting.length - 1;
   while (start > 0 && !waiting[start].opens) start -= 1;
   return start;

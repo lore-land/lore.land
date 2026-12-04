@@ -2,7 +2,7 @@
  * pie-story-lane.mjs — the story in the lanes: captions, road words, found lines, and story-to-character cues.
  * Extracted from pie-game.mjs so story pacing, road typography, and character reactions live in one readable place.
  */
-import { CAPTION, captionsOf, captionSeconds, skipAhead } from './pie-pacing.mjs?v=2026_11_12.A';
+import { CAPTION, captionsOf, captionSeconds, skipAhead } from './pie-pacing.mjs?v=2026_12_03.E';
 
 /**
  * Initialize the story-in-the-lanes controller.
@@ -39,8 +39,12 @@ export function initStoryLane({
       // the name into the first word).
       const words = el ? el.cloneNode(true) : null;
       words?.querySelectorAll('.pie-flow-voice').forEach((n) => n.remove());
-      // The passage's first line leads it: when the captions fall behind, they pick up at a passage's opening.
-      laneStory.sentences = captionsOf((words?.textContent || '').replace(/\s+/g, ' ').trim()).map((line, k) => ({ ...line, leads: k === 0 }));
+      // Keep the entire opening sentence, even when it spans several captions.
+      let opening = true;
+      laneStory.sentences = captionsOf((words?.textContent || '').replace(/\s+/g, ' ').trim()).map((line, k) => {
+        if (k && line.opens) opening = false;
+        return { ...line, leads: opening };
+      });
       laneStory.terms = new Set([...(el?.querySelectorAll('.pie-flow-term') || [])].map((m) => m.textContent.toLowerCase()));
       laneStory.at = -1;
       // The story passing on the page cues the cast: BoonWAP / BaneWAP passages fire story reactions, and
@@ -129,12 +133,12 @@ export function initStoryLane({
     // ⚙ Setup › How it reads › Caption time: a reader's own pace, as a share of the time the words take.
     const need = L.cap ? captionSeconds(L.cap) * (Number(setting('captionHold')) || 1) + L.capHeld : 0;
     if (L.capQ.length && (!L.cap || run.t - L.capAt >= need)) {
-      // Fallen behind: let go back to where the newest sentence opens, never into the middle of one.
+      // Skim optional prose without dropping the opening sentence of a queued passage.
       const skip = skipAhead(L.capQ);
       if (skip) L.capQ.splice(0, skip);
       L.skipped += skip;
       L.shown += 1;
-      L.cap = `${skip ? '… ' : ''}${L.capQ.shift().text}`;
+      L.cap = L.capQ.shift().text;
       L.capAt = run.t;
       L.capHeld = 0;
       L.shownAt = run.t;

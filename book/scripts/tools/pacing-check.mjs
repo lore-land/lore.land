@@ -121,9 +121,9 @@ let waited = 0;
   // Falling behind skips to where the newest sentence opens, never into the middle of one.
   const queue = [{ opens: true }, { opens: false }, { opens: true }, { opens: false }, { opens: false }, { opens: true }, { opens: false }, { opens: false }];
   if (skipAhead(queue) !== 5 || skipAhead(queue.slice(0, 4)) !== 0) fail('captions that fell behind did not skip to the start of the newest sentence');
-  // With a passage's opening waiting, the skim picks up there, ahead of a later sentence in the passage before it.
-  const passages = [{ opens: true, leads: true }, { opens: false }, { opens: true }, { opens: true, leads: true }, { opens: false }, { opens: true }, { opens: false }];
-  if (skipAhead(passages) !== 3) fail('captions that fell behind did not pick up where the newest passage opens');
+  // Keep both fragments of an opening sentence and resume at the next opening after optional prose.
+  const passages = [{ opens: true, leads: true }, { opens: false, leads: true }, { opens: true }, { opens: true, leads: true }, { opens: false }, { opens: true }, { opens: false }];
+  if (skipAhead(passages) !== 0 || skipAhead(passages.slice(1), 0) !== 0 || skipAhead(passages.slice(2), 0) !== 1) fail('caption skim must preserve queued passage openings in order');
   // Negative control: with no limit a paragraph comes back as its sentences, however long.
   if (captionsOf('One, two, three, four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen.', 1000).length !== 1) fail('negative control: a sentence was cut with no limit to cut it for');
 }
