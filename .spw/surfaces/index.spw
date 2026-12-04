@@ -81,6 +81,7 @@
   }
   grammar_and_theory: {
     &spw_architecture: ~"./spw-architecture.spw"
+    &walk_tooling: ~"./walk-tooling.spw#lore_land_surfaces_walk_tooling"
     &spw_play: ~"./spw-play.spw"
     &spw_stress: ~"./spw-stress.spw"
     &ast_play: ~"./ast-play.spw"

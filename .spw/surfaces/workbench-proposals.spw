@@ -141,6 +141,36 @@
   }
 }
 
+#>workbench_legacy_tree_probes
+^"legacy_tree_probes"{
+  .date: "2026-12-04"
+  .observed_at: "39bea1be (lore.land pin)"
+  .status: "Proposed for Workbench"
+  &platform: ~"./platform.spw#phase_04"
+  &walks: ~"./prepositional-walks.spw#lore_land_surfaces_prepositional_walks"
+
+  quoted_potential: {
+    observed: "Both ~\"guards\"{ x: 1 } and ~\"next stop\"{ x: 1 } read whole and produce PathRef terms. In the older lore.land surfaces, the quoted words were labels and the bodies were potential blocks. The resolver looked for files named guards and next stop."
+    current_forms: "Use ~guards{ x: 1 } for an identifier label and ~[\"next stop\"]{ x: 1 } for a quoted frame value."
+    proposal: "Document this distinction in the grammar. Add a lint diagnostic for an unresolved bare-name PathRef with an attached body. Point authors to the two existing operation forms and suggest an explicit ./ prefix when a local path was intended."
+    acceptance: [
+      "The diagnostic points to the quoted token. The two suggested operation forms parse whole and preserve the body.",
+      "A working ~\"guards\" reference to a real extensionless file remains valid. A real ~\"./guards.spw#guards\" reference followed by a body retains its PathRef."
+    ]
+  }
+
+  anchors_in_ordered_frames: {
+    specimen: "^\"phases\"[\n  #>phase_04\n  ^phase[04: \"Social\"]{ x: 1 }\n]"
+    observed: "The parser keeps the #> particle in the frame and sourceDeclaresAnchor accepts it. resolveFragment leaves it unbound. The same specimen in a braced body binds to phase 04."
+    proposal: "Bind a frame-level deixis particle to the next content item in that frame, matching the existing sequence rule. Use that binding and its span for Workbench navigation and expansion. Report a declared but unbound explicit anchor separately from a missing anchor or a conventional field handle."
+    acceptance: [
+      "The specimen resolves to the phase expression and expands only that expression.",
+      "A particle followed by the frame closer reports unbound. It cannot bind to a later item outside the frame.",
+      "A following nested frame keeps its own anchors. Existing braced-body bindings and conventional field lookup still resolve."
+    ]
+  }
+}
+
 ^"left_right_gradient_and_step_abstraction"{
   thesis: "Unify the four competing spatial readings across factshift.center and spw-workbench (Where vs How, Opening vs Closing Brace, Objective vs Subjective, and Prefix Arms vs Postfix Discharges) into a single Contravariant-to-Covariant Frame Gradient."
   unified_polarity: {

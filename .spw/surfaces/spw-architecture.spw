@@ -57,6 +57,7 @@
 ]
 
 ^room_walks{
+  &tooling: ~"./walk-tooling.spw#lore_land_surfaces_walk_tooling"
   &source: ~"./prepositional-walks.spw#lore_land_surfaces_prepositional_walks"
   .example: "^walk[id]{ &with[@companion] ~from[room]{ ~path } ~through[room]{ ~path } ~to[room]{ ~path } }"
   .contract: "Use the workbench AST for operation, frame, body and path reference. The anchor is checked against the chapter mirror and the room label against the chapter JSON. The workbench gives the signature its spoken reading."
