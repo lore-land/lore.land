@@ -245,7 +245,7 @@ import {
 } from './pie/sim/recipes.mjs';
 import { keepRecipeDiscovery, readRecipeDiscoveries, RECIPE_LEDGER_THRESHOLD } from './pie/sim/recipe-book.mjs';
 import { boofInteractionFor } from './pie/story/boof-beats.mjs';
-import { PANTRY_TRADES, planPantryTrade, planBerryMeal } from './pie/sim/pantry.mjs';
+import { PANTRY_TRADES, planPantryTrade, planBerryMeal, pantryNeeds } from './pie/sim/pantry.mjs';
 import { wonderEpisodeFor } from './pie/story/wonder-episodes.mjs';
 import { createAriaMirror } from './pie/sim/aria-mirror.mjs';
 import { initThingsRenderer, registerThingRenderer, unregisterThingRenderer } from './pie/render/things.mjs';
@@ -6686,6 +6686,20 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
   setInterval(paintPauseBtn, 600);
 
   initPantry({ root, nodeOf, trades: PANTRY_TRADES,
+    now: () => {
+      const live = Boolean(run) && ['running', 'paused'].includes(state);
+      const pct = (v) => `${Math.round((v || 0) * 100)}%`;
+      const slices = live && run.recipe?.charges > 0 && RECIPES[run.recipe.id] ? `${run.recipe.charges} × ${RECIPES[run.recipe.id].short || RECIPES[run.recipe.id].name}` : '—';
+      const berries = live ? run.boonberriesHeld : 0;
+      const pinches = live ? run.banePinches : 0;
+      return {
+        live,
+        brief: live ? [berries && `${berries} boonberr${berries === 1 ? 'y' : 'ies'}`, pinches && `${pinches} pinch${pinches === 1 ? '' : 'es'}`].filter(Boolean).join(', ') : '',
+        stock: live ? [['Boonberries', String(berries)], ['Bane pinches', String(pinches)], ['Flour', pct(run.aura)], ['Filling', pct(run.filling)], ['Slices', slices], ['Room', roomNow()?.sigil || '—']] : [],
+        needs: pantryNeeds({ live, berries, pinches, crust: live ? run.aura : 0, filling: live ? run.filling : 0, sigil: live ? roomNow()?.sigil : null, minimum: SLICE_COST,
+          lockedUntil: (id) => (live && tunedOn() && !recipeAvailableInChapter(id, run.chapter) ? Number(RECIPES[id]?.chapter) || 0 : 0) })
+      };
+    },
     read: () => {
       const meal = run ? planBerryMeal(roomNow()?.sigil, run.boonberriesHeld) : null;
       if (!run || !['running', 'paused'].includes(state)) return 'Start a carry to inspect, trade or eat.';

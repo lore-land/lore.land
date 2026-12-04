@@ -123,6 +123,11 @@ const SCENARIOS = [
     await page.ev(`__pieTest.run.banePinches = 1; Array.from(document.querySelectorAll('.pie-pantry button')).find((b) => b.textContent.includes('baneberry pinch')).click()`);
     const pinch = await page.ev(`({ pinches: __pieTest.run.banePinches, scent: __pieTest.run.baneScent, steadied: __pieTest.run.steadied })`);
     if (pinch.pinches !== 0 || pinch.scent !== 12 || pinch.steadied < 4) throw new Error(`the pinch did not set its tradeoff: ${JSON.stringify(pinch)}`);
+    // With nothing saved, the pinch is marked beside its button, and a tap says why and spends nothing.
+    await page.waitFor(`Array.from(document.querySelectorAll('.pie-pantry button[aria-disabled="true"]')).some((b) => b.textContent.includes('baneberry pinch'))`);
+    await page.ev(`Array.from(document.querySelectorAll('.pie-pantry button')).find((b) => b.textContent.includes('baneberry pinch')).click()`);
+    const why = await page.ev(`({ text: document.querySelector('.pie-pantry-status').textContent, scent: __pieTest.run.baneScent, steadied: __pieTest.run.steadied, brief: document.querySelector('.pie-pantry-brief').textContent, stock: document.querySelector('.pie-pantry-stock').textContent })`);
+    if (!/squash a baneberry/i.test(why.text) || !why.stock.includes('Filling')) throw new Error(`a choice not yet to be had did not say why: ${JSON.stringify(why)}`);
     await page.ev(`(() => { const r = __pieTest.run; r.aura = 0.2; r.filling = 0.2; __pieTest.enterChapter(2, { closed: 'carried' }); })()`);
     const warmth = await page.ev(`({ crust: __pieTest.run.aura, filling: __pieTest.run.filling })`);
     if (Math.abs(warmth.crust - 0.26) > 0.001 || Math.abs(warmth.filling - 0.26) > 0.001) throw new Error(`furrow warmth did not travel to the next chapter: ${JSON.stringify(warmth)}`);

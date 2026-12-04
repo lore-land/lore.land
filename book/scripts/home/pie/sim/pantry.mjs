@@ -27,3 +27,31 @@ export function planBerryMeal(sigil, berries) {
   if (!Number.isFinite(berries) || berries < 1 || !sigil || !Object.hasOwn(ROOM_BERRY_MEALS, sigil)) return null;
   return ROOM_BERRY_MEALS[sigil];
 }
+
+/**
+ * What each pantry choice needs that is missing now: '' when it can be had, else the reason in a few words. The
+ * pantry shows the reason beside the choice, so a player sees why before tapping, not after.
+ * @param {{ live: boolean, berries: number, pinches: number, crust: number, filling: number, sigil?: string | null,
+ *   minimum: number, lockedUntil?: (id: string) => number }} now lockedUntil: the chapter a recipe opens in, or 0
+ * @returns {{ eat: string, bane: string, trades: Record<string, string> }}
+ */
+export function pantryNeeds({ live, berries, pinches, crust, filling, sigil = null, minimum, lockedUntil = () => 0 }) {
+  if (!live) {
+    const why = 'Start a carry first.';
+    return { eat: why, bane: why, trades: Object.fromEntries(PANTRY_TRADES.map((t) => [t.id, why])) };
+  }
+  const eat = berries < 1 ? 'No boonberry saved yet: catch one on the road.'
+    : !planBerryMeal(sigil, 1) ? 'Only in a pantry room: ~, *, $ or ?.'
+      : filling < 0.1 ? 'Needs 10% filling.' : '';
+  const bane = pinches < 1 ? 'No pinch saved: squash a baneberry first.' : '';
+  const trades = Object.fromEntries(PANTRY_TRADES.map((t) => {
+    const opens = lockedUntil(t.id);
+    if (opens) return [t.id, `Opens in Chapter ${opens}.`];
+    if (!planPantryTrade(t.id, crust, filling, minimum)) {
+      const short = [crust < t.crust + minimum && 'flour', filling < t.filling + minimum && 'filling'].filter(Boolean).join(' and ');
+      return [t.id, `Not enough ${short} to keep a whole slice after.`];
+    }
+    return [t.id, ''];
+  }));
+  return { eat, bane, trades };
+}

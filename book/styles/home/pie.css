@@ -29,9 +29,44 @@
   color: #33271e;
   font-size: 0.85rem;
 }
-.pie-pantry summary { cursor: pointer; font-weight: 700; }
+.pie-pantry summary { cursor: pointer; font-weight: 700; min-height: 2.75rem; display: flex; align-items: center; gap: 0.25rem; }
+.pie-pantry-brief { font-weight: 400; font-variant-numeric: tabular-nums; opacity: 0.8; }
 .pie-pantry p { margin: 0.5rem 0; }
-.pie-pantry button { display: block; margin: 0.35rem 0; max-width: 100%; text-align: left; }
+/* What is saved, at a glance: a strip of small counts above the choices. */
+.pie-pantry-stock {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: 0.3rem;
+  margin: 0.3rem 0 0.5rem;
+}
+.pie-pantry-stock[hidden] { display: none; }
+.pie-pantry-stock dt { grid-row: auto; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.75; }
+.pie-pantry-stock dd { margin: 0 0 0.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pie-pantry-head { font-weight: 700; font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; margin-block: 0.7rem 0.3rem; }
+.pie-pantry-note { font-size: 0.8rem; opacity: 0.85; }
+.pie-pantry-choice { display: grid; gap: 0.1rem; margin: 0.35rem 0; }
+.pie-pantry button {
+  display: block;
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--pie-film-gold);
+  border-radius: 0.45rem;
+  background: #fffaf0;
+  background-image: none;
+  color: #33271e;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pie-pantry button:hover { background: #fff3d6; }
+.pie-pantry button:focus-visible { outline: 2px solid #33271e; outline-offset: 2px; }
+/* Not yet to be had: still focusable and tappable (a tap says why), but plainly quieter. */
+.pie-pantry button[aria-disabled='true'] { background: transparent; border-style: dashed; color: color-mix(in srgb, #33271e 70%, transparent); }
+.pie-pantry-why { font-size: 0.78rem; color: #6b4f2e; min-height: 0; }
+.pie-pantry-why:empty { display: none; }
+.pie-pantry-inspect { margin-top: 0.6rem; }
+.pie-pantry-status { font-size: 0.82rem; }
 
 body[data-surface='monument'] .pie-main {
   padding-block: clamp(1.2rem, 3vw, 2.4rem) 1rem;
