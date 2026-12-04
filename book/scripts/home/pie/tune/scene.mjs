@@ -193,6 +193,27 @@ export const HANDLES = Object.freeze({
     about: { shelf: 'boon', teach: 'The chapter’s creatures go about their business at the sides, a few at a time, and whoever the page names comes out.' },
     teeming: { shelf: 'honk', teach: 'All of them at once, in twos. The land was always this busy; you were watching the pie.' }
   },
+  garden: {
+    off: { shelf: 'bone', teach: 'The ants keep to their own streets. Berries come up the lanes as the chapter sends them.' },
+    on: { shelf: 'boon', teach: 'Torch-ants run ahead and plant. Walk through pollen and pass their sprouts, and they ripen into boonberries; left alone, into baneberries.' }
+  },
+  dares: {
+    off: { shelf: 'bone', teach: 'No dares. Each chapter is carried as it comes.' },
+    on: { shelf: 'bonk', teach: 'Each chapter asks one thing of its own place, said as it begins. Kept, it is marked on the chapter and counts toward its craft.' }
+  },
+  drill: {
+    none: { shelf: 'bone', teach: 'The road brings what the chapter brings.' },
+    poise: { shelf: 'bone', teach: 'A calmer road with clowns further off: room to hold your lane and throw poised, the porter’s way.' },
+    aim: { shelf: 'bonk', teach: 'More clowns, more glass and more ramps to bank off: the Genie’s exactness.' },
+    footwork: { shelf: 'honk', teach: 'More low things and ditches in the way: the clerk’s quick feet.' },
+    garden: { shelf: 'boon', teach: 'More pollen and the ants plant more often, even with the garden off: the torch-ants’ patience.' },
+    rhythm: { shelf: 'honk', teach: 'More low things on the beat: hop so they pass under you at the top, as the jazz-geese keep time.' },
+    kindness: { shelf: 'boon', teach: 'Clowns, and more clowns. Fill every pip.' }
+  },
+  practice: {
+    counted: { shelf: 'bone', teach: 'What you practise is counted, and nothing more.' },
+    grows: { shelf: 'boon', teach: 'Each craft’s third and fourth rung lends the carry a little of its teacher’s knack.' }
+  },
   boardTrack: {
     line: { shelf: 'bone', teach: 'Every chapter of the book on one line across the top.' },
     ring: { shelf: 'boon', teach: 'Only this book’s thirteen, large enough to count. Books are rings of thirteen; the next ring begins where this one closes.' }

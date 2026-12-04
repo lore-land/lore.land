@@ -25,7 +25,7 @@ export function initHudRenderer({
   scene, skyFor, drawGroundFor, drawRoadside, boardHour, placesOn, shelvesOn, voiceOn,
   conductor, throwFrom, sighted, traceTrajectory, poised,
   cobbles, progress, recipeIdNow, mawAhead, fmtPts,
-  jumpLift, inHang, longK, viewScale, landQuality
+  jumpLift, inHang, longK, viewScale, landQuality, practiceLine = () => ''
 }) {
   let skyTop = 'rgb(243, 237, 225)';
   let warpCanvas = null;
@@ -621,6 +621,16 @@ export function initHudRenderer({
       const closes = ring && i === n - 1 && n === 13;
       ctx.fillStyle = i < at ? colors.gold : i === at ? colors.ink : mix(colors.ink, colors.paper, 0.6);
       ctx.beginPath(); ctx.arc(x0 + step * i, y, i === at ? (ring ? 5.2 : 4.5) : ring ? 3.3 : 2.6, 0, Math.PI * 2); ctx.fill();
+      // A dare kept on this chapter (crafts.mjs): a small gold star over its mark.
+      if (record.dares?.[first + i]) {
+        const sx = x0 + step * i;
+        ctx.save();
+        ctx.fillStyle = colors.gold;
+        ctx.beginPath();
+        for (let p = 0; p < 10; p += 1) { const r = p % 2 ? 1.6 : 3.6; const a = -Math.PI / 2 + (p * Math.PI) / 5; ctx.lineTo(sx + Math.cos(a) * r, y - 9 + Math.sin(a) * r); }
+        ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
       if (closes && i !== at) {
         // The thirteenth closes the ring: an open mark, where the others are full.
         ctx.fillStyle = mix(colors.paper, 'rgb(255, 255, 255)', 0.3);
@@ -662,6 +672,8 @@ export function initHudRenderer({
       const shown = gifts.length > 3 ? [...gifts.slice(0, 3), `+${gifts.length - 3}`] : gifts;
       pill(shown.join(' · '), W / 2, 76, 'center', colors.accent);
     }
+    const practised = practiceLine();
+    if (practised) pill(practised, W - 8, 62, 'right', run.dare?.state === 'kept' ? colors.gold : colors.muted);
     if (run.tally?.mawSeen) pill(`pie ${fmtPts(run.tally.wap)} · mimes ${fmtPts(run.tally.maw)}${run.tally.held ? ' · theirs' : ''}`, 8, 62, 'left', mawAhead() ? '#7a3f9a' : colors.accent);
     ctx.save();
     ctx.strokeStyle = run.sliceReady >= 1 ? colors.gold : mix(colors.ink, colors.paper, 0.6);

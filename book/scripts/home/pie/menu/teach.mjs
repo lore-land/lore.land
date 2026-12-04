@@ -62,6 +62,7 @@ export const SECTION_NARRATIVE = Object.freeze({
   tropes: 'One track winds through the story and the lanes. These are its crossings, as far as you have come along it.',
   trials: 'Things still being tried in the lanes. Each is yours to turn on, and says what it changes before you do.',
   yours: 'Every choice here that is yours and not the book’s, each with its own way back.',
+  practice: 'Everyone in the book is good at something. Practise beside them: each craft is theirs, each chapter dares you one thing.',
   music: 'Every sound handle tips one of the five shelves. Play loud, hushed, or swung — the room listens back.',
   screen: 'Frame the glass for this window so nothing crowds the carrier or hides an incoming sill.',
   controls: 'Place the keys where your hands rest naturally; poise is easier when the reach is honest.',

@@ -77,7 +77,7 @@ const DRAWN = Object.freeze({
   yours: ['What you changed', 'begin', 'Yours'],
   guide: ['Guide', 'book', 'Guide']
 });
-const TAB_WORDS = Object.freeze({ screen: 'Screen', controls: 'Buttons', touch: 'Touch', story: 'Story', reading: 'Reading', cards: 'Cards', board: 'Board', music: 'Sound', cast: 'Cast' });
+const TAB_WORDS = Object.freeze({ practice: 'Practice', screen: 'Screen', controls: 'Buttons', touch: 'Touch', story: 'Story', reading: 'Reading', cards: 'Cards', board: 'Board', music: 'Sound', cast: 'Cast' });
 /* Words a drawn section answers to in the find field, beside its own title. */
 const FIND_WORDS = Object.freeze({
   layouts: 'layout hold thumb desk tablet phone reader comic tactician arranged large print book first board line link share',
@@ -101,7 +101,7 @@ export function initPieSetup({
   CARRIERS, carrierStats, CHARACTERS, MODELS, portraitSVG, hasMet,
   RECIPES, readRecipeDiscoveries, recipeLedger, getRecipeChapter,
   STAGES, getTropes, tropeStage, tropeRevealOn, drawSprite, SPRITE_KINDS,
-  loadSwitches, refreshSwitches, getState, passing, boardHourSays, chapterWords, setStill, refreshColors,
+  loadSwitches, refreshSwitches, getState, passing, boardHourSays, chapterWords, setStill, refreshColors, sceneOf, totalChapters,
   planPanels, settlePlan, suggestHold, holdMini, boardLine, readBoardLine,
   icon, iconForGlyph, teachLine, handsLine, leanSentence, jokeOf,
   loadParser, foundRhythms, unlockMechanics, standing, parseTuningDomains, effectiveDomain, visitSpells,
@@ -140,7 +140,8 @@ export function initPieSetup({
     CARRIERS, carrierStats, CHARACTERS, MODELS, portraitSVG, hasMet,
     STAGES, RECIPES, readRecipeDiscoveries, recipeLedger, getRecipeChapter,
     getTropes, tropeStage, tropeRevealOn, drawSprite, SPRITE_KINDS,
-    loadSwitches, refreshSwitches, getRun, getState, passing, boardHourSays, chapterWords
+    loadSwitches, refreshSwitches, getRun, getState, passing, boardHourSays, chapterWords,
+    sceneOf, totalChapters, currentChapter: () => getRun()?.chapter || getChosenStartChapter()
   });
 
   const coarseQuery = window.matchMedia('(pointer: coarse)');
@@ -1072,7 +1073,8 @@ export function initPieSetup({
       layouts: layoutsBody, tuning: tuningBody, guide: guideBody, yours: yoursBody,
       tropes: () => tabs.tropesBody(followTrope), trials: () => tabs.trialsBody(),
       music: () => musicBody(section.keys), touch: () => touchBody(section.keys), reading: () => readingBody(section.keys),
-      board: () => boardBody(section.keys), cast: () => castBody(section.keys)
+      board: () => boardBody(section.keys), cast: () => castBody(section.keys),
+      practice: () => [...tabs.practiceBody((id) => setChoice('drill', id)), nodeOf('p', 'pie-setup-subhead', 'How practice works'), ...listed(section.keys)]
     }[section.id] || (() => listed(section.keys)))();
     if (!SECTIONS.some((section) => section.id === activeGroup)) activeGroup = 'layouts';
 

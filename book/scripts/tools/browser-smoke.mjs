@@ -21,7 +21,7 @@ import { TOTAL_CHAPTERS } from '../modules/book-extent.mjs';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 /* Reaches the game's closure as the file is served. The repository carries no test hook. */
 const HOOK_AT = '  const update = (rawDt) => {';
-const HOOK = 'window.__pieTest = { get run() { return run; }, get state() { return state; }, get board() { return board; }, actOutChain: (f) => actOutChain(f), scheme: () => scheme(), enterChapter: (...a) => enterChapter(...a), closeLeg: () => closeLeg(), knock: (t) => knock(t), setClock: (iso) => { seasonClock = () => new Date(iso); }, paste: (t) => pasteSpell(t), carrier: (id) => { run.carrier = carrierById(id); }, jump: () => jump(), laneX: (l) => laneX(l), ring: (...a) => spawnRing(...a), get levels() { return levelData; }, allowed: (k) => allowed(k), makeThing: (kind, lane) => makeThing(kind, lane), spawnRow: () => spawnRow(), tension: () => legTension(), progress: () => progress(), bakeRecipe: (...a) => bakeRecipe(...a) };\n';
+const HOOK = 'window.__pieTest = { makeThing: (k, l) => makeThing(k, l), get run() { return run; }, get state() { return state; }, get board() { return board; }, actOutChain: (f) => actOutChain(f), scheme: () => scheme(), enterChapter: (...a) => enterChapter(...a), closeLeg: () => closeLeg(), knock: (t) => knock(t), setClock: (iso) => { seasonClock = () => new Date(iso); }, paste: (t) => pasteSpell(t), carrier: (id) => { run.carrier = carrierById(id); }, jump: () => jump(), laneX: (l) => laneX(l), ring: (...a) => spawnRing(...a), get levels() { return levelData; }, allowed: (k) => allowed(k), makeThing: (kind, lane) => makeThing(kind, lane), spawnRow: () => spawnRow(), tension: () => legTension(), progress: () => progress(), bakeRecipe: (...a) => bakeRecipe(...a) };\n';
 const SWITCHES = { cohort: 'returning', choices: { 'way-through': 'on', reasons: 'on' }, tried: [], resolved: { 'way-through': 'on', reasons: 'on' } };
 /* A new player's story cards stop the clock. */
 const PLAYER = { best: 1, runs: 3, view: { story: false, zen: true, focusOnPlay: false }, sound: false, met: [], cards: [] };
@@ -878,6 +878,75 @@ const SCENARIOS = [
     await page.waitFor(`/%mini_tempo\\[1\\.0?5\\]/.test(document.querySelector('[data-pie-bench-spells]').value)`, { timeoutMs: 8000 });
     const spells = await page.ev(`document.querySelector('[data-pie-bench-spells]').value`);
     if (!/%perspective_warp\[1\.4\]/.test(spells)) throw new Error(`dragging a neighbour reset a waiting dial: ${spells}`);
+  }],
+  ['the garden: ants plant ahead, pollen dusts the carrier, and a sprout ripens by what was done on the way to it', async (page) => {
+    await page.setViewport(1200, 900);
+    await seed(page, { 'lore.pie.v1': { ...PLAYER, view: { ...PLAYER.view, garden: 'on' } } });
+    await page.goto('/pie/?chapter=6');
+    await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-card-action]')`);
+    await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
+    await page.waitFor(`__pieTest.state === 'running' && __pieTest.run?.leg`);
+    // The ants come of their own accord.
+    await page.ev(`(() => { const r = __pieTest.run; r.breath = 0; r.garden.plantIn = 0; })()`);
+    await page.waitFor(`__pieTest.run.things.some((t) => t.kind === 'sprout')`, { timeoutMs: 8000 });
+    // One sprout tended, one not: the carrier dusted and walked past the first; the second planted far off and left.
+    const got = await page.ev(`(async () => {
+      const r = __pieTest.run;
+      r.things = r.things.filter((t) => t.kind !== 'sprout');
+      const near = { kind: 'sprout', lane: r.lane, x: r.x, home: r.x, y: r.y - 230, w: 20, h: 20, fatal: false, ghost: true, born: r.t, range: 0, growth: 0 };
+      const far = { kind: 'sprout', lane: r.lane, x: r.x, home: r.x, y: r.y - 240, w: 20, h: 20, fatal: false, ghost: true, born: r.t, range: 0, growth: 0 };
+      r.things.push(near);
+      r.garden.bees = [];
+      r.garden.dusted = 4;
+      await new Promise((ok) => setTimeout(ok, 1200));
+      r.garden.dusted = 0;
+      r.garden.bees = [];
+      far.x = r.x + 200; far.y = r.y - 260;
+      r.things.push(far);
+      r.garden.bees = [];
+      await new Promise((ok) => setTimeout(ok, 1800));
+      return { near: near.kind, nearPollinated: Boolean(near.pollinated), far: far.kind, farPollinated: Boolean(far.pollinated), events: r.legEvents };
+    })()`);
+    if (got.near !== 'berry' || !got.nearPollinated) throw new Error(`a sprout tended did not ripen into a boonberry: ${JSON.stringify(got)}`);
+    if (got.far !== 'baneberry' || got.farPollinated) throw new Error(`a sprout left alone did not turn bane: ${JSON.stringify(got)}`);
+    if (!(got.events.pollinated >= 1) || !(got.events.went_bane >= 1)) throw new Error(`the leg did not count the garden: ${JSON.stringify(got.events)}`);
+    // Pollen underfoot dusts, and brings bees.
+    const dusted = await page.ev(`(async () => { const r = __pieTest.run; r.garden.dusted = 0; r.garden.bees = []; r.things = r.things.filter((t) => t.y < 0); const p = __pieTest.makeThing('pollen', r.lane); p.x = r.x; p.y = r.y - 18; r.things.push(p); await new Promise((ok) => setTimeout(ok, 400)); return { dusted: r.garden.dusted, bees: r.garden.bees.length, state: __pieTest.state }; })()`);
+    if (!(dusted.dusted > 0) || dusted.bees < 2 || dusted.state !== 'running') throw new Error(`pollen did not dust the carrier and bring bees, or knocked: ${JSON.stringify(dusted)}`);
+    const { exceptions } = page.problems();
+    if (exceptions.length) throw new Error(`the garden threw: ${JSON.stringify(exceptions).slice(0, 300)}`);
+  }],
+  ['practice: a craft counts what the carry does, a rung reached lends its knack, a drill bends the road, and a dare is kept on its chapter', async (page) => {
+    await page.setViewport(1200, 900);
+    await seed(page, { 'lore.pie.v1': { ...PLAYER, view: { ...PLAYER.view, dares: 'on', practice: 'grows', drill: 'kindness' }, crafts: { poise: 29 } } });
+    await page.goto('/pie/?chapter=6');
+    await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-card-action]')`);
+    await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
+    await page.waitFor(`__pieTest.state === 'running' && __pieTest.run?.dare`);
+    const dare = await page.ev(`__pieTest.run.dare`);
+    if (dare.chapter !== 6 || !dare.says) throw new Error(`Chapter Six asked no dare: ${JSON.stringify(dare)}`);
+    // A kindness drill brings clowns: count them over the same seeded rows, drilled and not.
+    const clowns = await page.ev(`(() => { const t = __pieTest; const dice = Math.random; let seed = 11; Math.random = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }; let n = 0; try { for (let i = 0; i < 600; i += 1) { t.run.things = []; t.run.breath = 0; t.spawnRow(); n += t.run.things.filter((x) => x.kind === 'clown').length; } } finally { Math.random = dice; } return n; })()`);
+    // Practice reaches the third rung of poise mid-carry: a poised throw is counted, and the pie poises sooner from then.
+    const poise = await page.ev(`(() => { const r = __pieTest.run; r.legEvents.poised_throw = 0; const before = JSON.parse(localStorage.getItem('lore.pie.v1')).crafts.poise; r.stillT = 5; r.wobble = 0; r.hurtT = 0; r.sliceReady = 1; document.dispatchEvent(new KeyboardEvent('keydown', { key: 'x', bubbles: true })); return { before, legs: r.legEvents.poised_throw }; })()`);
+    await page.waitFor(`JSON.parse(localStorage.getItem('lore.pie.v1')).crafts.poise >= 30`, { timeoutMs: 5000 });
+    // The dare: kept by its count, marked on the chapter, and practised.
+    await page.ev(`(() => { const r = __pieTest.run; const d = r.dare; if (d.fails) { d.from = -100; } else { r.legEvents[d.counts] = d.need; } })()`);
+    await page.waitFor(`__pieTest.run.dare.state === 'kept'`, { timeoutMs: 5000 });
+    const kept = await page.ev(`JSON.parse(localStorage.getItem('lore.pie.v1')).dares`);
+    if (kept['6'] !== dare.id) throw new Error(`the dare was not kept on Chapter Six: ${JSON.stringify(kept)}`);
+    await seed(page, { 'lore.pie.v1': { ...PLAYER, view: { ...PLAYER.view, drill: 'none' } } });
+    await page.goto('/pie/?chapter=6');
+    await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-card-action]')`);
+    await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
+    await page.waitFor(`__pieTest.state === 'running' && __pieTest.run?.leg`);
+    const plain = await page.ev(`(() => { const t = __pieTest; const dice = Math.random; let seed = 11; Math.random = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }; let n = 0; try { for (let i = 0; i < 600; i += 1) { t.run.things = []; t.run.breath = 0; t.spawnRow(); n += t.run.things.filter((x) => x.kind === 'clown').length; } } finally { Math.random = dice; } return n; })()`);
+    if (!(clowns > plain * 1.6)) throw new Error(`a kindness drill brought ${clowns} clowns in 600 rows, against ${plain} undrilled`);
+    if (poise.legs !== 1) throw new Error(`a poised throw was not counted: ${JSON.stringify(poise)}`);
+    // Setup shows it: the crafts, the drill, the dare strip.
+    await setupAt(page, 'practice');
+    const panel = await page.ev(`(() => ({ crafts: document.querySelectorAll('.pie-setup-craft').length, dares: document.querySelectorAll('.pie-setup-dares li').length, rows: [...document.querySelectorAll('.pie-setup-panel [data-row]')].map((r) => r.dataset.row) }))()`);
+    if (panel.crafts !== 6 || panel.dares < 26 || !['dares', 'drill', 'practice'].every((k) => panel.rows.includes(k))) throw new Error(`Setup's Practice is not whole: ${JSON.stringify(panel)}`);
   }],
   ['a chain acts out its edge: a march called, glass ahead', async (page) => {
     await page.setViewport(1200, 900);

@@ -39,7 +39,8 @@ export const readStore = (key) => {
  * they had (the continuity promise), a new one gets the board as it is now meant to be met. */
 export const NEWCOMER = Object.freeze({
   swipeUp: 'hop', panels: 'auto', cardPace: 'breath', music: 'groove', themes: 'themes', cues: 'shaped',
-  boardEdge: 'dressed', boardTrack: 'ring', boardSill: 'named', wildlife: 'about'
+  boardEdge: 'dressed', boardTrack: 'ring', boardSill: 'named', wildlife: 'about',
+  garden: 'on', dares: 'on', practice: 'grows'
 });
 /* Kept by their own rules below, not by the table: a size may be any pinch, the story's place is two keys. */
 const BY_HAND = new Set(['size', 'flowSize', 'storyAt', 'hand']);
@@ -120,6 +121,9 @@ export function readRecord({ TEXTURES, ALLOWED }) {
       roomsCast: counts(parsed.roomsCast),
       bests: counts(parsed.bests),
       reactions: counts(parsed.reactions),
+      // Practice by craft (crafts.mjs), and the dare kept on each chapter, by its id.
+      crafts: counts(parsed.crafts),
+      dares: Object.fromEntries(Object.entries(obj(parsed.dares)).filter(([n, id]) => /^\d{1,2}$/.test(n) && typeof id === 'string' && /^[a-z_]{1,40}$/.test(id))),
       view: readView(parsed.view, { newcomer: !Number(parsed.runs), ALLOWED }),
       sound: parsed.sound !== false
     };
@@ -127,7 +131,7 @@ export function readRecord({ TEXTURES, ALLOWED }) {
     return {
       best: 0, runs: 0, waps: 0, bestWaps: 0, causes: {}, carriers: {},
       perfects: 0, satisfied: 0, shared: 0, sweetened: 0, foils: 0, reached: 0, wasted: 0, eggs: 0, kept: 0,
-      lore: [], met: [], cards: [], qa: [],
+      lore: [], met: [], cards: [], qa: [], crafts: {}, dares: {},
       view: { seat: 'new', story: true, zen: false, hand: 'right', show: 'off', swipeUp: 'hop', panels: 'auto', wide: 'window', cardPace: 'breath', cues: 'shaped' },
       sound: true
     };

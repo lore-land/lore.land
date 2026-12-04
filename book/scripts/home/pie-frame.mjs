@@ -173,7 +173,12 @@ export const SETUP = Object.freeze([
   ['carrier', 'Under the hat', [['lot', 'By lot'], ['figure', 'The figure'], ['porter', 'Porter'], ['clerk', 'Clerk'], ['genie', 'Genie'], ['clown', 'Clown'], ['washer', 'Washer-up']], 'lot'],
   ['hat', 'The hat', [['moves', 'May move on'], ['stays', 'Stays put'], ['turns', 'Every chapter']], 'moves'],
   ['road', 'The road', [['gentle', 'Gentle'], ['written', 'As written'], ['busy', 'Busy']], 'written'],
-  ['clowns', 'Clowns', [['few', 'A few'], ['written', 'As written'], ['many', 'A crowd']], 'written']
+  ['clowns', 'Clowns', [['few', 'A few'], ['written', 'As written'], ['many', 'A crowd']], 'written'],
+  ['garden', 'The garden', [['off', 'Off'], ['on', 'Ants plant']], 'off'],
+  // Practice: what the road asks of you, and what it bends toward.
+  ['dares', 'Dares', [['off', 'Off'], ['on', 'One a chapter']], 'off'],
+  ['drill', 'Drill', [['none', 'None'], ['poise', 'Poise'], ['aim', 'Aim'], ['footwork', 'Footwork'], ['garden', 'Garden'], ['rhythm', 'Rhythm'], ['kindness', 'Kindness']], 'none'],
+  ['practice', 'Practice', [['counted', 'Counted'], ['grows', 'Grows']], 'counted']
 ]);
 
 /* The sheet in sections, each with its icon (icons.mjs). Every SETUP row belongs to one section. */
@@ -187,7 +192,8 @@ export const SETUP_GROUPS = Object.freeze([
   ['cards', 'Cards and captions', 'cards', ['cardPace', 'caption']],
   ['board', 'The board', 'panels', ['boardInk', 'boardHour', 'boardEdge', 'wildlife', 'boardTrack', 'boardSill', 'motion']],
   ['music', 'Music and rhythm', 'sound', ['music', 'themes', 'glow', 'feel', 'swing', 'voicing', 'motifCues', 'songSpace', 'mix', 'ear', 'cues', 'wap', 'steps', 'hopSound']],
-  ['cast', 'The company', 'hands', ['carrier', 'hat', 'road', 'clowns']]
+  ['cast', 'The company', 'hands', ['carrier', 'hat', 'road', 'clowns', 'garden']],
+  ['practice', 'Practice', 'play', ['dares', 'drill', 'practice']]
 ]);
 
 /* Setup's chapters: the sections above and the drawn ones (layouts, tuning, tropes, trials, yours, guide), in the
@@ -198,7 +204,7 @@ export const SETUP_CHAPTERS = Object.freeze([
   ['telling', 'Telling', 'How the book reads', ['story', 'reading', 'cards']],
   ['room', 'Room', 'How the board looks and sounds', ['board', 'music', 'tuning']],
   ['company', 'Company', 'Who and what is on the road', ['cast', 'tropes', 'trials']],
-  ['ledger', 'Ledger', 'What you changed, and the guide', ['yours', 'guide']]
+  ['ledger', 'Ledger', 'What you practise, what you changed, and the guide', ['practice', 'yours', 'guide']]
 ]);
 
 /* ─── How a screen is held: each a set of choices made at once, drawn, and said as Spw ───

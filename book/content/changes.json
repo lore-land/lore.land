@@ -2,6 +2,15 @@
   "note": "Reader-facing release notes for returning readers (modules/reading-switches.mjs). Newest first. Plain words, no internals.",
   "releases": [
     {
+      "release": "2026_12_03.C",
+      "date": "2026-12-03",
+      "notes": [
+        "A garden in the lanes. Torch-ants run ahead of the pie and plant. Walk through a pile of pollen and, while the dust lasts, pass close to their sprouts: tended, a sprout ripens into a boonberry; left alone, into a baneberry. Bees come to the pollen and fly to the sprouts you cannot reach, more of them under the jazz feel. Three in one dusting is a chorus. New players have it; if you have played before, turn it on in Setup, under Company.",
+        "Practice. Six crafts, each taught by someone in the book: poise by the porter, aim by the Genie, footwork by the feast clerk, gardening by the torch-ants, rhythm by Boof, kindness by the clowns. What you do in the lanes counts toward them, and with Practice set to grow, the third and fourth rungs lend the carry a little of each teacher’s knack. Setup, under Ledger.",
+        "Drills bend a visit’s road toward one craft. Dares: each chapter asks one thing of its own place as it begins; kept, it is marked with a star on the chapter track. New players are asked; if you have played before, turn Dares on under Ledger, Practice."
+      ]
+    },
+    {
       "release": "2026_12_03.B",
       "date": "2026-12-03",
       "notes": [

@@ -1,5 +1,5 @@
 // scripts/script.mjs
-import { withCacheContext } from './modules/cache-context.mjs?v=2026_12_03.B';
+import { withCacheContext } from './modules/cache-context.mjs?v=2026_12_03.C';
 import { createLoadLifecycle } from './modules/load-lifecycle.mjs?v=2026_11_16.B';
 import { renderChapterBody, renderChapterCoda, padChapterNumber } from './modules/chapter-render.mjs?v=2026_12_03.A';
 import { TOTAL_CHAPTERS } from './modules/book-extent.mjs';

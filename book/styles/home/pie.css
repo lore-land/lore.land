@@ -7470,3 +7470,99 @@ html.pie-settling .pie-voyage {
   justify-self: start;
   font: 0.68rem var(--font-family-heading, monospace);
 }
+
+/* ─── Practice (⚙ Setup › Ledger › Practice): six crafts and the chapters' dares ─── */
+.pie-setup-crafts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.45rem;
+}
+
+@container pie-setup (min-width: 40rem) {
+  .pie-setup-crafts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.pie-setup-craft {
+  display: grid;
+  grid-template-columns: 2.9rem minmax(0, 1fr);
+  gap: 0.2rem 0.6rem;
+  align-items: start;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--hub-line);
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--hub-paper) 55%, var(--hub-panel));
+}
+
+.pie-setup-craft.is-drilled {
+  border: 2px solid var(--hub-ink);
+  background: color-mix(in srgb, var(--hub-gold) 18%, var(--hub-panel));
+}
+
+.pie-setup-craft-face { grid-row: 1 / span 3; line-height: 0; }
+.pie-setup-craft-face svg { width: 2.75rem; height: 2.75rem; }
+
+.pie-setup-craft-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 0.5rem;
+}
+
+.pie-setup-craft-head b { font: 700 0.76rem var(--font-family-heading, monospace); }
+.pie-setup-craft-head small { font: 0.66rem var(--font-family-heading, monospace); color: var(--hub-muted); }
+
+.pie-setup-craft-bar {
+  display: block;
+  height: 0.34rem;
+  border-radius: 1rem;
+  background: linear-gradient(90deg, var(--hub-gold) calc(var(--share) * 100%), color-mix(in srgb, var(--hub-ink) 12%, transparent) 0);
+}
+
+.pie-setup-craft-rungs { display: flex; gap: 0.25rem; }
+.pie-setup-craft-rungs i { width: 0.55rem; height: 0.55rem; border-radius: 50%; border: 1px solid var(--hub-muted); }
+.pie-setup-craft-rungs i.is-reached { border-color: var(--hub-gold); background: var(--hub-gold); }
+
+.pie-setup-craft-why,
+.pie-setup-craft-how {
+  grid-column: 1 / -1;
+  margin: 0;
+  font: 0.8rem/1.4 var(--font-family-body, Georgia, serif);
+}
+
+.pie-setup-craft-why { font-style: italic; color: var(--hub-muted); }
+
+.pie-setup-craft-perks {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-inline-start: 1rem;
+  font: 0.76rem/1.35 var(--font-family-body, Georgia, serif);
+  color: var(--hub-muted);
+}
+
+.pie-setup-craft-perks li.is-earned { color: var(--hub-ink); }
+.pie-setup-craft-perks li.is-lent { color: var(--hub-ink); font-weight: 600; }
+.pie-setup-craft-perks li.is-lent::marker { content: '✦ '; color: var(--hub-gold); }
+.pie-setup-craft > .pie-setup-give { grid-column: 1 / -1; justify-self: start; }
+
+.pie-setup-dares {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pie-setup-dares li {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--hub-line);
+  border-radius: 0.3rem;
+  font: 600 0.6rem var(--font-family-heading, monospace);
+  color: var(--hub-muted);
+}
+
+.pie-setup-dares li.is-kept { background: var(--hub-gold); border-color: var(--hub-gold); color: var(--hub-ink); }
+.pie-setup-dares li.is-here { outline: 2px solid var(--hub-ink); outline-offset: 1px; color: var(--hub-ink); }

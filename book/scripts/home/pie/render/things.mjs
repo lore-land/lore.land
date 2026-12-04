@@ -1406,7 +1406,8 @@ export function initThingsRenderer({
     }
     if (thing.isNew && !thing.wapped && !thing.knocked && !thing.cleared && run && thing.y < run.y - 20) {
       const tx = WIDE.has(thing.kind) ? W / 2 : thing.x;
-      const ty = thing.y - thing.h / 2 - (WIDE.has(thing.kind) ? 18 : 14);
+      // A wonder wears its name on a slip above it: the badge sits above the name.
+      const ty = thing.y - thing.h / 2 - (WIDE.has(thing.kind) ? 18 : thing.kind === 'wonder' ? 30 : 14);
       ctx.save();
       ctx.font = '800 8px "JetBrainsMono", ui-monospace, monospace';
       const tw = ctx.measureText('NEW').width + 8;

@@ -10,6 +10,8 @@
  * section that reads a field the contract does not have.
  */
 
+import { CRAFTS, RUNGS, perksOf, standingOf, dareFor } from '../sim/crafts.mjs';
+
 /**
  * @typedef {{
  *   id: string,
@@ -71,7 +73,10 @@
  *   passing: () => { para?: { text?: string }, leg: { n: number } } | null,
  *   boardHourSays: () => string,
  *   chapterWords: (n: number) => string,
- *   cabinetVoyage: HTMLElement | null
+ *   cabinetVoyage: HTMLElement | null,
+ *   sceneOf: (n: number) => string,
+ *   totalChapters: number,
+ *   currentChapter: () => number
  * }} SetupTabsDeps
  * @typedef {{
  *   specimen: () => HTMLElement,
@@ -82,7 +87,8 @@
  *   tropesBody: (onFollow: (id: string, name: string) => void) => HTMLElement[],
  *   trialsBody: () => HTMLElement[],
  *   applyLook: () => void,
- *   canonFor: (key: string) => HTMLElement | null
+ *   canonFor: (key: string) => HTMLElement | null,
+ *   practiceBody: (onDrill: (id: string) => void) => HTMLElement[]
  * }} SetupTabs
  */
 
@@ -136,7 +142,7 @@ export function initSetupTabs({
   STAGES, RECIPES, readRecipeDiscoveries, recipeLedger, getRecipeChapter,
   getTropes, tropeStage, tropeRevealOn, drawSprite, SPRITE_KINDS,
   loadSwitches, refreshSwitches,
-  getRun, getState, passing, boardHourSays, chapterWords, cabinetVoyage
+  getRun, getState, passing, boardHourSays, chapterWords, cabinetVoyage, sceneOf, totalChapters, currentChapter
 }) {
   /* ─── How it reads: the passage now passing, set as the choices have it ─── */
   const specimen = () => {
@@ -480,6 +486,74 @@ export function initSetupTabs({
     return trope ? canonLine(trope) : null;
   };
 
+  /* ─── Practice: six crafts, each taught by someone in the book, and the dares the chapters ask ─── */
+  /** @param {(id: string) => void} onDrill */
+  const practiceBody = (onDrill) => {
+    /** @type {Record<string, number>} */
+    const counts = /** @type {any} */ (record).crafts || {};
+    /** @type {Record<string, string>} */
+    const kept = /** @type {any} */ (record).dares || {};
+    const grows = setting('practice') === 'grows';
+    const drill = String(setting('drill'));
+    const lent = perksOf(counts, { grows });
+    const list = nodeOf('div', 'pie-setup-crafts');
+    CRAFTS.forEach((craft) => {
+      const st = standingOf(counts[craft.id] || 0);
+      const card = nodeOf('div', `pie-setup-craft${drill === craft.id ? ' is-drilled' : ''}`);
+      card.dataset.craft = craft.id;
+      const face = nodeOf('span', 'pie-setup-craft-face');
+      face.innerHTML = portraitSVG(craft.teacher, { size: 44, met: true, mood: st.rung >= 2 ? 'glad' : 'calm' });
+      const head = nodeOf('span', 'pie-setup-craft-head');
+      head.append(nodeOf('b', '', craft.name), nodeOf('small', '', `${st.name} · ${st.count}${st.next != null ? ` of ${st.next}` : ''}`));
+      const bar = nodeOf('i', 'pie-setup-craft-bar');
+      bar.style.setProperty('--share', String(Math.round(st.share * 100) / 100));
+      bar.setAttribute('role', 'img');
+      bar.setAttribute('aria-label', `${craft.name}: ${st.name}${st.next != null ? `, ${st.count} of ${st.next} to the next rung` : ''}`);
+      const rungs = nodeOf('span', 'pie-setup-craft-rungs');
+      RUNGS.slice(1).forEach((need, i) => rungs.append(nodeOf('i', st.count >= need ? 'is-reached' : '')));
+      const perks = nodeOf('ul', 'pie-setup-craft-perks');
+      craft.perks.forEach((p, i) => {
+        const earned = st.rung >= i + 2;
+        const li = nodeOf('li', earned ? (grows ? 'is-lent' : 'is-earned') : '', p);
+        li.title = earned ? (grows ? 'Lent to every carry' : 'Earned; lent when Practice is set to grow') : `At the ${['', '', 'third', 'fourth'][i + 2]} rung`;
+        perks.append(li);
+      });
+      const go = nodeOf('button', 'pie-setup-give', drill === craft.id ? 'Drilling' : 'Drill this');
+      go.type = 'button';
+      go.dataset.key = 'drill';
+      go.dataset.value = craft.id;
+      go.setAttribute('aria-pressed', drill === craft.id ? 'true' : 'false');
+      go.addEventListener('click', () => onDrill(drill === craft.id ? 'none' : craft.id));
+      card.append(face, head, bar, rungs, nodeOf('p', 'pie-setup-craft-why', craft.why), nodeOf('p', 'pie-setup-craft-how', craft.practise), perks, go);
+      list.append(card);
+    });
+    // The dares, one a chapter, from its own place: the kept ones marked, the one in hand said.
+    const strip = nodeOf('ol', 'pie-setup-dares');
+    let keptCount = 0;
+    const here = currentChapter();
+    for (let n = 1; n <= totalChapters; n += 1) {
+      const dare = dareFor(n, sceneOf(n));
+      const done = kept[n] === dare.id;
+      if (done) keptCount += 1;
+      const li = nodeOf('li', `${done ? 'is-kept' : ''}${n === here ? ' is-here' : ''}`.trim(), String(n));
+      li.title = `${chapterWords(n)}: ${dare.says}${done ? ' Kept.' : ''}`;
+      strip.append(li);
+    }
+    const now = dareFor(here, sceneOf(here));
+    const said = nodeOf('p', 'pie-setup-note', `${keptCount} of ${totalChapters} dares kept. ${chapterWords(here)} asks: ${now.says}${setting('dares') === 'on' ? '' : ' Turn Dares on below to be asked as each chapter begins.'}`);
+    const lentNote = nodeOf('p', 'pie-setup-note', grows
+      ? `Practice grows: ${Object.values(lent).filter((v, i) => v !== Object.values(perksOf({}))[i]).length ? 'the rungs reached lend the carry a little of their teacher’s knack.' : 'nothing is lent yet; the third rung of any craft is the first that lends.'}`
+      : 'Practice is counted. Set it to grow below, and the third and fourth rungs lend the carry a little of each teacher’s knack.');
+    return [
+      nodeOf('p', 'pie-setup-subhead', 'Crafts'),
+      lentNote,
+      list,
+      nodeOf('p', 'pie-setup-subhead', 'Dares'),
+      said,
+      strip
+    ];
+  };
+
   /** Apply the reading and board choices to the voyage: attributes the stylesheet reads, and two sizes. */
   const applyLook = () => {
     if (!cabinetVoyage) return;
@@ -494,5 +568,5 @@ export function initSetupTabs({
     cabinetVoyage.style.setProperty('--caption-scale', String(setting('captionSize')));
   };
 
-  return { specimen, inkCards, hourLine, castBody, othersBody, tropesBody, trialsBody, applyLook, canonFor };
+  return { specimen, inkCards, hourLine, castBody, othersBody, tropesBody, trialsBody, applyLook, canonFor, practiceBody };
 }
