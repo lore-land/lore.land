@@ -1,0 +1,43 @@
+# Prepositional walks through the book
+#>lore_land_surfaces_prepositional_walks
+#:surface #!navigation
+#:layer #!pragmatics
+#:status #!working
+
+~<rationale>{
+  A chapter address says where. A walk says how one arrives: from an observation, with someone or something that changes the reading, through other rooms, to a return. Each stop points to an anchored chapter mirror and selects a room by the label in its signature. The reader can start on any of the ordinary chapter pages.
+}
+
+^contract{
+  &arcs: ~"./arcs.spw#lore_land_surfaces_arcs"
+  &rooms: ~"./rooms.spw#lore_land_surfaces_rooms"
+  &continues: ~"./boonhonk-field.spw"
+  .form: "^walk[id]{ &with[@companion] ~from[room]{ ~path } ~through[room]{ ~path } ~to[room]{ ~path } }"
+  .with: "A person, creature, or thing to follow. More than one can share the frame. This is a reading invitation."
+  .through: "A walk may turn back in chapter order. It does not change the book's normal Continue."
+  .authority: "The anchor names the Spw chapter mirror. The frame selects a room by its canonical signature label. The chapter JSON remains the prose and room authority."
+  .reading: "npm run spw:walk lists the walks. Give it an id for room links and the workbench's spoken reading. Strict lint checks the shapes and stops."
+}
+
+^walk[call_and_answer]{
+  &with[@boof, @the_fool]
+  ~from[listening_thicket]{ ~"../chapters/02.spw#chapter_02" }
+  ~through[trapdoor]{ ~"../chapters/08.spw#chapter_08" }
+  ~through[silent_rope]{ ~"../chapters/18.spw#chapter_18" }
+  ~to[hallway_brass]{ ~"../chapters/26.spw#chapter_26" }
+}
+
+^walk[who_can_pass]{
+  &with[@porter, @mime]
+  ~from[parcel_gate]{ ~"../chapters/15.spw#chapter_15" }
+  ~through[tide_sill]{ ~"../chapters/20.spw#chapter_20" }
+  ~through[arch_courtesy]{ ~"../chapters/25.spw#chapter_25" }
+  ~to[uneven_slice]{ ~"../chapters/26.spw#chapter_26" }
+}
+
+^walk[what_the_record_keeps]{
+  &with[@the_record]
+  ~from[blank_ledger]{ ~"../chapters/17.spw#chapter_17" }
+  ~through[double_shutter]{ ~"../chapters/24.spw#chapter_24" }
+  ~to[three_records]{ ~"../chapters/15.spw#chapter_15" }
+}

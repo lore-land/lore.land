@@ -39,6 +39,7 @@
     &troupes: ~"./troupes.spw"
     &boonhonk_field: ~"./boonhonk-field.spw"
     &arcs: ~"./arcs.spw"
+    &prepositional_walks: ~"./prepositional-walks.spw#lore_land_surfaces_prepositional_walks"
     &bazongas: ~"./bazongas.spw"
     &realm_powers: ~"./realm-powers.spw"
     &dragon_egg: ~"./dragon-egg.spw"

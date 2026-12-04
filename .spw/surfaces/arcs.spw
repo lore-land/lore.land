@@ -2,7 +2,7 @@
 # A design surface (2026-12-04) for arcs a reader can make, find and pass on, and for highlights that can say why they
 # are lit. Builds on the fold address (?fold=<expression>, fold-and-materials.spw), the share-a-section infrastructure,
 # the boonhonk field (boonhonk-field.spw), the material model and the depth ladder in every new surface. Nothing here is
-# built yet: it names the grammar and the guards so a slice can build it.
+# built in the reader yet. The prepositional walk surface is the checked, author-facing subset.
 #>lore_land_surfaces_arcs
 #:surface #!mechanic
 #:layer #!pragmatics
@@ -23,6 +23,7 @@
   lean: "=bane $flour   the flour, read leaning bane"
   combined: "&[$glass, @pane_snails]   only where both run together, as the fold already combines"
   address: "?arc=<line> opens it on arrival, and walking it writes the line back to the address, so a link and a screenshot carry the same thing"
+  &authored_walks: ~"./prepositional-walks.spw#lore_land_surfaces_prepositional_walks"
 }
 
 ^"why_lit"{

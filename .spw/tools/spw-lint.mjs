@@ -23,6 +23,7 @@ const seed = await import(SEED_SOURCE);
 const { parse, readRegisterStamps, summarizeRegisterStamps, hydrateSnippet, readLine, slotHash } = seed;
 import { spwFiles } from './spw-files.mjs';
 import { parseProseSpw, readProjectionTemplates } from '../../book/scripts/modules/spw-ast.mjs';
+import { readPrepositionalWalks } from './prepositional-walks.mjs';
 
 const ROOT = process.cwd();
 const SPW_ROOT = path.join(ROOT, '.spw');
@@ -37,6 +38,7 @@ let warningTotal = 0;
 let stampTotal = 0;
 let informingTotal = 0;
 let restatingTotal = 0;
+let walksChecked = 0;
 
 for (const file of files) {
   const rel = path.relative(ROOT, file);
@@ -68,6 +70,18 @@ for (const file of files) {
     }
   } else if (result.warnings.length > 0) {
     console.log(`[spw:lint] warn ${rel} — ${result.warnings.length} warning(s)`);
+  }
+
+  if (file === path.join(SPW_ROOT, 'surfaces', 'prepositional-walks.spw')) {
+    const { walks, problems } = result.completeness?.complete && !result.completeness?.proseFallback
+      ? readPrepositionalWalks(result.ast)
+      : { walks: [], problems: ['the walk surface did not read whole'] };
+    walksChecked = walks.length;
+    if (problems.length) {
+      failCount += 1;
+      errorTotal += problems.length;
+      for (const problem of problems) console.log(`[spw:lint] FAIL ${rel} — ${problem}`);
+    }
   }
 }
 
@@ -110,7 +124,7 @@ if (fs.existsSync(projectionPath)) {
 }
 
 console.log(
-  `[spw:lint] ${files.length} file(s) parsed (${templatesChecked} template(s), ${stampTotal} register stamp(s): ${informingTotal} informing, ${restatingTotal} restating) — ${failCount} failed, ${errorTotal} error(s), ${warningTotal} warning(s)`
+  `[spw:lint] ${files.length} file(s) parsed (${templatesChecked} template(s), ${walksChecked} room walk(s), ${stampTotal} register stamp(s): ${informingTotal} informing, ${restatingTotal} restating) — ${failCount} failed, ${errorTotal} error(s), ${warningTotal} warning(s)`
 );
 
 if (STRICT && failCount > 0) {

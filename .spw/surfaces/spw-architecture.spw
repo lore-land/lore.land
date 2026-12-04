@@ -56,6 +56,13 @@
   "a thing in the book enhances the same way: its spell is always there, its meaning once it has been stood on, its use once a loop has been walked round it"
 ]
 
+^room_walks{
+  &source: ~"./prepositional-walks.spw#lore_land_surfaces_prepositional_walks"
+  .example: "^walk[id]{ &with[@companion] ~from[room]{ ~path } ~through[room]{ ~path } ~to[room]{ ~path } }"
+  .contract: "Use the workbench AST for operation, frame, body and path reference. The anchor is checked against the chapter mirror and the room label against the chapter JSON. The workbench gives the signature its spoken reading."
+  .tools: "npm run spw:walk shows the named walks. Add a name to get its ordered chapter doors. Add --json after the name for the same walk as data. Strict lint rejects a plausible-looking walk that does not reach its rooms."
+}
+
 ^geometry{
   .note: "why a projection of linked Spw is naturally hyperbolic"
   branching: "references branch: each thing points to several, and each of those to several more, so the things n steps away grow like b to the n"
