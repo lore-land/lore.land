@@ -36,7 +36,8 @@ export const WIDE = new Set(['banner', 'table', 'ditch', 'march']);
 export const KNOCKS = Object.freeze({
   post: { tilt: 0.5 },
   stone: { tilt: 0.6 },
-  hole: { tilt: 0.55, drop: true, label: 'IN A HOLE' },
+  // Ground underfoot never moves the carrier: a fall shakes them instead (pie/sim/ground.mjs).
+  hole: { tilt: 0.55, label: 'IN A HOLE' },
   mime: { tilt: 0.3, label: 'MIMED AT' },
   mimewall: { tilt: 0.45, label: 'INVISIBLE WALL' },
   march: { tilt: 0.45, label: 'MIMES AGAINST WAP' },

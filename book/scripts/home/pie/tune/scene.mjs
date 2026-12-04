@@ -246,6 +246,18 @@ export const HANDLES = Object.freeze({
     written: { shelf: 'bone', teach: 'The road as crowded as each chapter makes it.' },
     busy: { shelf: 'bane', teach: 'More in every row, sooner. The land has opinions and shares them.' }
   },
+  recipes: {
+    moments: { shelf: 'bone', teach: 'A recipe comes of a moment on the road: a steep catch tempers the glaze, a warm furrow while tilting caramelises it.' },
+    order: { shelf: 'boon', teach: 'A recipe is what you catch, in order: berry, berry, then a baneberry pinch sets a jam. A catch out of order keeps whatever still begins a recipe. Remember the order; the pantry keeps the bowl.' }
+  },
+  sill: {
+    quiet: { shelf: 'bone', teach: 'A chapter ends and the next begins; nothing is asked.' },
+    ask: { shelf: 'boon', teach: 'At each chapter’s sill, one question of what you did in it: which came second? Three answers come down the lanes; step into the right one for crust, filling and a slice ready. A wrong one costs nothing.' }
+  },
+  bubbles: {
+    off: { shelf: 'bone', teach: 'The road keeps its thoughts to itself.' },
+    few: { shelf: 'boon', teach: 'A few bubbles over the road: what a neighbour or a beaver is thinking of, a mime miming its pane, a clown’s word once it is satisfied, and what you are holding in mind. Never more than four at once.' }
+  },
   tastes: {
     any: { shelf: 'bone', teach: 'A clown wants pie, any pie: how many slices is on its ticket.' },
     own: { shelf: 'boon', teach: 'A clown’s ticket says how many slices and what kind: a berry for sweet, a sprig for savoury, a fluted crust for crisp. A slice of its own kind fills half again. Bake for who is coming.' }

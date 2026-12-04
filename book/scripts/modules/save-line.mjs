@@ -22,7 +22,7 @@
 export const KEYS = Object.freeze({ record: 'lore.pie.v1', almanac: 'lore.almanac.v1', recipes: 'lore.pie.recipes.v1', aside: 'lore.pie.setaside.v1' });
 
 /** The counts a carry keeps, in the order they are written. */
-export const CARRY_COUNTS = Object.freeze(['best', 'runs', 'waps', 'bestWaps', 'perfects', 'satisfied', 'shared', 'sweetened', 'foils', 'reached', 'wasted', 'eggs', 'kept']);
+export const CARRY_COUNTS = Object.freeze(['best', 'runs', 'waps', 'bestWaps', 'perfects', 'satisfied', 'shared', 'sweetened', 'foils', 'reached', 'wasted', 'eggs', 'kept', 'neighbourly', 'remembered']);
 const CRAFT_IDS = Object.freeze(['poise', 'aim', 'footwork', 'garden', 'rhythm', 'kindness']);
 const ID = /^[a-z][a-z0-9-]{0,47}$/;
 const MAX_COUNT = 1e6;

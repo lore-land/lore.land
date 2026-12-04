@@ -11,6 +11,7 @@
  */
 
 import { CRAFTS, RUNGS, perksOf, standingOf, dareFor } from '../sim/crafts.mjs';
+import { SEQUENCES, orderWords } from '../sim/sequences.mjs';
 
 /**
  * @typedef {{
@@ -294,6 +295,8 @@ export function initSetupTabs({
       ? 'The ledger keeps the first chapter and date each recipe was baked. With chapter tuning on, a recipe opens in its first chapter; its chapter gift happens only there.'
       : 'Find three different recipes to open the full ledger. With chapter tuning on, recipes open in their first chapter; recipes available here show their formula.');
     const recipeList = nodeOf('ul', 'pie-setup-recipes');
+    // Made in order (Setup › The company › Recipes), a recipe's formula is its order.
+    const formulaOf = (/** @type {{ id: string, formula: string }} */ recipe) => (setting('recipes') === 'order' && SEQUENCES[recipe.id] ? `in order: ${orderWords(recipe.id)}` : recipe.formula);
     recipes.forEach((recipe) => {
       const discovery = discoveries[recipe.id];
       const firstChapter = recipe.chapter || null;
@@ -307,9 +310,9 @@ export function initSetupTabs({
         chapter.append(chapterLink);
       } else chapter.textContent = 'Any chapter';
       const details = nodeOf('small', '', discovery
-        ? `Found in Chapter ${discovery.chapter || firstChapter || 'the lanes'} · ${discovery.at || 'date not kept'} · ${recipe.formula}. ${recipe.summary}`
+        ? `Found in Chapter ${discovery.chapter || firstChapter || 'the lanes'} · ${discovery.at || 'date not kept'} · ${formulaOf(recipe)}. ${recipe.summary}`
         : ledger.open || available
-          ? `${available ? 'Available now' : `First available in Chapter ${firstChapter}`} · ${recipe.formula}. ${recipe.summary}`
+          ? `${available ? 'Available now' : `First available in Chapter ${firstChapter}`} · ${formulaOf(recipe)}. ${recipe.summary}`
           : `First available in Chapter ${firstChapter}.`);
       item.append(title, chapter, details);
       if ((discovery || ledger.open) && recipe.chapterEffect) details.append(` Chapter gift: ${recipe.chapterEffect.says}`);

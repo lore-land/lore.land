@@ -2,6 +2,17 @@
   "note": "Reader-facing release notes for returning readers (modules/reading-switches.mjs). Newest first. Plain words, no internals.",
   "releases": [
     {
+      "release": "2026_12_04.E",
+      "date": "2026-12-04",
+      "notes": [
+        "Recipes can be made in order: what you catch, one after another, is a recipe on its way. Two boonberries and then a baneberry pinch set a jam; flour and then two boneberries make a Hearth pie. A catch out of order keeps whatever still begins a recipe, and the pantry shows the bowl (Setup › Company › Recipes; new players start with it).",
+        "At the end of a chapter the road can ask one thing of it: which came second? Three answers wait in the lanes; step into the right one for crust, filling and a slice ready. A wrong answer costs nothing (Setup › Company › At the sill).",
+        "A fall into a hole or a ditch no longer moves you. It shakes you instead: the pie tips further, and for a few seconds the edge of a spill holds only half as long. A boneberry meal, a baneberry pinch, a heavy savoury crust or practised footwork keeps your feet.",
+        "The neighbour carrying bread home remembers the slices you share with her: her bread turns up in the flour on every road after, she may be by the road in other chapters with a heel of her loaf, and she likes a savoury slice best.",
+        "Bubbles over the road, a few at a time: what the neighbour or a beaver is thinking of, a mime miming its pane, a clown’s word once it is satisfied, and what you are holding in mind (Setup › Company › Bubbles; new players start with them)."
+      ]
+    },
+    {
       "release": "2026_12_04.D",
       "date": "2026-12-04",
       "notes": [

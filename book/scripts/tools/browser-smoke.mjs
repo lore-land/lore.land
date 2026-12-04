@@ -154,10 +154,67 @@ const SCENARIOS = [
     await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
     await page.waitFor(`window.__pieTest.state === 'running'`);
     // A clown spawned with tastes on carries one; the pantry names what kind a slice is now.
-    const spawned = await page.ev(`(() => { const t = __pieTest; const r = t.run; r.boon = true; const seen = new Set(); for (let i = 0; i < 200; i += 1) { r.breath = 0; const n = r.things.length; t.spawnRow(); r.things.slice(n).filter((x) => x.kind === 'clown').forEach((x) => seen.add(x.taste)); r.things = []; } return [...seen]; })()`);
+    const spawned = await page.ev(`(() => { const t = __pieTest; const r = t.run; const seen = new Set(); for (let i = 0; i < 400; i += 1) { r.breath = 0; const n = r.things.length; t.spawnRow(); r.things.slice(n).filter((x) => x.kind === 'clown').forEach((x) => seen.add(x.taste)); r.things = []; } return [...seen]; })()`);
     if (!spawned.includes('sweet') || spawned.includes(undefined) || spawned.includes(null)) throw new Error(`clowns came without tastes: ${JSON.stringify(spawned)}`);
     await page.ev(`document.querySelector('[data-pie-pause]').click(); document.querySelector('.pie-pantry').open = true`);
     await page.waitFor(`document.querySelector('.pie-pantry-stock')?.textContent.includes('A slice now is')`);
+  }],
+  ['made in order: two boonberries then a baneberry pinch set a jam, and the pantry keeps the bowl', async (page) => {
+    await seed(page, { 'lore.pie.v1': { ...PLAYER, view: { ...PLAYER.view, recipes: 'order', bubbles: 'few' } } });
+    await page.goto('/pie/?chapter=4');
+    await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-card-action]')`);
+    await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
+    await page.waitFor(`window.__pieTest.state === 'running'`);
+    const berry = `(() => { const r = __pieTest.run; r.things = r.things.filter((t) => t.y < 0); r.aura = 0.8; r.filling = 0.8; const b = __pieTest.makeThing('berry', r.lane); Object.assign(b, { x: r.x, y: r.y }); r.things.push(b); })()`;
+    await page.ev(berry);
+    await page.waitFor(`__pieTest.run.bowl.length === 1`);
+    await page.ev(berry);
+    await page.waitFor(`__pieTest.run.bowl.length === 2`);
+    await page.ev(`document.querySelector('[data-pie-pause]').click(); document.querySelector('.pie-pantry').open = true`);
+    await page.waitFor(`document.querySelector('.pie-pantry-stock')?.textContent.includes('boonberry, boonberry')`);
+    await page.ev(`__pieTest.run.banePinches = 1; Array.from(document.querySelectorAll('.pie-pantry button')).find((b) => b.textContent.includes('baneberry pinch')).click()`);
+    const got = await page.ev(`({ recipe: __pieTest.run.recipe?.id, bowl: __pieTest.run.bowl.length, caught: __pieTest.run.legCaught.join() })`);
+    if (got.recipe !== 'set_jam' || got.bowl !== 0) throw new Error(`berry, berry, pinch did not set a jam: ${JSON.stringify(got)}`);
+    if (got.caught !== 'berry,berry,bane') throw new Error(`the leg did not keep its catches in order: ${got.caught}`);
+  }],
+  ['the sill asks which came second, and the right lane gives crust, filling and a slice', async (page) => {
+    await seed(page, { 'lore.pie.v1': { ...PLAYER, view: { ...PLAYER.view, sill: 'ask', bubbles: 'few' } } });
+    await page.goto('/pie/?chapter=2');
+    await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-card-action]')`);
+    await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
+    await page.waitFor(`window.__pieTest.state === 'running'`);
+    await page.ev(`(() => { const r = __pieTest.run; r.legCaught = ['berry', 'flour', 'bone']; r.legStart = -1e9; })()`);
+    await page.waitFor(`__pieTest.run.chapter === 3 && __pieTest.run.sill`);
+    const q = await page.ev(`({ answer: __pieTest.run.sill.answer, n: __pieTest.run.things.filter((t) => t.kind === 'answer').length })`);
+    if (q.n !== 3) throw new Error(`the sill set ${q.n} answers in the lanes`);
+    // They come down and wait in their lanes, where a step can reach them.
+    await page.waitFor(`__pieTest.run.things.filter((t) => t.kind === 'answer').every((t) => Number.isFinite(t.x) && t.y >= t.hover - 1)`, { timeoutMs: 8000 });
+    if (!(await page.ev(`Boolean(__pieTest.run.sill)`))) throw new Error('the sill question passed before its answers came down');
+    await page.ev(`(() => { const r = __pieTest.run; r.aura = 0.3; r.filling = 0.3; r.sliceReady = 0; const right = r.things.find((t) => t.kind === 'answer' && t.right); r.lane = right.lane; r.x = right.x; })()`);
+    await page.waitFor(`!__pieTest.run.sill`);
+    const after = await page.ev(`({ aura: __pieTest.run.aura, filling: __pieTest.run.filling, slice: __pieTest.run.sliceReady, left: __pieTest.run.things.filter((t) => t.kind === 'answer' && !t.wapped).length })`);
+    if (!(after.aura > 0.4 && after.filling > 0.4 && after.slice >= 1) || after.left) throw new Error(`a right answer did not give: ${JSON.stringify(after)}`);
+  }],
+  ['a fall into a hole shakes the carrier and shortens the edge, and a boneberry meal keeps their feet', async (page) => {
+    await seed(page, { 'lore.pie.v1': PLAYER });
+    await page.goto('/pie/?chapter=1');
+    await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-card-action]')`);
+    await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
+    await page.waitFor(`window.__pieTest.state === 'running'`);
+    const fall = (/** @type {number} */ fed) => page.ev(`(() => { const t = __pieTest; const r = t.run; r.hurtT = 0; r.wobble = 0; r.shaken = 0; r.fed = ${fed}; r.row = 1; const h = t.makeThing('hole', r.lane); Object.assign(h, { x: r.x, y: r.y }); t.knock(h); return { row: r.row, shaken: r.shaken, tilt: r.wobble }; })()`);
+    const plain = await fall(0);
+    const fed = await fall(3);
+    if (plain.row !== 1 || !(plain.shaken > 0)) throw new Error(`a hole moved or did not shake the carrier: ${JSON.stringify(plain)}`);
+    if (fed.shaken > 0 || !(fed.tilt < plain.tilt)) throw new Error(`a fed carrier was shaken: ${JSON.stringify({ plain, fed })}`);
+  }],
+  ['the neighbour who knows you is by the road in other chapters, with a heel of her loaf', async (page) => {
+    await seed(page, { 'lore.pie.v1': { ...PLAYER, neighbourly: 3, view: { ...PLAYER.view, bubbles: 'few' } } });
+    await page.goto('/pie/?chapter=12');
+    await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-card-action]')`);
+    await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
+    await page.waitFor(`window.__pieTest.state === 'running'`);
+    const got = await page.ev(`(() => { const t = __pieTest; const r = t.run; let her = 0; let heel = 0; for (let i = 0; i < 400; i += 1) { r.breath = 0; r.rows = 9; const n = r.things.length; t.spawnRow(); const fresh = r.things.slice(n); her += fresh.filter((x) => x.kind === 'bread_neighbor' && x.visit && !x.fatal).length; heel += fresh.filter((x) => x.heel).length; r.things = []; } return { her, heel }; })()`);
+    if (!got.her || !got.heel) throw new Error(`the neighbour did not visit: ${JSON.stringify(got)}`);
   }],
   ['existing recipes stay available when chapter tuning is off', async (page) => {
     await seed(page, { 'lore.pie.v1': PLAYER, 'lore.switches.v1': { cohort: 'returning', choices: { 'chapter-tuned': 'off' }, tried: [], resolved: { 'chapter-tuned': 'off' } } });

@@ -177,6 +177,12 @@ export const SETUP = Object.freeze([
   ['garden', 'The garden', [['off', 'Off'], ['on', 'Ants plant']], 'off'],
   // A clown's appetite in two dimensions (pie/sim/tastes.mjs): how many slices, and with tastes, what kind.
   ['tastes', 'Clowns’ tastes', [['any', 'Any slice will do'], ['own', 'Each its own']], 'any'],
+  // How a recipe is made (pie/sim/sequences.mjs): by a moment on the road, or by what is caught, in order.
+  ['recipes', 'Recipes', [['moments', 'Made by moments'], ['order', 'Made in order']], 'moments'],
+  // A question at each chapter's sill, answered in the lanes, for a gift (pie/sim/sill.mjs).
+  ['sill', 'At the sill', [['quiet', 'Nothing asked'], ['ask', 'A question']], 'quiet'],
+  // Speech, thought and action bubbles over the road's characters and animals (pie/render/bubbles.mjs).
+  ['bubbles', 'Bubbles', [['off', 'None'], ['few', 'A few']], 'off'],
   // The day a carry is (pie/sim/challenge.mjs): how busy, how hard things land, how much give there is, what is counted.
   ['road', 'The road', [['gentle', 'Gentle'], ['written', 'As written'], ['busy', 'Busy']], 'written'],
   ['clowns', 'Clowns', [['few', 'A few'], ['written', 'As written'], ['many', 'A crowd']], 'written'],
@@ -201,7 +207,7 @@ export const SETUP_GROUPS = Object.freeze([
   ['cards', 'Cards and captions', 'cards', ['cardPace', 'caption']],
   ['board', 'The board', 'panels', ['boardInk', 'boardHour', 'boardEdge', 'wildlife', 'boardTrack', 'boardSill', 'motion']],
   ['music', 'Music and rhythm', 'sound', ['music', 'themes', 'glow', 'feel', 'swing', 'voicing', 'motifCues', 'songSpace', 'mix', 'ear', 'cues', 'wap', 'steps', 'hopSound']],
-  ['cast', 'The company', 'hands', ['carrier', 'hat', 'garden', 'tastes']],
+  ['cast', 'The company', 'hands', ['carrier', 'hat', 'garden', 'tastes', 'recipes', 'sill', 'bubbles']],
   ['challenge', 'The day', 'day', ['pace', 'road', 'clowns', 'knocks', 'settling', 'edge', 'motive']],
   ['practice', 'Practice', 'play', ['dares', 'drill', 'practice']]
 ]);

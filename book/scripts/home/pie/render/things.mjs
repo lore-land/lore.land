@@ -10,6 +10,9 @@
 
 import { BODIES, drawCreature } from './fauna.mjs';
 import { raised } from '../sim/record.mjs';
+import { INGREDIENTS } from '../sim/sequences.mjs';
+
+const MARKS = Object.fromEntries(Object.entries(INGREDIENTS).map(([id, it]) => [id, it.mark]));
 
 export const HAZARD_SCALE = 1.2;
 export const SEAL_SIZE = Object.freeze({ creature: 25, antique: 19, artifact: 18, contrivance: 21, bracework: 21 });
@@ -1197,6 +1200,21 @@ export function initThingsRenderer({
           }
         }
       }
+    },
+    // A sill's answer (pie/sim/sill.mjs): a paper medallion with an ingredient's mark, waiting in its lane.
+    answer(ctx, thing, { run, colors }) {
+      const { x, y } = thing;
+      const bob = reduced?.matches ? 0 : Math.sin((run?.t || 0) * 3 + x) * 1.5;
+      ctx.fillStyle = raised(colors, 0.25);
+      ctx.strokeStyle = colors.gold;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(x, y + bob, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = colors.ink;
+      ctx.font = '700 15px Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(MARKS[thing.item] || '?', x, y + bob + 1);
+      ctx.textBaseline = 'alphabetic';
     },
     chair(ctx, thing) {
       const { x, y } = thing;

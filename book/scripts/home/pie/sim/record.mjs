@@ -40,7 +40,7 @@ export const readStore = (key) => {
 export const NEWCOMER = Object.freeze({
   swipeUp: 'hop', panels: 'auto', cardPace: 'breath', music: 'groove', themes: 'themes', cues: 'shaped',
   boardEdge: 'dressed', boardTrack: 'ring', boardSill: 'named', wildlife: 'about',
-  garden: 'on', dares: 'on', practice: 'grows', sideways: 'full', tastes: 'own'
+  garden: 'on', dares: 'on', practice: 'grows', sideways: 'full', tastes: 'own', recipes: 'order', sill: 'ask', bubbles: 'few'
 });
 /* Kept by their own rules below, not by the table: a size may be any pinch, the story's place is two keys. */
 const BY_HAND = new Set(['size', 'flowSize', 'storyAt', 'hand']);
@@ -104,6 +104,10 @@ export function readRecord({ TEXTURES, ALLOWED }) {
       carriers: obj(parsed.carriers),
       perfects: Number(parsed.perfects) || 0,
       satisfied: Number(parsed.satisfied) || 0,
+      // Slices shared with the neighbour carrying bread home, ever (pie/sim/neighbour.mjs): she remembers.
+      neighbourly: Number(parsed.neighbourly) || 0,
+      // Sill questions answered rightly, ever (pie/sim/sill.mjs).
+      remembered: Number(parsed.remembered) || 0,
       shared: Number(parsed.shared) || 0,
       sweetened: Number(parsed.sweetened) || 0,
       foils: Number(parsed.foils) || 0,
