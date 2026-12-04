@@ -2,6 +2,13 @@
   "note": "Reader-facing release notes for returning readers (modules/reading-switches.mjs). Newest first. Plain words, no internals.",
   "releases": [
     {
+      "release": "2026_12_03.B",
+      "date": "2026-12-03",
+      "notes": [
+        "Two corrections to the last note: recipes wait for their chapter only with the Each leg plays its chapter trial on, and the holiday things on the home page are the household key, two folios and a second broadside. On the tuning desk, dragging one dial no longer resets those listed as waiting beside it."
+      ]
+    },
+    {
       "release": "2026_12_03.A",
       "date": "2026-12-03",
       "notes": [
