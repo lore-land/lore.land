@@ -174,6 +174,7 @@ export function sayRead(read) {
 /** The scopes a player may begin again in, and which stores and record fields each covers. */
 export const SCOPES = Object.freeze({
   practice: { name: 'Practice', says: 'crafts and dares', record: ['crafts', 'dares'], stores: [] },
+  guide: { name: 'The explanations', says: 'which of the game’s workings it has already explained', record: ['guide'], stores: [] },
   carries: { name: 'Carries', says: 'best, counts, causes, who carried, things met and cards turned', record: [...CARRY_COUNTS, 'causes', 'carriers', 'met', 'cards', 'qa', 'lore', 'bests', 'roomsSeen', 'roomsCast', 'reactions', 'tropeStages'], stores: [] },
   almanac: { name: 'The almanac', says: 'every wonder kept, in every chapter', record: [], stores: ['almanac'] },
   recipes: { name: 'Recipes', says: 'the recipe ledger', record: [], stores: ['recipes'] },

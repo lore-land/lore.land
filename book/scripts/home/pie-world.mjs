@@ -97,7 +97,7 @@ export const INTRO = Object.freeze({
 });
 export const MEET = Object.freeze({
   stone: ['A field stone', 'Red underfoot means it knocks the pie. Low enough to hop: Space.'],
-  hole: ['A hole', 'Knocks, and drops you a step back down the lanes. Hop it.'],
+  hole: ['A hole', 'Hop it, or step round. Falling in knocks and shakes you: for a few seconds the next knock is nearer a spill.'],
   frost: ['Frost', 'Blue underfoot means it slips: your next step slides a lane further.'],
   furrow: ['A warm furrow', 'Walk through it: something keeps it warm from underneath. A little crust, a little filling.'],
   pigeon: ['A gate-pigeon', 'Knocks and pecks your crust, and takes any slice thrown past it.'],
@@ -108,9 +108,9 @@ export const MEET = Object.freeze({
   vane: ['A weathercock by the lanes', 'Walk past it and your needle swings the way it is pointing. The lanes vote, here, with iron.'],
   horn: ['A horn on a stand', 'Step into it and a game begins: an alley of arrows, a parade of clowns down the diagonal, or the long view.'],
   pile: ['A pile of flour', 'Crust underfoot, and a ramp: a slice thrown over it is lofted.'],
-  clown: ['A clown', 'The pips over its head are how much pie it wants. Throw (X, or tap where), or walk into it.'],
+  clown: ['A clown', 'The pips on its ticket are how much pie it wants; a berry, sprig or crust beside them is what kind. Throw (X, or tap where), or walk into it. It will be delighted either way.'],
   wonder: ['A wonder from this chapter', 'It waits up the lanes a moment: step ahead (↑) into it to keep it.'],
-  ditch: ['A ditch', 'Across every lane, with no way round. Time a hop.'],
+  ditch: ['A ditch', 'Across every lane, with no way round, only over. Time a hop; falling in shakes you for a few seconds.'],
   puddle: ['A puddle', 'Slips: the pie tilts.'],
   beaver: ['A slow beaver', 'Touch it and the land goes at its pace for a while, and you do not; berries come up behind it.'],
   sack: ['A bag of flour', 'Crust, but it sets the story back. A slice thrown into it makes a ramp.'],
@@ -122,7 +122,7 @@ export const MEET = Object.freeze({
   dolphin: ['A dolphin', 'Steer into it and it carries the pie beside you a while: nothing holds you, and the pie keeps level.'],
   donut: ['A donut', 'Eat it in passing: it fills the pie, and slices fill more.'],
   throne: ['A rented throne', 'Knocks hard. Gilt over pine.'],
-  bread_neighbor: ['A neighbor with bread', 'A neighbor caught in the new empire on her way home. She may knock the pie; share a whole slice and she offers crust from her loaf.'],
+  bread_neighbor: ['A neighbor with bread', 'A neighbor caught in the new empire on her way home. She may knock the pie; share a whole slice and she offers crust from her loaf, and remembers you on every road after.'],
   wasps: ['Crown-wasps', 'Knock, sting the filling, and snatch a thrown slice.'],
   banner: ['A fallen banner', 'A whole row with one way through, and low enough to hop.'],
   baneberry: ['A baneberry', 'Let one past and it foretells a knock; step on it to keep the foretelling unsaid and save a pinch. Stir a pinch into the pie to steady it, though it draws more baneberries and trouble. A slice sweetens it into a kinder foretelling.'],
@@ -223,7 +223,7 @@ export const CAUSES = Object.freeze({
   mimewall: 'An invisible wall. A mime had put it there, and had been very clear about it.',
   march: 'Mimes Against WAP, marching in silence. Nobody heard them coming; that is rather the point.',
   hole: 'A hole, freshly dug. Someone with a good nose had been looking for something warm. The pie went in first.',
-  ditch: 'A ditch across every lane. It wanted a hop.',
+  ditch: 'A ditch across every lane. It had asked, quite clearly, for a hop.',
   'wobble-clown': 'A clown cannot hold a pie that long. WAP: its own face. It counts as a spill; it was also a delight.'
 });
 

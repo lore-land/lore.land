@@ -250,6 +250,19 @@ export const HANDLES = Object.freeze({
     moments: { shelf: 'bone', teach: 'A recipe comes of a moment on the road: a steep catch tempers the glaze, a warm furrow while tilting caramelises it.' },
     order: { shelf: 'boon', teach: 'A recipe is what you catch, in order: berry, berry, then a baneberry pinch sets a jam. A catch out of order keeps whatever still begins a recipe. Remember the order; the pantry keeps the bowl.' }
   },
+  explains: {
+    quiet: { shelf: 'bone', teach: 'The game keeps its workings to itself. You will find them out.' },
+    once: { shelf: 'bone', teach: 'Each of the game’s workings is explained once, when it first matters, with a small picture of the move.' },
+    along: { shelf: 'boon', teach: 'Each working is explained when it first matters, and once more later, in case the first time came mid-dodge.' }
+  },
+  voice: {
+    plain: { shelf: 'bone', teach: 'Explanations and the carry’s summary are said plainly.' },
+    wry: { shelf: 'boon', teach: 'Explanations and the carry’s summary are said with a wink. The workings are the same; the telling enjoys itself more.' }
+  },
+  menuSounds: {
+    off: { shelf: 'bone', teach: 'Setup, the pantry and the guide open and close in silence.' },
+    soft: { shelf: 'boon', teach: 'Setup, the pantry and the guide make a small sound in the chapter’s key as they open, close and choose.' }
+  },
   sill: {
     quiet: { shelf: 'bone', teach: 'A chapter ends and the next begins; nothing is asked.' },
     ask: { shelf: 'boon', teach: 'At each chapter’s sill, one question of what you did in it: which came second? Three answers come down the lanes; step into the right one for crust, filling and a slice ready. A wrong one costs nothing.' }

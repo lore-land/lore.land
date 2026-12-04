@@ -27,7 +27,7 @@ import { readRoom, roomSentence } from './room-signature.mjs?v=2026_11_08.W';
 import { roomsRead } from './rooms.mjs?v=2026_12_03.A';
 import { readAlmanac } from './almanac.mjs?v=2026_12_04.C';
 import { CHARACTERS, portraitSVG } from './characters.mjs?v=2026_12_04.C';
-import { cardsTurned, readPaletteState, layersOf, LAYERS, LAYER_WAYS } from './collection.mjs?v=2026_12_04.C';
+import { cardsTurned, readPaletteState, layersOf, LAYERS, LAYER_WAYS } from './collection.mjs?v=2026_12_04.F';
 import { spellText, glossFor } from './chapter-spell.mjs?v=2026_12_03.A';
 
 const PROGRESS_KEY = 'lore.chapter.progress.v1';

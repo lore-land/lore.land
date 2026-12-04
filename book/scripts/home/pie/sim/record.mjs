@@ -40,7 +40,7 @@ export const readStore = (key) => {
 export const NEWCOMER = Object.freeze({
   swipeUp: 'hop', panels: 'auto', cardPace: 'breath', music: 'groove', themes: 'themes', cues: 'shaped',
   boardEdge: 'dressed', boardTrack: 'ring', boardSill: 'named', wildlife: 'about',
-  garden: 'on', dares: 'on', practice: 'grows', sideways: 'full', tastes: 'own', recipes: 'order', sill: 'ask', bubbles: 'few'
+  garden: 'on', dares: 'on', practice: 'grows', sideways: 'full', tastes: 'own', recipes: 'order', sill: 'ask', bubbles: 'few', explains: 'along', voice: 'wry', menuSounds: 'soft'
 });
 /* Kept by their own rules below, not by the table: a size may be any pinch, the story's place is two keys. */
 const BY_HAND = new Set(['size', 'flowSize', 'storyAt', 'hand']);
@@ -127,6 +127,8 @@ export function readRecord({ TEXTURES, ALLOWED }) {
       reactions: counts(parsed.reactions),
       // Practice by craft (crafts.mjs), and the dare kept on each chapter, by its id.
       crafts: counts(parsed.crafts),
+      // What the guide has explained, and how often (pie/tune/guide.mjs); Ledger › Yours can begin it again.
+      guide: counts(parsed.guide),
       dares: Object.fromEntries(Object.entries(obj(parsed.dares)).filter(([n, id]) => /^\d{1,2}$/.test(n) && typeof id === 'string' && /^[a-z_]{1,40}$/.test(id))),
       view: readView(parsed.view, { newcomer: !Number(parsed.runs), ALLOWED }),
       sound: parsed.sound !== false

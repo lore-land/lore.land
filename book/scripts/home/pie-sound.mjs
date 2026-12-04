@@ -1490,6 +1490,27 @@ export function wapSound(combo = 1, pan = 0, depth = 0, { recipe = '', perfect =
 }
 
 /**
+ * The game's own furniture, heard softly: Setup and the pantry opening and closing, a choice made, a guide's note
+ * arriving (Setup › Sound › Menus). Two notes at most, in the chapter's key, quiet under the music; they tire like
+ * every other sound, so a row of taps does not become a rattle.
+ * @param {'open' | 'close' | 'choose' | 'note'} kind
+ */
+export function uiSound(kind = 'choose') {
+  try {
+    if (!audio || audio.state !== 'running') return;
+    const t = audio.currentTime + 0.005;
+    const heat = hear(`ui:${kind}`, t);
+    if (heat === null || heat > 3) return;
+    const { marimba, kalimba, celesta } = kit(outlet(heat, { depth: 0, air: 0.18, role: 'fx' }), t, 0);
+    const soft = 1 / (1 + heat * 0.6);
+    if (kind === 'open') { marimba(hz(sungTone(0)), 0.2, 0.026 * soft, 0); kalimba(hz(sungTone(2)), 0.24, 0.022 * soft, 0.07); }
+    else if (kind === 'close') { kalimba(hz(sungTone(2)), 0.2, 0.022 * soft, 0); marimba(hz(sungTone(0)), 0.24, 0.024 * soft, 0.07); }
+    else if (kind === 'note') { celesta(hz(sungTone(4) + 12), 0.4, 0.016 * soft, 0); celesta(hz(sungTone(2) + 12), 0.5, 0.012 * soft, 0.11); }
+    else kalimba(hz(sungTone(3)), 0.14, 0.018 * soft, 0);
+  } catch { /* a silent menu is still a menu */ }
+}
+
+/**
  * @param {string} kind
  * @param {any} [param]
  * @param {number} [pan]

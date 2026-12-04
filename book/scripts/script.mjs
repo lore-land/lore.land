@@ -1,5 +1,5 @@
 // scripts/script.mjs
-import { withCacheContext } from './modules/cache-context.mjs?v=2026_12_04.E';
+import { withCacheContext } from './modules/cache-context.mjs?v=2026_12_04.F';
 import { createLoadLifecycle } from './modules/load-lifecycle.mjs?v=2026_11_16.B';
 import { renderChapterBody, renderChapterCoda, padChapterNumber } from './modules/chapter-render.mjs?v=2026_12_03.A';
 import { TOTAL_CHAPTERS } from './modules/book-extent.mjs';
@@ -46,13 +46,13 @@ import { initStoryDirections } from './modules/story-directions.mjs?v=2026_12_03
 import { initPieSegues } from './modules/pie-segues.mjs?v=2026_12_03.A';
 import { initPieProjection } from './modules/pie-projection.mjs?v=2026_12_03.A';
 import { initWayThrough } from './modules/way-through.mjs?v=2026_12_03.A';
-import { initDrawnPlaces } from './modules/drawn-places.mjs?v=2026_12_04.E';
+import { initDrawnPlaces } from './modules/drawn-places.mjs?v=2026_12_04.F';
 import { initMaterialPaths } from './modules/material-paths.mjs?v=2026_12_03.A';
 import { bindSiteResonance, syncDerivedSparks } from './modules/intrinsic-rewards.mjs?v=2026_12_03.A';
 import { initProjectionSpell } from './modules/projection.mjs?v=2026_12_03.A';
 import { initBeginAgain } from './modules/begin-again.mjs?v=2026_12_03.A';
-import { initCollection } from './modules/collection.mjs?v=2026_12_04.C';
-import { initChapterInventory } from './modules/chapter-inventory.mjs?v=2026_12_04.C';
+import { initCollection } from './modules/collection.mjs?v=2026_12_04.F';
+import { initChapterInventory } from './modules/chapter-inventory.mjs?v=2026_12_04.F';
 import { initLanesLore } from './modules/lanes-lore.mjs?v=2026_12_04.C';
 import { initBracework } from './modules/bracework.mjs?v=2026_12_03.A';
 import { initSceneLight } from './modules/scene-light.mjs?v=2026_12_03.A';

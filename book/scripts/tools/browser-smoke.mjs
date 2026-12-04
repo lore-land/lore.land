@@ -216,6 +216,22 @@ const SCENARIOS = [
     const got = await page.ev(`(() => { const t = __pieTest; const r = t.run; let her = 0; let heel = 0; for (let i = 0; i < 400; i += 1) { r.breath = 0; r.rows = 9; const n = r.things.length; t.spawnRow(); const fresh = r.things.slice(n); her += fresh.filter((x) => x.kind === 'bread_neighbor' && x.visit && !x.fatal).length; heel += fresh.filter((x) => x.heel).length; r.things = []; } return { her, heel }; })()`);
     if (!got.her || !got.heel) throw new Error(`the neighbour did not visit: ${JSON.stringify(got)}`);
   }],
+  ['the guide explains a knock with a pane of the move, in its wry voice, and the end card recaps what stood out', async (page) => {
+    await seed(page, { 'lore.pie.v1': { ...PLAYER, view: { ...PLAYER.view, explains: 'along', voice: 'wry', edge: 'off', zen: false } } });
+    await page.goto('/pie/?chapter=1');
+    await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-card-action]')`);
+    await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
+    await page.waitFor(`window.__pieTest.state === 'running'`);
+    await page.ev(`(() => { const t = __pieTest; const r = t.run; r.hurtT = 0; r.wobble = 0; const s = t.makeThing('stone', r.lane); Object.assign(s, { x: r.x, y: r.y }); t.knock(s); })()`);
+    await page.waitFor(`document.querySelector('.pie-caption.has-art svg.pie-pane') && /opinions about pies/.test(document.querySelector('[data-pie-toast-line]').textContent)`, { timeoutMs: 12000 });
+    await page.ev(`(() => { const t = __pieTest; const r = t.run; r.satisfied = 2; r.tasteMet = 1; r.waps = 3; r.hurtT = 0; r.wobble = 1.1; const s = t.makeThing('stone', r.lane); Object.assign(s, { x: r.x, y: r.y }); t.knock(s); })()`);
+    await page.waitFor(`window.__pieTest.state === 'over'`, { timeoutMs: 8000 });
+    await page.waitFor(`document.querySelector('[data-pie-card-recap]:not([hidden]) li')`, { timeoutMs: 8000 });
+    const recap = await page.ev(`document.querySelector('[data-pie-card-recap]').textContent`);
+    if (!/went home delighted/.test(recap)) throw new Error(`the end card's recap is not in the wry voice: ${recap}`);
+    const kept = await page.ev(`JSON.parse(localStorage.getItem('lore.pie.v1')).guide`);
+    if (!kept?.knock) throw new Error(`the guide did not remember what it explained: ${JSON.stringify(kept)}`);
+  }],
   ['existing recipes stay available when chapter tuning is off', async (page) => {
     await seed(page, { 'lore.pie.v1': PLAYER, 'lore.switches.v1': { cohort: 'returning', choices: { 'chapter-tuned': 'off' }, tried: [], resolved: { 'chapter-tuned': 'off' } } });
     await page.goto('/pie/?chapter=1');

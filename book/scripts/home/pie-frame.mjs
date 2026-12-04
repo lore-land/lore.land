@@ -183,6 +183,11 @@ export const SETUP = Object.freeze([
   ['sill', 'At the sill', [['quiet', 'Nothing asked'], ['ask', 'A question']], 'quiet'],
   // Speech, thought and action bubbles over the road's characters and animals (pie/render/bubbles.mjs).
   ['bubbles', 'Bubbles', [['off', 'None'], ['few', 'A few']], 'off'],
+  // The game explaining itself (pie/tune/guide.mjs): how often, and in what voice.
+  ['explains', 'Explanations', [['quiet', 'Never'], ['once', 'Once each'], ['along', 'Along the way']], 'once'],
+  ['voice', 'Its voice', [['plain', 'Plainly'], ['wry', 'With a wink']], 'plain'],
+  // Setup, the pantry and the guide heard softly (pie-sound.mjs uiSound).
+  ['menuSounds', 'Menus', [['off', 'Silent'], ['soft', 'Softly']], 'off'],
   // The day a carry is (pie/sim/challenge.mjs): how busy, how hard things land, how much give there is, what is counted.
   ['road', 'The road', [['gentle', 'Gentle'], ['written', 'As written'], ['busy', 'Busy']], 'written'],
   ['clowns', 'Clowns', [['few', 'A few'], ['written', 'As written'], ['many', 'A crowd']], 'written'],
@@ -204,9 +209,9 @@ export const SETUP_GROUPS = Object.freeze([
   ['touch', 'Taps and swipes', 'touch', ['tap', 'doubleTap', 'swipeUp']],
   ['story', 'Where the story runs', 'book', ['storyAt', 'storyIn', 'storyMotion', 'storyLine']],
   ['reading', 'How it reads', 'story', ['flowSize', 'flowFace', 'flowLead', 'flowMeasure', 'flowInk', 'flowMark', 'captionSize', 'captionHold']],
-  ['cards', 'Cards and captions', 'cards', ['cardPace', 'caption']],
+  ['cards', 'Cards and captions', 'cards', ['cardPace', 'caption', 'explains', 'voice']],
   ['board', 'The board', 'panels', ['boardInk', 'boardHour', 'boardEdge', 'wildlife', 'boardTrack', 'boardSill', 'motion']],
-  ['music', 'Music and rhythm', 'sound', ['music', 'themes', 'glow', 'feel', 'swing', 'voicing', 'motifCues', 'songSpace', 'mix', 'ear', 'cues', 'wap', 'steps', 'hopSound']],
+  ['music', 'Music and rhythm', 'sound', ['music', 'themes', 'glow', 'feel', 'swing', 'voicing', 'motifCues', 'songSpace', 'mix', 'ear', 'cues', 'wap', 'steps', 'hopSound', 'menuSounds']],
   ['cast', 'The company', 'hands', ['carrier', 'hat', 'garden', 'tastes', 'recipes', 'sill', 'bubbles']],
   ['challenge', 'The day', 'day', ['pace', 'road', 'clowns', 'knocks', 'settling', 'edge', 'motive']],
   ['practice', 'Practice', 'play', ['dares', 'drill', 'practice']]
