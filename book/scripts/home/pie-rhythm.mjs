@@ -1,11 +1,7 @@
 /**
  * pie-rhythm.mjs — the lanes keep time: each chapter's level, the musical clock, and rhythms to find.
  *
- * Levels live in .spw/runtime/pie-levels.spw: a chapter's tempo, its key (a root in hertz), its lean (%swing), the
- * motif its catches spell out, its authored development forms, whose theme it carries, and the rhythm the land
- * keeps in one of its rooms. A small reader here reads them at once (the file is plain and regular, and the game
- * need not wait for the parser); book:check reads the file again with the Spw interpreter and holds the two reads
- * to agree.
+ * The authored levels come from pie/story/level-sheet.mjs. This module keeps their time.
  *
  * The conductor is the clock the lanes keep: sixteen steps to the bar at the level's tempo, advanced by the
  * game's own time (so a pause pauses it). It counts in steps, not seconds, so a chapter with a new tempo goes on
@@ -22,8 +18,8 @@
  * Found rhythms are kept in this browser (lore.pie.rhythms.v1) and play under later carries (Setup: Music).
  */
 
-/* The token is the release the levels last changed in, so a returning player's kept copy is not last release's. */
-export const LEVELS_URL = '/.spw/runtime/pie-levels.spw?v=2026_12_03.A';
+export { loadLevels, readLevels, LEVELS_URL, castId, legTerms, meetsOf, paceAt, BEATS } from './pie/story/level-sheet.mjs?v=2026_12_04.I';
+
 export const STORE = 'lore.pie.rhythms.v1';
 export const WINDOW = 0.075;
 const NEED = 6;
@@ -31,117 +27,6 @@ const OF = 7;
 /* How far ahead (seconds, as the listener counts them) a step is said before it falls. */
 const LOOK = 0.09;
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-
-/* ─── Reading the levels: a small reader for a plain, regular file ─── */
-
-const blockOf = (text, name) => {
-  const at = text.indexOf(`!${name}{`);
-  if (at < 0) return '';
-  let depth = 0;
-  for (let i = text.indexOf('{', at); i < text.length; i += 1) {
-    if (text[i] === '{') depth += 1;
-    if (text[i] === '}') { depth -= 1; if (depth === 0) return text.slice(text.indexOf('{', at) + 1, i); }
-  }
-  return '';
-};
-const entriesOf = (block) => [...block.matchAll(/\*([a-z0-9_]+)\{([^\n]*)\}\s*$/gim)].map((m) => [m[1], m[2]]);
-const field = (body, op, label) => {
-  const m = body.match(new RegExp(`\\${op}${label}\\[("([^"]*)"|[^\\]]*)\\]`));
-  return m ? (m[2] !== undefined ? m[2] : m[1].trim()) : null;
-};
-
-/* ─── How a leg plays: its mechanics terms (the chapter-tuned trial, pie-game.mjs) ─── */
-
-const words = (raw) => (raw == null ? null : String(Array.isArray(raw) ? raw.join(' ') : raw).split(/[\s,]+/).filter(Boolean));
-/* The cast is written by the pies' own names (a valence word alone reads as a modifier in the grammar); the game knows them as boon and bane. */
-export const castId = (name) => ({ banewap: 'bane', boonwap: 'boon' }[name] || name);
-
-/**
- * A level line's mechanics, from a getter that hands back a term's raw frame (a string, or the interpreter's values):
- * &meets what the leg brings in first, &kinds its own mix, @cast who may come, !schemes what Mr. BaneWAP may try,
- * ~pace how taut at five points through the leg (0 to 9), %egg the chance in a hundred, ^beat a beat played there.
- * A term left out is null, and the game keeps its own rule for it. Both readers come through here, so book:check can
- * hold them to one shape.
- */
-export function legTerms(get) {
-  const pace = words(get('~', 'pace'));
-  const egg = words(get('%', 'egg'));
-  return {
-    meets: words(get('&', 'meets')),
-    kinds: words(get('&', 'kinds')),
-    cast: words(get('@', 'cast'))?.map(castId) ?? null,
-    schemes: words(get('!', 'schemes')),
-    pace: pace ? pace.map(Number).filter(Number.isFinite) : null,
-    egg: egg?.length && Number.isFinite(Number(egg[0])) ? Number(egg[0]) : null,
-    beat: words(get('^', 'beat'))?.[0] ?? null
-  };
-}
-
-/* The beats the game plays, and the chapter each falls back to before the lines are read. A beat is read whether the
- * trial is on or not (the Thursday nobody kept is everyone's), so book:check holds each to its chapter's line. */
-export const BEATS = Object.freeze({ bloom: 11, thursday: 14 });
-
-/** Which leg first brings each thing in, from the lines' &meets: { kind: chapter }. */
-export function meetsOf(levels = {}) {
-  const at = {};
-  Object.keys(levels).map(Number).sort((a, b) => a - b).forEach((n) => (levels[n]?.leg?.meets || []).forEach((kind) => { if (!(kind in at)) at[kind] = n; }));
-  return at;
-}
-
-/** How taut a leg is at a point through it (0..1), from its ~pace points spread evenly across the leg. */
-export function paceAt(pace = [], p = 0) {
-  const x = clamp(Number(p) || 0, 0, 1);
-  if (!pace?.length) return x;
-  if (pace.length === 1) return clamp(pace[0] / 9, 0, 1);
-  const at = x * (pace.length - 1);
-  const i = Math.min(pace.length - 2, Math.floor(at));
-  return clamp((pace[i] + (pace[i + 1] - pace[i]) * (at - i)) / 9, 0, 1);
-}
-
-/** Read the levels file's text into { levels: {1: …}, rhythms: {name: …} }. Nothing here can throw. */
-export function readLevels(text = '') {
-  const levels = {};
-  const rhythms = {};
-  try {
-    entriesOf(blockOf(text, 'levels')).forEach(([id, body]) => {
-      const n = Number(id.replace(/\D/g, ''));
-      if (!n) return;
-      levels[n] = {
-        tempo: Number(field(body, '%', 'tempo')) || null,
-        root: Number(field(body, '%', 'root')) || null,
-        swing: Number(field(body, '%', 'swing')) || null,
-        motif: (field(body, '~', 'motif') || '').split(/\s+/).filter(Boolean).map(Number).filter(Number.isFinite),
-        development: words(field(body, '=', 'develop')),
-        theme: field(body, '@', 'theme'),
-        rhythm: field(body, '*', 'rhythm'),
-        room: field(body, '.', 'room'),
-        leg: legTerms((op, label) => field(body, op, label))
-      };
-    });
-    entriesOf(blockOf(text, 'rhythms')).forEach(([id, body]) => {
-      const steps = field(body, '.', 'steps') || '';
-      if (!/^[Xx.]{16}$/.test(steps)) return;
-      const ref = body.match(/~"([^"]+)"/);
-      rhythms[id] = {
-        id,
-        steps,
-        hits: [...steps].map((c, i) => (c === '.' ? null : i)).filter((i) => i !== null),
-        strong: [...steps].map((c, i) => (c === 'X' ? i : null)).filter((i) => i !== null),
-        voice: field(body, '!', 'voice') || 'tock',
-        chapter: Number(field(body, '&', 'chapter')) || null,
-        name: field(body, '#', 'name') || id,
-        says: field(body, '#', 'says') || '',
-        ref: ref ? ref[1] : null
-      };
-    });
-  } catch { /* a level that will not read is a level the game's defaults carry */ }
-  return { levels, rhythms };
-}
-
-export async function loadLevels() {
-  const text = await fetch(LEVELS_URL).then((r) => (r.ok ? r.text() : '')).catch(() => '');
-  return { text, ...readLevels(text) };
-}
 
 /* ─── What has been found ─── */
 

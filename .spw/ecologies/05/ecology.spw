@@ -122,7 +122,7 @@
   *rhythm: quiet_rift
   pattern: "X.......X.x....."
   rhythm_name: "Two slips, one harvest"
-  &level: ~"../../runtime/pie-levels.spw#lore_land_runtime_pie_levels"
+  &level: ~"../../runtime/pie-levels.spw#level_5"
 }
 
 ^"navigation"{

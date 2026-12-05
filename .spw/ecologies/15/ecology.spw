@@ -123,7 +123,7 @@
   *rhythm: parcel_knock
   pattern: "X..x..X........."
   rhythm_name: "The porter's knock"
-  &level: ~"../../runtime/pie-levels.spw#lore_land_runtime_pie_levels"
+  &level: ~"../../runtime/pie-levels.spw#level_15"
 }
 
 ^"navigation"{

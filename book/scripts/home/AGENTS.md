@@ -8,7 +8,7 @@ Loaded when working on the home page or *Exactly One Pie* (`pie-game.mjs`, `pie-
 - `pie-game.mjs` — simulation loop, collision & trajectory physics, trope crossings, chapter voyages, and `initPieGame` composition root. Re-exports declarative registries (`registerRecipe`, `registerThingRenderer`, `registerCarrierRenderer`).
 - `pie-sound.mjs` — Web Audio graph, CC0 sample loader, ambience/chord bed, beat scheduler, and public audio API. Re-exports declarative audio planners & registries from `pie/audio/`.
 - `pie-world.mjs` — world catalogue (scenes, hazards, carriers, whimsy, horn games, schemes).
-- `pie-rhythm.mjs` — beat conductor, tempo/swing steps, chapter level loader.
+- `pie-rhythm.mjs` — beat conductor, tempo/swing steps, and rhythm discovery.
 - `pie-frame.mjs` — board geometry, hold layouts, `^board{}` line serialization.
 - `pie-powers.mjs` / `pie-spw.mjs` — Spw power spells, provenance cards, `.spw/runtime/pie-rules.spw` live reader.
 - `pie-live.mjs`, `pie-story-lane.mjs`, `pie-draw.mjs`, `pie-setup-ui.mjs`, `pie-show.mjs`, `pie-heights.mjs`, `pie-panels.mjs`, `pie-pacing.mjs`, `pie-mimes.mjs`, `pie-ants.mjs`, `pie-jokes.mjs`, `pie-seasons.mjs`, `pie-finds.mjs`, `pie-reactions.mjs`, `pie-reasons.mjs`, `pie-cards.mjs`, `pie-tropes.mjs` — focused game mechanics and overlays.
@@ -67,6 +67,7 @@ Loaded when working on the home page or *Exactly One Pie* (`pie-game.mjs`, `pie-
 - `workbench.mjs` — Spw power-up bench, scrubbable tuning desk, universal `pasteSpell` router, thumbs pad, view/show/bias/points panels, fullscreen manager, asset manifest sheet.
 
 ### `pie/tune/`, `pie/story/`, `pie/menu/`
+- `pie/story/level-sheet.mjs` — `^chapter[n]` binds the score and road to one chapter. The game and ecology generator consume the same data. `book:check` checks the typed frame and fields against the Workbench AST. Author one `#>level_n` anchor per chapter so the ecology can cite its score.
 - `pie/tune/scene.mjs` & `personality.mjs` — scene physics vectors and carrier voice plans (with `.test.mjs` suites).
 - `pie/story/eggs.mjs` & `thresholds.mjs` — Egg warmth/hush marks and shelf threshold branches.
 - `pie/menu/teach.mjs` — teaching lines, jokes, and nudge copy.

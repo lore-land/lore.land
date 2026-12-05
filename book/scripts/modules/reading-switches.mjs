@@ -19,11 +19,11 @@
  * the offline shelf starts on, because installing is consent to keep the book.
  */
 
-import { settle } from './settled.mjs?v=2026_12_03.A';
-import { visitSwitches, dropSwitch, readStory } from './story-directions.mjs?v=2026_12_03.A';
+import { settle } from './settled.mjs?v=2026_12_04.I';
+import { visitSwitches, dropSwitch, readStory } from './story-directions.mjs?v=2026_12_04.I';
 import { chapterPath } from './chapter-links.mjs?v=2026_11_10.A';
 import { TOTAL_CHAPTERS } from './book-extent.mjs';
-import { activeBias, setBias, castHouseRegister, initBiasFromURL } from './spw-bias.mjs?v=2026_12_03.A';
+import { activeBias, setBias, castHouseRegister, initBiasFromURL } from './spw-bias.mjs?v=2026_12_04.I';
 
 const SWITCHES_KEY = 'lore.switches.v1';
 const SEEN_RELEASE_KEY = 'lore.release.seen';
@@ -495,7 +495,7 @@ export function keepChapters(onKept) {
     new URL('/folios/', window.location.origin).href,
     new URL('/characters/', window.location.origin).href
   );
-  assets.push(new URL('/book/scripts/vendor/spw-seed.mjs?v=2026_12_03.A', window.location.origin).href);
+  assets.push(new URL('/book/scripts/vendor/spw-seed.mjs?v=2026_12_04.I', window.location.origin).href);
   controller.postMessage({ type: 'KEEP_CHAPTERS', urls, assets });
   return () => navigator.serviceWorker.removeEventListener('message', onMessage);
 }

@@ -35,7 +35,7 @@ import { eventProblems } from '../modules/route-events.mjs';
 import { landProblems } from '../modules/lands.mjs';
 import { MOTIF_FORMS } from '../modules/audio-model.mjs';
 import { FORMER_LIVES } from '../home/pie-mimes.mjs';
-import { readLevels, legTerms, castId, meetsOf, BEATS } from '../home/pie-rhythm.mjs';
+import { readLevels, levelFromFields, chapterIndex, legacyChapterIndex, castId, meetsOf, BEATS } from '../home/pie/story/level-sheet.mjs';
 import { INTRO, SCENES, CHAPTER_SCENE, WIDE, SCHEMES } from '../home/pie-world.mjs';
 import { readMotifs, motifNotes } from '../home/pie-tropes.mjs';
 import { parseWay, waySpell } from '../modules/way-through.mjs';
@@ -230,8 +230,8 @@ almanac.wonders.forEach((wonder) => {
 });
 await Promise.all(plateChecks);
 
-/* A runtime .spw file as the Spw interpreter reads it: each !block{} as [id, fields] pairs, a field keyed by its sigil
- * and label (%tempo, @theme, ~ for a path) and holding its frame's values, or the fields of its own body. */
+/* A runtime .spw file as the Spw interpreter reads it. A !block entry keeps its operation for typed frames
+ * such as ^chapter[16]. Its body fields are keyed by sigil and label (%tempo, @theme, ~ for a path). */
 function spwBlocks(text) {
   const result = parse(text, { lexProfile: 'prose' });
   if (!result?.completeness?.complete || result.completeness.proseFallback) return null;
@@ -260,7 +260,7 @@ function spwBlocks(text) {
   const blocks = {};
   exprs(result.ast?.expression ? { sequence: result.ast.expression } : null).forEach((e) => e.terms.forEach((t) => {
     if (t.type === 'Operation' && t.operator?.value === '!' && t.operatorLabel) {
-      blocks[t.operatorLabel.value] = exprs(t.body).flatMap((x) => x.terms).filter((x) => x.operatorLabel).map((x) => [x.operatorLabel.value, fieldsOf(x.body)]);
+      blocks[t.operatorLabel.value] = exprs(t.body).flatMap((x) => x.terms).filter((x) => x.operatorLabel).map((x) => [x.operatorLabel.value, fieldsOf(x.body), x]);
     }
   }));
   return blocks;
@@ -268,24 +268,19 @@ function spwBlocks(text) {
 
 /* The levels as the Spw interpreter reads them, in the small reader's shape, so the two reads can be compared: the
  * game reads the file with the small reader (at once, no parser to wait for), and this holds it to the grammar. */
-function parsedLevels(text) {
-  const blocks = spwBlocks(text);
-  if (!blocks) return null;
+function parsedLevels(blocks) {
   const levels = {};
-  (blocks.levels || []).forEach(([id, f]) => {
-    const n = Number(id.replace(/\D/g, ''));
-    if (!n) return;
-    levels[n] = {
-      tempo: Number(f['%tempo']?.[0]) || null,
-      root: Number(f['%root']?.[0]) || null,
-      swing: Number(f['%swing']?.[0]) || null,
-      motif: (f['~motif'] || []).map(Number).filter(Number.isFinite),
-      development: f['=develop']?.flatMap((form) => String(form).split(/[\s,]+/).filter(Boolean)) ?? null,
-      theme: f['@theme']?.[0] ?? null,
-      rhythm: f['*rhythm']?.[0] ?? null,
-      room: f['.room']?.[0] ?? null,
-      leg: legTerms((op, label) => f[op + label] ?? null)
-    };
+  (blocks.levels || []).forEach(([id, fields, operation]) => {
+    const args = operation.frame?.content || [];
+    const [arg] = args;
+    const index = arg?.value?.token;
+    const indexed = id === 'chapter' && operation.operator?.value === '^';
+    const n = indexed && args.length === 1 && arg.type === 'Parameter' && !arg.name && index?.type === 'NUMBER'
+      ? chapterIndex(index.value)
+      : operation.operator?.value === '*' && !operation.frame ? legacyChapterIndex(id) : null;
+    if (n == null) error('levels', `${operation.operator?.value}${id} needs one unquoted chapter number, as in ^chapter[16]`);
+    else if (Object.hasOwn(levels, n)) error('levels', `chapter ${n} has more than one level`);
+    else levels[n] = levelFromFields((sigil, label) => fields[sigil + label] ?? null);
   });
   const rhythms = {};
   (blocks.rhythms || []).forEach(([id, f]) => {
@@ -301,16 +296,18 @@ function parsedLevels(text) {
   return { levels, rhythms };
 }
 
-/* The game's levels (.spw/runtime/pie-levels.spw; pie-rhythm.mjs): every chapter has one, every level's rhythm
+/* The game's levels (.spw/runtime/pie-levels.spw): every chapter has one, every level's rhythm
  * exists and is sixteen steps, the room it hides in is a room of that chapter, and the game's small reader reads
  * the file as the Spw interpreter does. */
 {
   const levelsText = await readFile(resolve(ROOT, '.spw/runtime/pie-levels.spw'), 'utf8');
-  const { levels, rhythms } = readLevels(levelsText);
+  const { levels, rhythms, problems } = readLevels(levelsText);
+  problems.forEach((problem) => error('levels', problem));
+  const blocks = parse ? spwBlocks(levelsText) : null;
   if (parse) {
-    const parsed = parsedLevels(levelsText);
-    if (!parsed) error('levels', 'pie-levels.spw does not read whole with the Spw interpreter (it fell back to prose)');
+    if (!blocks) error('levels', 'pie-levels.spw does not read whole with the Spw interpreter (it fell back to prose)');
     else {
+      const parsed = parsedLevels(blocks);
       const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
       new Set([...Object.keys(levels), ...Object.keys(parsed.levels)]).forEach((n) => {
         if (!same(levels[n], parsed.levels[n])) error('levels', `ch${pad(Number(n))}: the game's reader and the Spw interpreter read this level differently (${JSON.stringify(levels[n])} vs ${JSON.stringify(parsed.levels[n])})`);
@@ -339,9 +336,8 @@ function parsedLevels(text) {
    * in none before (or .native[lanes], for what only the lanes have). Nothing comes down a leg before its ground, each
    * thing the lanes introduce is met once, a leg keeps two solid things in its own place, a cast names only who the
    * book has met, a beat is played in the chapter it is grounded in, and no leg from a turn on undoes it (!turns). */
-  const blocks = parse ? spwBlocks(levelsText) : null;
-  if (parse && !blocks) error('legs', 'pie-levels.spw does not read whole with the Spw interpreter');
   const released = new Set(chapters.map((c) => c.chapterNumber));
+  Object.keys(levels).map(Number).filter((n) => !released.has(n)).forEach((n) => error('levels', `chapter ${n} is outside the released catalog`));
   const firstNamed = (term) => [...released].sort((a, b) => a - b).find((n) => (chapterProse[n] || '').includes(term)) ?? null;
   const grounds = {};
   (blocks?.grounds || []).forEach(([id, f]) => {

@@ -124,7 +124,7 @@
   *rhythm: scullery_stack
   pattern: "X...x..xX...x..."
   rhythm_name: "Plates behind the curtain"
-  &level: ~"../../runtime/pie-levels.spw#lore_land_runtime_pie_levels"
+  &level: ~"../../runtime/pie-levels.spw#level_16"
 }
 
 ^"navigation"{

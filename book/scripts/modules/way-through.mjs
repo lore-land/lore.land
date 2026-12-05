@@ -26,9 +26,9 @@
  * Data: book/content/world/way.json, held by book:check.
  */
 
-import { settle } from './settled.mjs?v=2026_12_03.A';
+import { settle } from './settled.mjs?v=2026_12_04.I';
 import { readSwitches, setSwitch } from './reading-switches.mjs?v=2026_12_04.I';
-import { renderSpell } from './spw-spell.mjs?v=2026_12_03.A';
+import { renderSpell } from './spw-spell.mjs?v=2026_12_04.I';
 import { TOTAL_CHAPTERS } from './book-extent.mjs';
 import { parseProseSpw, topExpressions, bodyExpressions, opInfo } from './spw-ast.mjs?v=2026_11_16.B';
 
@@ -66,7 +66,7 @@ export function waySpell(way) {
 
 let seedPromise = null;
 const loadSeed = () => {
-  seedPromise = seedPromise || import('../vendor/spw-seed.mjs?v=2026_12_03.A').catch(() => null);
+  seedPromise = seedPromise || import('../vendor/spw-seed.mjs?v=2026_12_04.I').catch(() => null);
   return seedPromise;
 };
 

@@ -21,6 +21,7 @@
 import { readFile, writeFile, access } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { paceAt, readLevels } from '../../book/scripts/home/pie/story/level-sheet.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 /** JSON at the boundary; book:check holds its shape. @param {string} p @returns {Promise<any>} */
@@ -47,12 +48,12 @@ const { ringSlotFor, RING_SEQUENCE } = await import(resolve(ROOT, 'book/scripts/
 const { TOTAL_CHAPTERS } = await import(resolve(ROOT, 'book/scripts/modules/book-extent.mjs'));
 const { CHARACTERS } = await import(resolve(ROOT, 'book/scripts/modules/characters.mjs'));
 const { INTRO } = await import(resolve(ROOT, 'book/scripts/home/pie-world.mjs'));
-const { paceAt } = await import(resolve(ROOT, 'book/scripts/home/pie-rhythm.mjs'));
 const likeness = await readJson('book/content/world/likeness.json');
 const almanac = await readJson('book/content/world/almanac.json');
 const palettes = await readJson('book/content/world/palettes.json');
 const tropes = await readJson('book/content/world/tropes.json');
-const levelsText = await readText('.spw/runtime/pie-levels.spw');
+const { levels, rhythms, problems } = readLevels(await readFile(resolve(ROOT, '.spw/runtime/pie-levels.spw'), 'utf8'));
+if (problems.length) throw new Error(problems.join('\n'));
 const platesText = await readText('.spw/state/plates-manifest.spw');
 const SIGILS = ['~', '#', '.', '?', '!', '*', '&', '@', '^', '=', '%', '$'];
 const RING_LENGTH = RING_SEQUENCE.length;
@@ -119,18 +120,15 @@ const groundShare = (phrase, prose) => {
 
 /* ─── Canon readers ───────────────────────────────────────────────────────────────────────────────────────────── */
 
-/** One level's terms from pie-levels.spw: the chapter's music and how its leg plays. @param {number} n */
+/** Ecology's view of the same score and road the game plays. @param {number} n */
 function levelOf(n) {
-  const line = levelsText.split('\n').find((l) => l.trimStart().startsWith(`*ch${pad(n)}{`)) || '';
-  /** @param {string} sig @param {string} key */
-  const term = (sig, key) => (line.match(new RegExp(`\\${sig}${key}\\[([^\\]]*)\\]`)) || [])[1] || '';
-  const rhythm = term('*', 'rhythm');
-  const rline = rhythm ? levelsText.split('\n').find((l) => l.trimStart().startsWith(`*${rhythm}{`)) || '' : '';
+  const level = levels[n];
+  const rhythm = level?.rhythm ? rhythms[level.rhythm] : null;
   return {
-    tempo: Number(term('%', 'tempo')) || 0, root: Number(term('%', 'root')) || 0, swing: Number(term('%', 'swing')) || 50,
-    motif: term('~', 'motif'), theme: term('@', 'theme'), rhythm, cast: term('@', 'cast'), egg: term('%', 'egg'),
-    pace: term('~', 'pace').split(/\s+/).filter(Boolean).map(Number),
-    steps: (rline.match(/\.steps\["([^"]*)"\]/) || [])[1] || '', rhythmName: (rline.match(/#name\["([^"]*)"\]/) || [])[1] || ''
+    tempo: level?.tempo ?? 0, root: level?.root ?? 0, swing: level?.swing ?? 50,
+    motif: level?.motif.join(' ') ?? '', theme: level?.theme, rhythm: level?.rhythm,
+    pace: level?.leg.pace ?? [], steps: rhythm?.steps ?? '', rhythmName: rhythm?.name ?? '',
+    anchor: level ? `level_${n}` : 'lore_land_runtime_pie_levels'
   };
 }
 /** @param {number} hz */
@@ -324,7 +322,7 @@ for (const c of chapters) {
     `  %tempo: ${level.tempo}`, `  %root: ${level.root}`, `  note_name: "${noteName(level.root)}"`, `  %swing: ${level.swing}`,
     `  ~motif: [${level.motif}]`, `  @theme: ${level.theme || 'none'}`, `  *rhythm: ${level.rhythm || 'none'}`,
     `  pattern: "${q(level.steps)}"`, `  rhythm_name: "${q(level.rhythmName)}"`,
-    `  &level: ~"../../runtime/pie-levels.spw#lore_land_runtime_pie_levels"`,
+    `  &level: ~"../../runtime/pie-levels.spw#${level.anchor}"`,
     '}',
     '',
     '^"navigation"{',

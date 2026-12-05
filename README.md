@@ -101,7 +101,7 @@ This project integrates Spw kernel ideas from:
 
 - Repository: `https://github.com/spwashi/spw-workbench`
 - Local submodule in this workspace: `./.spw/_workbench`
-- Current submodule pin: `84cf313` (spw-workbench main, 2026-11-14)
+- Current submodule pin: `34089081` (spw-workbench main, 2026-12-04)
 
 ### Runtime Bridge In lore.land
 

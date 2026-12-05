@@ -176,19 +176,19 @@
  * no rain, no bob, no shake, no flying clowns; every control the same.
  */
 
-import { SEGUES, segueFor, chapterWords, safeReturn, describeReturn, leaveBackNote } from '../modules/pie-segues.mjs?v=2026_12_03.A';
+import { SEGUES, segueFor, chapterWords, safeReturn, describeReturn, leaveBackNote } from '../modules/pie-segues.mjs?v=2026_12_04.I';
 import { carryFor, keepCarry, mimesHold, readCarries, carriesSummary, chapterList, describeLean, leanOf, renderCarriesPanel, PIE_WORDS, LEAN_NAMES, activeCombine, recordHeardTelling, readLoreTies } from '../modules/pie-carries.mjs?v=2026_12_03.A';
-import { collectWonder, KIND_SIGIL } from '../modules/almanac.mjs?v=2026_12_04.G';
+import { collectWonder, KIND_SIGIL } from '../modules/almanac.mjs?v=2026_12_04.I';
 import { SIGHTINGS, readSightings, recordSighting } from '../modules/sightings.mjs?v=2026_11_05.B';
 import { TOTAL_CHAPTERS } from '../modules/book-extent.mjs';
 import { CARDS, CARD_TYPES } from './pie-cards.mjs?v=2026_12_04.F';
-import { turnCard as shelveCard, cardsTurned } from '../modules/collection.mjs?v=2026_12_04.G';
+import { turnCard as shelveCard, cardsTurned } from '../modules/collection.mjs?v=2026_12_04.I';
 import { POWER_SPELLS, WORDS, powersInPlay, takePowersFromAddress, readSpells, describePower, visitSpells, setVisitSpells, powersLink, carryProvenance } from './pie-powers.mjs?v=2026_11_09.F';
-import { loadRules, readRules, writePower, loadParser, RULES_URL } from './pie-spw.mjs?v=2026_12_03.A';
+import { loadRules, readRules, writePower, loadParser, RULES_URL } from './pie-spw.mjs?v=2026_12_04.I';
 import { onSurface } from '../modules/spw-live.mjs?v=2026_12_03.A';
 import { CHARACTERS, MODELS, REASONS, remembers, portraitSVG, hasMet, identitySpell as characterSpell } from '../modules/characters.mjs?v=2026_12_04.G';
 import { placeSVG, tropeEmblemSVG, PLACES, COLORS as PLACE_COLORS } from '../modules/panel-art.mjs?v=2026_12_04.G';
-import { renderSpell } from '../modules/spw-spell.mjs?v=2026_12_03.A';
+import { renderSpell } from '../modules/spw-spell.mjs?v=2026_12_04.I';
 import { createShow, LEGEND } from './pie-show.mjs?v=2026_11_11.A';
 import { createHeights, clearance, HEIGHTS_DEFAULTS } from './pie-heights.mjs?v=2026_12_04.F';
 import { primeAudio, uiSound, wapSound, playTone, setSoundPlace, setSoundMood, setSoundRoom, setSoundTilt, markBeat, rhythmHit, rhythmFound, chapterIncipit, chapterCadence, leitmotif, setMusicBed, landQuality, landPulse, approachCue, characterMotif, dimensionFanfare, characterTheme, mimeRest, curtainCall, setThemes, setSoundCarrier, setSoundConfig, setBoardHarmonicState, playBoardMotifCue, setBoardPosition } from './pie-sound.mjs?v=2026_12_04.F';
@@ -196,8 +196,9 @@ import { shelfColor, chainSting, tropeMotif, cadenceVoice, foreshadowHear, setSo
 import { TUNING_DOMAINS, DOMAIN_ORDER, patternStep, loadAudioTropes, parseAudioTropes, TROPES_URL as AUDIO_TROPES_URL, parseTuningDomains, writeTuningDomains, effectiveDomain } from '../modules/pie-tuning.mjs';
 import { VALUE_DEFS, VALUE_IDS, newValueState, noteValueEvent, rankValues, valueBlessing, parallelReflection, recordChapterParallel, readChapterParallels } from '../modules/pie-values.mjs';
 import { BUILTIN_STYLES, parseCreatorStyle, formatCreatorStyle, allCreatorStyles, saveCreatorStyle, activeCreatorStyle, setActiveCreatorStyle, styleLineForProvenance } from '../modules/creator-styles.mjs';
-import { noteSpark, syncDerivedSparks, bindSiteResonance } from '../modules/intrinsic-rewards.mjs?v=2026_12_03.A';
-import { loadLevels, readLevels, LEVELS_URL, createConductor, foundRhythms, meetsOf, paceAt, BEATS } from './pie-rhythm.mjs?v=2026_12_03.A';
+import { noteSpark, syncDerivedSparks, bindSiteResonance } from '../modules/intrinsic-rewards.mjs?v=2026_12_04.I';
+import { createConductor, foundRhythms } from './pie-rhythm.mjs?v=2026_12_04.I';
+import { loadLevels, readLevels, LEVELS_URL, meetsOf, paceAt, BEATS } from './pie/story/level-sheet.mjs?v=2026_12_04.I';
 import { loadMotifs, readMotifs, TROPES_URL as MOTIFS_URL } from './pie-tropes.mjs';
 import { loadWay, readWay, asideNow, pairFor, takeWayFromAddress } from '../modules/way-through.mjs?v=2026_12_04.I';
 import { loadMechanics, open as unlockOpen, earn, standing, unlockWords, mechanics as unlockMechanics, UNLOCK_EVENT } from '../modules/unlocks.mjs?v=2026_12_03.A';
@@ -222,10 +223,10 @@ import { orderAsRead } from '../modules/wish-kitchen.mjs?v=2026_12_03.A';
 import { initLive, GIFT_ART, BOON_ROSE, liveFound, markLiveFound } from './pie-live.mjs?v=2026_11_13.A';
 import { initStoryLane } from './pie-story-lane.mjs?v=2026_12_04.B';
 import { initPieDraw } from './pie-draw.mjs?v=2026_12_03.E';
-import { initPieSetupUI } from './pie-setup-ui.mjs?v=2026_12_04.G';
+import { initPieSetupUI } from './pie-setup-ui.mjs?v=2026_12_04.I';
 import { FINDS, HAGGLE_BEATS, readFind, deedOf, opens as findOpens, take as takeFind } from './pie-finds.mjs?v=2026_11_13.B';
 import { icon, iconForGlyph } from '../modules/icons.mjs?v=2026_12_04.B';
-import { BIAS_EVENT, initBiasFromURL, loadRegisters, warmBiasParser, biased, setBias, readBias, activeBias, biasLayerNote, biasLink, writeBias } from '../modules/spw-bias.mjs?v=2026_12_03.A';
+import { BIAS_EVENT, initBiasFromURL, loadRegisters, warmBiasParser, biased, setBias, readBias, activeBias, biasLayerNote, biasLink, writeBias } from '../modules/spw-bias.mjs?v=2026_12_04.I';
 import {
   BIT_COLORS, CAUSES, CARRIERS, CHAPTER_SCENE, DIMENSIONS_GAINED, EGG_ODDS, HIGH_CLEARS,
   HOP_HANG, hopCurve, INTRO, JUMP_DUR, KNOCKS, LOW, MEET, MINIS, SCENES, SCENE_WHIMSY_DEFAULTS, SCHEMES, SLIPS,
@@ -683,24 +684,41 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
   // ... and back by how far up the lanes it is: at the carrier, near; at the top of the lanes, far.
   const depthOf = (y) => (Number.isFinite(y) ? clamp((PLAYER_Y - y) / (PLAYER_Y - 40), 0, 1) : 0);
   const sfx = (kind, param, x, y) => { if (record.sound) playTone(kind, param, panOf(x), depthOf(y)); };
-  /* The lanes keep time (pie-rhythm.mjs): each chapter's level (.spw/runtime/pie-levels.spw) sets its tempo, key
-   * and motif; rows come on its beats; one room keeps a rhythm, found by playing along. */
+  /* The level sheet binds the road and score to the same chapter key. The conductor keeps their time. */
   const levelData = { levels: {}, rhythms: {} };
   const conductor = createConductor({ onFound: (r) => foundRhythm(r) });
+  let meetsAt = null;
+  let levelsFromEditor = false;
+  const applyChapterScore = (chapter, after = 0) => {
+    const level = levelData.levels[chapter] || null;
+    const place = placesOn() ? SCENES.find((entry) => entry.id === (CHAPTER_SCENE[chapter] || 'lanes')) : null;
+    setSoundPlace({ chapter, level, after, held: mimesHold(chapter), lean: leanHeard(chapter), scene: place });
+    conductor.setChapter(chapter, level);
+    return place;
+  };
   const takeLevels = (data) => {
+    if (data.problems.length || !Object.keys(data.levels).length) return false;
     Object.assign(levelData, data);
     meetsAt = meetsOf(data.levels);
     conductor.setLevels(data);
-    if (run?.chapter) conductor.setChapter(run.chapter, data.levels[run.chapter]);
+    if (run?.chapter) {
+      applyChapterScore(run.chapter);
+      const room = roomNow();
+      if (room) setSoundRoom(room.sigil);
+    }
+    return true;
   };
-  loadLevels().then(takeLevels);
-  // npm run dev: a saved pie-levels.spw retunes the legs in place (spw-live.mjs); the deployed page never hears it.
-  onSurface(LEVELS_URL, 'the chapter levels', (text) => takeLevels({ text, ...readLevels(text) }));
+  loadLevels().then((data) => { if (!levelsFromEditor) takeLevels(data); });
+  // A valid save retunes the carry. An older fetch or a duplicate chapter key cannot replace it.
+  onSurface(LEVELS_URL, 'the chapter levels', (text) => {
+    const took = takeLevels({ text, ...readLevels(text) });
+    levelsFromEditor ||= took;
+    return took;
+  });
   /* How each leg plays as its chapter develops it (pie-levels.spw: &meets, &kinds, @cast, !schemes, ~pace, %egg, ^beat),
    * a trial (chapter-tuned): what a leg brings in first, the mix it keeps in its own place, who may come and which of
    * his schemes, how taut it is through its length, and whether the Egg is passed. With the trial off, a term left out,
    * or the levels not read yet, the game keeps its own rule. A beat is read either way: the lines say where it plays. */
-  let meetsAt = null;
   const tunedOn = () => switchOn('chapter-tuned');
   const linesRead = () => Object.keys(levelData.levels).length > 0;
   const tunedLeg = (n = run?.chapter) => (tunedOn() ? levelData.levels[n]?.leg || null : null);
@@ -2014,7 +2032,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     const material = sceneWhimsy(id).material;
     if (!record.sound || !material) return;
     if (placesOn()) { sceneMaterial(material, 0, { after }); return; }
-    import('../modules/spw-sound.mjs?v=2026_12_03.A').then((m) => m.playSpell(`$${material}`, { tempo: 70 })).catch(() => {});
+    import('../modules/spw-sound.mjs?v=2026_12_04.I').then((m) => m.playSpell(`$${material}`, { tempo: 70 })).catch(() => {});
   }
 
   const mawAhead = () => Boolean(run?.tally?.mawSeen && run.tally.maw > run.tally.wap + 0.5);
@@ -3414,12 +3432,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     n = Math.max(1, n);
     // A chapter carried to its end closes with a cadence in its own key, by how it went; the next one's motif waits for it.
     const cadence = closed && record.sound ? chapterCadence(closed) : 0;
-    // With Places on, the place the chapter is drawn in decides the ground underfoot, the room and the air; without
-    // it the old rule stands (a ground chosen by chapter number, which hears chapters 3, 7, 8 and 12 as the wrong place).
-    const placeHeard = placesOn() ? SCENES.find((entry) => entry.id === (CHAPTER_SCENE[n] || 'lanes')) : null;
-    setSoundPlace({ chapter: n, held: mimesHold(n), level: levelData.levels[n] || null, after: cadence, lean: leanHeard(n), ...(placeHeard ? { scene: placeHeard } : {}) });
+    const placeHeard = applyChapterScore(n, cadence);
     setAmbience(placeHeard && record.sound ? placeHeard.acoustic.ambience : null);
-    conductor.setChapter(n, levelData.levels[n] || null);
     if (record.sound) chapterIncipit(cadence);
     // Themes wait for the chapter's own tune: who is carrying, the first time, and whose chapter this is.
     if (record.sound && themesOn()) {
@@ -4217,7 +4231,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
       // (the pace, a held breath and ? Ask all slow the game's clock), so every sound it starts is on the audio clock.
       const rate = (record.view.pace || 1) * (rawDt > 0 ? dt / rawDt : 1);
       const music = conductor.tick(dt, { speed: Math.max(run.speed, 60), travel: (run.y + 44) / Math.max(run.speed, 60), gap, rate });
-      if (Object.keys(levelData.levels).length) {
+      if (linesRead()) {
         if (music.row) spawnRow();
       } else {
         run.rowIn -= dt;

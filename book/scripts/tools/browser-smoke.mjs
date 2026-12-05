@@ -23,7 +23,7 @@ import { PRESETS } from '../home/pie/sim/challenge.mjs';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 /* Reaches the game's closure as the file is served. The repository carries no test hook. */
 const HOOK_AT = '  const update = (rawDt) => {';
-const HOOK = 'window.__pieTest = { makeThing: (k, l) => makeThing(k, l), get run() { return run; }, get state() { return state; }, get board() { return board; }, actOutChain: (f) => actOutChain(f), scheme: () => scheme(), enterChapter: (...a) => enterChapter(...a), closeLeg: () => closeLeg(), knock: (t) => knock(t), setClock: (iso) => { seasonClock = () => new Date(iso); }, paste: (t) => pasteSpell(t), carrier: (id) => { run.carrier = carrierById(id); }, jump: () => jump(), laneX: (l) => laneX(l), ring: (...a) => spawnRing(...a), get levels() { return levelData; }, allowed: (k) => allowed(k), makeThing: (kind, lane) => makeThing(kind, lane), spawnRow: () => spawnRow(), tension: () => legTension(), progress: () => progress(), bakeRecipe: (...a) => bakeRecipe(...a) };\n';
+const HOOK = 'window.__pieTest = { makeThing: (k, l) => makeThing(k, l), get run() { return run; }, get state() { return state; }, get board() { return board; }, actOutChain: (f) => actOutChain(f), scheme: () => scheme(), enterChapter: (...a) => enterChapter(...a), closeLeg: () => closeLeg(), knock: (t) => knock(t), setClock: (iso) => { seasonClock = () => new Date(iso); }, paste: (t) => pasteSpell(t), carrier: (id) => { run.carrier = carrierById(id); }, jump: () => jump(), laneX: (l) => laneX(l), ring: (...a) => spawnRing(...a), get levels() { return levelData; }, get tempo() { return conductor.tempo; }, allowed: (k) => allowed(k), makeThing: (kind, lane) => makeThing(kind, lane), spawnRow: () => spawnRow(), tension: () => legTension(), progress: () => progress(), bakeRecipe: (...a) => bakeRecipe(...a) };\n';
 const SWITCHES = { cohort: 'returning', choices: { 'way-through': 'on', reasons: 'on' }, tried: [], resolved: { 'way-through': 'on', reasons: 'on' } };
 /* A new player's story cards stop the clock. */
 const PLAYER = { best: 1, runs: 3, view: { story: false, zen: true, focusOnPlay: false }, sound: false, met: [], cards: [] };
@@ -631,6 +631,34 @@ const SCENARIOS = [
     await enter(14);
     const offThursday = await page.ev(`window.__pieTest.allowed('clown')`);
     if (!off.throne || !off.flat || offThursday) throw new Error(`with the trial off: ${JSON.stringify({ ...off, clownOnThursday: offThursday })}`);
+  }],
+  ['an indexed chapter score retunes the active carry and a duplicate leaves that score in place', async (page) => {
+    await seed(page, { 'lore.pie.v1': { ...PLAYER, reached: 16 } });
+    await page.goto('/pie/?chapter=16');
+    await page.waitFor(`window.__pieTest?.levels.levels[16] && document.querySelector('[data-pie-card-action]')`);
+    await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
+    await page.waitFor(`window.__pieTest.state === 'running' && window.__pieTest.run?.chapter === 16`);
+
+    const result = await page.ev(`(() => {
+      const game = window.__pieTest;
+      const send = (source) => {
+        const detail = { path: '/.spw/runtime/pie-levels.spw', source, whole: true, taken: [], kept: [] };
+        window.dispatchEvent(new CustomEvent('lore:spw-surface', { detail }));
+        return detail;
+      };
+      const head = '^chapter[16]{';
+      const original = game.levels.text;
+      const revised = original.replace(head + '\\n    %tempo[104]', head + '\\n    %tempo[101]');
+      const accepted = send(revised);
+      const tempo = game.tempo;
+      const repeated = revised.replace(head, '*ch16{ %tempo[97] }\\n  ' + head);
+      const rejected = send(repeated);
+      return { accepted: accepted.taken, rejected: rejected.kept, tempo, after: game.tempo };
+    })()`);
+    if (result.tempo !== 101 || result.after !== 101 ||
+      !result.accepted.includes('the chapter levels') || !result.rejected.includes('the chapter levels')) {
+      throw new Error(`the saved chapter score did not hold: ${JSON.stringify(result)}`);
+    }
   }],
   ['carried by a dolphin, the pie still takes its donuts and roses, and still passes what would knock it', async (page) => {
     // Unkept used to pass everything, so a Ring Tide dolphin carried the pie straight past the tide's own donuts.

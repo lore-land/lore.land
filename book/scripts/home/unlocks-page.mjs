@@ -6,7 +6,7 @@
  * Everything here is read from this browser; nothing is sent anywhere.
  */
 import { loadMechanics, standing, standingWords, measuresNow, earn } from '../modules/unlocks.mjs?v=2026_12_03.A';
-import { syncDerivedSparks, curiosityStanding, bindSiteResonance } from '../modules/intrinsic-rewards.mjs?v=2026_12_03.A';
+import { syncDerivedSparks, curiosityStanding, bindSiteResonance } from '../modules/intrinsic-rewards.mjs?v=2026_12_04.I';
 
 async function start() {
   await loadMechanics();

@@ -122,7 +122,7 @@
   *rhythm: well_drips
   pattern: "X.......x......."
   rhythm_name: "Drips at the well's rim"
-  &level: ~"../../runtime/pie-levels.spw#lore_land_runtime_pie_levels"
+  &level: ~"../../runtime/pie-levels.spw#level_8"
 }
 
 ^"navigation"{

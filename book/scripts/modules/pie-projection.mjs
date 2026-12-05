@@ -17,8 +17,8 @@
  */
 
 import { carryFor, projectionOn, setProjection, projectedGenre, describeLean, PIE_WORDS } from './pie-carries.mjs?v=2026_12_03.A';
-import { applyGenre, readGenre } from './lens-control.mjs?v=2026_12_03.A';
-import { readStory } from './story-directions.mjs?v=2026_12_03.A';
+import { applyGenre, readGenre } from './lens-control.mjs?v=2026_12_04.I';
+import { readStory } from './story-directions.mjs?v=2026_12_04.I';
 
 const WORDS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty', 'Twenty-One', 'Twenty-Two', 'Twenty-Three', 'Twenty-Four', 'Twenty-Five', 'Twenty-Six'];
 

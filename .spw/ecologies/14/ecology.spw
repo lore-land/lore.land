@@ -125,7 +125,7 @@
   *rhythm: kept_thursday
   pattern: "X..............."
   rhythm_name: "The Thursday nobody kept"
-  &level: ~"../../runtime/pie-levels.spw#lore_land_runtime_pie_levels"
+  &level: ~"../../runtime/pie-levels.spw#level_14"
 }
 
 ^"navigation"{

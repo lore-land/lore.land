@@ -153,7 +153,7 @@ onSurface(REGISTERS_URL, 'the bias registers', (text) => {
 
 /** Let readBias use the real parser too (lazily; shares the instance pie-spw.mjs loads). */
 export function warmBiasParser() {
-  return import('../vendor/spw-seed.mjs?v=2026_12_03.A').then((mod) => { seed = mod; return true; }).catch(() => false);
+  return import('../vendor/spw-seed.mjs?v=2026_12_04.I').then((mod) => { seed = mod; return true; }).catch(() => false);
 }
 
 /* ─── Reading spells ──────────────────────────────────────────────────── */

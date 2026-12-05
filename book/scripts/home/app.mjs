@@ -25,15 +25,15 @@ import {
   withViewTransition
 } from '../modules/interaction-surface.mjs?v=2026_12_03.A';
 import { initProductionFlow } from '../modules/production-flow.mjs?v=2026_08_27.A';
-import { beginAgainButton, keptMarks, readingMarks } from '../modules/begin-again.mjs?v=2026_12_03.A';
-import { initBindery, nookBinding, coverForBinding } from './bindery.mjs?v=2026_12_03.A';
-import { readStory } from '../modules/story-directions.mjs?v=2026_12_03.A';
-import { chapterWords } from '../modules/pie-segues.mjs?v=2026_12_03.A';
+import { beginAgainButton, keptMarks, readingMarks } from '../modules/begin-again.mjs?v=2026_12_04.I';
+import { initBindery, nookBinding, coverForBinding } from './bindery.mjs?v=2026_12_04.I';
+import { readStory } from '../modules/story-directions.mjs?v=2026_12_04.I';
+import { chapterWords } from '../modules/pie-segues.mjs?v=2026_12_04.I';
 import { carriesSummary, readCarries, chapterList } from '../modules/pie-carries.mjs?v=2026_12_03.A';
-import { loadPalettes, reconcile, readPaletteState, layersOf } from '../modules/collection.mjs?v=2026_12_04.G';
+import { loadPalettes, reconcile, readPaletteState, layersOf } from '../modules/collection.mjs?v=2026_12_04.I';
 import { CHARACTERS, portraitSVG, hasMet } from '../modules/characters.mjs?v=2026_12_04.G';
 import { loadWay, readWay, asideNow } from '../modules/way-through.mjs?v=2026_12_04.I';
-import { bindSiteResonance, syncDerivedSparks } from '../modules/intrinsic-rewards.mjs?v=2026_12_03.A';
+import { bindSiteResonance, syncDerivedSparks } from '../modules/intrinsic-rewards.mjs?v=2026_12_04.I';
 import { loadLikeness, likenessItem, dressAsset, findSimilar } from '../modules/likeness.mjs?v=2026_12_04.G';
 
 const RESUME_KEY = 'lore.reading.resume-chapter';

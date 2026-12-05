@@ -27,8 +27,8 @@
  * lore:stage-clock) and listens for lore:told. Switch: `tellings` (stable, on).
  * Reduced motion: no roll, no flip; every telling is still a tap away.
  */
-import { settle } from './settled.mjs?v=2026_12_03.A';
-import { readStory, storyLink, editionIndex, describeStory } from './story-directions.mjs?v=2026_12_03.A';
+import { settle } from './settled.mjs?v=2026_12_04.I';
+import { readStory, storyLink, editionIndex, describeStory } from './story-directions.mjs?v=2026_12_04.I';
 
 const HEARD_KEY = 'lore.tellings.v1';
 const SEMANTIC_URL = '/book/content/semantic.json';

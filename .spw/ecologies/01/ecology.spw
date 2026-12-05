@@ -123,7 +123,7 @@
   *rhythm: torch_march
   pattern: "X...x...X...x..."
   rhythm_name: "The torch-ant march"
-  &level: ~"../../runtime/pie-levels.spw#lore_land_runtime_pie_levels"
+  &level: ~"../../runtime/pie-levels.spw#level_1"
 }
 
 ^"navigation"{

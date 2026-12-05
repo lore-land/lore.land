@@ -1,11 +1,13 @@
 # Exactly One Pie: the levels — each chapter's music, and the rhythm hidden in it
-# Read at runtime (book/scripts/home/pie-rhythm.mjs reads it at once with a small reader); npm run book:check
+# Read at runtime (book/scripts/home/pie/story/level-sheet.mjs); npm run book:check
 # reads it again with the Spw interpreter (book/scripts/vendor/spw-seed.mjs) and holds the two reads to agree.
 # A level is the lanes of one chapter: the tempo they keep, the key they sing in, the motif every catch
 # spells out, and the rhythm the land keeps in one of its rooms. A level may lean: %swing says where in
 # the eighth its off-sixteenths fall (50 even, 66 a triplet; left out, it is even). =develop may order
 # prime, fragment, sequence, retrograde, inversion, augment, answer and resolve for jazz motif memory.
-# The game keeps its own defaults; these tune them. A new level is a new *chNN{} block; a new rhythm, a new block under !rhythms.
+# The game keeps its own defaults. Under !levels, write one ^chapter[n] with its score first and its road next.
+# Use an unpadded chapter number. The #>level_n anchor gives that score a stable citation.
+# A new rhythm still goes under !rhythms by name.
 # Each level also says how its leg plays, as the chapter develops it (the chapter-tuned trial, pie-game.mjs): &meets
 # what the leg brings in for the first time, &kinds the mix it keeps in its own place, @cast who may come, !schemes
 # what Mr. BaneWAP may try, ~pace how taut the leg is at five points through it (0 to 9), %egg the chance in a hundred
@@ -22,32 +24,136 @@
 }
 
 !levels{
-  *ch01{ %tempo[96] %root[293.66] ~motif[0 2 4 7 9 7] =develop[prime augment answer sequence fragment answer augment resolve] @theme[boof] *rhythm[torch_march] .room["warm_furrow"] &meets[stone, hole, frost, furrow, baneberry] @cast[boof] ~pace[2 6 4 3 7] %egg[50] }
-  *ch02{ %tempo[92] %root[261.63] %swing[58] ~motif[7 4 7 4 2 0] =develop[prime answer fragment retrograde sequence inversion augment resolve] @theme[echo] *rhythm[echo_wrens] .room["forked_path"] &meets[ditch, puddle] @cast[boof] ~pace[3 4 4 6 4] %egg[20] }
-  *ch03{ %tempo[104] %root[329.63] ~motif[0 7 9 7 4 2] =develop[prime sequence answer fragment retrograde sequence augment resolve] @theme[genie] *rhythm[sand_signals] .room["signal_stones"] &meets[sack] &kinds[stone, stone, hole, hole] @cast[boof] ~pace[3 5 4 6 3] %egg[20] }
-  *ch04{ %tempo[88] %root[311.13] ~motif[4 2 4 7 4 0] =develop[prime inversion fragment retrograde inversion sequence augment resolve] @theme[council] *rhythm[crosswind] .room["weather_pane"] &meets[chair, vane, arrow, horn] &kinds[chair, chair, stone, hole] @cast[boof, banewap] !schemes[wind, tax, relet] ~pace[4 4 7 4 6] %egg[20] }
-  *ch05{ %tempo[100] %root[277.18] ~motif[9 7 4 2 4 7] =develop[prime fragment inversion answer retrograde fragment augment resolve] @theme[rift] *rhythm[quiet_rift] .room["crack_gauge"] &meets[mime] &kinds[stone, hole, chair, mime] @cast[boof, banewap] !schemes[wind, tax, relet] ~pace[4 6 4 5 4] %egg[20] }
-  *ch06{ %tempo[108] %root[349.23] %swing[60] ~motif[0 4 7 12 7 4] =develop[prime sequence fragment answer inversion augment retrograde resolve] @theme[clowns] *rhythm[lantern_glass] .room["lamp_ladder"] &meets[post, pane, snail, pigeon, boneberry, dividers, march] @cast[boof, banewap, boonwap] !schemes[wind, tax, relet, march] ~pace[6 5 3 4 6] %egg[20] }
-  *ch07{ %tempo[96] %root[293.66] %swing[56] ~motif[2 4 7 4 2 0] =develop[prime answer fragment sequence inversion answer augment resolve] @theme[oath] *rhythm[oath_fruit] .room["oath_stone"] &meets[spool] @cast[boof, banewap, boonwap] !schemes[wind, tax, relet, march] ~pace[4 3 6 3 2] %egg[20] }
-  *ch08{ %tempo[92] %root[261.63] ~motif[0 0 2 2 4 2] =develop[prime augment fragment answer sequence fragment augment resolve] @theme[well] *rhythm[well_drips] .room["well_rim"] &meets[beaver] @cast[boof, banewap, boonwap] !schemes[wind, tax, relet, march] ~pace[3 5 4 3 4] %egg[20] }
-  *ch09{ %tempo[112] %root[392] %swing[62] ~motif[7 9 12 9 7 4] =develop[prime fragment answer retrograde sequence inversion augment resolve] @theme[honks] *rhythm[nine_honks] .room["eight_shards"] @cast[boof, banewap, boonwap] !schemes[wind, tax, relet, march] ~pace[5 4 7 4 4] %egg[20] }
-  *ch10{ %tempo[84] %root[220] ~motif[0 2 7 9 12 9] =develop[prime retrograde sequence fragment retrograde answer augment resolve] @theme[hall] *rhythm[bone_hall] .room["timber_hall"] @cast[boof, banewap, boonwap] !schemes[wind, tax, relet, march] ~pace[3 4 6 4 8] %egg[20] }
-  *ch11{ %tempo[100] %root[246.94] ~motif[4 7 9 7 4 2] =develop[prime inversion sequence fragment answer retrograde augment resolve] @theme[bloom] *rhythm[early_bloom] .room["bloom_garden"] &meets[throne, bread_neighbor, wasps, banner] @cast[boof, banewap, boonwap] !schemes[wind, tax, relet, march] ~pace[9 6 4 3 2] %egg[70] ^beat[bloom] }
-  *ch12{ %tempo[104] %root[329.63] %swing[54] ~motif[0 4 2 7 4 9] =develop[prime sequence inversion answer fragment retrograde augment resolve] @theme[rivers] *rhythm[confluence] .room["bridge_deck"] @cast[boof, boonwap] ~pace[3 4 3 4 2] %egg[20] }
-  *ch13{ %tempo[96] %root[293.66] ~motif[2 4 7 9 7 4] =develop[prime augment answer sequence fragment retrograde augment resolve] @theme[door] *rhythm[shell_door] .room["shell_door"] @cast[boof, boonwap] ~pace[6 1 2 3 4] %egg[90] }
-  *ch14{ %tempo[90] %root[261.63] ~motif[7 4 2 0] =develop[prime fragment retrograde answer inversion fragment augment resolve] @theme[thursday] *rhythm[kept_thursday] .room["frost_lane"] @cast[boof, boonwap] ~pace[2 4 4 3 6] %egg[0] ^beat[thursday] }
-  *ch15{ %tempo[108] %root[349.23] %swing[57] ~motif[0 7 4 7 0 9] =develop[prime fragment sequence answer inversion augment retrograde resolve] @theme[porter] *rhythm[parcel_knock] .room["parcel_gate"] &meets[clerk, table] &kinds[sack, sack, pigeon, post, table, clerk, dividers] @cast[boof, boonwap] ~pace[4 7 4 4 5] %egg[0] }
-  *ch16{ %tempo[104] %root[329.63] ~motif[0 4 7 4 2 0] =develop[prime answer sequence fragment retrograde answer augment resolve] @theme[scullery] *rhythm[scullery_stack] .room["scullery_steam"] &kinds[table, chair, clerk, dividers] @cast[boof, boonwap] ~pace[3 5 6 4 3] %egg[0] }
-  *ch17{ %tempo[88] %root[311.13] ~motif[0 2 5 7 5 2] =develop[prime fragment answer inversion sequence fragment augment resolve] @theme[pavilion] *rhythm[unasked_stamp] .room["blank_ledger"] &kinds[chair, clerk, vane, stone] @cast[boof, boonwap] ~pace[3 4 6 5 4] %egg[0] }
-  *ch18{ %tempo[100] %root[277.18] ~motif[7 4 2 7 4 0] =develop[prime augment fragment retrograde sequence augment answer resolve] @theme[belfry] *rhythm[flour_hush] .room["flour_cloud"] &kinds[sack, mime, post, pigeon] @cast[boof, boonwap] ~pace[4 7 8 3 2] %egg[0] }
-  *ch19{ %tempo[108] %root[349.23] %swing[58] ~motif[0 4 7 9 7 4] =develop[prime sequence retrograde answer inversion fragment augment resolve] @theme[glazier] *rhythm[snail_clear] .room["tariff_pane"] &kinds[pane, snail, post, clerk] @cast[boof, boonwap] ~pace[4 5 6 4 3] %egg[0] }
-  *ch20{ %tempo[96] %root[293.66] %swing[56] ~motif[0 2 5 7 5 0] =develop[prime answer sequence inversion fragment retrograde augment resolve] @theme[canal] *rhythm[third_chime] .room["canal_lock"] &kinds[ditch, puddle, mime, beaver] @cast[boof, boonwap] ~pace[3 5 5 6 4] %egg[0] }
-  *ch21{ %tempo[92] %root[261.63] ~motif[0 2 4 7 4 2] =develop[prime fragment sequence answer retrograde fragment augment resolve] @theme[cobble] *rhythm[fourteen_inches] .room["cobble_level"] &kinds[stone, puddle, post, sack] @cast[boof, boonwap] ~pace[3 4 5 5 4] %egg[0] }
-  *ch22{ %tempo[112] %root[392] %swing[62] ~motif[7 9 12 7 4 2] =develop[prime fragment sequence retrograde answer inversion augment resolve] @theme[chute] *rhythm[copper_drop] .room["copper_chute"] &kinds[sack, pigeon, post, clerk] @cast[boof, boonwap] ~pace[5 7 7 5 4] %egg[0] }
-  *ch23{ %tempo[84] %root[220] ~motif[0 5 7 5 2 0] =develop[prime augment answer sequence augment inversion retrograde resolve] @theme[night_school] *rhythm[night_dividers] .room["chalk_circle"] &kinds[dividers, chair, table, clerk] @cast[boof, boonwap] ~pace[2 3 5 4 3] %egg[0] }
-  *ch24{ %tempo[100] %root[246.94] ~motif[0 3 7 10 7 3] =develop[prime fragment inversion fragment sequence answer augment resolve] @theme[shutters] *rhythm[four_shutters] .room["four_shutters"] &kinds[pane, chair, clerk, mime] @cast[boof, boonwap] ~pace[4 6 7 6 4] %egg[0] }
-  *ch25{ %tempo[104] %root[329.63] %swing[54] ~motif[0 4 7 9 12 9] =develop[prime sequence answer inversion fragment augment retrograde resolve] @theme[vault] *rhythm[hearth_vent] .room["bakehouse_vault"] &kinds[sack, table, mime, dividers] @cast[boof, boonwap] ~pace[5 6 8 7 5] %egg[0] }
-  *ch26{ %tempo[96] %root[293.66] %swing[56] ~motif[0 2 4 7 9 12] =develop[prime answer sequence inversion fragment retrograde augment resolve] @theme[feast] *rhythm[uneven_slice] .room["great_table"] &kinds[table, chair, dividers, clerk, pigeon] @cast[boof, boonwap] ~pace[4 5 7 5 3] %egg[0] }
+  #>level_1
+  ^chapter[1]{
+    %tempo[96] %root[293.66] ~motif[0 2 4 7 9 7] =develop[prime augment answer sequence fragment answer augment resolve] @theme[boof] *rhythm[torch_march] .room["warm_furrow"]
+    &meets[stone, hole, frost, furrow, baneberry] @cast[boof] ~pace[2 6 4 3 7] %egg[50]
+  }
+  #>level_2
+  ^chapter[2]{
+    %tempo[92] %root[261.63] %swing[58] ~motif[7 4 7 4 2 0] =develop[prime answer fragment retrograde sequence inversion augment resolve] @theme[echo] *rhythm[echo_wrens] .room["forked_path"]
+    &meets[ditch, puddle] @cast[boof] ~pace[3 4 4 6 4] %egg[20]
+  }
+  #>level_3
+  ^chapter[3]{
+    %tempo[104] %root[329.63] ~motif[0 7 9 7 4 2] =develop[prime sequence answer fragment retrograde sequence augment resolve] @theme[genie] *rhythm[sand_signals] .room["signal_stones"]
+    &meets[sack] &kinds[stone, stone, hole, hole] @cast[boof] ~pace[3 5 4 6 3] %egg[20]
+  }
+  #>level_4
+  ^chapter[4]{
+    %tempo[88] %root[311.13] ~motif[4 2 4 7 4 0] =develop[prime inversion fragment retrograde inversion sequence augment resolve] @theme[council] *rhythm[crosswind] .room["weather_pane"]
+    &meets[chair, vane, arrow, horn] &kinds[chair, chair, stone, hole] @cast[boof, banewap] !schemes[wind, tax, relet] ~pace[4 4 7 4 6] %egg[20]
+  }
+  #>level_5
+  ^chapter[5]{
+    %tempo[100] %root[277.18] ~motif[9 7 4 2 4 7] =develop[prime fragment inversion answer retrograde fragment augment resolve] @theme[rift] *rhythm[quiet_rift] .room["crack_gauge"]
+    &meets[mime] &kinds[stone, hole, chair, mime] @cast[boof, banewap] !schemes[wind, tax, relet] ~pace[4 6 4 5 4] %egg[20]
+  }
+  #>level_6
+  ^chapter[6]{
+    %tempo[108] %root[349.23] %swing[60] ~motif[0 4 7 12 7 4] =develop[prime sequence fragment answer inversion augment retrograde resolve] @theme[clowns] *rhythm[lantern_glass] .room["lamp_ladder"]
+    &meets[post, pane, snail, pigeon, boneberry, dividers, march] @cast[boof, banewap, boonwap] !schemes[wind, tax, relet, march] ~pace[6 5 3 4 6] %egg[20]
+  }
+  #>level_7
+  ^chapter[7]{
+    %tempo[96] %root[293.66] %swing[56] ~motif[2 4 7 4 2 0] =develop[prime answer fragment sequence inversion answer augment resolve] @theme[oath] *rhythm[oath_fruit] .room["oath_stone"]
+    &meets[spool] @cast[boof, banewap, boonwap] !schemes[wind, tax, relet, march] ~pace[4 3 6 3 2] %egg[20]
+  }
+  #>level_8
+  ^chapter[8]{
+    %tempo[92] %root[261.63] ~motif[0 0 2 2 4 2] =develop[prime augment fragment answer sequence fragment augment resolve] @theme[well] *rhythm[well_drips] .room["well_rim"]
+    &meets[beaver] @cast[boof, banewap, boonwap] !schemes[wind, tax, relet, march] ~pace[3 5 4 3 4] %egg[20]
+  }
+  #>level_9
+  ^chapter[9]{
+    %tempo[112] %root[392] %swing[62] ~motif[7 9 12 9 7 4] =develop[prime fragment answer retrograde sequence inversion augment resolve] @theme[honks] *rhythm[nine_honks] .room["eight_shards"]
+    @cast[boof, banewap, boonwap] !schemes[wind, tax, relet, march] ~pace[5 4 7 4 4] %egg[20]
+  }
+  #>level_10
+  ^chapter[10]{
+    %tempo[84] %root[220] ~motif[0 2 7 9 12 9] =develop[prime retrograde sequence fragment retrograde answer augment resolve] @theme[hall] *rhythm[bone_hall] .room["timber_hall"]
+    @cast[boof, banewap, boonwap] !schemes[wind, tax, relet, march] ~pace[3 4 6 4 8] %egg[20]
+  }
+  #>level_11
+  ^chapter[11]{
+    %tempo[100] %root[246.94] ~motif[4 7 9 7 4 2] =develop[prime inversion sequence fragment answer retrograde augment resolve] @theme[bloom] *rhythm[early_bloom] .room["bloom_garden"]
+    &meets[throne, bread_neighbor, wasps, banner] @cast[boof, banewap, boonwap] !schemes[wind, tax, relet, march] ~pace[9 6 4 3 2] %egg[70] ^beat[bloom]
+  }
+  #>level_12
+  ^chapter[12]{
+    %tempo[104] %root[329.63] %swing[54] ~motif[0 4 2 7 4 9] =develop[prime sequence inversion answer fragment retrograde augment resolve] @theme[rivers] *rhythm[confluence] .room["bridge_deck"]
+    @cast[boof, boonwap] ~pace[3 4 3 4 2] %egg[20]
+  }
+  #>level_13
+  ^chapter[13]{
+    %tempo[96] %root[293.66] ~motif[2 4 7 9 7 4] =develop[prime augment answer sequence fragment retrograde augment resolve] @theme[door] *rhythm[shell_door] .room["shell_door"]
+    @cast[boof, boonwap] ~pace[6 1 2 3 4] %egg[90]
+  }
+  #>level_14
+  ^chapter[14]{
+    %tempo[90] %root[261.63] ~motif[7 4 2 0] =develop[prime fragment retrograde answer inversion fragment augment resolve] @theme[thursday] *rhythm[kept_thursday] .room["frost_lane"]
+    @cast[boof, boonwap] ~pace[2 4 4 3 6] %egg[0] ^beat[thursday]
+  }
+  #>level_15
+  ^chapter[15]{
+    %tempo[108] %root[349.23] %swing[57] ~motif[0 7 4 7 0 9] =develop[prime fragment sequence answer inversion augment retrograde resolve] @theme[porter] *rhythm[parcel_knock] .room["parcel_gate"]
+    &meets[clerk, table] &kinds[sack, sack, pigeon, post, table, clerk, dividers] @cast[boof, boonwap] ~pace[4 7 4 4 5] %egg[0]
+  }
+  #>level_16
+  ^chapter[16]{
+    %tempo[104] %root[329.63] ~motif[0 4 7 4 2 0] =develop[prime answer sequence fragment retrograde answer augment resolve] @theme[scullery] *rhythm[scullery_stack] .room["scullery_steam"]
+    &kinds[table, chair, clerk, dividers] @cast[boof, boonwap] ~pace[3 5 6 4 3] %egg[0]
+  }
+  #>level_17
+  ^chapter[17]{
+    %tempo[88] %root[311.13] ~motif[0 2 5 7 5 2] =develop[prime fragment answer inversion sequence fragment augment resolve] @theme[pavilion] *rhythm[unasked_stamp] .room["blank_ledger"]
+    &kinds[chair, clerk, vane, stone] @cast[boof, boonwap] ~pace[3 4 6 5 4] %egg[0]
+  }
+  #>level_18
+  ^chapter[18]{
+    %tempo[100] %root[277.18] ~motif[7 4 2 7 4 0] =develop[prime augment fragment retrograde sequence augment answer resolve] @theme[belfry] *rhythm[flour_hush] .room["flour_cloud"]
+    &kinds[sack, mime, post, pigeon] @cast[boof, boonwap] ~pace[4 7 8 3 2] %egg[0]
+  }
+  #>level_19
+  ^chapter[19]{
+    %tempo[108] %root[349.23] %swing[58] ~motif[0 4 7 9 7 4] =develop[prime sequence retrograde answer inversion fragment augment resolve] @theme[glazier] *rhythm[snail_clear] .room["tariff_pane"]
+    &kinds[pane, snail, post, clerk] @cast[boof, boonwap] ~pace[4 5 6 4 3] %egg[0]
+  }
+  #>level_20
+  ^chapter[20]{
+    %tempo[96] %root[293.66] %swing[56] ~motif[0 2 5 7 5 0] =develop[prime answer sequence inversion fragment retrograde augment resolve] @theme[canal] *rhythm[third_chime] .room["canal_lock"]
+    &kinds[ditch, puddle, mime, beaver] @cast[boof, boonwap] ~pace[3 5 5 6 4] %egg[0]
+  }
+  #>level_21
+  ^chapter[21]{
+    %tempo[92] %root[261.63] ~motif[0 2 4 7 4 2] =develop[prime fragment sequence answer retrograde fragment augment resolve] @theme[cobble] *rhythm[fourteen_inches] .room["cobble_level"]
+    &kinds[stone, puddle, post, sack] @cast[boof, boonwap] ~pace[3 4 5 5 4] %egg[0]
+  }
+  #>level_22
+  ^chapter[22]{
+    %tempo[112] %root[392] %swing[62] ~motif[7 9 12 7 4 2] =develop[prime fragment sequence retrograde answer inversion augment resolve] @theme[chute] *rhythm[copper_drop] .room["copper_chute"]
+    &kinds[sack, pigeon, post, clerk] @cast[boof, boonwap] ~pace[5 7 7 5 4] %egg[0]
+  }
+  #>level_23
+  ^chapter[23]{
+    %tempo[84] %root[220] ~motif[0 5 7 5 2 0] =develop[prime augment answer sequence augment inversion retrograde resolve] @theme[night_school] *rhythm[night_dividers] .room["chalk_circle"]
+    &kinds[dividers, chair, table, clerk] @cast[boof, boonwap] ~pace[2 3 5 4 3] %egg[0]
+  }
+  #>level_24
+  ^chapter[24]{
+    %tempo[100] %root[246.94] ~motif[0 3 7 10 7 3] =develop[prime fragment inversion fragment sequence answer augment resolve] @theme[shutters] *rhythm[four_shutters] .room["four_shutters"]
+    &kinds[pane, chair, clerk, mime] @cast[boof, boonwap] ~pace[4 6 7 6 4] %egg[0]
+  }
+  #>level_25
+  ^chapter[25]{
+    %tempo[104] %root[329.63] %swing[54] ~motif[0 4 7 9 12 9] =develop[prime sequence answer inversion fragment augment retrograde resolve] @theme[vault] *rhythm[hearth_vent] .room["bakehouse_vault"]
+    &kinds[sack, table, mime, dividers] @cast[boof, boonwap] ~pace[5 6 8 7 5] %egg[0]
+  }
+  #>level_26
+  ^chapter[26]{
+    %tempo[96] %root[293.66] %swing[56] ~motif[0 2 4 7 9 12] =develop[prime answer sequence inversion fragment retrograde augment resolve] @theme[feast] *rhythm[uneven_slice] .room["great_table"]
+    &kinds[table, chair, dividers, clerk, pigeon] @cast[boof, boonwap] ~pace[4 5 7 5 3] %egg[0]
+  }
 }
 
 !rhythms{

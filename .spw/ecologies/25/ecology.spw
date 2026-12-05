@@ -123,7 +123,7 @@
   *rhythm: hearth_vent
   pattern: "X.x..x..X.x..x.."
   rhythm_name: "Embers before the latch"
-  &level: ~"../../runtime/pie-levels.spw#lore_land_runtime_pie_levels"
+  &level: ~"../../runtime/pie-levels.spw#level_25"
 }
 
 ^"navigation"{

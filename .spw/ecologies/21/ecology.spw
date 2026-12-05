@@ -123,7 +123,7 @@
   *rhythm: fourteen_inches
   pattern: "X.x.x...X...x.x."
   rhythm_name: "Fourteen inches up"
-  &level: ~"../../runtime/pie-levels.spw#lore_land_runtime_pie_levels"
+  &level: ~"../../runtime/pie-levels.spw#level_21"
 }
 
 ^"navigation"{

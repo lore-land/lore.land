@@ -31,7 +31,7 @@
  */
 import { readStage, stageLink } from './stage-directions.mjs?v=2026_11_06.F';
 import { cueForHour } from './tellings.mjs?v=2026_12_04.I';
-import { readStory, storyParams } from './story-directions.mjs?v=2026_12_03.A';
+import { readStory, storyParams } from './story-directions.mjs?v=2026_12_04.I';
 
 const KNOBS_URL = '/book/content/world/knobs.json';
 const NUMERIC = ['x', 'y', 'glow', 'warmth', 'ink', 'grain', 'edge'];

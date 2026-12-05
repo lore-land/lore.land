@@ -123,7 +123,7 @@
   *rhythm: snail_clear
   pattern: "X..x....x..x...."
   rhythm_name: "Grazed clear by dusk"
-  &level: ~"../../runtime/pie-levels.spw#lore_land_runtime_pie_levels"
+  &level: ~"../../runtime/pie-levels.spw#level_19"
 }
 
 ^"navigation"{

@@ -33,9 +33,9 @@
  * the reader's own unless they keep it) and can only ever lower the audience.
  */
 
-import { readStory, storyLink } from './story-directions.mjs?v=2026_12_03.A';
+import { readStory, storyLink } from './story-directions.mjs?v=2026_12_04.I';
 import { readCarries, leanOf, projectionOn } from './pie-carries.mjs?v=2026_12_03.A';
-import { renderSpell } from './spw-spell.mjs?v=2026_12_03.A';
+import { renderSpell } from './spw-spell.mjs?v=2026_12_04.I';
 import { readWay, waySpell } from './way-through.mjs?v=2026_12_04.I';
 import { parseProseSpw, walkAst, frameItems, opInfo, bindingInfo, bodyExpressions } from './spw-ast.mjs?v=2026_11_16.B';
 
@@ -173,7 +173,7 @@ export function projectionSpell(clauses) {
 
 let seedPromise = null;
 const loadSeed = () => {
-  seedPromise = seedPromise || import('../vendor/spw-seed.mjs?v=2026_12_03.A').catch(() => null);
+  seedPromise = seedPromise || import('../vendor/spw-seed.mjs?v=2026_12_04.I').catch(() => null);
   return seedPromise;
 };
 

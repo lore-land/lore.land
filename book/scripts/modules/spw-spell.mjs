@@ -128,7 +128,7 @@ const CHARGE = Object.freeze({ primed: 0.82, step: 0.18, tickMs: 2800, quiet: 0.
 
 let seedPromise = null;
 const loadSeed = () => {
-  seedPromise = seedPromise || import('../vendor/spw-seed.mjs?v=2026_12_03.A').catch(() => null);
+  seedPromise = seedPromise || import('../vendor/spw-seed.mjs?v=2026_12_04.I').catch(() => null);
   return seedPromise;
 };
 
@@ -522,7 +522,7 @@ function playButton(getText, line) {
   };
   button.addEventListener('click', async () => {
     if (stop) { stop(); return; }
-    const sound = await import('./spw-sound.mjs?v=2026_12_03.A').catch(() => null);
+    const sound = await import('./spw-sound.mjs?v=2026_12_04.I').catch(() => null);
     if (!sound) return;
     button.textContent = '■';
     button.classList.add('is-playing');

@@ -22,7 +22,7 @@ import { buildPower, readSpells, POWER_SPELLS } from './pie-powers.mjs?v=2026_11
 export const RULES_URL = '/.spw/runtime/pie-rules.spw';
 let parserPromise = null;
 export const loadParser = () => {
-  parserPromise = parserPromise || import('../vendor/spw-seed.mjs?v=2026_12_03.A').catch(() => null);
+  parserPromise = parserPromise || import('../vendor/spw-seed.mjs?v=2026_12_04.I').catch(() => null);
   return parserPromise;
 };
 

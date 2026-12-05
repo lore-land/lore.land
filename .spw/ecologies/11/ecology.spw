@@ -122,7 +122,7 @@
   *rhythm: early_bloom
   pattern: "..x...x...x...X."
   rhythm_name: "Before the seed"
-  &level: ~"../../runtime/pie-levels.spw#lore_land_runtime_pie_levels"
+  &level: ~"../../runtime/pie-levels.spw#level_11"
 }
 
 ^"navigation"{

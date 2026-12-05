@@ -22,7 +22,7 @@
  * chosen here.
  */
 
-import { readStory, dropStory } from '../modules/story-directions.mjs?v=2026_12_03.A';
+import { readStory, dropStory } from '../modules/story-directions.mjs?v=2026_12_04.I';
 import { AUDIENCE_STORAGE_KEY, LATE_TABLE_QUESTION, resolveAudienceState, mutateHouseholdKey } from '../modules/audience-gate.mjs';
 
 export const COVERS = Object.freeze([

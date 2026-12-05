@@ -122,7 +122,7 @@
   *rhythm: unasked_stamp
   pattern: "X.x...x.X...x..."
   rhythm_name: "Stamps before the question"
-  &level: ~"../../runtime/pie-levels.spw#lore_land_runtime_pie_levels"
+  &level: ~"../../runtime/pie-levels.spw#level_17"
 }
 
 ^"navigation"{

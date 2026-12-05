@@ -21,8 +21,8 @@
  * and the sound. Sound only ever starts from the reader's own gesture.
  */
 
-import { settle } from './settled.mjs?v=2026_12_03.A';
-import { readStory, dropStory } from './story-directions.mjs?v=2026_12_03.A';
+import { settle } from './settled.mjs?v=2026_12_04.I';
+import { readStory, dropStory } from './story-directions.mjs?v=2026_12_04.I';
 
 const NOOK_KEY = 'lore.nook.v1';
 const DEFAULTS = Object.freeze({ cozy: 1, texture: 0.6, light: 0, hearth: 0, measure: 1, binding: 'rag' });
