@@ -89,7 +89,7 @@
   material: "oak 5"
   container: "passage 2, room 2, gathering 1"
   cast: "boof 2, bonewap 1"
-  tropes: ""
+  tropes: "never-smaller warm-question records missing-day right-angle-companion"
   wonders_echoed: "remembrancers chimney-swifts crack-gauge well-winch build-where-it-leans write-it-before-you-argue-it waxed-slice"
   %title_on_page: 1
   %biome_on_page: 0.6

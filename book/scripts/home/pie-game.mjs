@@ -191,12 +191,13 @@ import { placeSVG, tropeEmblemSVG, PLACES, COLORS as PLACE_COLORS } from '../mod
 import { renderSpell } from '../modules/spw-spell.mjs?v=2026_12_04.I';
 import { createShow, LEGEND } from './pie-show.mjs?v=2026_11_11.A';
 import { createHeights, clearance, HEIGHTS_DEFAULTS } from './pie-heights.mjs?v=2026_12_04.F';
-import { primeAudio, uiSound, wapSound, playTone, setSoundPlace, setSoundMood, setSoundRoom, setSoundTilt, markBeat, rhythmHit, rhythmFound, chapterIncipit, chapterCadence, leitmotif, setMusicBed, landQuality, landPulse, approachCue, characterMotif, dimensionFanfare, characterTheme, mimeRest, curtainCall, setThemes, setSoundCarrier, setSoundConfig, setBoardHarmonicState, playBoardMotifCue, setBoardPosition } from './pie-sound.mjs?v=2026_12_04.F';
-import { shelfColor, chainSting, tropeMotif, cadenceVoice, foreshadowHear, setSoundScene, setAmbience, sceneMaterial, laneWarning, powerEnding, TEXTURES, setSoundTextures, setSoundFeel, feelSample, auditionChapterProgression } from './pie-sound.mjs?v=2026_12_04.F';
+import { primeAudio, uiSound, wapSound, playTone, setSoundPlace, setSoundMood, setSoundRoom, setSoundTilt, markBeat, rhythmHit, rhythmFound, chapterIncipit, chapterCadence, leitmotif, setMusicBed, landQuality, landPulse, approachCue, characterMotif, dimensionFanfare, characterTheme, mimeRest, curtainCall, setThemes, setSoundCarrier, setSoundConfig, setBoardHarmonicState, playBoardMotifCue, setBoardPosition } from './pie-sound.mjs?v=2026_12_04.I';
+import { shelfColor, chainSting, tropeMotif, cadenceVoice, foreshadowHear, setSoundScene, setAmbience, sceneMaterial, laneWarning, powerEnding, TEXTURES, setSoundTextures, setSoundFeel, feelSample, auditionChapterProgression } from './pie-sound.mjs?v=2026_12_04.I';
 import { TUNING_DOMAINS, DOMAIN_ORDER, patternStep, loadAudioTropes, parseAudioTropes, TROPES_URL as AUDIO_TROPES_URL, parseTuningDomains, writeTuningDomains, effectiveDomain } from '../modules/pie-tuning.mjs';
 import { VALUE_DEFS, VALUE_IDS, newValueState, noteValueEvent, rankValues, valueBlessing, parallelReflection, recordChapterParallel, readChapterParallels } from '../modules/pie-values.mjs';
 import { BUILTIN_STYLES, parseCreatorStyle, formatCreatorStyle, allCreatorStyles, saveCreatorStyle, activeCreatorStyle, setActiveCreatorStyle, styleLineForProvenance } from '../modules/creator-styles.mjs';
 import { noteSpark, syncDerivedSparks, bindSiteResonance } from '../modules/intrinsic-rewards.mjs?v=2026_12_04.I';
+import { createWayTracker, verbOfManeuver, keepFoundWay } from './pie/sim/hard-way.mjs';
 import { createConductor, foundRhythms } from './pie-rhythm.mjs?v=2026_12_04.I';
 import { loadLevels, readLevels, LEVELS_URL, meetsOf, paceAt, BEATS } from './pie/story/level-sheet.mjs?v=2026_12_04.I';
 import { loadMotifs, readMotifs, TROPES_URL as MOTIFS_URL } from './pie-tropes.mjs';
@@ -212,7 +213,7 @@ import { thresholdBranch } from './pie/story/thresholds.mjs';
 import { formerLife, grudgeOf, marchWeight, mimeInstead, formerWords, BAKERY_FLOUR } from './pie-mimes.mjs?v=2026_11_11.A';
 import { vectorOf, deedsFrom, branchOdds, SCHEME_SIGNATURES, schemeChose, chainStart, chainStep, CHAINS, SHELVES } from '../modules/valence-shelves.mjs?v=2026_12_03.A';
 import { reasonFor } from './pie-reasons.mjs?v=2026_12_03.A';
-import { createPacer, foldedWords } from './pie-pacing.mjs?v=2026_12_03.E';
+import { createPacer, foldedWords } from './pie-pacing.mjs?v=2026_12_04.I';
 import { STAGES, revealStage, noteCrossing, tropeSignals, refrainsFor, loadRhymes } from '../modules/trope-reveal.mjs?v=2026_11_13.B';
 import { cadenceOf } from '../modules/spw-cadence.mjs?v=2026_12_04.G';
 import { gossipFrom, ANT_KINDS, ANT_SAYS, antBerryGift } from './pie-ants.mjs?v=2026_12_03.A';
@@ -221,7 +222,7 @@ import { meet as meetCallback, saving as callbacksSaving, wordsOf as callbackWor
 import { SEASONS, SEASON_KINDS, SEASON_SAYS, SEASON_EXTRAS, openSeason, standing as seasonStanding, take as takeSeason, receive as receiveKept, keptProblems } from './pie-seasons.mjs?v=2026_12_03.A';
 import { orderAsRead } from '../modules/wish-kitchen.mjs?v=2026_12_03.A';
 import { initLive, GIFT_ART, BOON_ROSE, liveFound, markLiveFound } from './pie-live.mjs?v=2026_11_13.A';
-import { initStoryLane } from './pie-story-lane.mjs?v=2026_12_04.B';
+import { initStoryLane } from './pie-story-lane.mjs?v=2026_12_04.I';
 import { initPieDraw } from './pie-draw.mjs?v=2026_12_03.E';
 import { initPieSetupUI } from './pie-setup-ui.mjs?v=2026_12_04.I';
 import { FINDS, HAGGLE_BEATS, readFind, deedOf, opens as findOpens, take as takeFind } from './pie-finds.mjs?v=2026_11_13.B';
@@ -687,6 +688,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
   /* The level sheet binds the road and score to the same chapter key. The conductor keeps their time. */
   const levelData = { levels: {}, rhythms: {} };
   const conductor = createConductor({ onFound: (r) => foundRhythm(r) });
+  let wayTracker = createWayTracker(null);
   let meetsAt = null;
   let levelsFromEditor = false;
   const applyChapterScore = (chapter, after = 0) => {
@@ -694,6 +696,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     const place = placesOn() ? SCENES.find((entry) => entry.id === (CHAPTER_SCENE[chapter] || 'lanes')) : null;
     setSoundPlace({ chapter, level, after, held: mimesHold(chapter), lean: leanHeard(chapter), scene: place });
     conductor.setChapter(chapter, level);
+    wayTracker = createWayTracker(level?.way || null);
     return place;
   };
   const takeLevels = (data) => {
@@ -763,12 +766,24 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     } catch { /* their carries, then */ }
     return carryFor(n) ? leanOf(carryFor(n).lean) : '';
   };
-  const heardAct = (kind) => {
+  const heardAct = (kind, opts = {}) => {
     const heard = conductor.act(kind);
     if (heard?.on && heard.onCount >= 2 && run) {
       const glyph = heard.accuracy === 'perfect' ? '♬' : '♪';
       run.tags.push({ x: run.x, y: run.y - 40, t: 0, text: glyph.repeat(Math.min(3, Math.max(1, heard.onCount - 1))) });
       if (heard.accuracy === 'perfect') spawnRing(run.x, run.y - 8, 16, colors.gold, 0.32);
+    }
+    if (heard && wayTracker.total > 0 && run) {
+      const verb = verbOfManeuver(kind, opts);
+      const stepRes = wayTracker.record(verb, { inTime: Boolean(heard.on) });
+      if (stepRes.completed) {
+        if (keepFoundWay(run.chapter)) {
+          showToast(`~way found · Chapter ${run.chapter}`, `You moved through this room the chapter's own way (${wayTracker.verbs.join(' ')}).`, 4600, 'wonder', 2);
+        }
+        run.tags.push({ x: run.x, y: run.y - 68, t: 0, text: stepRes.label });
+      } else if (stepRes.nearMiss && stepRes.label) {
+        run.tags.push({ x: run.x, y: run.y - 54, t: 0, text: stepRes.label });
+      }
     }
     // In the pocket (an unlock): on a hit of the chapter's own found rhythm, anywhere in the chapter.
     const pock = run && state === 'running' && unlockOpen('in_the_pocket') ? conductor.pocket() : null;
@@ -1905,6 +1920,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     getRun: () => run,
     getState: () => state,
     getGlassFoot: () => glassFoot,
+    getTempo: () => conductor.tempo || 96,
     airborne: () => airborne(),
     inLaneOf,
     lean,
@@ -3535,6 +3551,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     const known = roomsReadIn(n);
     const total = ROOM_TOTALS[n] || 0;
     const knownWords = known ? ` You have read ${known}${total ? ` of ${total}` : ''} room${known === 1 ? '' : 's'} here: the pie knows the way${total && known >= total ? ', and the pies will tell you what they know of it' : ''}.` : '';
+    pacer.setTempo(levelData.levels[n]?.tempo || 96);
     pacer.startChapter(performance.now() / 1000);
     run.endingMarked = false;
     showToast(place, biased('toast.chapter', `${line}${knownWords}`, { where: place }), note || held || known ? 4600 : 3200, run.tally.held ? 'bane' : '', 2, 'chapter');

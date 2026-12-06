@@ -103,7 +103,7 @@ export function initStepping(deps) {
     if (slid || diagonal || towardSafe || patternStep(String(domainTune('characters').pattern_mode || 'euclid'), getRun().stepBeat).active) {
       playBoardMotifCue({ action: 'maneuver', kind: slid ? 'slide' : 'step', pan: panOf(getRun().x), lane: getRun().lane, row: getRun().row, prevLane, prevRow: getRun().row, towardSafe, diagonal, dir });
     }
-    heardAct('step');
+    heardAct('step', { dir });
     const stepFactor = diagonal ? 0.6 : 1;
     jostle((swung.swung ? 0.55 : 1) * stepFactor);
   };
@@ -142,7 +142,7 @@ export function initStepping(deps) {
     getRun().cleanSteps = (getRun().cleanSteps || 0) + 1;
     if (getRun().cleanSteps === 18) noteSpark('quiet_stretch', { chapter: getRun().chapter });
     playBoardMotifCue({ action: 'maneuver', kind: 'climb', pan: panOf(getRun().x), lane: getRun().lane, row: getRun().row, prevLane: getRun().lane, prevRow, diagonal: diagonalBool, dir });
-    heardAct('step');
+    heardAct('climb', { dir });
     jostle(0.8 * diagonal * (swung.swung ? 0.55 : 1));
   };
 

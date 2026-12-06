@@ -42,8 +42,8 @@
   c22: { title: "The Chute That Delivers Descriptions" rooms: 6 sigils: "~1 !2 *1 &1 .1" kinds: "passage 4, room 2" wonders: "contrivance 1, creature 1" materials: "brass 12, steam 9, oak 7" harmonies: 0 state: "seed" }
   c23: { title: "Pi at the Night School" rooms: 6 sigils: ".1 %1 ?1 &1 ^1 ~1" kinds: "gathering 4, window 1, passage 1" wonders: "saying 1" materials: "ink 17, brass 12, steam 8" harmonies: 0 state: "seed" }
   c24: { title: "Four Windows in One Wall" rooms: 6 sigils: "=1 ?1 &1 !1 .1 ~1" kinds: "window 4, gathering 1, passage 1" wonders: "contrivance 1, antique 1" materials: "brass 8, ink 5, oak 5" harmonies: 0 state: "seed" }
-  c25: { title: "The Clowns Wait Politely" rooms: 6 sigils: "&1 ~1 *1 %1 .1 !1" kinds: "room 4, gathering 1, passage 1" wonders: "contrivance 1" materials: "flour 17, steam 13, oak 9" harmonies: 0 state: "seed" }
-  c26: { title: "The Feast of the Uneven Slice" rooms: 6 sigils: "^2 &1 @1 !1 ~1" kinds: "room 4, gathering 2" wonders: "artifact 1, saying 1" materials: "steam 11, brass 10, ink 8" harmonies: 0 state: "seed" }
+  c25: { title: "The Clowns Wait Politely" rooms: 6 sigils: "&1 ~1 *1 %1 .1 !1" kinds: "room 4, gathering 1, passage 1" wonders: "contrivance 1" materials: "flour 19, steam 12, oak 8" harmonies: 0 state: "seed" }
+  c26: { title: "The Feast of the Uneven Slice" rooms: 6 sigils: "^2 &1 @1 !1 ~1" kinds: "room 4, gathering 2" wonders: "artifact 1, saying 1" materials: "brass 10, steam 9, flour 7" harmonies: 0 state: "seed" }
 }
 
 %sigils{

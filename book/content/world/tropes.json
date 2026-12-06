@@ -109,6 +109,7 @@
             14,
             15,
             16,
+            24,
             26
           ]
         },
@@ -143,7 +144,8 @@
       },
       "rhymes": [
         "exactly-one",
-        "plain-lines"
+        "plain-lines",
+        "records"
       ],
       "track": [
         {
@@ -182,6 +184,7 @@
           "says": "Mr. BoonWAP serves himself in slices at the plaza table and is never smaller; he misses what the room is telling him, the server's wrist and the washing-up.",
           "chambers": [
             6,
+            10,
             12,
             16,
             25,
@@ -225,7 +228,8 @@
       ],
       "rhymes": [
         "beyond-the-frame",
-        "wap"
+        "wap",
+        "off-switch"
       ],
       "track": [
         {
@@ -264,6 +268,7 @@
           "says": "In the margins of the plaza: clowns going home all evening with pie on their faces, delighted, though nobody at the table saw where the pie came from.",
           "chambers": [
             6,
+            24,
             25,
             26
           ]
@@ -397,7 +402,8 @@
       ],
       "rhymes": [
         "off-switch",
-        "wap"
+        "wap",
+        "missing-day"
       ]
     },
     {
@@ -421,6 +427,7 @@
             11,
             12,
             20,
+            24,
             26
           ]
         },
@@ -458,7 +465,8 @@
         }
       ],
       "rhymes": [
-        "silent-protest"
+        "silent-protest",
+        "never-smaller"
       ],
       "track": [
         {
@@ -492,6 +500,7 @@
           "says": "On the hill they say a baneberry tells you what will go wrong, and that it goes wrong because you were told; Mr. BaneWAP was made of them, and says a thing that will go wrong often enough.",
           "chambers": [
             4,
+            7,
             11,
             20,
             25,
@@ -561,6 +570,7 @@
             1,
             2,
             6,
+            7,
             21,
             25
           ]
@@ -590,7 +600,8 @@
         }
       },
       "rhymes": [
-        "said-so"
+        "said-so",
+        "slow-gift"
       ],
       "wound_in": "2026_11_09.E",
       "track": [
@@ -702,7 +713,8 @@
       ],
       "rhymes": [
         "floating-title",
-        "torch-arm"
+        "torch-arm",
+        "right-angle-companion"
       ]
     },
     {
@@ -725,7 +737,10 @@
           "chambers": [
             1,
             2,
+            5,
+            7,
             9,
+            10,
             11,
             13,
             26
@@ -929,8 +944,11 @@
           "says": "The gate-book names him a parcel, the repair log a door, the night-school roll a pupil; Mx. BoneWAP posts all three. The porter signs the damage in his own name.",
           "chambers": [
             4,
+            5,
+            10,
             15,
             17,
+            19,
             22,
             24
           ]
@@ -967,7 +985,8 @@
         }
       ],
       "rhymes": [
-        "forgiving-glass"
+        "forgiving-glass",
+        "floating-title"
       ],
       "track": [
         {
@@ -1004,6 +1023,7 @@
             3,
             5,
             8,
+            10,
             12,
             13,
             14,
@@ -1065,7 +1085,8 @@
         }
       ],
       "rhymes": [
-        "warm-question"
+        "warm-question",
+        "silent-protest"
       ]
     },
     {
@@ -1164,11 +1185,15 @@
           "chambers": [
             1,
             2,
+            5,
             7,
+            10,
             12,
             14,
             16,
             17,
+            18,
+            19,
             21,
             24,
             25,

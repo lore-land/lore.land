@@ -35,7 +35,7 @@ import { eventProblems } from '../modules/route-events.mjs';
 import { landProblems } from '../modules/lands.mjs';
 import { MOTIF_FORMS } from '../modules/audio-model.mjs';
 import { FORMER_LIVES } from '../home/pie-mimes.mjs';
-import { readLevels, levelFromFields, chapterIndex, legacyChapterIndex, castId, meetsOf, BEATS } from '../home/pie/story/level-sheet.mjs';
+import { readLevels, levelFromFields, chapterIndex, legacyChapterIndex, castId, meetsOf, BEATS, WAY_VERBS } from '../home/pie/story/level-sheet.mjs';
 import { INTRO, SCENES, CHAPTER_SCENE, WIDE, SCHEMES } from '../home/pie-world.mjs';
 import { readMotifs, motifNotes } from '../home/pie-tropes.mjs';
 import { parseWay, waySpell } from '../modules/way-through.mjs';
@@ -326,10 +326,15 @@ function parsedLevels(blocks) {
     if (level.development?.length > 16) error('levels', `ch${pad(c.chapterNumber)}: =develop has ${level.development.length} forms; the audio model accepts at most 16`);
     (level.development || []).filter((form) => !MOTIF_FORMS.includes(form)).forEach((form) => error('levels', `ch${pad(c.chapterNumber)}: =develop names ${form}, not one of ${MOTIF_FORMS.join(', ')}`));
     if (level.rhythm && !rhythms[level.rhythm]) error('levels', `ch${pad(c.chapterNumber)}: rhythm ${level.rhythm} is not under !rhythms (or its steps are not sixteen of X x .)`);
+    if (level.way?.length) {
+      level.way.filter((v) => !WAY_VERBS.includes(v)).forEach((v) => error('levels', `ch${pad(c.chapterNumber)}: ~way verb "${v}" is not one of ${WAY_VERBS.join(' ')}`));
+      const hits = level.rhythm && rhythms[level.rhythm]?.hits?.length;
+      if (hits && level.way.length !== hits) error('levels', `ch${pad(c.chapterNumber)}: ~way has ${level.way.length} verbs, but rhythm ${level.rhythm} has ${hits} hits`);
+    }
     const rooms = (c.sections || []).map((sec) => sec.room?.spw).filter(Boolean);
     if (level.room && !rooms.some((sig) => sig.includes(level.room))) error('levels', `ch${pad(c.chapterNumber)}: the rhythm's room ${level.room} is not a room of this chapter`);
   });
-  notes.push(`levels: ${Object.keys(levels).length} levels, ${Object.keys(rhythms).length} rhythms to find, ${Object.values(levels).filter((level) => level.development).length} authored motif developments`);
+  notes.push(`levels: ${Object.keys(levels).length} levels, ${Object.keys(rhythms).length} rhythms to find, ${Object.values(levels).filter((level) => level.development).length} authored motif developments, ${Object.values(levels).filter((level) => level.way?.length).length} authored ways`);
 
   /* How each leg plays as its chapter develops it (the chapter-tuned trial; the mechanics terms on each level), held to
    * the released prose and canon. !grounds says where the book first names a thing: a phrase found in that chapter and
@@ -698,14 +703,27 @@ const unit = (x) => typeof x === 'number' && x >= 0 && x <= 1;
     if (ref && !referenceIds.has(ref[1])) error(at, `crossing wired through unknown rumour ${ref[1]}`);
   });
 });
+const tropeById = new Map((tropes.tropes || []).map((t) => [t.id, t]));
+const chapterTropeCounts = new Map(chapters.map((c) => [c.chapterNumber, 0]));
 (tropes.tropes || []).forEach((trope) => {
-  (trope.rhymes || []).forEach((id) => { if (!tropeIds.has(id)) error(`tropes ${trope.id}`, `rhymes with unknown trope ${id}`); });
+  (trope.faces?.story?.chambers || []).forEach((n) => {
+    if (chapterTropeCounts.has(n)) chapterTropeCounts.set(n, chapterTropeCounts.get(n) + 1);
+  });
+  (trope.rhymes || []).forEach((id) => {
+    if (!tropeIds.has(id)) error(`tropes ${trope.id}`, `rhymes with unknown trope ${id}`);
+    else if (!(tropeById.get(id)?.rhymes || []).includes(trope.id)) warn(`tropes ${trope.id}`, `rhymes with ${id}, but ${id} does not rhyme back`);
+  });
   const wired = ['into_lanes', 'into_story'].filter((way) => trope.crossings?.[way]?.wired).length;
   const story = trope.presence?.story || 0;
   const lanes = trope.presence?.lanes || 0;
   const status = !story || !lanes ? 'stranded' : wired === 2 ? 'winding' : wired === 1 ? 'one-way' : 'parallel';
   track[status].push(trope.id);
 });
+const emptyTropeChapters = [...chapterTropeCounts.entries()].filter(([, count]) => count === 0).map(([n]) => n);
+if (emptyTropeChapters.length) warn('tropes', `published chapter(s) with no tropes: ${emptyTropeChapters.join(', ')}`);
+const tropeCountsList = [...chapterTropeCounts.values()];
+const minTropeCount = tropeCountsList.length ? Math.min(...tropeCountsList) : 0;
+const maxTropeCount = tropeCountsList.length ? Math.max(...tropeCountsList) : 0;
 /* Where a crossing is wired (trope-wiring.mjs): every hop names a file the tree has and something declared in it, so
  * a table that moves takes its wired strings with it. The control: the tables INTRO came from, named where they are
  * now only used. */
@@ -729,7 +747,7 @@ if (!(await wiredProblems('pie-game.mjs INTRO')).length) error('tropes', 'negati
   });
   listed.forEach((e) => { if (!FINDS.some((find) => find.id === e.id)) error(`tropes ${e.trope}`, `lists a find ${e.id} that pie-finds.mjs does not have`); });
 }
-notes.push(`tropes: ${tropeIds.size} on the track — ${track.winding.length} winding, ${track['one-way'].length} one-way (${track['one-way'].join(', ')}), ${track.parallel.length} parallel, ${track.stranded.length} stranded; crossings to lay in .spw/surfaces/tropes.spw`);
+notes.push(`tropes: ${tropeIds.size} on the track — ${track.winding.length} winding, ${track['one-way'].length} one-way (${track['one-way'].join(', ')}), ${track.parallel.length} parallel, ${track.stranded.length} stranded; distribution ${minTropeCount}–${maxTropeCount} per chapter across ${chapterTropeCounts.size} chapters; crossings to lay in .spw/surfaces/tropes.spw`);
 
 /** A sidecar's mutations, as text and, when the interpreter is loaded, as read edges. */
 function checkMutations(at, text, pairs) {

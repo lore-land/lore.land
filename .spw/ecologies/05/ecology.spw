@@ -89,7 +89,7 @@
   material: "brass 1, glass 1, ink 1"
   container: "passage 3, room 2"
   cast: "boof 2, genie 1"
-  tropes: "missing-day"
+  tropes: "warm-question records missing-day right-angle-companion"
   wonders_echoed: "door-rule"
   %title_on_page: 0.67
   %biome_on_page: 0.52

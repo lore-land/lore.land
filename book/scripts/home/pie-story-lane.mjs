@@ -3,7 +3,7 @@
  * Extracted from pie-game.mjs so story pacing, road typography, and character reactions live in one readable place.
  */
 import { raised } from './pie/sim/record.mjs';
-import { CAPTION, captionsOf, captionSeconds, skipAhead } from './pie-pacing.mjs?v=2026_12_03.E';
+import { CAPTION, captionsOf, captionSeconds, barQuantizeSeconds, skipAhead } from './pie-pacing.mjs?v=2026_12_04.I';
 
 /**
  * Initialize the story-in-the-lanes controller.
@@ -11,7 +11,7 @@ import { CAPTION, captionsOf, captionSeconds, skipAhead } from './pie-pacing.mjs
  */
 export function initStoryLane({
   getCtx, W, H, record, setting, getPanelPlan, reduced, getColors, mix, getFlowProse,
-  getRun, getState, getGlassFoot, airborne, inLaneOf, lean, onStoryKeep,
+  getRun, getState, getGlassFoot, getTempo, airborne, inLaneOf, lean, onStoryKeep,
   showToast, sfx, say, reactionsOn, react, meanwhile
 }) {
   const laneStory = { para: -1, sentences: [], terms: new Set(), at: -1, shownAt: 0, capQ: [], cap: '', capAt: 0, capHeld: 0, stepT: 0, shown: 0, skipped: 0, roadQ: [] };
@@ -131,8 +131,11 @@ export function initStoryLane({
     const since = Math.max(0, run.t - L.stepT);
     L.stepT = run.t;
     if (busy && L.cap && L.capHeld < CAPTION.waitsForRoad) L.capHeld += Math.min(since, 0.1);
-    // ⚙ Setup › How it reads › Caption time: a reader's own pace, as a share of the time the words take.
-    const need = L.cap ? captionSeconds(L.cap) * (Number(setting('captionHold')) || 1) + L.capHeld : 0;
+    // ⚙ Setup › How it reads › Caption time: a reader's own pace, quantized upward onto the chapter's bar line
+    // so captions land on a downbeat without ever cutting a reader's hold short.
+    const rawNeed = L.cap ? captionSeconds(L.cap) * (Number(setting('captionHold')) || 1) + L.capHeld : 0;
+    const tempo = typeof getTempo === 'function' ? getTempo() : 0;
+    const need = L.cap && tempo > 0 ? barQuantizeSeconds(rawNeed, tempo) : rawNeed;
     if (L.capQ.length && (!L.cap || run.t - L.capAt >= need)) {
       // Skim optional prose without dropping the opening sentence of a queued passage.
       const skip = skipAhead(L.capQ);

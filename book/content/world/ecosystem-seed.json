@@ -6,7 +6,7 @@
   "summary": {
     "books": 2,
     "chapters": 26,
-    "totalWords": 38979,
+    "totalWords": 38999,
     "cast": 17,
     "playableCarriers": 6,
     "wonders": 98,
@@ -3207,6 +3207,7 @@
         14,
         15,
         16,
+        24,
         26
       ],
       "lanesKinds": [
@@ -3225,6 +3226,7 @@
       "statement": "A pie that serves itself in slices and is never smaller. People hear a boast; it is only arithmetic.",
       "chambers": [
         6,
+        10,
         12,
         16,
         25,
@@ -3244,6 +3246,7 @@
       "statement": "A pie in the face is a gift the face wanted. Bonk City's word for it is WAP, after the sound it makes.",
       "chambers": [
         6,
+        24,
         25,
         26
       ],
@@ -3278,6 +3281,7 @@
         11,
         12,
         20,
+        24,
         26
       ],
       "lanesKinds": [
@@ -3292,6 +3296,7 @@
       "statement": "A foretelling of chaos that comes because it was said; whoever waits for it flinches because they were waiting.",
       "chambers": [
         4,
+        7,
         11,
         20,
         25,
@@ -3310,6 +3315,7 @@
         1,
         2,
         6,
+        7,
         21,
         25
       ],
@@ -3356,7 +3362,10 @@
       "chambers": [
         1,
         2,
+        5,
+        7,
         9,
+        10,
         11,
         13,
         26
@@ -3401,8 +3410,11 @@
       "statement": "Three records of one visitor disagree, and all three are correct.",
       "chambers": [
         4,
+        5,
+        10,
         15,
         17,
+        19,
         22,
         24
       ],
@@ -3420,6 +3432,7 @@
         3,
         5,
         8,
+        10,
         12,
         13,
         14,
@@ -3450,11 +3463,15 @@
       "chambers": [
         1,
         2,
+        5,
         7,
+        10,
         12,
         14,
         16,
         17,
+        18,
+        19,
         21,
         24,
         25,
@@ -6547,7 +6564,7 @@
       "epigraph": "Open nothing before it has filled; wait one breath too long, and the vault opens itself.",
       "mood": "boon",
       "period": "winter",
-      "wordCount": 1119,
+      "wordCount": 1108,
       "href": "/book/chapter/25/",
       "pieScene": "plaza",
       "pieDoor": "/pie/?scene=plaza&chapter=25",
@@ -6673,7 +6690,7 @@
       "epigraph": "Exactly one pie spills, the sliver stays unrounded, and the ring turns cleanly on.",
       "mood": "reflection",
       "period": "turning",
-      "wordCount": 1129,
+      "wordCount": 1160,
       "href": "/book/chapter/26/",
       "pieScene": "table",
       "pieDoor": "/pie/?scene=table&chapter=26",

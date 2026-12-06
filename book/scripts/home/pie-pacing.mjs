@@ -31,12 +31,36 @@ export const PACING = Object.freeze({
   queue: 6               // waiting beats beyond this fold at once (oldest, least weighty first)
 });
 
+/** Seconds per four-beat bar at a chapter's tempo (48..180 bpm). @param {number} [tempoBpm] */
+export function barSeconds(tempoBpm = 96) {
+  const bpm = Math.min(180, Math.max(48, Number(tempoBpm) || 96));
+  return (60 / bpm) * 4;
+}
+
+/**
+ * Words in time: round a caption's required reading hold *up* to the next bar line at the chapter's tempo,
+ * never cutting a line short and adding at most one bar so slow chapters still turn cleanly.
+ * @param {number} needSeconds
+ * @param {number} [tempoBpm]
+ */
+export function barQuantizeSeconds(needSeconds, tempoBpm = 96) {
+  const need = Math.max(0, Number(needSeconds) || 0);
+  if (!need) return 0;
+  const bar = barSeconds(tempoBpm);
+  const quantized = Math.ceil(need / bar) * bar;
+  return Number(Math.min(need + bar, Math.max(need, quantized)).toFixed(4));
+}
+
 /**
  * A pacer for one carry.
  * @param {Partial<typeof PACING>} [tuning]
  */
 export function createPacer(tuning = {}) {
+  /** @type {{ gap: number, firstMinuteGap: number, quietAfterLoud: number, opening: number, ending: number, maxWait: number, queue: number }} */
   const T = { ...PACING, ...tuning };
+  const baseGap = T.gap;
+  const baseFirstMinute = T.firstMinuteGap;
+  const baseQuietAfterLoud = T.quietAfterLoud;
   /** @type {Waiting[]} */
   let waiting = [];
   /** @type {Beat[]} */
@@ -75,6 +99,19 @@ export function createPacer(tuning = {}) {
   return {
     /** A carry begins (or begins again). @param {number} now */
     startCarry(now) { carryAt = now; lastAt = -99; lastLoud = false; waiting = []; endingFrom = Infinity; chapterAt = -99; },
+    /** Sync beat gaps to the chapter's tempo (1 bar gap, 1.5 bars first minute, 2 bars after loud). Pass null to restore defaults. @param {number | null} tempoBpm */
+    setTempo(tempoBpm) {
+      if (tempoBpm == null || !Number.isFinite(Number(tempoBpm))) {
+        T.gap = baseGap;
+        T.firstMinuteGap = baseFirstMinute;
+        T.quietAfterLoud = baseQuietAfterLoud;
+        return;
+      }
+      const bar = barSeconds(tempoBpm);
+      T.gap = bar;
+      T.firstMinuteGap = Number((bar * 1.5).toFixed(3));
+      T.quietAfterLoud = Number((bar * 2).toFixed(3));
+    },
     /** A chapter opens: its first seconds are kept for its own words. @param {number} now */
     startChapter(now) { chapterAt = now; endingFrom = Infinity; },
     /** Something else has the reader's eye a moment (a face reacting): no caption until then. @param {number} until */

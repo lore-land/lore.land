@@ -89,7 +89,7 @@
   material: "brass 2, flour 1, glass 1, oak 1"
   container: "room 2, window 2, passage 1"
   cast: "boof 1"
-  tropes: "silent-protest plain-lines"
+  tropes: "silent-protest plain-lines right-angle-companion"
   wonders_echoed: "rehearsal-moths chimney-swifts load-bells listen-before-you-mend"
   %title_on_page: 1
   %biome_on_page: 0.61

@@ -892,3 +892,227 @@ export function chapterIncipitPlan(chapter = 1, motif = [0, 4, 7], { jazz = fals
   ];
   return { chapter: ch, bassSemi, bloomSemi, notes };
 }
+
+/**
+ * Musical grammar for gameplay responses (distinct intervals in the chapter's key so a
+ * listener can tell what happened without looking):
+ *   catch      -> rises a whole step (+2)
+ *   knock      -> falls a tritone (-6)
+ *   satisfied  -> resolves to root (0)
+ *   just_right -> climbs major triad and lands an octave up (0, 4, 7, 12)
+ *   way_hit    -> steps up a fifth (0, 7)
+ *   way_miss   -> soft muted step back (2, 0)
+ * @param {'catch' | 'knock' | 'satisfied' | 'just_right' | 'way_hit' | 'way_miss' | string} eventKind
+ * @returns {{ event: string, intervals: number[], notes: StoryNote[] }}
+ */
+export function responseGrammarPlan(eventKind) {
+  switch (eventKind) {
+    case 'catch':
+      return {
+        event: 'catch',
+        intervals: [0, 2],
+        notes: [
+          { voice: 'kalimba', semi: 12, at: 0, dur: 0.14, vol: 0.024 },
+          { voice: 'kalimba', semi: 14, at: 0.06, dur: 0.2, vol: 0.026 }
+        ]
+      };
+    case 'knock':
+      return {
+        event: 'knock',
+        intervals: [0, -6],
+        notes: [
+          { voice: 'marimba', semi: 0, at: 0, dur: 0.14, vol: 0.03 },
+          { voice: 'marimba', semi: -6, at: 0.055, dur: 0.24, vol: 0.028 }
+        ]
+      };
+    case 'satisfied':
+      return {
+        event: 'satisfied',
+        intervals: [7, 0],
+        notes: [
+          { voice: 'vibes', semi: 19, at: 0, dur: 0.18, vol: 0.024 },
+          { voice: 'vibes', semi: 12, at: 0.08, dur: 0.32, vol: 0.028 }
+        ]
+      };
+    case 'just_right':
+      return {
+        event: 'just_right',
+        intervals: [0, 4, 7, 12],
+        notes: [
+          { voice: 'celesta', semi: 12, at: 0, dur: 0.16, vol: 0.022, side: -0.14 },
+          { voice: 'celesta', semi: 16, at: 0.055, dur: 0.18, vol: 0.024, side: -0.05 },
+          { voice: 'vibes', semi: 19, at: 0.11, dur: 0.22, vol: 0.026, side: 0.05 },
+          { voice: 'celesta', semi: 24, at: 0.165, dur: 0.38, vol: 0.028, side: 0.14 }
+        ]
+      };
+    case 'way_hit':
+      return {
+        event: 'way_hit',
+        intervals: [0, 7],
+        notes: [
+          { voice: 'kalimba', semi: 12, at: 0, dur: 0.14, vol: 0.022 },
+          { voice: 'celesta', semi: 19, at: 0.06, dur: 0.26, vol: 0.024 }
+        ]
+      };
+    default:
+      return {
+        event: String(eventKind || 'way_miss'),
+        intervals: [2, 0],
+        notes: [
+          { voice: 'kalimba', semi: 14, at: 0, dur: 0.12, vol: 0.016 },
+          { voice: 'kalimba', semi: 12, at: 0.06, dur: 0.16, vol: 0.014 }
+        ]
+      };
+  }
+}
+
+/**
+ * Companion & lane-ecology acoustic consequences (pure plan):
+ *   fool         -> echoes a missed catch one beat late in the chapter's key
+ *   genie        -> coin-chime whose pitch scales with the price
+ *   bonewap      -> steady wooden beam knock on the downbeat
+ *   washer       -> silent steadying; thins the pad for a bar (notes: [])
+ *   boof         -> soft off-beat sniff cue toward a wonder
+ *   cricket_hush -> dynamic drop when a dare is abandoned
+ *   bees_swing   -> lifts swing feel when the carrier is in the pocket
+ *   honk_cross   -> propagates across lanes, panned opposite the carrier
+ * @param {string} who
+ * @param {{ price?: number, pan?: number }} [opts]
+ */
+export function companionAcousticPlan(who, { price = 1, pan = 0 } = {}) {
+  const cleanPan = clamp(Number(pan) || 0, -0.9, 0.9);
+  const p = clamp(Math.round(Number(price) || 1), 1, 8);
+  switch (who) {
+    case 'fool':
+      return {
+        who: 'fool',
+        delayBeats: 1,
+        padThin: false,
+        dynamicsMul: 1,
+        swingBoost: 0,
+        pan: Number((-cleanPan * 0.6).toFixed(2)),
+        notes: [
+          { voice: 'celesta', semi: 14, at: 0, dur: 0.18, vol: 0.02 },
+          { voice: 'celesta', semi: 12, at: 0.09, dur: 0.26, vol: 0.018 }
+        ]
+      };
+    case 'genie':
+      return {
+        who: 'genie',
+        delayBeats: 0,
+        padThin: false,
+        dynamicsMul: 1,
+        swingBoost: 0,
+        pan: cleanPan,
+        notes: [
+          { voice: 'celesta', semi: 12 + p * 2, at: 0, dur: 0.14, vol: 0.022 },
+          { voice: 'vibes', semi: 19 + Math.min(7, p), at: 0.06, dur: 0.28, vol: 0.02 }
+        ]
+      };
+    case 'bonewap':
+      return {
+        who: 'bonewap',
+        delayBeats: 0,
+        padThin: false,
+        dynamicsMul: 1,
+        swingBoost: 0,
+        pan: 0,
+        notes: [
+          { voice: 'marimba', semi: -12, at: 0, dur: 0.16, vol: 0.026 },
+          { voice: 'kalimba', semi: 0, at: 0.02, dur: 0.14, vol: 0.02 }
+        ]
+      };
+    case 'washer':
+      return {
+        who: 'washer',
+        delayBeats: 0,
+        padThin: true,
+        dynamicsMul: 0.72,
+        swingBoost: 0,
+        pan: 0,
+        notes: /** @type {StoryNote[]} */ ([])
+      };
+    case 'boof':
+      return {
+        who: 'boof',
+        delayBeats: 0.5,
+        padThin: false,
+        dynamicsMul: 1,
+        swingBoost: 0,
+        pan: cleanPan,
+        notes: [
+          { voice: 'marimba', semi: 0, at: 0, dur: 0.12, vol: 0.022 },
+          { voice: 'marimba', semi: 7, at: 0.07, dur: 0.18, vol: 0.02 }
+        ]
+      };
+    case 'cricket_hush':
+      return {
+        who: 'cricket_hush',
+        delayBeats: 0,
+        padThin: true,
+        dynamicsMul: 0.45,
+        swingBoost: 0,
+        pan: 0,
+        notes: /** @type {StoryNote[]} */ ([])
+      };
+    case 'bees_swing':
+      return {
+        who: 'bees_swing',
+        delayBeats: 0,
+        padThin: false,
+        dynamicsMul: 1,
+        swingBoost: 0.06,
+        pan: Number((cleanPan * 0.5).toFixed(2)),
+        notes: [
+          { voice: 'vibes', semi: 16, at: 0, dur: 0.12, vol: 0.016 },
+          { voice: 'vibes', semi: 19, at: 0.08, dur: 0.16, vol: 0.016 }
+        ]
+      };
+    case 'honk_cross':
+      return {
+        who: 'honk_cross',
+        delayBeats: 0,
+        padThin: false,
+        dynamicsMul: 1,
+        swingBoost: 0,
+        pan: Number((-cleanPan).toFixed(2)),
+        notes: [
+          { voice: 'kalimba', semi: 14, at: 0, dur: 0.14, vol: 0.024, side: Number((-cleanPan).toFixed(2)) },
+          { voice: 'vibes', semi: 12, at: 0.07, dur: 0.22, vol: 0.022, side: Number((-cleanPan).toFixed(2)) }
+        ]
+      };
+    default:
+      return {
+        who: String(who || 'boof'),
+        delayBeats: 0,
+        padThin: false,
+        dynamicsMul: 1,
+        swingBoost: 0,
+        pan: cleanPan,
+        notes: /** @type {StoryNote[]} */ ([])
+      };
+  }
+}
+
+/**
+ * Each carrier keeps time differently (pure rhythmic signature descriptor).
+ * The figure in plain lines stays unvoiced and treats held rests as notes.
+ * @param {string} carrierId
+ */
+export function carrierRhythmSignature(carrierId) {
+  switch (carrierId) {
+    case 'porter':
+      return Object.freeze({ carrier: 'porter', idiom: 'downbeats', accentedSteps: Object.freeze([0, 8]), toleranceMul: 1.15, voiced: true, restsCount: false });
+    case 'clerk':
+      return Object.freeze({ carrier: 'clerk', idiom: 'sixteenths', accentedSteps: Object.freeze([0, 2, 4, 6, 8, 10, 12, 14]), toleranceMul: 0.85, voiced: true, restsCount: false });
+    case 'genie':
+      return Object.freeze({ carrier: 'genie', idiom: 'rubato', accentedSteps: Object.freeze([0, 6, 12]), toleranceMul: 1.35, voiced: true, restsCount: false });
+    case 'clown':
+      return Object.freeze({ carrier: 'clown', idiom: 'offbeat', accentedSteps: Object.freeze([2, 6, 10, 14]), toleranceMul: 1.1, voiced: true, restsCount: false });
+    case 'washer':
+      return Object.freeze({ carrier: 'washer', idiom: 'answer', accentedSteps: Object.freeze([4, 12]), toleranceMul: 1.1, voiced: true, restsCount: false });
+    case 'figure':
+    default:
+      return Object.freeze({ carrier: 'figure', idiom: 'rests', accentedSteps: Object.freeze([0, 4, 8, 12]), toleranceMul: 1, voiced: false, restsCount: true });
+  }
+}

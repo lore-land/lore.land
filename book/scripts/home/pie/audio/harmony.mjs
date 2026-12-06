@@ -92,7 +92,16 @@ export const LEVEL_CELLS = Object.freeze({
   11: Object.freeze({ id: 'early_bloom', guide: 'anticipate' }),
   12: Object.freeze({ id: 'two_currents', rising: 'complement' }),
   14: Object.freeze({ id: 'one_beat', turnaround: 'single' }),
-  15: Object.freeze({ id: 'three_knocks', turnaround: 'tries' })
+  15: Object.freeze({ id: 'three_knocks', turnaround: 'tries' }),
+  16: Object.freeze({ id: 'scullery_rinse', bridge: 'backdoor' }),
+  17: Object.freeze({ id: 'unasked_stamp', harmony: 'swing_only' }),
+  18: Object.freeze({ id: 'flour_hush', turnaround: 'single' }),
+  19: Object.freeze({ id: 'snail_clear', comp: 'charleston' }),
+  20: Object.freeze({ id: 'every_third_chime', rising: 'complement' }),
+  22: Object.freeze({ id: 'copper_drop', guide: 'anticipate' }),
+  23: Object.freeze({ id: 'night_dividers', rising: 'pedal' }),
+  25: Object.freeze({ id: 'hearth_vent', comp: 'charleston' }),
+  26: Object.freeze({ id: 'uneven_slice', turnaround: 'tries' })
 });
 
 /** A foreshadow's parked scale degrees (never the root). */
@@ -212,10 +221,133 @@ export function chapterArcPlan({ progress = 0, bar = 0, step = 0, stage = 1, cha
 }
 
 /**
+ * The GF(13) boonhonk field pitch table (`.spw/surfaces/boonhonk-field.spw`):
+ * chapter n mod 13 mapped by discrete log base 2 (the doubling walk visits all 12 nonzero
+ * seats in chromatic order; mirrors n + m = 13 sit a tritone apart; multiplicative answers
+ * n * m ≡ 1 mod 13 invert around chapter 1; chapter 13 / 26 is the zero element: a rest).
+ * @type {Readonly<Record<number, number | null>>}
+ */
+export const FIELD_PITCH_SEMITONES = Object.freeze({
+  1: 0, 2: 1, 3: 4, 4: 2, 5: 9, 6: 5, 7: 11, 8: 3, 9: 8, 10: 10, 11: 7, 12: 6, 13: null
+});
+
+/** Generator-2 doubling walk through GF(13)*: chromatic order 0..11. */
+export const FIELD_DOUBLING_WALK = Object.freeze([1, 2, 4, 8, 3, 6, 12, 11, 9, 5, 10, 7]);
+
+/** Cosets of the cube roots of unity {1, 3, 9} — four augmented triads (boon, bane, bone). */
+export const FIELD_TRIADS = Object.freeze([
+  Object.freeze([1, 3, 9]),
+  Object.freeze([2, 5, 6]),
+  Object.freeze([4, 10, 12]),
+  Object.freeze([7, 8, 11])
+]);
+
+/** Cosets of the fourth roots of unity {1, 5, 8, 12} — three diminished sevenths. */
+export const FIELD_QUARTETS = Object.freeze([
+  Object.freeze([1, 5, 8, 12]),
+  Object.freeze([2, 3, 10, 11]),
+  Object.freeze([4, 6, 7, 9])
+]);
+
+/** Multiplicative inverses in GF(13)*: n * m ≡ 1 (mod 13). @type {Readonly<Record<number, number | null>>} */
+const FIELD_ANSWERS = Object.freeze({
+  1: 1, 2: 7, 3: 9, 4: 10, 5: 8, 6: 11, 7: 2, 8: 5, 9: 3, 10: 4, 11: 6, 12: 12, 13: null
+});
+
+/**
+ * Pure GF(13) boonhonk field musical descriptor for any chapter.
+ * Trial mode (`=feel[field]`) uses `fieldRootHz`, `invertMotif`, and `endsOnRest` without changing
+ * the default roots authored by ear in `pie-levels.spw`.
+ * @param {number} [chapter]
+ * @param {{ baseRootHz?: number }} [opts]
+ */
+export function fieldChapterPlan(chapter = 1, { baseRootHz = 293.66 } = {}) {
+  const ch = Math.max(1, Math.floor(Number(chapter) || 1));
+  const ringSeat = ((ch - 1) % 13) + 1;
+  const book = Math.floor((ch - 1) / 13) + 1;
+  const isZero = ringSeat === 13;
+  const semitones = FIELD_PITCH_SEMITONES[ringSeat] ?? null;
+  const base = Number.isFinite(Number(baseRootHz)) && Number(baseRootHz) > 0 ? Number(baseRootHz) : 293.66;
+  const fieldRootHz = semitones == null ? base : Number((base * 2 ** (semitones / 12)).toFixed(2));
+  const mirrorSeat = isZero ? null : 13 - ringSeat;
+  const answerSeat = FIELD_ANSWERS[ringSeat] ?? null;
+  const isImaginary = ringSeat === 5 || ringSeat === 8;
+  const triad = isZero ? null : (FIELD_TRIADS.find((t) => t.includes(ringSeat)) || null);
+  const quartet = isZero ? null : (FIELD_QUARTETS.find((q) => q.includes(ringSeat)) || null);
+  const doublingIndex = isZero ? -1 : FIELD_DOUBLING_WALK.indexOf(ringSeat);
+  // Answer partners on the higher side of the pair invert their earlier twin's motif.
+  const invertMotif = answerSeat != null && answerSeat < ringSeat;
+  return {
+    chapter: ch,
+    ringSeat,
+    book,
+    isZero,
+    semitones,
+    fieldRootHz,
+    mirrorSeat,
+    answerSeat,
+    isImaginary,
+    invertMotif,
+    endsOnRest: isZero,
+    triad: triad ? [...triad] : null,
+    quartet: quartet ? [...quartet] : null,
+    doublingIndex
+  };
+}
+
+/**
+ * Call-and-answer timing plan (modeled on the D-centered boon/bone/honk/bane rehearsal):
+ * compares an early reply (ahead of release, blocking company entry), a held reply
+ * (waiting past release so company can enter), and an open silence (pulse persists whole).
+ * @param {{ pulseBpm?: number, mode?: 'early' | 'held' | 'open', barPairs?: number }} [opts]
+ */
+export function callAnswerTimingPlan({ pulseBpm = 104, mode = 'held', barPairs = 4 } = {}) {
+  const bpm = clamp(Number(pulseBpm) || 104, 48, 180);
+  const beatSec = 60 / bpm;
+  const pairs = clamp(Math.floor(Number(barPairs) || 4), 1, 8);
+  const cleanMode = mode === 'early' || mode === 'open' ? mode : 'held';
+  const workPulseBeats = Array.from({ length: pairs * 8 }, (_, i) => i);
+  const callSemis = Object.freeze([0, 3, 5]);   // D-F-G opening call (boon)
+  const replySemis = Object.freeze([3, 2, 0]);  // F-E-D answer (honk)
+  const releaseBeatInPair = 6;                  // late in bar 2 of each 2-bar pair (bane)
+  const replyBeatInPair = cleanMode === 'early' ? 5 : cleanMode === 'held' ? 7 : null;
+  const companyEnters = cleanMode === 'held';
+  const events = [];
+  for (let pair = 0; pair < pairs; pair += 1) {
+    const baseBeat = pair * 8;
+    callSemis.forEach((semi, i) => {
+      events.push({ role: 'boon', semi, beat: baseBeat + i * 0.5, atSec: Number(((baseBeat + i * 0.5) * beatSec).toFixed(4)) });
+    });
+    if (replyBeatInPair != null) {
+      replySemis.forEach((semi, i) => {
+        const beat = baseBeat + replyBeatInPair + i * 0.5;
+        events.push({ role: 'honk', semi, beat, atSec: Number((beat * beatSec).toFixed(4)) });
+      });
+    }
+    if (companyEnters) {
+      events.push({ role: 'company', semi: 7, beat: baseBeat + 7.5, atSec: Number(((baseBeat + 7.5) * beatSec).toFixed(4)) });
+    }
+  }
+  return {
+    pulseBpm: bpm,
+    beatSec: Number(beatSec.toFixed(4)),
+    mode: cleanMode,
+    barPairs: pairs,
+    releaseBeatInPair,
+    replyBeatInPair,
+    workPulseBeats,
+    companyEnters,
+    spaceOpen: cleanMode === 'open',
+    releaseHeld: cleanMode === 'held',
+    events
+  };
+}
+
+/**
  * Cross-host harmonic number-theory bridge (audio-jazz-rhythm/PLAN.md):
  * computes the chapter's mod-13 ring seat (Book One <-> Book Two octave twin),
- * continued-fraction Pythagorean comma convergents (1/2, 3/5, 7/12 vs 2^(7/12)),
- * and bounded earcon ratios for cross-host ^ear{} export.
+ * GF(13) boonhonk field relations, continued-fraction Pythagorean comma convergents
+ * (1/2, 3/5, 7/12 vs 2^(7/12)), and bounded earcon ratios for cross-host ^ear{} export.
  * @param {number} [chapter]
  */
 export function harmonicBridgePlan(chapter = 1) {
@@ -224,6 +356,7 @@ export function harmonicBridgePlan(chapter = 1) {
   const book = Math.floor((ch - 1) / 13) + 1;
   const rootHz = ROOTS[(ch - 1) % ROOTS.length] || 293.66;
   const pulseBpm = PULSES[(ch - 1) % PULSES.length] || 96;
+  const field = fieldChapterPlan(ch);
   const commaRatio = 531441 / 524288;
   return {
     chapter: ch,
@@ -232,6 +365,7 @@ export function harmonicBridgePlan(chapter = 1) {
     octaveTwin: book === 1 ? ch + 13 : ringSeat,
     rootHz,
     pulseBpm,
+    field,
     commaCents: Number((1200 * Math.log2(commaRatio)).toFixed(2)),
     convergents: Object.freeze([
       { label: '1/2', ratio: 2 ** (1 / 2), cents: 600 },

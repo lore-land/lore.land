@@ -539,6 +539,20 @@ const notes = [];
   }
   notes.push(`jazz voice-leading & pocket: motif ${motifPhrase.map((p) => p.form).join('->')} / ${development.join('->')}, depth ${nearEffect.distance.toFixed(1)}->${farEffect.distance.toFixed(1)}, ii->V avg move ${avgMove.toFixed(1)}st, walk ${walkRising.notes.join('->')} (target ${walkRising.target}), duck ${duckLow.compGain.toFixed(2)}->${duckHigh.compGain.toFixed(2)}, spell swing 1.5->${swingBeat(1.5, 0.62).toFixed(2)}`);
   notes.push('board & story cues: 4-movement chapter arc + reading development, 7 jazz styles (incl. backdoor & upper structure), 6 wonder syntax plans, lane/row step contour, 8 trick plans & story pass cues verified');
+
+  // GF(13) boonhonk field tuning, call-and-answer timing, response grammar, and config validation.
+  const fieldCh7 = sound.fieldChapterPlan(7);
+  const fieldCh13 = sound.fieldChapterPlan(13);
+  if (fieldCh7.answerSeat !== 2 || !fieldCh7.invertMotif || !fieldCh13.endsOnRest) fail('fieldChapterPlan broke GF(13) answer or zero-rest invariants');
+  const heldCall = sound.callAnswerTimingPlan({ mode: 'held' });
+  const earlyCall = sound.callAnswerTimingPlan({ mode: 'early' });
+  if (!heldCall.companyEnters || earlyCall.companyEnters) fail('callAnswerTimingPlan did not distinguish held vs early company entry');
+  if (sound.responseGrammarPlan('knock').intervals[1] !== -6 || sound.responseGrammarPlan('just_right').intervals.at(-1) !== 12) fail('responseGrammarPlan intervals drifted');
+  if (sound.carrierRhythmSignature('figure').voiced) fail('carrierRhythmSignature voiced the unnamed figure');
+  const cfgCheck = sound.setSoundConfig({ roomAir: 5, mysteryTerm: true });
+  if (cfgCheck.ok || !cfgCheck.clamped.length || !cfgCheck.unknown.includes('mysteryTerm')) fail('setSoundConfig did not report clamped and unknown terms');
+  sound.setSoundConfig({ roomAir: 1 });
+  notes.push(`field & grammar: GF(13) pitch table + answer inversion + zero rest, call/answer early/held/open, response intervals, and setSoundConfig validation verified`);
 }
 
 notes.forEach((n) => console.log(`  ${n}`));

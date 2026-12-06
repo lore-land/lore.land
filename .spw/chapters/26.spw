@@ -17,14 +17,14 @@ $[chapter/26/made_of]{
     .rooms[ ^{great_table}@boonwap &{washer_honour}@washer @(seating_plan)@boof
       !{uneven_slice}@the_land ~(hallway_brass)@the_city ^{open_ring}@boof ]
     @told_by[narrator boonberry boof awakening reflection]
-    $steam $brass $ink
+    $brass $steam $flour
     *wonders{ *voided_thursday_confetti #uneven_slice_saying }
     =palette[uneven_feast]
     ~berries{ boonberry $boneberry[burnt_ends] }
   }
   rooms: "Six rooms: four { } rooms and two ( ) gatherings; two kept by Boof, the rest by Mr. BoonWAP, washer, the land and the city."
   told_by: "Told by the narrator, the boonberries, Boof, the bloom and the record."
-  made_of: "Made most of steam and warmth, then brass and bronze, then ink and line."
+  made_of: "Made most of brass and bronze, then steam and warmth, then flour."
   wonders: "First met here: voided Thursday confetti and a saying, “An uneven slice lets the ring turn”."
   palette: "Its palette is the uneven slice, earned a layer at a time: parchment linen, lantern gold, and deep feast teal at the Turning of the Year."
   berries: "Here boonberries foresee; a boneberry in this chapter tastes of burnt ends."
@@ -49,7 +49,7 @@ $[chapter/26/made_of]{
     title: "The Great Table"
     room: ^{great_table}@boonwap
     air: "Linen stretching from plaza to parcel gate into river mist, bright with lanterns and voided Thursday slips."
-    excerpt: "At the Turning of the Year, Bonk City ran its Great Table out past the plaza, straight through the propped-open parcel gate, and down the cobbled slope until its far trestles vanished into the cold river mist. Overhea..."
+    excerpt: "At the Turning of the Year, Bonk City ran its Great Table out past the plaza, straight through the propped-open parcel gate, and down into the cold river mist. Three hundred dent-lanterns swung overhead. From the uppe..."
     route: ^[chapter/26/s01]{open}
   }
   s02: [
@@ -63,7 +63,7 @@ $[chapter/26/made_of]{
     type: "custom-boonberry"
     room: &{washer_honour}@washer
     air: "The washer-up sits with dry hands while Mr. BoonWAP learns the honest weight of stoneware."
-    excerpt: "At the head of the linen, sitting comfortably with dry hands and a clean napkin in her lap, sat the washer-up from behind the curtain. Beside her stood Mr. BoonWAP — beaming wider than anyone had ever seen him — carry..."
+    excerpt: "At the head of the linen sat the washer-up from behind the curtain, with dry hands and a clean napkin in her lap. Beside her stood Mr. BoonWAP, beaming wider than ever. He carried a stack of warm stoneware plates out ..."
     route: ^[chapter/26/s03]{open}
   >
   s04: <
@@ -71,7 +71,7 @@ $[chapter/26/made_of]{
     type: "custom-boof"
     room: @(seating_plan)@boof
     air: "Everyone takes a chair except one ink silhouette standing cleanly at ninety degrees to the cloth."
-    excerpt: "Boof sat calmly beside the trestle leg with a marrow bone and a small saucer of roasted boneberries set honestly beside her paws — no ribbon, no chosen title, no speeches asked of her. The Boonberry Fool leaned his he..."
+    excerpt: "Boof sat calmly beside the trestle leg with a marrow bone, a heel of fresh bread saved by the neighbour from the bloom garden, and a saucer of roasted boneberries. No ribbon hung at her collar. Nobody asked her for a ..."
     route: ^[chapter/26/s04]{open}
   >
   s05: <
@@ -79,7 +79,7 @@ $[chapter/26/made_of]{
     type: "custom-awakening"
     room: !{uneven_slice}@the_land
     air: "One heel catches a voided Thursday slip, and exactly one warm slice meets the winter cobbles."
-    excerpt: "Then the great ceremonial pie came down the line — the uneven slice cut slightly wider than its neighbours by the night school’s brass dividers, steaming teal and amber on a flat stoneware dish. Ida Bell had marked it..."
+    excerpt: "Everyone had prepared for the spill. The mimes stood by with invisible mops, the clowns with real ones. The clerks had filed the answer at ten, and the gate-pigeons waited in neat rows on the lintel. Then the great ce..."
     route: ^[chapter/26/s05]{open}
   >
   s06: <
@@ -87,7 +87,7 @@ $[chapter/26/made_of]{
     type: "custom-boonberry"
     room: ~(hallway_brass)@the_city
     air: "Brass horns answer from the river mist while the winter moon keeps its silver gate overhead."
-    excerpt: "Down near the parcel gate, two brass players from the warm-overflow hallways lifted a pocket cornet and a battered slide horn, answering the nine geese in a loose, laughing swing. Clem Furrow raised his cider mug towa..."
+    excerpt: "Near the parcel gate, two brass players from the warm-overflow hallways lifted a pocket cornet and a battered slide horn, answering the nine geese in a loose swing. Clem Furrow raised his cider mug toward the lantern ..."
     route: ^[chapter/26/s06]{open}
   >
   s07: <
@@ -95,7 +95,7 @@ $[chapter/26/made_of]{
     type: "custom-reflection"
     room: ^{open_ring}@boof
     air: "Beyond the lanterns, the Round Archive keeps its open brace, and the warm furrow stays unexplained."
-    excerpt: "Fork brass rang again along the linen, laughter rose warm into the river mist, and the figure lifted his shorter right arm once — a brief, quiet turn of one line — before stepping smoothly along the open lane where th..."
+    excerpt: "Fork brass rang again along the linen, and laughter rose warm into the river mist. The figure lifted his shorter right arm once — a brief, quiet turn of one line — and stepped smoothly along the open lane where the la..."
     route: ^[chapter/26/s07]{open}
   >
 ]

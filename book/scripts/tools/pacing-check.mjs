@@ -13,7 +13,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createPacer, PACING, foldedWords, CAPTION, captionsOf, captionSeconds, skipAhead } from '../home/pie-pacing.mjs';
+import { createPacer, PACING, foldedWords, CAPTION, captionsOf, captionSeconds, barSeconds, barQuantizeSeconds, skipAhead } from '../home/pie-pacing.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 
@@ -126,6 +126,23 @@ let waited = 0;
   if (skipAhead(passages) !== 0 || skipAhead(passages.slice(1), 0) !== 0 || skipAhead(passages.slice(2), 0) !== 1) fail('caption skim must preserve queued passage openings in order');
   // Negative control: with no limit a paragraph comes back as its sentences, however long.
   if (captionsOf('One, two, three, four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen.', 1000).length !== 1) fail('negative control: a sentence was cut with no limit to cut it for');
+  // Words in time: bar quantization never cuts a reader's hold short and lands on a bar line.
+  const bar96 = barSeconds(96);
+  if (Math.abs(bar96 - 2.5) > 1e-6) fail(`barSeconds(96) expected 2.5, got ${bar96}`);
+  const q31 = barQuantizeSeconds(3.1, 96);
+  if (q31 < 3.1 || Math.abs(q31 - 5.0) > 1e-6) fail(`barQuantizeSeconds(3.1, 96) expected 5.0, got ${q31}`);
+  if (barQuantizeSeconds(2.5, 96) !== 2.5) fail('barQuantizeSeconds shifted an already on-bar hold');
+  // Tempo-scaled pacer breathes wider at 84 bpm than at 112 bpm.
+  const slowPacer = createPacer();
+  slowPacer.startCarry(0);
+  slowPacer.setTempo(84);
+  const fastPacer = createPacer();
+  fastPacer.startCarry(0);
+  fastPacer.setTempo(112);
+  slowPacer.offer({ title: 'one' }, 70);
+  fastPacer.offer({ title: 'one' }, 70);
+  if (slowPacer.offer({ title: 'two' }, 72.3) !== null) fail('slow tempo pacer released before one 84-bpm bar');
+  if (fastPacer.offer({ title: 'two' }, 72.3) === null) fail('fast tempo pacer did not release after one 112-bpm bar');
 }
 
 console.log(`[pacing] burst: ${burst.length} offered, ${run.shown.length} shown (${run.shown.map((s) => `${s.t}s ${s.kind}`).join(', ')}), ${run.foldedTitles.length} folded, ${run.stats.merged} merged; flood: ${flooded.shown.length} shown, ${flooded.foldedTitles.length} folded`);

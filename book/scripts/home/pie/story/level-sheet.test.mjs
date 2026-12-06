@@ -6,7 +6,7 @@ test('a chapter level puts its multiline score and road under one numeric key', 
   const sheet = (head) => `!levels{
   #>level_16
   ${head}{
-    %tempo[104] ~motif[0 4 7] *rhythm[scullery] .room["scullery_steam"]
+    %tempo[104] ~motif[0 4 7] *rhythm[scullery] .room["scullery_steam"] ~way["> . ^ *"]
     &kinds[pile, table] @cast[boof, boonwap] %egg[0]
   }
 }
@@ -22,6 +22,7 @@ test('a chapter level puts its multiline score and road under one numeric key', 
   assert.equal(level.tempo, 104);
   assert.equal(level.room, 'scullery_steam');
   assert.deepEqual(level.motif, [0, 4, 7]);
+  assert.deepEqual(level.way, ['>', '.', '^', '*']);
   assert.deepEqual(level.leg.kinds, ['pile', 'table']);
   assert.deepEqual(level.leg.cast, ['boof', 'boon']);
   assert.equal(level.leg.egg, 0);

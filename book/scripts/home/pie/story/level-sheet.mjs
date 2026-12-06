@@ -3,6 +3,8 @@
 
 export const LEVELS_URL = '/.spw/runtime/pie-levels.spw?v=2026_12_04.I';
 export const BEATS = Object.freeze({ bloom: 11, thursday: 14 });
+/** Maneuver verb sigils for a chapter's authored hard way (`~way[...]`): left, right, hop, throw, climb, rest. */
+export const WAY_VERBS = Object.freeze(['<', '>', '^', '*', '~', '.']);
 
 /** @typedef {(sigil: string, label: string) => string | string[] | null} ReadField */
 
@@ -68,6 +70,7 @@ export function levelFromFields(get) {
     theme: first(get('@', 'theme')),
     rhythm: first(get('*', 'rhythm')),
     room: first(get('.', 'room')),
+    way: words(get('~', 'way')),
     leg: legTerms(get)
   };
 }

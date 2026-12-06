@@ -52,7 +52,7 @@ $[chapter/25/made_of]{
     title: "Under One Vault"
     room: &{bakehouse_vault}@baker
     air: "Oak embers, rising yeast carbonation, and every ingredient from eleven chambers simmering under one arch."
-    excerpt: "An hour before dusk on the Turning of the Year, everything unfinished in Book Two landed under one curved brick ceiling: the great bakehouse vault whose back flue warmed the bonk-kiln next door. Inside, oak embers hum..."
+    excerpt: "An hour before dusk on the Turning of the Year, everything unfinished in Book Two landed under one curved brick ceiling. The great bakehouse vault shared a back flue with the bonk-kiln next door. Inside, oak embers hu..."
     route: ^[chapter/25/s01]{open}
   }
   s02: [
@@ -66,7 +66,7 @@ $[chapter/25/made_of]{
     type: "custom-boonberry"
     room: ~{warming_rack}@boonwap
     air: "Hungry clowns wait outdoors with astonishing manners while mimes lean invisibly against warm air."
-    excerpt: "Outside the wide arched doorway, forty hungry clowns stood in a remarkably orderly queue on the winter flagstones, hats tucked under their arms, sniffing the berry steam without jostling a single elbow. Not one of the..."
+    excerpt: "Outside the arched doorway, forty hungry clowns stood in single file on the winter flagstones. Hats stayed tucked under elbows. Nobody jostled. Even a clown knows you open nothing before it has filled. Inside along th..."
     route: ^[chapter/25/s03]{open}
   >
   s04: <
@@ -74,7 +74,7 @@ $[chapter/25/made_of]{
     type: "custom-boof"
     room: *(arch_courtesy)@clown
     air: "The Boonberry Fool trades a smoked boneberry by the sill while one clown goes home full of wonder."
-    excerpt: "Near the stone cheek of the archway, the Boonberry Fool stood with his tin cup turned upside down on a post so nobody could mistake him for a collector. He wore the same damp wool cuffs from the school cellar, and he ..."
+    excerpt: "Near the stone cheek of the archway, the Boonberry Fool set his tin cup upside down on a post so nobody would mistake him for a collector. His wool cuffs were still damp from the school cellar. In one hand he carried ..."
     route: ^[chapter/25/s04]{open}
   >
   s05: <
@@ -82,7 +82,7 @@ $[chapter/25/made_of]{
     type: "custom-boof"
     room: %{ember_pressure}@boof
     air: "The room's charge climbs faster than the flues can pull, and the hat still hovers untouched."
-    excerpt: "Boof paced a slow circle around the center brick pier, reading the room’s temperature through the pads of her paws. Every neighbour from the last eleven chambers seemed to have wandered in for a moment’s warmth: the p..."
+    excerpt: "Boof paced a slow circle around the brick pier, reading the heat through her paws. Neighbours from the last eleven chambers had wandered in for warmth. The porter stood with dry sleeves beside Ida Bell and Noor from n..."
     route: ^[chapter/25/s05]{open}
   >
   s06: <
@@ -90,7 +90,7 @@ $[chapter/25/made_of]{
     type: "custom-reflection"
     room: .{feast_eve}@the_land
     air: "Boof nudges the damper latch before a crust can scorch, and the first fork rings out in the plaza."
-    excerpt: "Two heartbeats before the great central pie could catch along its rim, Boof stepped calmly forward and nudged the brass vent lever with her nose. The high damper swung open with {{damper-sound}}, sending a bright ribb..."
+    excerpt: "Two heartbeats before the central pie could scorch along its rim, Boof stepped forward and nudged the brass vent lever with her nose. The high damper swung open with {{damper-sound}}. A bright ribbon of sweet berry st..."
     route: ^[chapter/25/s06]{open}
   >
   s07: {
@@ -99,7 +99,7 @@ $[chapter/25/made_of]{
     title: "Through the Arch to the Trestles"
     room: !<plaza_trestle>@baker
     air: "The oven peels swing out beneath the lintel, and winter air meets the warmth of forty crusts."
-    excerpt: "First through the doorway went the plain tin pies for the outer benches, then the spiced cider kettles, and last the great ceremonial crust brushed with one thin spoon of Mr. BaneWAP’s bitter orchard jam so the sweetn..."
+    excerpt: "First through the doorway went the plain tin pies for the outer benches. Next came the spiced cider kettles. Last went the ceremonial crust, brushed with one thin spoon of Mr. BaneWAP’s bitter orchard jam so the sweet..."
     route: ^[chapter/25/s07]{open}
   }
 ]

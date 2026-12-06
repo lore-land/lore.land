@@ -89,7 +89,7 @@
   material: "berry 3, brass 1, ink 1"
   container: "passage 2, gathering 1, room 1, window 1"
   cast: "boof 2, genie 1"
-  tropes: "right-angle-companion"
+  tropes: "said-so glimpse warm-question right-angle-companion"
   wonders_echoed: "weathercocks key-file-bench open-nothing-before-it-has-filled"
   %title_on_page: 0.5
   %biome_on_page: 0.51

@@ -2,9 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-import { colourPlan, harmonicBridgePlan, chapterArcPlan } from './harmony.mjs';
+import { colourPlan, harmonicBridgePlan, chapterArcPlan, FIELD_PITCH_SEMITONES, FIELD_DOUBLING_WALK, FIELD_TRIADS, FIELD_QUARTETS, fieldChapterPlan, callAnswerTimingPlan } from './harmony.mjs';
 import { jazzStyleFor, registerJazzStyle, registerJazzLean, jazzPhrasePlan, compVoicingPlan, walkingBassPlan } from './jazz.mjs';
-import { composePhraseVariation, themeFlourishPlan, characterArcPlan, temporalThemePlan, tropeChallengePlan, piApproximationPlan, characterCounterpointPlan, chapterIncipitPlan } from './story-plans.mjs';
+import { composePhraseVariation, themeFlourishPlan, characterArcPlan, temporalThemePlan, tropeChallengePlan, piApproximationPlan, characterCounterpointPlan, chapterIncipitPlan, responseGrammarPlan, companionAcousticPlan, carrierRhythmSignature } from './story-plans.mjs';
+import { setSoundConfig, setSoundFeel, setSoundPlace } from '../../pie-sound.mjs';
 import { roomPlan, shelfColorParams, stingPlan, ambiencePlan, materialPlan } from './scored-plans.mjs';
 import { readLevels } from '../../pie-rhythm.mjs';
 import { motifMemoryPlan } from '../../../modules/audio-model.mjs';
@@ -175,4 +176,82 @@ test('every authored chapter development is played in order and resolves', () =>
     assert.equal(phrase.at(-1).form, 'resolve', `chapter ${chapter} closes its phrase`);
     assert.equal(phrase.at(-1).notes.at(-1), 5, `chapter ${chapter} reaches its guide tone`);
   }
+});
+
+test('GF(13) boonhonk field musical model keeps mirrors as tritones, answers as inversions, and zero as a rest', () => {
+  // Doubling walk generates the chromatic scale 0..11 in order.
+  assert.deepEqual(FIELD_DOUBLING_WALK.map((seat) => FIELD_PITCH_SEMITONES[seat]), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+  // Mirrors (n + m = 13) sit a tritone apart.
+  for (let n = 1; n <= 12; n += 1) {
+    const a = fieldChapterPlan(n);
+    const m = fieldChapterPlan(a.mirrorSeat);
+    assert.equal(Math.abs(a.semitones - m.semitones), 6, `mirror pair ${n} and ${a.mirrorSeat} is a tritone`);
+    const ans = fieldChapterPlan(a.answerSeat);
+    assert.equal((a.semitones + ans.semitones) % 12, 0, `answer pair ${n} and ${a.answerSeat} inverts around 0`);
+  }
+  // Imaginary roots 5 & 8 are both mirror and answer of each other.
+  assert.equal(fieldChapterPlan(5).isImaginary, true);
+  assert.equal(fieldChapterPlan(8).isImaginary, true);
+  assert.equal(fieldChapterPlan(5).mirrorSeat, 8);
+  assert.equal(fieldChapterPlan(5).answerSeat, 8);
+  // Zero chapters (13 and 26) end on a rest.
+  for (const z of [13, 26]) {
+    const plan = fieldChapterPlan(z);
+    assert.equal(plan.isZero, true);
+    assert.equal(plan.semitones, null);
+    assert.equal(plan.endsOnRest, true);
+  }
+  // Triads and quartets partition 1..12 cleanly.
+  assert.deepEqual([...FIELD_TRIADS.flat()].sort((a, b) => a - b), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  assert.deepEqual([...FIELD_QUARTETS.flat()].sort((a, b) => a - b), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  // Book Two chapters carry their own harmonic cells.
+  assert.equal(chapterArcPlan({ chapter: 18, progress: 0.9, bar: 0 }).single, true);
+  assert.equal(chapterArcPlan({ chapter: 20, progress: 0.4, bar: 1 }).complement, true);
+  assert.equal(chapterArcPlan({ chapter: 23, progress: 0.4, bar: 1 }).pedalHolds, true);
+  assert.equal(chapterArcPlan({ chapter: 26, progress: 0.9, bar: 0 }).tries, true);
+});
+
+test('callAnswerTimingPlan distinguishes early, held, and open call-and-answer phrasing', () => {
+  const early = callAnswerTimingPlan({ pulseBpm: 104, mode: 'early', barPairs: 2 });
+  const held = callAnswerTimingPlan({ pulseBpm: 104, mode: 'held', barPairs: 2 });
+  const open = callAnswerTimingPlan({ pulseBpm: 104, mode: 'open', barPairs: 2 });
+  assert.equal(early.companyEnters, false);
+  assert.ok(early.replyBeatInPair < early.releaseBeatInPair);
+  assert.equal(held.companyEnters, true);
+  assert.ok(held.replyBeatInPair > held.releaseBeatInPair);
+  assert.ok(held.events.some((e) => e.role === 'company'));
+  assert.equal(open.spaceOpen, true);
+  assert.equal(open.events.some((e) => e.role === 'honk'), false);
+  assert.equal(open.workPulseBeats.length, 16);
+});
+
+test('responseGrammarPlan, companionAcousticPlan, carrierRhythmSignature, and setSoundConfig validation stay bounded', () => {
+  assert.deepEqual(responseGrammarPlan('catch').intervals, [0, 2]);
+  assert.deepEqual(responseGrammarPlan('knock').intervals, [0, -6]);
+  assert.deepEqual(responseGrammarPlan('satisfied').intervals, [7, 0]);
+  assert.deepEqual(responseGrammarPlan('just_right').intervals, [0, 4, 7, 12]);
+
+  assert.equal(companionAcousticPlan('fool').delayBeats, 1);
+  assert.equal(companionAcousticPlan('washer').padThin, true);
+  assert.equal(companionAcousticPlan('washer').notes.length, 0);
+  assert.equal(companionAcousticPlan('honk_cross', { pan: 0.5 }).pan, -0.5);
+  assert.ok(companionAcousticPlan('genie', { price: 5 }).notes[0].semi > companionAcousticPlan('genie', { price: 1 }).notes[0].semi);
+
+  assert.equal(carrierRhythmSignature('figure').voiced, false);
+  assert.equal(carrierRhythmSignature('figure').restsCount, true);
+  assert.equal(carrierRhythmSignature('clown').idiom, 'offbeat');
+
+  // setSoundConfig reports clamped and unknown terms cleanly without throwing.
+  const report = setSoundConfig({ swing: 'lilt', roomAir: 9, badKey: 'x', layers: { clowns: 2.5, ghost: 1 } });
+  assert.equal(report.ok, false);
+  assert.ok(report.applied.includes('swing'));
+  assert.ok(report.clamped.some((c) => c.key === 'roomAir' && c.applied === 1.8));
+  assert.ok(report.clamped.some((c) => c.key === 'layers.clowns' && c.applied === 1.5));
+  assert.ok(report.unknown.includes('badKey'));
+  assert.ok(report.unknown.includes('layers.ghost'));
+  // Restore clean defaults.
+  setSoundConfig({ swing: 'chapter', roomAir: 1, layers: { clowns: 1 } });
+  setSoundFeel('field');
+  setSoundPlace({ chapter: 7, level: { root: 293.66, tempo: 96, motif: [2, 4, 7] } });
+  setSoundFeel('written');
 });

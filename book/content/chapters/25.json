@@ -141,7 +141,7 @@
       "content": [
         {
           "type": "paragraph",
-          "text": "An hour before dusk on the Turning of the Year, everything unfinished in Book Two landed under one curved brick ceiling: the great bakehouse vault whose back flue warmed the bonk-kiln next door. Inside, oak embers hummed red-gold and rising yeast filled the air with a bright, prickling {{vault-scent}}.",
+          "text": "An hour before dusk on the Turning of the Year, everything unfinished in Book Two landed under one curved brick ceiling. The great bakehouse vault shared a back flue with the bonk-kiln next door. Inside, oak embers hummed red-gold. Rising yeast filled the room with a bright, prickling {{vault-scent}}.",
           "slots": {
             "vault-scent": {
               "clock": "hour",
@@ -156,15 +156,15 @@
         },
         {
           "type": "paragraph",
-          "text": "Every table carried an arrival from the winter’s roads: teal boonberries thawed by torch-ants from the dawnward furrows, savoury smoked boneberries from Bone.land, dry flour hauled down from the belfry loft, and one small stone jar of Mr. BaneWAP’s bitter orchard jam set neatly beside the sugar bowl with a tin spoon standing in it."
+          "text": "Every table carried an arrival from the winter’s roads. Teal boonberries waited beside smoked boneberries from Bone.land, thawed by torch-ants from the dawnward furrows. Dry flour stood in sacks hauled down from the belfry loft. Beside the sugar bowl sat one small stone jar of Mr. BaneWAP’s bitter orchard jam, with a tin spoon standing upright in it."
         },
         {
           "type": "paragraph",
-          "text": "The head baker had written no timetable on the brickwork. He worked by ear and wrist, listening to the hiss of oak sap in the shared flue and judging by the weight of a wooden peel whether a crust had set enough to carry its own filling across a cold yard."
+          "text": "The head baker had written no timetable on the brickwork. He worked by ear and wrist. He listened to oak sap hiss in the shared flue, and weighed each wooden peel to judge whether a crust could carry its own filling across a cold yard."
         },
         {
           "type": "paragraph",
-          "text": "Steam curled up into the brickwork faster than the high iron vents could carry it away, dusting the rafters with warm hearth-drift that smelled like summer remembered through a thick coat. Every pan in the room sat one degree short of readiness, holding its own heat in trust for the hour ahead.",
+          "text": "Steam curled into the brickwork faster than the high iron vents could pull it away. Warm hearth-drift dusted the rafters, smelling like summer remembered through a winter coat. Every pan sat one degree short of readiness. Each held its heat in trust for the hour ahead.",
           "lean": "boon"
         }
       ]
@@ -195,20 +195,24 @@
       "content": [
         {
           "type": "paragraph",
-          "text": "Outside the wide arched doorway, forty hungry clowns stood in a remarkably orderly queue on the winter flagstones, hats tucked under their arms, sniffing the berry steam without jostling a single elbow. Not one of them crossed the sill uninvited; even a clown knows you open nothing before it has filled.",
+          "text": "Outside the arched doorway, forty hungry clowns stood in single file on the winter flagstones. Hats stayed tucked under elbows. Nobody jostled. Even a clown knows you open nothing before it has filled.",
           "lean": "boon"
         },
         {
           "type": "paragraph",
-          "text": "Inside along the warm brick wall, six off-duty mimes from the dry-bank guild leaned comfortably with crossed ankles against completely invisible warming racks, warming their white-gloved palms in front of imaginary dampers while real bakers hurried past carrying genuine loaves."
+          "text": "Inside along the warm brick wall, six off-duty mimes from the dry-bank guild leaned comfortably with crossed ankles against completely invisible warming racks. They warmed their white-gloved palms in front of imaginary dampers while real bakers hurried past with genuine loaves."
         },
         {
           "type": "paragraph",
-          "text": "Whenever a baker wheeled a genuine cooling cart straight through an invisible shelf, the mime beside it lifted his imaginary elbows two inches with spotless courtesy and set them back down once the iron wheels cleared. Neither party wasted a syllable on who owned the air."
+          "text": "When the porter wheeled a flour cart straight toward an invisible shelf, the mime beside it made a gap the exact width of a sack, and a clown bowed both sack and porter through. Neither party wasted a syllable on who owned the air."
         },
         {
           "type": "paragraph",
-          "text": "In the middle of the commotion stood Mr. BoonWAP, directing three oven doors at once like a choirmaster while the washer-up from the scullery sat on an upturned flour tub drinking hot cider nobody had asked her to pour. Along the sunlit window ledge, early bees woken by the kiln warmth sat humming patiently against the glass."
+          "text": "At the edge of the arch, the same clown who had walked into invisible walls in Bonk City and at the canal lock stopped short and knocked politely on thin air. From the far side of the nothing, a mime lifted a latch that was not there and swung it wide. The wall that saved the hot tray still blocked the cart; both were true at once."
+        },
+        {
+          "type": "paragraph",
+          "text": "In the center stood Mr. BoonWAP, directing three oven doors at once like a choirmaster. On an upturned flour tub sat the washer-up from the scullery, drinking hot cider nobody had asked her to pour. Along the sunlit window ledge, early bees woken by the kiln warmth hummed steadily against the glass."
         }
       ]
     },
@@ -227,25 +231,25 @@
       "content": [
         {
           "type": "paragraph",
-          "text": "Near the stone cheek of the archway, the Boonberry Fool stood with his tin cup turned upside down on a post so nobody could mistake him for a collector. He wore the same damp wool cuffs from the school cellar, and he had brought a folded twist of brown paper from the Bone.land road."
+          "text": "Near the stone cheek of the archway, the Boonberry Fool set his tin cup upside down on a post so nobody would mistake him for a collector. His wool cuffs were still damp from the school cellar. In one hand he carried a folded twist of brown paper from the Bone.land road."
         },
         {
           "type": "paragraph",
-          "text": "“Brought your sort, not mine,” he muttered to Boof without bending a knee, dropping three dark smoked boneberries onto the dry brick beside her nose. “Sweet berries are for songs. Salt berries are for the work before the singing starts.”",
+          "text": "“Brought your sort, not mine,” he muttered to Boof without bending a knee. Three dark smoked boneberries dropped onto the dry brick beside her nose. “Sweet berries are for songs. Salt berries are for the work before the singing starts.”",
           "lean": "bone"
         },
         {
           "type": "paragraph",
-          "text": "Boof ate the first boneberry slowly and nudged the paper twist back toward his heel with a small, approving huff. It was not payment and it was not charity; it was the exact sort of reward a hound remembers all winter."
+          "text": "Boof ate the first boneberry slowly. She nudged the paper twist back toward his heel with a small, approving huff. It was neither payment nor charity. It was the exact sort of reward a hound remembers all winter."
         },
         {
           "type": "paragraph",
-          "text": "Two paces outside the arch, a thin clown in patched yellow sleeves stood staring through the amber steam toward a lattice-topped pie cooling on the far bench. He did not reach for it, nor ask when the bell would ring. He simply leaned his chin on his knuckles and wondered in its direction for two long minutes, then smiled to himself, tipped his cap to the baker’s shadow, and wandered cheerfully home toward the lane with his hands in his pockets.",
+          "text": "Two paces outside the arch, a thin clown in patched yellow sleeves stared through the amber steam at a lattice-topped pie cooling on the far bench. He did not reach for it, nor ask when the bell would ring. He leaned his chin on his knuckles, wondered at it for two full minutes, tipped his cap to the baker’s shadow, and strolled cheerfully home.",
           "lean": "boon"
         },
         {
           "type": "paragraph",
-          "text": "Nobody in the queue called him back or asked why he had left before the forks chimed. The Fool watched the yellow sleeves turn the corner and nodded once, as though a ledger nobody kept had just balanced itself."
+          "text": "Nobody in the queue called him back. Nobody asked why he left before the forks chimed. The Fool watched the yellow sleeves turn the corner and nodded once, as if a ledger nobody kept had just balanced itself."
         }
       ]
     },
@@ -264,20 +268,20 @@
       "content": [
         {
           "type": "paragraph",
-          "text": "Boof paced a slow circle around the center brick pier, reading the room’s temperature through the pads of her paws. Every neighbour from the last eleven chambers seemed to have wandered in for a moment’s warmth: the porter with dry sleeves, Ida Bell and Noor from the night school, the lockkeeper smelling of canal oak, even the oldest glazier carrying one unpriced windowpane for a serving tray.",
+          "text": "Boof paced a slow circle around the brick pier, reading the heat through her paws. Neighbours from the last eleven chambers had wandered in for warmth. The porter stood with dry sleeves beside Ida Bell and Noor from night school. The lockkeeper smelled of canal oak, and the oldest glazier carried one unpriced windowpane as a serving tray.",
           "lean": "bone"
         },
         {
           "type": "paragraph",
-          "text": "Clem Furrow stood by the flour bins rubbing chalk dust off his thumbs, while the young docket clerk from Judge Four’s bench balanced a stack of folded linen napkins like a fragile brief. Every craft in Bonk City had brought its own patience and set it down beside the ovens."
+          "text": "Clem Furrow rubbed chalk dust off his thumbs beside the flour bins. The young docket clerk from Judge Four’s bench balanced folded linen napkins like a fragile brief. Every craft in Bonk City had brought its own patience and set it down beside the ovens."
         },
         {
           "type": "paragraph",
-          "text": "The ambient charge inside the domed vault rose beat by beat — yeast pushing against lids, oak embers ticking louder, berry juice bubbling over crust edges in amber beads. Every wall hummed like a kettle two seconds before its whistle, proving what any careful builder learns the hard way: a closed vessel that will not vent does not keep its warmth, it breaks its seal."
+          "text": "The charge inside the vault rose beat by beat. Yeast pushed at tin lids. Oak embers ticked louder, and berry juice bubbled over crust rims in amber beads. Every wall hummed like a kettle two seconds before its whistle. A closed vessel that will not vent does not keep its warmth; it breaks its seal."
         },
         {
           "type": "paragraph",
-          "text": "Beside the central oven door stood the figure in plain lines, watching the crust turn gold. Above his circle head, the black bowler hat still floated at its exact quiet distance, refusing to settle even here. Whatever waited for the Turning of the Year had not yet landed.",
+          "text": "Beside the central oven door stood the figure in plain lines, watching the crust turn gold. Above his circle head, the black bowler hat floated at its exact quiet distance. Even here, it refused to land. Whatever waited for the Turning of the Year had not settled yet.",
           "lean": "bone"
         }
       ]
@@ -297,7 +301,7 @@
       "content": [
         {
           "type": "paragraph",
-          "text": "Two heartbeats before the great central pie could catch along its rim, Boof stepped calmly forward and nudged the brass vent lever with her nose. The high damper swung open with {{damper-sound}}, sending a bright ribbon of sweet berry steam curling straight out over the plaza roofs.",
+          "text": "Two heartbeats before the central pie could scorch along its rim, Boof stepped forward and nudged the brass vent lever with her nose. The high damper swung open with {{damper-sound}}. A bright ribbon of sweet berry steam curled straight out over the plaza roofs.",
           "slots": {
             "damper-sound": {
               "clock": "minute",
@@ -322,7 +326,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Out in the twilight plaza, somebody tapped a brass fork three times against a water glass. The waiting clowns beamed, the mimes stepped off their invisible racks, and the bakers hoisted the long peels onto their shoulders. The feast was ready to walk outside.",
+          "text": "Out in the twilight plaza, somebody tapped a brass fork three times against a water glass. The waiting clowns beamed. The mimes stepped off their invisible racks, and the bakers hoisted the long peels onto their shoulders. The feast was ready to walk outside.",
           "lean": "boon"
         }
       ]
@@ -343,11 +347,11 @@
       "content": [
         {
           "type": "paragraph",
-          "text": "First through the doorway went the plain tin pies for the outer benches, then the spiced cider kettles, and last the great ceremonial crust brushed with one thin spoon of Mr. BaneWAP’s bitter orchard jam so the sweetness would hold its edge in the cold air."
+          "text": "First through the doorway went the plain tin pies for the outer benches. Next came the spiced cider kettles. Last went the ceremonial crust, brushed with one thin spoon of Mr. BaneWAP’s bitter orchard jam so the sweetness would hold its edge in the cold air."
         },
         {
           "type": "paragraph",
-          "text": "Above the rooftops, the winter moon stood clear and high over the river mist, pale as a coin pressed into wet chalk. Boof trotted past the flour tub, checked once that the washer-up had set down her empty mug with dry hands, and stepped out into the lantern light where the Great Table waited."
+          "text": "Above the rooftops, the winter moon stood pale as a coin pressed into wet chalk. Boof checked once that the washer-up had set down her empty mug with dry hands, then trotted out into the lantern light. Behind her, the vault opened itself, as it does once a year. Forty clowns said thank you. Not one went in first."
         }
       ]
     }

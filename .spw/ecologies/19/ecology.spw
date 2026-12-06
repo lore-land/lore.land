@@ -90,7 +90,7 @@
   material: "glass 3, ink 2, brass 1"
   container: "room 2, window 2, gathering 1, passage 1"
   cast: "boof 2"
-  tropes: "plain-lines forgiving-glass"
+  tropes: "plain-lines forgiving-glass records right-angle-companion"
   wonders_echoed: "pane-snails dent-lanterns glass-over-never-scrape struck-price-tag"
   %title_on_page: 1
   %biome_on_page: 0.66

@@ -45,6 +45,6 @@
   c22: { title: "The Chute That Delivers Descriptions" book: 2 ring: 9 construct: "<>" %words: 1063 %minutes: 4.6 shape: "▇█▆▆▃▃" status: "live" &ecology: ~"./22/ecology.spw" }
   c23: { title: "Pi at the Night School" book: 2 ring: 10 construct: "()" %words: 1009 %minutes: 4.4 shape: "▆▇█▅▄▂" status: "live" &ecology: ~"./23/ecology.spw" }
   c24: { title: "Four Windows in One Wall" book: 2 ring: 11 construct: "[]" %words: 758 %minutes: 3.3 shape: "█▇▆▇▄▃" status: "live" &ecology: ~"./24/ecology.spw" }
-  c25: { title: "The Clowns Wait Politely" book: 2 ring: 12 construct: "{}" %words: 1118 %minutes: 4.9 shape: "▇▆█▇▅▄" status: "live" &ecology: ~"./25/ecology.spw" }
-  c26: { title: "The Feast of the Uneven Slice" book: 2 ring: 13 construct: "^" %words: 1115 %minutes: 4.8 shape: "▆▇▇█▆▅" status: "live" &ecology: ~"./26/ecology.spw" }
+  c25: { title: "The Clowns Wait Politely" book: 2 ring: 12 construct: "{}" %words: 1108 %minutes: 4.8 shape: "▇██▇▅▄" status: "live" &ecology: ~"./25/ecology.spw" }
+  c26: { title: "The Feast of the Uneven Slice" book: 2 ring: 13 construct: "^" %words: 1153 %minutes: 5 shape: "▅▆▆█▅▄" status: "live" &ecology: ~"./26/ecology.spw" }
 ]

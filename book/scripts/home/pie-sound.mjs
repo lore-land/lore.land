@@ -14,7 +14,8 @@ import { acousticEffectPlan, acousticPositionPlan, motifMemoryPlan } from '../mo
 import { soften, takeSense } from './pie/tune/personality.mjs';
 import {
   ROOTS, PULSES, MAJOR, MINOR, JAZZ_MAJOR, DORIAN, OPEN, COLOURS, JAZZ, FALLS, RAISES,
-  colourPlan, LEVEL_CELLS, debtPc, offDebt, foreshadowDegree, foreshadowPlan, chapterArcPlan, harmonicBridgePlan
+  colourPlan, LEVEL_CELLS, debtPc, offDebt, foreshadowDegree, foreshadowPlan, chapterArcPlan, harmonicBridgePlan,
+  FIELD_PITCH_SEMITONES, FIELD_DOUBLING_WALK, FIELD_TRIADS, FIELD_QUARTETS, fieldChapterPlan, callAnswerTimingPlan
 } from './pie/audio/harmony.mjs';
 import {
   JAZZ_STYLES, JAZZ_LEANS, registerJazzStyle, registerJazzLean, jazzStyleFor,
@@ -24,6 +25,7 @@ import {
   TEXTURES, boardStepPlan, trickPlan, powerStoryPlan, obstacleStoryPlan,
   wonderSyntaxPlan, easterEggPlan, themeFlourishPlan, characterArcPlan, composePhraseVariation,
   temporalThemePlan, tropeChallengePlan, piApproximationPlan, characterCounterpointPlan, chapterIncipitPlan,
+  responseGrammarPlan, companionAcousticPlan, carrierRhythmSignature,
   registerWonderSyntax, registerThemeFlourish
 } from './pie/audio/story-plans.mjs';
 import {
@@ -38,11 +40,13 @@ import {
 export {
   acousticEffectPlan, acousticPositionPlan, motifMemoryPlan,
   colourPlan, LEVEL_CELLS, chapterArcPlan, foreshadowDegree, foreshadowPlan, harmonicBridgePlan,
+  FIELD_PITCH_SEMITONES, FIELD_DOUBLING_WALK, FIELD_TRIADS, FIELD_QUARTETS, fieldChapterPlan, callAnswerTimingPlan,
   JAZZ_STYLES, JAZZ_LEANS, registerJazzStyle, registerJazzLean, jazzStyleFor,
   inflectGesture, compVoicingPlan, walkingBassPlan, densityDuckFactor, jazzPhrasePlan, beatPocketPlan,
   TEXTURES, boardStepPlan, trickPlan, powerStoryPlan, obstacleStoryPlan,
   wonderSyntaxPlan, easterEggPlan, themeFlourishPlan, characterArcPlan, composePhraseVariation,
   temporalThemePlan, tropeChallengePlan, piApproximationPlan, characterCounterpointPlan, chapterIncipitPlan,
+  responseGrammarPlan, companionAcousticPlan, carrierRhythmSignature,
   registerWonderSyntax, registerThemeFlourish,
   roomPlan, SCORED_SHELVES, shelfColorParams, stingPlan, STING_GAP, admitSting,
   TROPE_STAGES, tropeShape, motifPlan, cadencePlan, ambiencePlan, placePlan, materialPlan,
@@ -51,8 +55,8 @@ export {
 
 let audio = null;
 let bus = null;
-const sound = { root: 293.66, minor: false, open: false, ground: 'field', muffled: false, thin: false, pulse: 96, swing: 0.5, written: 0.5, jazz: false, motif: null, development: null, carrier: '', rest: 0, harmonicTension: 0, styleInterval: 0, lane: 2, row: 0, prevLane: 2, prevRow: 0, chapter: 1, room: null, dry: 0, padTone: 1 };
-const musical = { swing: 'chapter', voicing: 'folk', motifCues: 'room', songSpace: 'natural', mix: 'balanced', ear: 'open', patternMode: 'chapter', styleVoicing: '', jazzLean: 1, roomAir: 1 };
+const sound = { root: 293.66, writtenRoot: 293.66, minor: false, open: false, ground: 'field', muffled: false, thin: false, pulse: 96, swing: 0.5, written: 0.5, jazz: false, field: false, endsOnRest: false, motif: null, writtenMotif: null, development: null, carrier: '', rest: 0, harmonicTension: 0, styleInterval: 0, lane: 2, row: 0, prevLane: 2, prevRow: 0, chapter: 1, room: null, dry: 0, padTone: 1 };
+const musical = { swing: 'chapter', voicing: 'folk', motifCues: 'room', songSpace: 'natural', mix: 'balanced', ear: 'open', patternMode: 'chapter', styleVoicing: '', jazzLean: 1, roomAir: 1, layers: { carrier: 1, clowns: 1, mimes: 1, bees: 1, crickets: 1, land: 1 } };
 
 const swingTarget = () => {
   if (musical.swing === 'straight') return 0.5;
@@ -379,12 +383,31 @@ function regroundRoom() {
 }
 
 let placeAfter = 0;
+
+function applyFieldTuning() {
+  if (!sound.field) {
+    sound.root = sound.writtenRoot;
+    sound.motif = sound.writtenMotif;
+    sound.endsOnRest = false;
+    return;
+  }
+  const fp = fieldChapterPlan(sound.chapter);
+  sound.root = fp.fieldRootHz;
+  sound.endsOnRest = fp.endsOnRest;
+  if (fp.invertMotif && Array.isArray(sound.writtenMotif) && sound.writtenMotif.length) {
+    const axis = sound.writtenMotif[0];
+    sound.motif = sound.writtenMotif.map((semi) => axis - (semi - axis));
+  } else {
+    sound.motif = sound.writtenMotif;
+  }
+}
+
 /**
  * @param {{ chapter?: number, held?: boolean, level?: any, after?: number, lean?: string, scene?: any }} [place]
  */
 export function setSoundPlace({ chapter = 1, held = false, level = null, after = 0, lean: leaning = '', scene = null } = {}) {
   sound.chapter = Math.max(1, Math.floor(Number(chapter) || 1));
-  sound.root = level?.root || ROOTS[(chapter - 1) % ROOTS.length] || 293.66;
+  sound.writtenRoot = level?.root || ROOTS[(chapter - 1) % ROOTS.length] || 293.66;
   sound.pulse = level?.tempo || PULSES[(chapter - 1) % PULSES.length] || 96;
   sound.written = clamp((Number(level?.swing) || 50) / 100, 0.5, 0.67);
   const activeTheme = typeof document !== 'undefined'
@@ -392,8 +415,9 @@ export function setSoundPlace({ chapter = 1, held = false, level = null, after =
     : 'rag';
   const tt = temporalThemePlan({ hour: new Date().getHours(), theme: activeTheme });
   sound.swing = clamp(swingTarget() + tt.swingBoost * 0.5, 0.5, 0.67);
-  sound.motif = Array.isArray(level?.motif) && level.motif.length ? level.motif : null;
+  sound.writtenMotif = Array.isArray(level?.motif) && level.motif.length ? level.motif : null;
   sound.development = Array.isArray(level?.development) && level.development.length ? level.development : null;
+  applyFieldTuning();
   line.motifAt = 0;
   sound.minor = held;
   sound.open = !sound.minor && leaning === 'bone';
@@ -1202,10 +1226,15 @@ export function chapterCadence(outcome = 'carried') {
     if (!audio || audio.state !== 'running') return 0;
     const t = audio.currentTime + 0.01;
     const at = pulseFrom(t, 0.06);
+    const home = at(4);
+    if (sound.field && sound.endsOnRest) {
+      sound.rest = Math.max(sound.rest, t + home);
+      hushPad(t);
+      return home;
+    }
     const k = kit(outlet(0, { air: 0.4, song: 0.18 }), t, 0);
     (sound.minor || sound.open ? [7, 10] : [7, 9]).forEach((semi, i) => k.marimba(hz(semi), 0.24, 0.042, at(i * 2), (i - 0.5) * 0.2));
     k.tone('sine', hz(-17), 0, 0.34, 0.045, at(0), { attack: 0.012, cents: 0 });
-    const home = at(4);
     if (sound.jazz) {
       k.uprightBass(hz(-10), 0.26, 0.044, at(0));
       [5, 9, 12].forEach((semi, i) => k.vibes(hz(fallen(semi)), 0.24, 0.02, at(0) + i * 0.012, (i - 1) * 0.14));
@@ -1276,27 +1305,65 @@ const textures = { wap: 'splat', steps: 'ground' };
 
 export function setSoundFeel(feel = 'written') {
   const jazz = feel === 'jazz';
-  if (jazz === sound.jazz) return;
+  const field = feel === 'field';
+  if (jazz === sound.jazz && field === sound.field) return;
   sound.jazz = jazz;
+  sound.field = field;
+  applyFieldTuning();
   sound.swing = swingTarget();
   try { setHarmony(harmony.sigil); } catch { /* room keeps chord */ }
 }
 
-export function setSoundConfig({ swing, voicing, motifCues, songSpace, mix, ear, hopSound, styleVoicing, styleInterval, patternMode, jazzLean: leaning, roomAir } = {}) {
-  if (['chapter', 'straight', 'lilt', 'deep'].includes(swing)) musical.swing = swing;
-  if (['folk', 'warm', 'bright', 'velvet'].includes(voicing)) musical.voicing = voicing;
-  if (['off', 'room', 'board'].includes(motifCues)) musical.motifCues = motifCues;
-  if (['natural', 'close', 'hall'].includes(songSpace)) musical.songSpace = songSpace;
-  if (['balanced', 'music', 'ear'].includes(mix)) musical.mix = mix;
-  if (['open', 'bright', 'warm', 'near', 'hush'].includes(ear)) musical.ear = ear;
-  if (['adaptive', 'trope', 'felt', 'off'].includes(hopSound)) musical.hopSound = hopSound;
-  if (['folk', 'warm', 'bright', 'velvet', ''].includes(styleVoicing)) musical.styleVoicing = styleVoicing;
-  if (typeof patternMode === 'string' && patternMode) musical.patternMode = patternMode;
-  if (Number.isFinite(Number(styleInterval))) sound.styleInterval = clamp(Number(styleInterval), 0, 14);
-  if (roomAir != null && Number.isFinite(Number(roomAir))) musical.roomAir = clamp(Number(roomAir), 0.4, 1.8);
-  if (leaning != null && Number.isFinite(Number(leaning))) musical.jazzLean = clamp(Number(leaning), 0, 2);
+const SOUND_CONFIG_KEYS = new Set(['swing', 'voicing', 'motifCues', 'songSpace', 'mix', 'ear', 'hopSound', 'styleVoicing', 'styleInterval', 'patternMode', 'jazzLean', 'roomAir', 'layers']);
+const LAYER_NAMES = ['carrier', 'clowns', 'mimes', 'bees', 'crickets', 'land'];
+
+export function setSoundConfig(opts = {}) {
+  const input = opts && typeof opts === 'object' ? opts : {};
+  const { swing, voicing, motifCues, songSpace, mix, ear, hopSound, styleVoicing, styleInterval, patternMode, jazzLean: leaning, roomAir, layers } = input;
+  const applied = [];
+  const clamped = [];
+  const unknown = [];
+  for (const key of Object.keys(input)) {
+    if (!SOUND_CONFIG_KEYS.has(key) && input[key] !== undefined) unknown.push(key);
+  }
+  const accept = (name, val, allowed, setter) => {
+    if (val === undefined) return;
+    if (allowed.includes(val)) { setter(val); applied.push(name); }
+    else unknown.push(`${name}=${String(val)}`);
+  };
+  accept('swing', swing, ['chapter', 'straight', 'lilt', 'deep'], (v) => { musical.swing = v; });
+  accept('voicing', voicing, ['folk', 'warm', 'bright', 'velvet'], (v) => { musical.voicing = v; });
+  accept('motifCues', motifCues, ['off', 'room', 'board'], (v) => { musical.motifCues = v; });
+  accept('songSpace', songSpace, ['natural', 'close', 'hall'], (v) => { musical.songSpace = v; });
+  accept('mix', mix, ['balanced', 'music', 'ear'], (v) => { musical.mix = v; });
+  accept('ear', ear, ['open', 'bright', 'warm', 'near', 'hush'], (v) => { musical.ear = v; });
+  accept('hopSound', hopSound, ['adaptive', 'trope', 'felt', 'off'], (v) => { musical.hopSound = v; });
+  accept('styleVoicing', styleVoicing, ['folk', 'warm', 'bright', 'velvet', ''], (v) => { musical.styleVoicing = v; });
+  if (patternMode !== undefined) {
+    if (typeof patternMode === 'string' && patternMode) { musical.patternMode = patternMode; applied.push('patternMode'); }
+    else unknown.push(`patternMode=${String(patternMode)}`);
+  }
+  const acceptNumber = (name, raw, lo, hi, setter) => {
+    if (raw === undefined || raw === null) return;
+    const n = Number(raw);
+    if (!Number.isFinite(n)) { unknown.push(`${name}=${String(raw)}`); return; }
+    const bounded = clamp(n, lo, hi);
+    setter(bounded);
+    applied.push(name);
+    if (bounded !== n) clamped.push({ key: name, given: n, applied: bounded, range: [lo, hi] });
+  };
+  acceptNumber('styleInterval', styleInterval, 0, 14, (v) => { sound.styleInterval = v; });
+  acceptNumber('roomAir', roomAir, 0.4, 1.8, (v) => { musical.roomAir = v; });
+  acceptNumber('jazzLean', leaning, 0, 2, (v) => { musical.jazzLean = v; });
+  if (layers && typeof layers === 'object') {
+    for (const [layerName, raw] of Object.entries(layers)) {
+      if (!LAYER_NAMES.includes(layerName)) { unknown.push(`layers.${layerName}`); continue; }
+      acceptNumber(`layers.${layerName}`, raw, 0, 1.5, (v) => { musical.layers[layerName] = v; });
+    }
+  }
   sound.swing = swingTarget();
   try { retimeSong(); } catch { /* retimed on next context */ }
+  return { ok: unknown.length === 0, applied, clamped, unknown };
 }
 
 export function setSoundTextures({ wap, steps } = {}) {

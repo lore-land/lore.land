@@ -41,7 +41,7 @@
     "rhymes": 80,
     "refrains": 0,
     "held_out": 19,
-    "serving_a_trope": 40
+    "serving_a_trope": 41
   },
   "rhymes": [
     {
@@ -1575,8 +1575,8 @@
         }
       ],
       "tropes": [
-        "right-angle-companion",
-        "records"
+        "records",
+        "right-angle-companion"
       ]
     },
     {
@@ -2567,14 +2567,14 @@
           "fillers": [
             "\"The round room at the end of the river path was smaller and quieter than any map had promised. The seam-otters that had swum beside Boof down the bank turned back at its steps, where the rivers blended and left them n...\"",
             "\"At the top landing, one single oak floorboard had worked its wooden peg half an inch proud during the morning freeze. The porter had stepped cleanly over it, feeling the give through his sole. Behind him, the hurried ...\"",
-            "\"Then the great ceremonial pie came down the line — the uneven slice cut slightly wider than its neighbours by the night school’s brass dividers, steaming teal and amber on a flat stoneware dish. Ida Bell had marked it...\""
+            "\"Everyone had prepared for the spill. The mimes stood by with invisible mops, the clowns with real ones. The clerks had filed the answer at ten, and the gate-pigeons waited in neat rows on the lintel. Then the great ce...\""
           ],
           "distinct": 3
         }
       ],
       "tropes": [
-        "exactly-one",
-        "never-smaller"
+        "never-smaller",
+        "floating-title"
       ]
     },
     {
@@ -2881,8 +2881,8 @@
         }
       ],
       "tropes": [
-        "forgiving-glass",
-        "right-angle-companion"
+        "right-angle-companion",
+        "forgiving-glass"
       ]
     },
     {
@@ -3771,8 +3771,8 @@
         }
       ],
       "tropes": [
-        "plain-lines",
-        "torch-arm"
+        "missing-day",
+        "plain-lines"
       ]
     },
     {
@@ -3912,7 +3912,7 @@
       ],
       "tropes": [
         "torch-arm",
-        "plain-lines"
+        "right-angle-companion"
       ]
     },
     {
@@ -3972,7 +3972,9 @@
           "distinct": 2
         }
       ],
-      "tropes": []
+      "tropes": [
+        "right-angle-companion"
+      ]
     },
     {
       "id": "rhyme-65",
@@ -4251,7 +4253,7 @@
       ],
       "tropes": [
         "plain-lines",
-        "forgiving-glass"
+        "right-angle-companion"
       ]
     },
     {

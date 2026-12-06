@@ -90,7 +90,7 @@
   material: "brass 2, ink 2, flour 1, glass 1"
   container: "window 4, gathering 1, passage 1"
   cast: "boof 2"
-  tropes: "plain-lines records right-angle-companion"
+  tropes: "floating-title wap off-switch plain-lines records right-angle-companion"
   wonders_echoed: "brace-boxes door-rule council-slab write-it-before-you-argue-it"
   %title_on_page: 1
   %biome_on_page: 0.71
