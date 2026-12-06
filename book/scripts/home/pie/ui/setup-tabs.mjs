@@ -97,7 +97,9 @@ import { SEQUENCES, orderWords } from '../sim/sequences.mjs';
 const INKS = Object.freeze([
   ['cover', 'As the cover', 'The colours this copy is bound in.'],
   ['dawn', 'Dawn field', 'Frost paper, first light.'],
+  ['vellum', 'Press vellum', 'Archival rag, walnut ink, verdigris.'],
   ['lantern', 'Lantern night', 'Night cloth, lantern gold.'],
+  ['baize', 'Scullery baize', 'Deep green cloth, stoneware cream, brass.'],
   ['ember', 'Hearth ember', 'Kiln-warm paper, brick red.'],
   ['frost', 'Salt frost', 'Salt white, cold teal.'],
   ['ink', 'Plain ink', 'Black line on white.']

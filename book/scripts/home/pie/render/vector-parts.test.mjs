@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 
 import { VECTOR_PARTS, computeCarrierPose, createStampCache, drawVectorPart } from './vector-parts.mjs';
 import { SCENES, CHAPTER_SCENE, SCENE_WHIMSY_DEFAULTS } from '../../pie-world.mjs';
+import { ALLOWED, boardLine, readBoardLine } from '../../pie-frame.mjs';
+import { HANDLES } from '../tune/scene.mjs';
 import { PLACES, placeSVG } from '../../../modules/panel-art.mjs';
 import { segueFor } from '../../../modules/pie-segues.mjs';
 import { dareFor } from '../sim/crafts.mjs';
@@ -112,5 +114,24 @@ test('createStampCache caches surfaces with LRU eviction when OffscreenCanvas ex
   } finally {
     if (OriginalOffscreen === undefined) delete globalThis.OffscreenCanvas;
     else globalThis.OffscreenCanvas = OriginalOffscreen;
+  }
+});
+
+test('boardEdge and boardInk customizability options have teaching lines and round-trip through ^board{}', () => {
+  for (const mode of ['plain', 'ruled', 'dressed', 'lush']) {
+    assert.ok(ALLOWED.boardEdge.includes(mode), `boardEdge missing ${mode}`);
+    assert.ok(HANDLES.boardEdge[mode]?.teach, `HANDLES.boardEdge.${mode} missing teach`);
+    const line = boardLine((k) => (k === 'boardEdge' ? mode : undefined));
+    const back = readBoardLine(line);
+    assert.equal(back.view.boardEdge, mode);
+    assert.equal(back.unknown.length, 0);
+  }
+  for (const ink of ['cover', 'dawn', 'vellum', 'lantern', 'baize', 'ember', 'frost', 'ink']) {
+    assert.ok(ALLOWED.boardInk.includes(ink), `boardInk missing ${ink}`);
+    assert.ok(HANDLES.boardInk[ink]?.teach, `HANDLES.boardInk.${ink} missing teach`);
+    const line = boardLine((k) => (k === 'boardInk' ? ink : undefined));
+    const back = readBoardLine(line);
+    assert.equal(back.view.boardInk, ink);
+    assert.equal(back.unknown.length, 0);
   }
 });

@@ -150,7 +150,19 @@ export function initPieSetup({
   });
 
   const coarseQuery = window.matchMedia('(pointer: coarse)');
-  function shortWindow() { return window.innerHeight < 36 * 16 && window.innerWidth > window.innerHeight * 1.15; }
+  const viewportBox = () => {
+    const vv = window.visualViewport;
+    return {
+      vw: Math.round(vv?.width || document.documentElement.clientWidth || window.innerWidth),
+      vh: Math.round(vv?.height || window.innerHeight),
+      top: Math.round(vv?.offsetTop || 0),
+      bottomGap: Math.max(0, Math.round(window.innerHeight - ((vv?.offsetTop || 0) + (vv?.height || window.innerHeight))))
+    };
+  };
+  function shortWindow() {
+    const { vw, vh } = viewportBox();
+    return vh < 36 * 16 && vw > vh * 1.15;
+  }
   const placeNow = () => (filling() ? 'over' : null) || record.view.controlsPlace || getPanelPlan()?.place || (shortWindow() && coarseQuery.matches ? 'edges' : 'under');
 
   const roomFor = (desktop) => {
@@ -193,19 +205,26 @@ export function initPieSetup({
     const belowFold = () => (panelPlan ? 0 : [heightsPanel, root.querySelector('.pie-caption'), root.querySelector('.pie-flow-prose.is-under')]
       .filter((el) => el && el.parentElement === root && !el.hidden && el.offsetParent)
       .reduce((sum, el) => sum + el.offsetHeight + gap, 0));
-    let lanesRoom = window.innerHeight;
+    const { vh } = viewportBox();
+    let lanesRoom = vh;
     for (let pass = 0; pass < 2; pass += 1) {
       const chrome = root.offsetHeight - screenEl.offsetHeight - belowFold();
-      lanesRoom = window.innerHeight - topGap - 12 - chrome;
-      const screenH = Math.max(Math.min(panelPlan ? 260 : 300, window.innerHeight * 0.6), lanesRoom);
-      const w = Math.round(Math.min(room, Math.max(panelPlan ? 200 : 240 * Math.min(1, window.innerHeight / 560), screenH * (W / H) + pad)));
+      lanesRoom = vh - topGap - 12 - chrome;
+      const screenH = Math.max(Math.min(panelPlan ? 260 : 300, vh * 0.6), lanesRoom);
+      const w = Math.round(Math.min(room, Math.max(panelPlan ? 200 : 240 * Math.min(1, vh / 560), screenH * (W / H) + pad)));
       cabinetVoyage.style.setProperty('--cabinet-fit', `${w}px`);
     }
     return lanesRoom;
   }
 
   let fitTimer = 0;
-  window.addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(() => { applySetup(); if (setupOut && !setupOut.hidden) placeSetup(); }, 150); });
+  const onViewportResize = () => {
+    clearTimeout(fitTimer);
+    fitTimer = setTimeout(() => { applySetup(); if (setupOut && !setupOut.hidden) placeSetup(); }, 120);
+  };
+  window.addEventListener('resize', onViewportResize);
+  window.visualViewport?.addEventListener('resize', onViewportResize);
+  window.visualViewport?.addEventListener('scroll', () => { if (setupOut && !setupOut.hidden) placeSetup(); });
 
   const planNow = () => (setting('panels') !== 'auto' && !filling() ? null : planPanels({
     fill: filling(),
@@ -1302,15 +1321,17 @@ export function initPieSetup({
     });
     handle.addEventListener('pointermove', (event) => {
       if (!lift) return;
-      const h = clamp(lift.h - (event.clientY - lift.y), window.innerHeight * 0.28, window.innerHeight * 0.9);
+      const { vh } = viewportBox();
+      const h = clamp(lift.h - (event.clientY - lift.y), vh * 0.28, Math.min(vh * 0.88, vh - 24));
       if (Math.abs(event.clientY - lift.y) > 4) { lift.moved = true; setupOut.dataset.customHeight = 'true'; }
       setupOut.style.height = `${Math.round(h)}px`;
     });
     const letGo = () => {
       if (!lift) return;
       if (!lift.moved) {
-        const tall = setupOut.getBoundingClientRect().height > window.innerHeight * 0.6;
-        setupOut.style.height = `${Math.round(window.innerHeight * (tall ? 0.42 : 0.86))}px`;
+        const { vh } = viewportBox();
+        const tall = setupOut.getBoundingClientRect().height > vh * 0.6;
+        setupOut.style.height = `${Math.round(vh * (tall ? 0.42 : 0.84))}px`;
       }
       lift = null;
     };
@@ -1439,8 +1460,7 @@ export function initPieSetup({
 
   const placeSetup = ({ initial = false } = {}) => {
     if (!setupOut || setupOut.hidden) return;
-    const vw = document.documentElement.clientWidth;
-    const vh = window.innerHeight;
+    const { vw, vh, top: vvTop, bottomGap } = viewportBox();
     const cab = root.getBoundingClientRect();
     const gap = 10;
     const right = vw - cab.right - gap * 2;
@@ -1452,8 +1472,8 @@ export function initPieSetup({
     if (drawer) {
       const width = Math.min(Math.max(left, right), 34 * 16);
       style.width = `${width}px`;
-      style.height = `${vh - gap * 2}px`;
-      style.top = `${gap}px`;
+      style.height = `${Math.max(240, vh - gap * 2)}px`;
+      style.top = `${vvTop + gap}px`;
       style.bottom = 'auto';
       style.left = right >= left ? 'auto' : `${gap}px`;
       style.right = right >= left ? `${gap}px` : 'auto';
@@ -1463,13 +1483,18 @@ export function initPieSetup({
         window.scrollBy({ top: lanes.top - 8, behavior: 'instant' });
         lanes = root.querySelector('.pie-screen')?.getBoundingClientRect();
       }
-      const keep = lanes && lanes.height ? Math.max(0, lanes.top) + lanes.height * 0.42 : vh * 0.38;
+      const keep = lanes && lanes.height ? Math.max(0, lanes.top - vvTop) + lanes.height * 0.42 : vh * 0.38;
       style.width = 'auto';
       if (!setupOut.dataset.customHeight || initial) {
-        style.height = `${Math.round(Math.max(vh * 0.42, Math.min(vh * 0.62, vh - keep)))}px`;
+        const maxSheet = Math.max(220, Math.min(vh * 0.64, vh - 28));
+        const minSheet = Math.min(maxSheet, Math.max(200, vh * 0.42));
+        style.height = `${Math.round(clamp(vh - keep, minSheet, maxSheet))}px`;
+      } else {
+        const curH = setupOut.getBoundingClientRect().height;
+        if (curH > vh - 24) style.height = `${Math.max(200, Math.round(vh - 24))}px`;
       }
       style.top = 'auto';
-      style.bottom = '0px';
+      style.bottom = `${bottomGap}px`;
       style.left = '0px';
       style.right = '0px';
     }

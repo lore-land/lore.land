@@ -260,12 +260,56 @@ export function initHudRenderer({
     } else {
       drawGroundFor(s.id, scroll, 1);
     }
-    if (setting('boardEdge') === 'dressed') {
-      const lamps = wash ? wash.lamps : s.tint === 'night' ? 0.8 : 0.25;
+    const edgeMode = String(setting('boardEdge') || 'plain');
+    if (edgeMode === 'ruled') {
+      const onVerge = board.x0 < -18;
+      const tickXLeft = onVerge ? -6 : 3;
+      const tickXRight = onVerge ? W + 6 : W - 3;
+      const step = 32;
+      const off = scroll % step;
+      ctx.save();
+      ctx.strokeStyle = mix(colors.muted, colors.paper, 0.42);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(2.5, board.y0); ctx.lineTo(2.5, board.y0 + board.h);
+      ctx.moveTo(W - 2.5, board.y0); ctx.lineTo(W - 2.5, board.y0 + board.h);
+      ctx.stroke();
+      for (let y = Math.floor((board.y0 - off) / step) * step + off; y < board.y0 + board.h + step; y += step) {
+        const idx = Math.round((y - off) / step);
+        const major = ((idx % 4) + 4) % 4 === 0;
+        const len = major ? 6 : 3.2;
+        ctx.strokeStyle = mix(major ? colors.gold : colors.muted, colors.paper, major ? 0.25 : 0.48);
+        ctx.beginPath();
+        ctx.moveTo(tickXLeft, y); ctx.lineTo(tickXLeft + (onVerge ? -len : len), y);
+        ctx.moveTo(tickXRight, y); ctx.lineTo(tickXRight + (onVerge ? len : -len), y);
+        ctx.stroke();
+      }
+      ctx.restore();
+    } else if (edgeMode === 'dressed' || edgeMode === 'lush') {
+      const lush = edgeMode === 'lush';
+      const baseLamps = wash ? wash.lamps : s.tint === 'night' ? 0.8 : 0.25;
+      const lamps = lush ? Math.min(1, baseLamps + 0.26) : baseLamps;
+      if (lush && board.x0 < -8) {
+        // Warm folio margin wash and delicate corner brackets framing the 5-lane road.
+        ctx.save();
+        ctx.fillStyle = rgba(mix(colors.gold, colors.deep, 0.55), 0.11);
+        ctx.fillRect(board.x0, board.y0, -board.x0, board.h);
+        ctx.fillRect(W, board.y0, board.x0 + board.w - W, board.h);
+        ctx.strokeStyle = rgba(mix(colors.gold, colors.ink, 0.32), 0.52);
+        ctx.lineWidth = 1.25;
+        const b = 12;
+        ctx.beginPath();
+        ctx.moveTo(-5, 16); ctx.lineTo(-5, 4); ctx.lineTo(b, 4);
+        ctx.moveTo(W + 5, 16); ctx.lineTo(W + 5, 4); ctx.lineTo(W - b, 4);
+        ctx.moveTo(-5, H - 16); ctx.lineTo(-5, H - 4); ctx.lineTo(b, H - 4);
+        ctx.moveTo(W + 5, H - 16); ctx.lineTo(W + 5, H - 4); ctx.lineTo(W - b, H - 4);
+        ctx.stroke();
+        ctx.restore();
+      }
       if (run && run.prevScene && run.prevScene !== s.id && run.sceneT < 1) {
-        drawRoadside(run.prevScene, scroll, 1 - run.sceneT, lamps);
-        drawRoadside(s.id, scroll, run.sceneT, lamps);
-      } else drawRoadside(s.id, scroll, 1, lamps);
+        drawRoadside(run.prevScene, scroll, 1 - run.sceneT, lamps, lush);
+        drawRoadside(s.id, scroll, run.sceneT, lamps, lush);
+      } else drawRoadside(s.id, scroll, 1, lamps, lush);
     }
     // The creatures about (fauna.mjs): the chapter's residents and whoever the passage names, at the sides, in the far
     // sky and under the paving. Neighbours, never obstacles.
@@ -278,12 +322,13 @@ export function initHudRenderer({
       }), { colors, mix });
     }
     // Tint the road edges with the scene's own light before drawing the lane and traffic cues.
+    const edgeShade = edgeMode === 'plain' ? 0.12 : edgeMode === 'ruled' ? 0.16 : edgeMode === 'lush' ? 0.27 : 0.2;
     const edge = ctx.createLinearGradient(0, 0, W, 0);
     const edgeInk = mix(top, colors.night, 0.42);
-    edge.addColorStop(0, rgba(edgeInk, 0.2));
+    edge.addColorStop(0, rgba(edgeInk, edgeShade));
     edge.addColorStop(0.2, rgba(edgeInk, 0));
     edge.addColorStop(0.8, rgba(edgeInk, 0));
-    edge.addColorStop(1, rgba(edgeInk, 0.2));
+    edge.addColorStop(1, rgba(edgeInk, edgeShade));
     ctx.fillStyle = edge;
     ctx.fillRect(0, board.y0, W, board.h);
     const beatSnap = (!reduced?.matches && !record.view.zen && state === 'running') ? conductor.beatState?.() : null;

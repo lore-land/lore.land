@@ -11,6 +11,7 @@
 import { BODIES, drawCreature } from './fauna.mjs';
 import { raised } from '../sim/record.mjs';
 import { INGREDIENTS } from '../sim/sequences.mjs';
+import { tasteOfRecipe } from '../sim/tastes.mjs';
 
 const MARKS = Object.fromEntries(Object.entries(INGREDIENTS).map(([id, it]) => [id, it.mark]));
 
@@ -1203,14 +1204,20 @@ export function initThingsRenderer({
         const want = thing.want || 1;
         // Its order, on a ticket that reads on any board: how many slices (the pips), and with tastes on, what kind
         // (a berry for sweet, a sprig for savoury, a fluted crust for crisp: told apart by shape, not only colour).
+        // When the pie currently carried matches this clown's taste, the ticket rim warms in gold.
+        const tasteMatch = Boolean(thing.taste && run?.recipe && tasteOfRecipe(run.recipe) === thing.taste);
         const glyph = thing.taste ? 13 : 0;
         const tw = want * 12 + glyph + 6;
         const tx = x - tw / 2;
         ctx.save();
-        ctx.fillStyle = raised(colors, 0.2);
-        ctx.strokeStyle = 'rgba(184, 134, 11, 0.85)';
-        ctx.lineWidth = 1;
+        ctx.fillStyle = raised(colors, tasteMatch ? 0.28 : 0.2);
+        ctx.strokeStyle = tasteMatch ? colors.gold : 'rgba(184, 134, 11, 0.85)';
+        ctx.lineWidth = tasteMatch ? 1.7 : 1;
         ctx.beginPath(); ctx.roundRect(tx, y - 38, tw, 16, 5); ctx.fill(); ctx.stroke();
+        if (tasteMatch) {
+          ctx.fillStyle = 'rgba(242, 195, 90, 0.22)';
+          ctx.beginPath(); ctx.arc(tx + 9, y - 30, 6.2, 0, Math.PI * 2); ctx.fill();
+        }
         ctx.restore();
         if (thing.taste) drawTaste(ctx, thing.taste, tx + 9, y - 30, colors);
         for (let i = 0; i < want; i += 1) {

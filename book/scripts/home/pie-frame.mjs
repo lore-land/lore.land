@@ -164,9 +164,9 @@ export const SETUP = Object.freeze([
   ['captionSize', 'Caption size', [[0.9, 'Small'], [1, 'Medium'], [1.2, 'Large'], [1.4, 'Larger']], 1],
   ['captionHold', 'Caption time', [[0.8, 'Brisk'], [1, 'As written'], [1.35, 'Lingering'], [1.8, 'Unhurried']], 1],
   // The board itself: its palette, its hour, and what the road wears as the book goes by.
-  ['boardInk', 'Palette', [['cover', 'As the cover'], ['dawn', 'Dawn field'], ['lantern', 'Lantern night'], ['ember', 'Hearth ember'], ['frost', 'Salt frost'], ['ink', 'Plain ink']], 'cover'],
+  ['boardInk', 'Palette', [['cover', 'As the cover'], ['dawn', 'Dawn field'], ['vellum', 'Press vellum'], ['lantern', 'Lantern night'], ['baize', 'Scullery baize'], ['ember', 'Hearth ember'], ['frost', 'Salt frost'], ['ink', 'Plain ink']], 'cover'],
   ['boardHour', 'Hour', HOUR_CHOICES, 'place'],
-  ['boardEdge', 'Roadside', [['plain', 'Plain'], ['dressed', 'Dressed by place']], 'plain'],
+  ['boardEdge', 'Roadside', [['plain', 'Plain'], ['ruled', 'Ruled'], ['dressed', 'Dressed by place'], ['lush', 'Full margin']], 'plain'],
   ['boardTrack', 'Chapter track', [['line', 'Whole book'], ['ring', 'This thirteen']], 'line'],
   ['boardSill', 'Sills', [['rule', 'A rule'], ['named', 'Named']], 'rule'],
   ['wildlife', 'Wildlife', [['none', 'Only wonders'], ['about', 'About'], ['teeming', 'Teeming']], 'none'],

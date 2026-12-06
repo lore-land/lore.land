@@ -288,7 +288,7 @@ export function initPieDraw({
    * a place set at the long table. On a screen with verges the dressing stands on them; otherwise it keeps to the
    * road's outer few pixels, drawn thin and pale, so nothing at the side reads as something in a lane.
    * `lamps` (0 to 1) is how lit the lights are: the hour's (pie/render/hour.mjs), so they come on at dusk. */
-  const drawRoadside = (sceneId, scroll, alpha = 1, lamps = 0) => {
+  const drawRoadside = (sceneId, scroll, alpha = 1, lamps = 0, lush = false) => {
     if (alpha <= 0.01) return;
     const ctx = getCtx();
     const board = getBoard();
@@ -296,17 +296,18 @@ export function initPieDraw({
     const onVerge = board.x0 < -18;
     const inset = onVerge ? -11 : 5;
     const foot = board.y0 + board.h + 40;
-    const pale = (c, k = 0.5) => mix(c, colors.paper, k);
+    const pale = (c, k = 0.5) => mix(c, colors.paper, lush ? Math.max(0.08, k * 0.78) : k);
     const glow = (x, y, r, a) => {
       if (a <= 0.01) return;
-      const g = ctx.createRadialGradient(x, y, 1, x, y, r);
-      g.addColorStop(0, mix(colors.gold, 'rgb(255, 236, 190)', 0.45).replace('rgb(', 'rgba(').replace(')', `, ${a})`));
+      const rad = lush ? r * 1.25 : r;
+      const g = ctx.createRadialGradient(x, y, 1, x, y, rad);
+      g.addColorStop(0, mix(colors.gold, 'rgb(255, 236, 190)', 0.45).replace('rgb(', 'rgba(').replace(')', `, ${Math.min(0.65, a * (lush ? 1.22 : 1))})`));
       g.addColorStop(1, mix(colors.gold, 'rgb(255, 236, 190)', 0.45).replace('rgb(', 'rgba(').replace(')', ', 0)'));
       ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill();
     };
     ctx.save();
-    ctx.globalAlpha = alpha * (onVerge ? 0.9 : 0.72);
+    ctx.globalAlpha = alpha * (lush ? (onVerge ? 0.98 : 0.84) : (onVerge ? 0.9 : 0.72));
     ctx.lineWidth = 1.1;
     ctx.lineCap = 'round';
     [-1, 1].forEach((side) => {

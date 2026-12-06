@@ -178,7 +178,9 @@ export const HANDLES = Object.freeze({
   boardInk: {
     cover: { shelf: 'bone', teach: 'The board takes the colours of the cover this copy is bound in.' },
     dawn: { shelf: 'boon', teach: 'Frost paper and first light, whatever the cover. Chapter One’s field, kept.' },
+    vellum: { shelf: 'bone', teach: 'Warm press vellum, walnut ink, and verdigris. Set like a freshly pulled proof.' },
     lantern: { shelf: 'bonk', teach: 'Night cloth and lantern gold. Bonk City after the lamplighter’s bell.' },
+    baize: { shelf: 'boon', teach: 'Deep green scullery baize, stoneware cream, and brass. Quiet on the eye after dusk.' },
     ember: { shelf: 'honk', teach: 'Hearth-warm paper and brick red. The kiln doors, left open.' },
     frost: { shelf: 'bane', teach: 'Salt white and cold teal. Nothing on this road is warm unless it is alive.' },
     ink: { shelf: 'bone', teach: 'Black line on white. The road as the figure under the hat is drawn: plain lines, most contrast.' }
@@ -186,7 +188,9 @@ export const HANDLES = Object.freeze({
   boardHour: HOUR_HANDLES,
   boardEdge: {
     plain: { shelf: 'bone', teach: 'The road’s edges are bare. Nothing at the side to look at.' },
-    dressed: { shelf: 'boon', teach: 'Each place dresses its roadside: grass at the field, lamps in the lanes, bunting on the plaza, a place set at the table.' }
+    ruled: { shelf: 'bone', teach: 'Bookbinder margin rules and quiet mile-ticks along the curb: structure without scenery.' },
+    dressed: { shelf: 'boon', teach: 'Each place dresses its roadside: grass at the field, lamps in the lanes, bunting on the plaza, baize in the scullery.' },
+    lush: { shelf: 'honk', teach: 'Full illustrated margin: richer roadside dressing, warmer lamplight halos, and folio brackets framing the road.' }
   },
   wildlife: {
     none: { shelf: 'bone', teach: 'Only the wonders you can step to. The sides of the road are empty.' },

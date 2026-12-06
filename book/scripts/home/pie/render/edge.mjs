@@ -9,14 +9,14 @@
 /**
  * @param {CanvasRenderingContext2D} ctx
  * @param {any} run
- * @param {{ colors: any, mix: (a: string, b: string, t: number) => string, W: number, H: number, board: any, reduced?: { matches: boolean } | null, maxTeeter: number, song?: boolean }} paint
+ * @param {{ colors: any, mix: (a: string, b: string, t: number) => string, W: number, H: number, board: any, reduced?: { matches: boolean } | null, maxTeeter: number, edgeCoolMax?: number, song?: boolean }} paint
  */
 /* Every colour here comes from the board's own palette (record.mjs palette(), set by the cover and Setup › Board ›
  * Palette), so the edge reads on dawn paper and lantern night alike: the warning is the hearth, its words are the
  * hearth taken toward the ink, and their halo is the paper. */
 const rgba = (/** @type {string} */ rgb, /** @type {number} */ a) => rgb.replace(/^rgb\(/, 'rgba(').replace(/\)$/, `, ${a})`);
 
-export function drawEdge(ctx, run, { colors, mix, W, H, board, reduced, maxTeeter, song = false }) {
+export function drawEdge(ctx, run, { colors, mix, W, H, board, reduced, maxTeeter, edgeCoolMax = 9, song = false }) {
   if (!run) return;
   // A song carry's phrase (timing.mjs): eight places under the feet, gold on the beat, teal on the and, hollow if loose.
   if (song) {
@@ -44,16 +44,50 @@ export function drawEdge(ctx, run, { colors, mix, W, H, board, reduced, maxTeete
   ctx.beginPath();
   ctx.ellipse(run.x, run.y + 34, 22, 7, 0, Math.PI, Math.PI + Math.PI * 2 * Math.max(0.04, heart));
   ctx.stroke();
+  // Edge cooldown recovery arc: quiet dashed band showing when the spill-edge catch is ready again.
+  if ((run.edgeCool || 0) > 0.05 && !run.teeter && edgeCoolMax > 0) {
+    const ready = Math.max(0, Math.min(1, 1 - run.edgeCool / edgeCoolMax));
+    ctx.globalAlpha = 0.42;
+    ctx.strokeStyle = mix(colors.accent, colors.paper, 0.22);
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath();
+    ctx.ellipse(run.x, run.y + 34, 27, 9.5, 0, Math.PI, Math.PI + Math.PI * 2 * Math.max(0.05, ready));
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
   ctx.restore();
   const edge = run.teeter;
   if (!edge) return;
   const left = Math.max(0, edge.t / Math.max(0.01, maxTeeter));
   const pulse = still ? 0.5 : 0.5 + 0.5 * Math.sin(run.t * 26);
+  const side = Math.sign(run.tiltDir || 0);
   ctx.save();
+  // Quiet background track under the draining edge ring for legibility on busy roads.
+  ctx.strokeStyle = rgba(colors.paper, 0.58);
+  ctx.lineWidth = 5.6;
+  ctx.beginPath(); ctx.arc(run.x, run.y - 18, 30, 0, Math.PI * 2); ctx.stroke();
   // The moment, running down, round the pie.
   ctx.strokeStyle = mix(colors.gold, colors.hearth, 1 - left);
   ctx.lineWidth = 4;
+  ctx.lineCap = 'round';
   ctx.beginPath(); ctx.arc(run.x, run.y - 18, 30, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left); ctx.stroke();
+  // Peripheral directional chevron on the leaning side so the catch direction reads instantly.
+  if (side !== 0) {
+    const shift = still ? 0 : pulse * 2.4;
+    const ax = run.x + side * (38 + shift);
+    const ay = run.y - 18;
+    ctx.strokeStyle = colors.paper;
+    ctx.lineWidth = 4.2;
+    ctx.beginPath();
+    ctx.moveTo(ax - side * 5, ay - 6); ctx.lineTo(ax + side * 2, ay); ctx.lineTo(ax - side * 5, ay + 6);
+    ctx.stroke();
+    ctx.strokeStyle = mix(colors.gold, colors.hearth, 1 - left);
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(ax - side * 5, ay - 6); ctx.lineTo(ax + side * 2, ay); ctx.lineTo(ax - side * 5, ay + 6);
+    ctx.stroke();
+  }
   // The way to step is the lanes' own CATCH mark, already drawn on the side the pie leans.
   ctx.font = '800 11px "JetBrainsMono", ui-monospace, monospace';
   ctx.textAlign = 'center';
