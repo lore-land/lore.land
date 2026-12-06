@@ -226,6 +226,12 @@
           "margin": "rumour-haggle"
         }
       ],
+      "jokes": [
+        {
+          "id": "secondpie",
+          "deed": "joke_secondpie"
+        }
+      ],
       "rhymes": [
         "beyond-the-frame",
         "wap",
@@ -398,6 +404,10 @@
         {
           "id": "elbows",
           "deed": "joke_elbows"
+        },
+        {
+          "id": "mops",
+          "deed": "joke_mops"
         }
       ],
       "rhymes": [
@@ -603,6 +613,12 @@
         "said-so",
         "slow-gift"
       ],
+      "jokes": [
+        {
+          "id": "noticed",
+          "deed": "joke_noticed"
+        }
+      ],
       "wound_in": "2026_11_09.E",
       "track": [
         {
@@ -807,6 +823,7 @@
           "says": "Anything struck goes to the bonk-kiln, which melts the blow out and pours it off clear; put a palm to a pane and you can feel the blow it forgave.",
           "chambers": [
             6,
+            15,
             19,
             25
           ]
@@ -838,6 +855,12 @@
       },
       "rhymes": [
         "records"
+      ],
+      "jokes": [
+        {
+          "id": "kiln",
+          "deed": "joke_kiln"
+        }
       ],
       "track": [
         {
@@ -982,6 +1005,14 @@
         {
           "id": "damage",
           "deed": "joke_damage"
+        },
+        {
+          "id": "fourbox",
+          "deed": "joke_fourbox"
+        },
+        {
+          "id": "sliver",
+          "deed": "joke_sliver"
         }
       ],
       "rhymes": [
@@ -1162,6 +1193,12 @@
         }
       ],
       "wound_in": "2026_11_09.E",
+      "jokes": [
+        {
+          "id": "plates",
+          "deed": "joke_plates"
+        }
+      ],
       "rhymes": [
         "never-smaller"
       ]

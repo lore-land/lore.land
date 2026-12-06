@@ -73,6 +73,66 @@
   cost: "the porter, who has carried through real walls all his working life, pays for an imaginary one"
 }
 
+^"kiln"{
+  rule: "?joke[kiln]{ @carrier[porter] ~setup[knock:pane] %count[3] ^payoff[chapter_15] #crosses[forgiving-glass] =bane@porter{ @pane } }"
+  type: "the rule of three across the ring: a pane struck, Six on why glass forgives, Fifteen on the kiln booked until spring"
+  thing: "a pane struck: the carrier's row, that it will go to the kiln and be forgiven"
+  reason: "Chapter Six, section 1, paragraph 2, sentence 4: why the panes remember being struck and forgive it into transparency"
+  cost: "Chapter Fifteen, section 2, paragraph 4, sentence 4: the bonk-kiln is booked until spring. The porter pays"
+  crosses: "forgiving-glass: the pane is its kind in the lanes, and Six and Fifteen are its chambers"
+}
+
+^"fourbox"{
+  rule: "?joke[fourbox]{ @carrier[clerk] ~setup[knock:clerk] %count[3] ^payoff[chapter_15] #crosses[records] =bane@clerk{ @clerk } }"
+  type: "bureaucratic escalation: a clerk writes a slip for a clerk, fetches a three-box form, then rules a fourth box with no heading"
+  thing: "the clerk's own row on knock:clerk"
+  reason: "Chapter Fifteen, section 6, paragraph 7, sentence 1: the clerk with a one-box form goes for a three-box form"
+  cost: "Chapter Fifteen, section 6, paragraph 9, sentence 1: one more box, smaller, with no heading at all"
+  crosses: "records: the clerk is its kind in the lanes, and Fifteen is its chamber"
+}
+
+^"mops"{
+  rule: "?joke[mops]{ @carrier[clown] ~setup[knock:mime] %count[3] ^payoff[chapter_26] #crosses[silent-protest] =boon@clown{ @mime } }"
+  type: "a boon callback across both books: whole-body apology, two blinks by the canal, then invisible and real mops together"
+  thing: "the clown's row on knock:mime"
+  reason: "Chapter Twenty, section 3, paragraph 7, sentence 1: the mime blinks twice"
+  cost: "Chapter Twenty-Six, section 5, paragraph 1, sentence 2: invisible mops beside real ones, as a gift"
+  crosses: "silent-protest: the mime is its kind in the lanes"
+}
+
+^"plates"{
+  rule: "?joke[plates]{ @carrier[washer] &heard[rumour-plates] ~setup[knock:table] %count[2] ^payoff[chapter_26] #crosses[beyond-the-frame] =boon@washer{ @plates } }"
+  type: "margin-armed two-beat reversal: the washer-up meets the long table sideways, then Mr. BoonWAP carries the stoneware stack himself"
+  setup: "the washer-up carrying, Thirteen's plates rumour heard, meeting the long table"
+  payoff: "Chapter Twenty-Six, section 3, paragraph 1, sentence 4: Mr. BoonWAP carries a stack of warm stoneware plates himself"
+  crosses: "beyond-the-frame: the plates rumour sits in Thirteen, one of its chambers"
+}
+
+^"noticed"{
+  rule: "?joke[noticed]{ @carrier[clown] &heard[boonberry] ~setup[take:glimpse] %count[2] ^payoff[chapter_14] #crosses[glimpse] =boon@boof{ @glimpse } }"
+  type: "power-take callback: a glimpse taken, Boof already gone that way, and Fourteen on what a boonberry is mostly for"
+  setup: "the clown carrying, the boonberry margin heard, taking a glimpse"
+  payoff: "Chapter Fourteen, section 3, paragraph 1, sentence 2: noticing is most of what a boonberry is for"
+  crosses: "glimpse: the boonberry margin sits in One, Two and Six, its chambers"
+}
+
+^"sliver"{
+  rule: "?joke[sliver]{ @carrier[genie] &heard[rumour-haggle] ~setup[knock:dividers] %count[2] ^payoff[chapter_15] #crosses[records] =boon@genie{ @dividers } }"
+  type: "two beats on uneven arithmetic: measured by brass pie-dividers, then Fifteen on the leftover sliver as luck"
+  setup: "the Genie carrying, Five's haggle rumour heard, meeting brass pie-dividers"
+  payoff: "Chapter Fifteen, section 4, paragraph 6, sentence 3: pie-dividers never come out even; the sliver left over is the luck"
+  crosses: "records: the haggle margin sits in Five, one of its chambers"
+}
+
+^"secondpie"{
+  rule: "?joke[secondpie]{ @carrier[porter] &heard[rumour-clowns] ~setup[take:fed] %count[3] ^payoff[chapter_6] #crosses[never-smaller] =boon@boof{ @fed } }"
+  type: "three-beat deadpan check from Chapter Six: a slice comes out, Boof checks beneath the table, no second pie"
+  thing: "Chapter Six, section 5, paragraph 12, sentences 2 and 3: a slice came out, the pie stayed whole"
+  reason: "Chapter Six, section 5, paragraph 13, sentence 5: Boof checked beneath the table"
+  cost: "Chapter Six, section 5, paragraph 14, sentence 1: no second pie"
+  crosses: "never-smaller: the plaza clowns rumour sits in Six, its chamber"
+}
+
 !guards[
   "No new words: every beat resolves to a row of pie-reactions.mjs or to sentences of a released paragraph, and jokes-check fails on one that does not"
   "Narration only: no quotation marks, no first person, no held word, no slot that turns"
@@ -84,5 +144,5 @@
 ?open[
   "Is the Genie pricing a knock the missing day, as here, or never smaller, as the haggle has it, or a trope of his own"
   "Should a landed callback be retold in its margin, and in what words"
-  "Next, the kiln: a pane struck, then Six on why the panes forgive, then Fifteen on the kiln booked until spring; forgiving glass, with the kiln paying"
+  "Should a callback deepen across carries as well as inside one carry"
 ]

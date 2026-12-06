@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-import { colourPlan, harmonicBridgePlan, chapterArcPlan, FIELD_PITCH_SEMITONES, FIELD_DOUBLING_WALK, FIELD_TRIADS, FIELD_QUARTETS, fieldChapterPlan, callAnswerTimingPlan } from './harmony.mjs';
+import { colourPlan, LEVEL_CELLS, harmonicBridgePlan, chapterArcPlan, chapterCadencePlan, FIELD_PITCH_SEMITONES, FIELD_DOUBLING_WALK, FIELD_TRIADS, FIELD_QUARTETS, fieldChapterPlan, callAnswerTimingPlan } from './harmony.mjs';
 import { jazzStyleFor, registerJazzStyle, registerJazzLean, jazzPhrasePlan, compVoicingPlan, walkingBassPlan } from './jazz.mjs';
-import { composePhraseVariation, themeFlourishPlan, characterArcPlan, temporalThemePlan, tropeChallengePlan, piApproximationPlan, characterCounterpointPlan, chapterIncipitPlan, responseGrammarPlan, companionAcousticPlan, carrierRhythmSignature } from './story-plans.mjs';
+import { composePhraseVariation, themeFlourishPlan, characterArcPlan, temporalThemePlan, tropeChallengePlan, piApproximationPlan, characterCounterpointPlan, chapterIncipitPlan, callbackCuePlan, responseGrammarPlan, companionAcousticPlan, carrierRhythmSignature } from './story-plans.mjs';
 import { setSoundConfig, setSoundFeel, setSoundPlace } from '../../pie-sound.mjs';
 import { roomPlan, shelfColorParams, stingPlan, ambiencePlan, materialPlan } from './scored-plans.mjs';
 import { readLevels } from '../../pie-rhythm.mjs';
@@ -254,4 +254,48 @@ test('responseGrammarPlan, companionAcousticPlan, carrierRhythmSignature, and se
   setSoundFeel('field');
   setSoundPlace({ chapter: 7, level: { root: 293.66, tempo: 96, motif: [2, 4, 7] } });
   setSoundFeel('written');
+});
+
+test('all 26 chapters own LEVEL_CELLS, distinct incipit voices, chapterCadencePlan, and callbackCuePlan', () => {
+  const validVoices = new Set(['marimba', 'kalimba', 'vibes', 'celesta', 'musicBox', 'honk']);
+  const ids = new Set();
+  const incipitVoices = new Set();
+  for (let ch = 1; ch <= 26; ch += 1) {
+    const cell = LEVEL_CELLS[ch];
+    assert.ok(cell, `chapter ${ch} missing LEVEL_CELLS entry`);
+    assert.ok(cell.id && !ids.has(cell.id), `duplicate or empty cell id for chapter ${ch}`);
+    ids.add(cell.id);
+    assert.ok(cell.leadVoice && validVoices.has(cell.leadVoice), `invalid leadVoice for chapter ${ch}`);
+    const inc = chapterIncipitPlan(ch, [0, 4, 7]);
+    incipitVoices.add(inc.leadVoice);
+    assert.ok(inc.notes.length >= 5);
+  }
+  assert.ok(incipitVoices.size >= 4, 'expected diverse chapter incipit voices across 26 chapters');
+
+  const cadWithhold = chapterCadencePlan({ chapter: 9, outcome: 'carried' });
+  assert.equal(cadWithhold.homeBass, -5);
+  const cadSingle = chapterCadencePlan({ chapter: 14, outcome: 'carried' });
+  assert.equal(cadSingle.homeSemis.length, 1);
+  assert.equal(cadSingle.approachSemis.length, 1);
+  const cadBackdoor = chapterCadencePlan({ chapter: 2, outcome: 'carried' });
+  assert.equal(cadBackdoor.approachBass, -14);
+  const cadTries = chapterCadencePlan({ chapter: 15, outcome: 'carried' });
+  assert.equal(cadTries.approachSemis.length, 3);
+  const cadZeroRest = chapterCadencePlan({ chapter: 13, outcome: 'carried', field: true, endsOnRest: true });
+  assert.equal(cadZeroRest.restOnly, true);
+  assert.equal(cadZeroRest.homeSemis.length, 0);
+
+  const cbSetup = callbackCuePlan({ stage: 'setup', step: 1, count: 3, sign: 'bane' });
+  const cbTurn = callbackCuePlan({ stage: 'turn', step: 2, count: 3, sign: 'bane' });
+  const cbBane = callbackCuePlan({ stage: 'payoff', step: 3, count: 3, sign: 'bane' });
+  const cbBoon = callbackCuePlan({ stage: 'payoff', step: 3, count: 3, sign: 'boon' });
+  assert.equal(cbSetup.notes.length, 2);
+  assert.equal(cbTurn.notes.length, 3);
+  assert.equal(cbBane.notes[0].voice, 'tock');
+  assert.equal(cbBoon.notes[0].voice, 'marimba');
+  for (const cue of [cbSetup, cbTurn, cbBane, cbBoon]) {
+    for (const note of cue.notes) {
+      assert.ok(note.vol > 0 && note.vol <= 0.035);
+    }
+  }
 });

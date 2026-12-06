@@ -552,7 +552,22 @@ const notes = [];
   const cfgCheck = sound.setSoundConfig({ roomAir: 5, mysteryTerm: true });
   if (cfgCheck.ok || !cfgCheck.clamped.length || !cfgCheck.unknown.includes('mysteryTerm')) fail('setSoundConfig did not report clamped and unknown terms');
   sound.setSoundConfig({ roomAir: 1 });
-  notes.push(`field & grammar: GF(13) pitch table + answer inversion + zero rest, call/answer early/held/open, response intervals, and setSoundConfig validation verified`);
+  // Full 26-chapter LEVEL_CELLS coverage, chapterCadencePlan, and callbackCuePlan bounds.
+  const cellIds = new Set();
+  for (let ch = 1; ch <= 26; ch += 1) {
+    const cell = sound.LEVEL_CELLS[ch];
+    if (!cell?.id || !cell.leadVoice) fail(`chapter ${ch} lacks a LEVEL_CELLS entry or leadVoice`);
+    else cellIds.add(cell.id);
+  }
+  if (cellIds.size !== 26) fail(`expected 26 unique LEVEL_CELLS ids, found ${cellIds.size}`);
+  if (sound.chapterCadencePlan({ chapter: 9 }).homeBass !== -5 || sound.chapterCadencePlan({ chapter: 14 }).homeSemis.length !== 1 || !sound.chapterCadencePlan({ chapter: 13, field: true, endsOnRest: true }).restOnly) {
+    fail('chapterCadencePlan did not preserve per-chapter cadence character');
+  }
+  ['setup', 'turn', 'payoff'].forEach((stage) => {
+    const c = sound.callbackCuePlan({ stage, step: stage === 'payoff' ? 3 : stage === 'turn' ? 2 : 1, count: 3, sign: stage === 'payoff' ? 'boon' : 'bane' });
+    if (!c.notes.length || c.notes.some((n) => n.vol <= 0 || n.vol > 0.035)) fail(`callbackCuePlan(${stage}) out of bounds`);
+  });
+  notes.push(`field & grammar: GF(13) pitch table + answer inversion + zero rest, 26 LEVEL_CELLS + chapterCadencePlan, callbackCuePlan, call/answer early/held/open, response intervals, and setSoundConfig validation verified`);
 }
 
 notes.forEach((n) => console.log(`  ${n}`));

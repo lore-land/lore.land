@@ -9,6 +9,8 @@
  * thematic variations via `composePhraseVariation()`.
  */
 
+import { LEVEL_CELLS } from './harmony.mjs';
+
 const clamp = (/** @type {number} */ v, /** @type {number} */ lo, /** @type {number} */ hi) => Math.min(hi, Math.max(lo, v));
 
 /** @typedef {{ voice: string, deg?: number, bass?: number, octave?: number, semi?: number, at: number, dur: number, vol: number, side?: number }} StoryNote */
@@ -857,32 +859,36 @@ export function characterCounterpointPlan(who, chapter = 1, { motif = [0, 4, 7],
 
 /**
  * Two-voice chamber incipit plan for chapter openings: pairs the chapter's motif
- * with a grounded bass pedal and a final harmonic bloom note. Note offsets are
- * in sixteenth notes; durations are in seconds.
+ * (voiced in its LEVEL_CELLS leadVoice) with a grounded bass pedal and a final harmonic bloom note.
+ * Note offsets are in sixteenth notes; durations are in seconds.
  * @param {number} [chapter]
  * @param {readonly number[]} [motif]
  * @param {{ jazz?: boolean, minor?: boolean, open?: boolean }} [opts]
- * @returns {{ chapter: number, bassSemi: number, bloomSemi: number, notes: StoryNote[] }}
+ * @returns {{ chapter: number, bassSemi: number, bloomSemi: number, leadVoice: string, cell: string, notes: StoryNote[] }}
  */
 export function chapterIncipitPlan(chapter = 1, motif = [0, 4, 7], { jazz = false, minor = false, open = false } = {}) {
   const ch = clamp(Math.round(Number(chapter) || 1), 1, 26);
+  const cell = LEVEL_CELLS[ch] || null;
+  const leadVoice = cell?.leadVoice || 'musicBox';
+  const melodyVoice = leadVoice === 'honk' ? 'vibes' : leadVoice;
   const clean = Array.isArray(motif) ? motif.filter(Number.isFinite).slice(0, 16).map((semi) => clamp(semi, -24, 24)) : [];
   const src = clean.length ? clean : [0, 4, 7];
   const bassSemi = -12;
   const bloomSemi = jazz ? 14 : minor ? 15 : open ? 17 : 19;
+  const octaveLift = melodyVoice === 'marimba' ? 0 : 12;
   /** @type {StoryNote[]} */
   const notes = [
     { voice: 'marimba', semi: bassSemi, at: 0, dur: 0.72, vol: 0.032, side: 0 },
     ...src.map((semi, i, all) => ({
-      voice: 'musicBox',
-      semi: Number(semi) + 12,
+      voice: melodyVoice,
+      semi: Number(semi) + octaveLift,
       at: i * 2,
       dur: i === all.length - 1 ? 0.85 : 0.38,
       vol: 0.026,
       side: Number(((i - (all.length - 1) / 2) * 0.08).toFixed(2))
     })),
     {
-      voice: jazz ? 'vibes' : 'celesta',
+      voice: jazz || ch > 13 ? 'vibes' : 'celesta',
       semi: bloomSemi,
       at: src.length * 2,
       dur: 0.9,
@@ -890,7 +896,70 @@ export function chapterIncipitPlan(chapter = 1, motif = [0, 4, 7], { jazz = fals
       side: 0.14
     }
   ];
-  return { chapter: ch, bassSemi, bloomSemi, notes };
+  return { chapter: ch, bassSemi, bloomSemi, leadVoice: melodyVoice, cell: cell?.id || '', notes };
+}
+
+/**
+ * Musical punctuation for joke/callback progression in the lanes (`setup` -> `turn` -> `payoff`).
+ * Speaker-free and bounded so setup beats lift inquisitively, middle turns lean wryly, and
+ * payoffs land with a warm boon chime or classic comedic bane button in the chapter's key.
+ * @param {{ stage?: 'setup' | 'turn' | 'payoff' | string, step?: number, count?: number, sign?: 'boon' | 'bane' | string }} [opts]
+ * @returns {{ stage: 'setup' | 'turn' | 'payoff', sign: 'boon' | 'bane', lean: string, notes: StoryNote[] }}
+ */
+export function callbackCuePlan({ stage = 'setup', step = 1, count = 3, sign = 'bane' } = {}) {
+  const cleanSign = sign === 'boon' ? 'boon' : 'bane';
+  const cleanStage = stage === 'payoff' || step >= count
+    ? 'payoff'
+    : stage === 'turn' || (step > 1 && step < count)
+      ? 'turn'
+      : 'setup';
+  if (cleanStage === 'setup') {
+    return {
+      stage: 'setup',
+      sign: cleanSign,
+      lean: 'hint',
+      notes: [
+        { voice: 'kalimba', deg: 0, octave: 12, at: 0, dur: 0.16, vol: 0.022, side: -0.1 },
+        { voice: 'kalimba', deg: 3, octave: 12, at: 0.075, dur: 0.24, vol: 0.024, side: 0.1 }
+      ]
+    };
+  }
+  if (cleanStage === 'turn') {
+    return {
+      stage: 'turn',
+      sign: cleanSign,
+      lean: 'enclosure',
+      notes: [
+        { voice: 'vibes', deg: 2, octave: 12, at: 0, dur: 0.14, vol: 0.022, side: -0.12 },
+        { voice: 'kalimba', deg: 3, octave: 12, semi: 1, at: 0.065, dur: 0.12, vol: 0.02, side: 0 },
+        { voice: 'vibes', deg: 4, octave: 12, at: 0.13, dur: 0.26, vol: 0.024, side: 0.12 }
+      ]
+    };
+  }
+  if (cleanSign === 'boon') {
+    return {
+      stage: 'payoff',
+      sign: 'boon',
+      lean: 'lydian_court',
+      notes: [
+        { voice: 'marimba', bass: 0, at: 0, dur: 0.28, vol: 0.03 },
+        { voice: 'vibes', deg: 2, octave: 12, at: 0.04, dur: 0.24, vol: 0.024, side: -0.14 },
+        { voice: 'celesta', deg: 4, octave: 12, at: 0.1, dur: 0.3, vol: 0.026, side: 0.06 },
+        { voice: 'celesta', deg: 5, octave: 24, at: 0.17, dur: 0.44, vol: 0.024, side: 0.16 }
+      ]
+    };
+  }
+  return {
+    stage: 'payoff',
+    sign: 'bane',
+    lean: 'bebop_bite',
+    notes: [
+      { voice: 'tock', at: 0, dur: 0.045, vol: 0.03 },
+      { voice: 'tock', at: 0.07, dur: 0.045, vol: 0.032 },
+      { voice: 'vibes', deg: 3, octave: 12, at: 0.14, dur: 0.16, vol: 0.024, side: -0.12 },
+      { voice: 'marimba', deg: 0, octave: 0, at: 0.22, dur: 0.32, vol: 0.03, side: 0.12 }
+    ]
+  };
 }
 
 /**

@@ -218,7 +218,7 @@ import { STAGES, revealStage, noteCrossing, tropeSignals, refrainsFor, loadRhyme
 import { cadenceOf } from '../modules/spw-cadence.mjs?v=2026_12_04.G';
 import { gossipFrom, ANT_KINDS, ANT_SAYS, antBerryGift } from './pie-ants.mjs?v=2026_12_03.A';
 import { reactionFor, powerMoments, ended as timersEnded, REACTIONS } from './pie-reactions.mjs?v=2026_12_03.A';
-import { meet as meetCallback, saving as callbacksSaving, wordsOf as callbackWords, jokeDeed, QUOTED as CALLBACK_CHAPTERS } from './pie-jokes.mjs?v=2026_12_03.A';
+import { meet as meetCallback, saving as callbacksSaving, wordsOf as callbackWords, callbackStage, jokeDeed, QUOTED as CALLBACK_CHAPTERS } from './pie-jokes.mjs?v=2026_12_04.I';
 import { SEASONS, SEASON_KINDS, SEASON_SAYS, SEASON_EXTRAS, openSeason, standing as seasonStanding, take as takeSeason, receive as receiveKept, keptProblems } from './pie-seasons.mjs?v=2026_12_03.A';
 import { orderAsRead } from '../modules/wish-kitchen.mjs?v=2026_12_03.A';
 import { initLive, GIFT_ART, BOON_ROSE, liveFound, markLiveFound } from './pie-live.mjs?v=2026_11_13.A';
@@ -746,7 +746,14 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
   /* Where the book has the two pies in one room, the lanes let the second answer the first, a bar later and far off. */
   const SHARED_ROOMS = new Set([6, 10, 12]);
   const THEME_OF = Object.freeze({ boon: 'boonwap', bane: 'banewap' });
-  const CHAPTER_THEME = Object.freeze({ genie: 'genie', clowns: 'clown', hall: 'bonewap', thursday: 'ants', porter: 'porter' });
+  const CHAPTER_THEME = Object.freeze({
+    boof: 'boof', echo: 'boof', genie: 'genie', council: 'banewap', rift: 'genie',
+    clowns: 'clown', oath: 'boof', well: 'genie', honks: 'clown', hall: 'bonewap',
+    bloom: 'boonwap', rivers: 'boof', door: 'bonewap', thursday: 'ants', porter: 'porter',
+    scullery: 'washer', pavilion: 'clerk', belfry: 'clown', glazier: 'glazier',
+    canal: 'lockkeeper', cobble: 'boof', chute: 'porter', night_school: 'clem',
+    shutters: 'clerk', vault: 'baker', feast: 'boonwap'
+  });
   const heardTheme = (who) => { if (run && !run.heardThemes.includes(who)) run.heardThemes.push(who); };
   const voiced = (who, pan = 0, opts = {}) => {
     if (!record.sound) return;
@@ -780,7 +787,10 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
         if (keepFoundWay(run.chapter)) {
           showToast(`~way found · Chapter ${run.chapter}`, `You moved through this room the chapter's own way (${wayTracker.verbs.join(' ')}).`, 4600, 'wonder', 2);
         }
+        if (record.sound) playTone('response', 'just_right', 0, 0);
         run.tags.push({ x: run.x, y: run.y - 68, t: 0, text: stepRes.label });
+      } else if (stepRes.matched) {
+        if (record.sound) playTone('response', 'way_hit', 0, 0.2);
       } else if (stepRes.nearMiss && stepRes.label) {
         run.tags.push({ x: run.x, y: run.y - 54, t: 0, text: stepRes.label });
       }
@@ -1395,6 +1405,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
    * carrier. The deed is said the first two times a carry; after that the face is enough. The reactions trial. */
   const standingBy = () => [...new Set(run.things.filter((t) => !t.wapped && t.y > 0 && t.y < run.y + 20 && (t.kind === 'clown' || t.kind === 'mime' || t.kind === 'clerk')).map((t) => t.kind)), ...(run.boof ? ['boof'] : []), ...(run.boon ? ['boon'] : []), ...(run.bane ? ['bane'] : [])];
   function react(moment) {
+    if ((moment.startsWith('take:') || moment.startsWith('end:')) && callbackSaid(moment)) return true;
     if (!reactionsOn() || !run) return false;
     run.reacted = run.reacted || {};
     record.reactions = record.reactions || {};
@@ -1414,6 +1425,11 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
   const callbacksOn = () => switchOn('callbacks');
   const callbackChapters = {};
   let callbackChaptersAsked = false;
+  function primeCallbackChapters() {
+    if (callbackChaptersAsked || !callbacksOn()) return;
+    callbackChaptersAsked = true;
+    CALLBACK_CHAPTERS.forEach((n) => fetch(`/book/content/chapters/${pad2(n)}.json`).then((res) => (res.ok ? res.json() : null)).then((data) => { if (data) callbackChapters[n] = data; }).catch(() => {}));
+  }
   const callbackAt = () => ({ carrier: run.carrier.id, heard: readStore(HEARD_KEY), counts: (run.callbacks ||= { counts: {}, landed: [], said: [] }).counts });
   function callbacksHeld() {
     if (!callbacksOn() || !run) return [];
@@ -1421,13 +1437,11 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
   }
   function callbackSaid(moment) {
     if (!callbacksOn() || !run) return false;
-    if (!callbackChaptersAsked) {
-      callbackChaptersAsked = true;
-      CALLBACK_CHAPTERS.forEach((n) => fetch(`/book/content/chapters/${pad2(n)}.json`).then((res) => (res.ok ? res.json() : null)).then((data) => { if (data) callbackChapters[n] = data; }).catch(() => {}));
-    }
+    primeCallbackChapters();
     const due = meetCallback(moment, callbackAt());
     if (!due) return false;
     const trope = tropeById.get(due.rule.crosses);
+    const beatStage = callbackStage(due);
     if (due.last) {
       run.callbacks.landed.push(due.rule.id);
       keepDeeds(run.chapter, { [jokeDeed(due.rule)]: 1 });
@@ -1436,9 +1450,17 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     const said = callbackWords(due.beat, { reactions: REACTIONS, chapters: callbackChapters, moment });
     if (!said) return false;   // its words not yet to hand (a chapter still on its way): the lanes answer as they would
     run.callbacks.said.push(said.words);
-    const who =said.who === 'carrier' || said.who === 'any' ? run.carrier.id : said.who;
+    const who = said.who === 'carrier' || said.who === 'any' ? run.carrier.id : said.who;
     if (CHARACTERS[who]) meanwhile(who, said.mood, '');
-    showToast(CHARACTERS[who] ? `Meanwhile, ${shortName(who)}` : `${trope?.sigil || ''} ${trope?.name || ''}`.trim(), said.words, 3200, 'flour', 1, 'note');
+    if (record.sound) playTone('callback', { stage: beatStage.stage, step: beatStage.step, count: beatStage.count, sign: beatStage.sign }, 0, due.last ? 0 : 0.2);
+    if (due.last) {
+      run.tags.push({ x: run.x, y: run.y - 64, t: 0, text: `${trope?.sigil || '!'} ${beatStage.label.toUpperCase()}` });
+      spawnRing(run.x, run.y - 16, 26, beatStage.sign === 'boon' ? colors.gold : colors.berry, 0.45);
+    } else {
+      run.tags.push({ x: run.x, y: run.y - 52, t: 0, text: `${beatStage.step}/${beatStage.count}` });
+    }
+    const head = CHARACTERS[who] ? `Meanwhile, ${shortName(who)} · ${beatStage.label}` : `${trope?.sigil || ''} ${trope?.name || ''} · ${beatStage.label}`.trim();
+    showToast(head, said.words, due.last ? 3800 : 3200, 'flour', 1, 'note');
     return true;
   }
   /* What someone remembers of you (characters.mjs remembers, from the deeds every chapter carried keeps), told once
@@ -3449,6 +3471,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     // A chapter carried to its end closes with a cadence in its own key, by how it went; the next one's motif waits for it.
     const cadence = closed && record.sound ? chapterCadence(closed) : 0;
     const placeHeard = applyChapterScore(n, cadence);
+    primeCallbackChapters();
     setAmbience(placeHeard && record.sound ? placeHeard.acoustic.ambience : null);
     if (record.sound) chapterIncipit(cadence);
     // Themes wait for the chapter's own tune: who is carrying, the first time, and whose chapter this is.
@@ -3458,6 +3481,10 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
         if (!run || state !== 'running') return;
         if (first && characterTheme(run.carrier.id, 0)) heardTheme(run.carrier.id);
         else if (theme && characterTheme(theme, 0)) heardTheme(theme);
+        else if (theme) {
+          playTone('theme_flourish', { who: theme, chapter: n, event: 'enter' });
+          heardTheme(theme);
+        }
       }, (cadence + 2.6) * 1000);
     }
     run.prevScene = run.sceneId;

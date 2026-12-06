@@ -90,7 +90,7 @@
   material: "flour 2, glass 2, ink 1, oak 1"
   container: "passage 2, window 2, gathering 1, room 1"
   cast: "bonewap 1, boof 1, porter 1"
-  tropes: "exactly-one floating-title plain-lines records"
+  tropes: "exactly-one floating-title plain-lines forgiving-glass records"
   wonders_echoed: "pane-snails bonk-kiln dent-lanterns chime-gutters lamp-ladders brace-boxes listening-mallet rail-pins glassing-press pane-faces moonrun write-it-before-you-argue-it glass-over-never-scrape one-shard-at-a-time chalk-is-cheaper-than-oak keep-the-morning bridge-receipts"
   %title_on_page: 1
   %biome_on_page: 0.57

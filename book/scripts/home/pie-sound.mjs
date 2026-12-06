@@ -14,7 +14,7 @@ import { acousticEffectPlan, acousticPositionPlan, motifMemoryPlan } from '../mo
 import { soften, takeSense } from './pie/tune/personality.mjs';
 import {
   ROOTS, PULSES, MAJOR, MINOR, JAZZ_MAJOR, DORIAN, OPEN, COLOURS, JAZZ, FALLS, RAISES,
-  colourPlan, LEVEL_CELLS, debtPc, offDebt, foreshadowDegree, foreshadowPlan, chapterArcPlan, harmonicBridgePlan,
+  colourPlan, LEVEL_CELLS, debtPc, offDebt, foreshadowDegree, foreshadowPlan, chapterArcPlan, chapterCadencePlan, harmonicBridgePlan,
   FIELD_PITCH_SEMITONES, FIELD_DOUBLING_WALK, FIELD_TRIADS, FIELD_QUARTETS, fieldChapterPlan, callAnswerTimingPlan
 } from './pie/audio/harmony.mjs';
 import {
@@ -25,7 +25,7 @@ import {
   TEXTURES, boardStepPlan, trickPlan, powerStoryPlan, obstacleStoryPlan,
   wonderSyntaxPlan, easterEggPlan, themeFlourishPlan, characterArcPlan, composePhraseVariation,
   temporalThemePlan, tropeChallengePlan, piApproximationPlan, characterCounterpointPlan, chapterIncipitPlan,
-  responseGrammarPlan, companionAcousticPlan, carrierRhythmSignature,
+  callbackCuePlan, responseGrammarPlan, companionAcousticPlan, carrierRhythmSignature,
   registerWonderSyntax, registerThemeFlourish
 } from './pie/audio/story-plans.mjs';
 import {
@@ -39,14 +39,14 @@ import {
 
 export {
   acousticEffectPlan, acousticPositionPlan, motifMemoryPlan,
-  colourPlan, LEVEL_CELLS, chapterArcPlan, foreshadowDegree, foreshadowPlan, harmonicBridgePlan,
+  colourPlan, LEVEL_CELLS, chapterArcPlan, chapterCadencePlan, foreshadowDegree, foreshadowPlan, harmonicBridgePlan,
   FIELD_PITCH_SEMITONES, FIELD_DOUBLING_WALK, FIELD_TRIADS, FIELD_QUARTETS, fieldChapterPlan, callAnswerTimingPlan,
   JAZZ_STYLES, JAZZ_LEANS, registerJazzStyle, registerJazzLean, jazzStyleFor,
   inflectGesture, compVoicingPlan, walkingBassPlan, densityDuckFactor, jazzPhrasePlan, beatPocketPlan,
   TEXTURES, boardStepPlan, trickPlan, powerStoryPlan, obstacleStoryPlan,
   wonderSyntaxPlan, easterEggPlan, themeFlourishPlan, characterArcPlan, composePhraseVariation,
   temporalThemePlan, tropeChallengePlan, piApproximationPlan, characterCounterpointPlan, chapterIncipitPlan,
-  responseGrammarPlan, companionAcousticPlan, carrierRhythmSignature,
+  callbackCuePlan, responseGrammarPlan, companionAcousticPlan, carrierRhythmSignature,
   registerWonderSyntax, registerThemeFlourish,
   roomPlan, SCORED_SHELVES, shelfColorParams, stingPlan, STING_GAP, admitSting,
   TROPE_STAGES, tropeShape, motifPlan, cadencePlan, ambiencePlan, placePlan, materialPlan,
@@ -450,7 +450,7 @@ export function setSoundMood({ muffled = false, thin = false } = {}) {
 /* ─── Ear fatigue, spatial outlets & synth kit ───────────────────────── */
 
 const HALF_LIFE = 1.2;
-const TIRES = Object.freeze({ step: 1.3, land: 1, flour: 1, throw: 0.9, hop: 0.7, knock: 0.7, catch: 0.6, deft: 0.6, glass: 0.5, post: 0.5, ramp: 0.5, wap: 0.45, 'land-pulse': 0.35, 'near:berry': 1.6, 'near:boneberry': 1.6, trick: 0.45, power_story: 0.5, story_pass: 1.2, furrow: 0.65, splash: 0.7, easter_egg: 0.3, theme_flourish: 0.4 });
+const TIRES = Object.freeze({ step: 1.3, land: 1, flour: 1, throw: 0.9, hop: 0.7, knock: 0.7, catch: 0.6, deft: 0.6, glass: 0.5, post: 0.5, ramp: 0.5, wap: 0.45, 'land-pulse': 0.35, 'near:berry': 1.6, 'near:boneberry': 1.6, trick: 0.45, power_story: 0.5, story_pass: 1.2, furrow: 0.65, splash: 0.7, easter_egg: 0.3, theme_flourish: 0.4, callback: 0.35, response: 0.45 });
 const heard = new Map();
 
 function hear(kind, now) {
@@ -468,9 +468,9 @@ const AIR = Object.freeze({
   haggle: 0.22, coin: 0.35, pocket: 0.14, poise: 0.32, pantry: 0.38, recipe: 0.4,
   rose: 0.45, gift: 0.4, anthill: 0.08, brush: 0.15,
   trick: 0.28, power_story: 0.36, story_pass: 0.24, furrow: 0.22, splash: 0.14,
-  easter_egg: 0.52, theme_flourish: 0.38
+  easter_egg: 0.52, theme_flourish: 0.38, callback: 0.34, response: 0.24
 });
-const SONG = Object.freeze({ catch: 0.2, deft: 0.14, glass: 0.3, post: 0.2, berry: 0.26, sweet: 0.28, share: 0.2, wonder: 0.34, poise: 0.22, pantry: 0.28, recipe: 0.26, trick: 0.22, power_story: 0.28, story_pass: 0.16, furrow: 0.14, easter_egg: 0.32, theme_flourish: 0.22 });
+const SONG = Object.freeze({ catch: 0.2, deft: 0.14, glass: 0.3, post: 0.2, berry: 0.26, sweet: 0.28, share: 0.2, wonder: 0.34, poise: 0.22, pantry: 0.28, recipe: 0.26, trick: 0.22, power_story: 0.28, story_pass: 0.16, furrow: 0.14, easter_egg: 0.32, theme_flourish: 0.22, callback: 0.2, response: 0.14 });
 
 const outletAcoustics = new WeakMap();
 const buffers = createBufferBank(() => audio);
@@ -822,9 +822,11 @@ export function rhythmHit({ voice = 'tock', strong = false, level = 1, whisper =
     const heat = hear(`${whisper ? 'whisper' : 'groove'}:${voice}:${interlock}`, t);
     if (heat === null) return;
     const lift = whisper ? 0.55 : clamp(0.54 + pad.momentum / 12, 0.54, 1.05);
+    const landGain = musical.layers?.land ?? 1;
+    if (landGain <= 0.01) return;
     const stepPan = pan + (interlock === 'answer' ? 0.22 : interlock === 'complement' ? -0.18 : 0) + ((step % 4) - 1.5) * 0.04;
     const k = kit(outlet(heat * 0.28, { depth: whisper ? 0.55 : 0.14, air: whisper ? 0.55 : 0.22 }), t, clamp(stepPan + jitter(0.05), -0.85, 0.85));
-    rhythmVoice(k, voice, strong, level * lift * (strong ? 1 : 0.74) * placeInBar(step), 0, { step, interlock });
+    rhythmVoice(k, voice, strong, level * lift * landGain * (strong ? 1 : 0.74) * placeInBar(step), 0, { step, interlock });
   } catch { /* kept silently */ }
 }
 
@@ -877,6 +879,8 @@ export function landPulse({ step = 0, bar = 0, in: wait = 0, progress = 0, wobbl
   try {
     if (![0, 2, 4, 6, 7, 8, 10, 12, 14, 15].includes(step)) return;
     if (!audio || audio.state !== 'running') return;
+    const landGain = musical.layers?.land ?? 1;
+    if (landGain <= 0.01) return;
     pulseSeen = audio.currentTime;
     const t = audioNow() + 0.005 + clamp(Number(wait) || 0, 0, 0.5);
     if (t < sound.rest) return;
@@ -969,12 +973,13 @@ export function landPulse({ step = 0, bar = 0, in: wait = 0, progress = 0, wobbl
       } else k.tone('sine', hz(halfBass), 0, 0.2, 0.02 * (stage >= 2 ? 1 : 0.75) * arc.volMul, 0, { attack: 0.014, cents: 0 });
       if (stage >= 2 && (arc.motifDeg != null || jz?.motif)) {
         const phrase = jz?.motif?.events || [{ semi: sound.motif?.[arc.motifDeg % (sound.motif?.length || 1)] ?? sungTone(arc.motifDeg), at: 0, dur: 0.9, accent: 1 }];
+        const motifVoice = arc.leadVoice && arc.leadVoice !== 'honk' && k[arc.leadVoice] ? k[arc.leadVoice] : k.kalimba;
         phrase.forEach((event, idx) => {
           const degSemi = fallen(event.semi) + 12;
           const at = (jz?.layback || 0) + event.at * sixteenth();
-          const vol = (0.012 + event.accent * 0.005) * duck.compGain;
+          const vol = (0.012 + event.accent * 0.005) * duck.compGain * landGain;
           if (jz?.enclosure && idx === phrase.length - 1) k.vibes(hz(degSemi + 1), 0.07, vol * 0.7, Math.max(0, at - sixteenth() * 0.5), -0.1);
-          k.kalimba(hz(degSemi), Math.max(0.08, event.dur * sixteenth()), vol, at, (idx - 1) * 0.1);
+          motifVoice(hz(degSemi), Math.max(0.08, event.dur * sixteenth()), vol, at, (idx - 1) * 0.1);
         });
       }
       return;
@@ -1226,41 +1231,44 @@ export function chapterCadence(outcome = 'carried') {
     if (!audio || audio.state !== 'running') return 0;
     const t = audio.currentTime + 0.01;
     const at = pulseFrom(t, 0.06);
-    const home = at(4);
-    if (sound.field && sound.endsOnRest) {
+    const plan = chapterCadencePlan({
+      chapter: sound.chapter,
+      outcome,
+      jazz: sound.jazz,
+      minor: sound.minor,
+      open: sound.open,
+      field: sound.field,
+      endsOnRest: sound.endsOnRest
+    });
+    const home = at(plan.tailSteps);
+    if (plan.restOnly) {
       sound.rest = Math.max(sound.rest, t + home);
       hushPad(t);
       return home;
     }
     const k = kit(outlet(0, { air: 0.4, song: 0.18 }), t, 0);
-    (sound.minor || sound.open ? [7, 10] : [7, 9]).forEach((semi, i) => k.marimba(hz(semi), 0.24, 0.042, at(i * 2), (i - 0.5) * 0.2));
-    k.tone('sine', hz(-17), 0, 0.34, 0.045, at(0), { attack: 0.012, cents: 0 });
+    const stepGap = plan.approachSemis.length >= 3 ? 1 : 2;
+    plan.approachSemis.forEach((semi, i) => k.marimba(hz(semi), 0.24, 0.042, at(i * stepGap), (i - (plan.approachSemis.length - 1) / 2) * 0.2));
+    k.tone('sine', hz(plan.approachBass), 0, 0.34, 0.045, at(0), { attack: 0.012, cents: 0 });
+    const homePlay = k[plan.homeVoice] || k.celesta;
     if (sound.jazz) {
       k.uprightBass(hz(-10), 0.26, 0.044, at(0));
       [5, 9, 12].forEach((semi, i) => k.vibes(hz(fallen(semi)), 0.24, 0.02, at(0) + i * 0.012, (i - 1) * 0.14));
-      k.uprightBass(hz(-17), 0.28, 0.046, at(2));
+      k.uprightBass(hz(plan.approachBass), 0.28, 0.046, at(2));
       [5, 8, 11].forEach((semi, i) => k.vibes(hz(semi), 0.26, 0.022, at(2) + i * 0.012, (i - 1) * 0.14));
-      if (outcome === 'won') {
-        k.uprightBass(hz(-16), 0.72, 0.048, home);
-        [12, 15, 19].forEach((semi, i) => k.vibes(hz(semi), 0.8, 0.024, home + i * 0.018, (i - 1) * 0.15));
-      } else if (outcome === 'back') {
-        k.uprightBass(hz(-12), 0.75, 0.05, home);
-        [11, 14, 16, 19].forEach((semi, i) => k.celesta(hz(semi), i === 3 ? 0.95 : 0.55, 0.026, home + i * sixteenth() * 0.45, (i - 1.5) * 0.16));
-      } else if (outcome === 'held' || sound.minor) {
-        k.uprightBass(hz(-12), 0.7, 0.048, home);
-        [9, 14, 15].forEach((semi, i) => k.vibes(hz(semi), 0.72, 0.024, home + i * 0.018, (i - 1) * 0.14));
-      } else {
-        k.uprightBass(hz(-12), 0.75, 0.05, home);
-        [11, 14, 16].forEach((semi, i) => k.vibes(hz(semi), 0.82, 0.026, home + i * 0.018, (i - 1) * 0.14));
-      }
-      return home + sixteenth() * 4;
+      k.uprightBass(hz(plan.homeBass), 0.75, 0.05, home);
+      const roll = plan.outcome === 'back' ? sixteenth() * 0.45 : 0.018;
+      plan.homeSemis.forEach((semi, i, all) => homePlay(hz(semi), i === all.length - 1 ? 0.9 : 0.72, 0.025, home + i * roll, (i - (all.length - 1) / 2) * 0.15));
+      return home + sixteenth() * plan.tailSteps;
     }
-    const bass = (semi) => k.tone('sine', hz(semi), 0, 0.7, 0.05, home, { attack: 0.015, cents: 0 });
-    if (outcome === 'won') { bass(-15); k.vibes(hz(12), 0.8, 0.036, home); }
-    else if (outcome === 'back') { bass(-12); [12, 16, 19].forEach((semi, i) => k.celesta(hz(semi), i === 2 ? 0.9 : 0.5, 0.036, home + i * sixteenth() * 0.5, (i - 1) * 0.18)); }
-    else if (outcome === 'held') { bass(-12); k.marimba(hz(12), 0.5, 0.04, home, -0.1); k.marimba(hz(15), 0.5, 0.03, home, 0.1); }
-    else { bass(-12); k.celesta(hz(12), 0.7, 0.04, home, -0.12); k.celesta(hz(sound.minor ? 15 : sound.open ? 17 : 16), 0.7, 0.03, home, 0.12); }
-    return home + sixteenth() * 4;
+    k.tone('sine', hz(plan.homeBass), 0, 0.7, 0.05, home, { attack: 0.015, cents: 0 });
+    const spreadGap = plan.outcome === 'back' ? sixteenth() * 0.5 : 0;
+    plan.homeSemis.forEach((semi, i, all) => {
+      const dur = i === all.length - 1 ? 0.8 : 0.55;
+      const vol = i === 0 ? 0.04 : 0.032;
+      homePlay(hz(semi), dur, vol, home + i * spreadGap, (i - (all.length - 1) / 2) * 0.16);
+    });
+    return home + sixteenth() * plan.tailSteps;
   } catch { return 0; }
 }
 
@@ -1272,9 +1280,11 @@ export function chapterIncipit(wait = 0) {
     const s = sixteenth();
     const k = kit(outlet(0, { air: 0.45, depth: 0.25, song: 0.2 }), t, 0);
     const inc = chapterIncipitPlan(sound.chapter, sound.motif, { jazz: sound.jazz, minor: sound.minor, open: sound.open });
-    inc.notes.forEach((note) => {
-      const semi = note.voice === 'musicBox' ? fallen(note.semi || 0) : note.semi || 0;
-      k[note.voice](hz(semi), note.dur, note.vol, note.at * s, note.side || 0);
+    inc.notes.forEach((note, idx, all) => {
+      const isMelody = idx > 0 && idx < all.length - 1;
+      const semi = isMelody ? fallen(note.semi || 0) : note.semi || 0;
+      const play = k[note.voice] || k.musicBox;
+      play(hz(semi), note.dur, note.vol, note.at * s, note.side || 0);
     });
   } catch { /* chapter begins all the same */ }
 }
@@ -1534,8 +1544,11 @@ export function wapSound(combo = 1, pan = 0, depth = 0, { recipe = '', perfect =
     const pulse = pulseFrom(t, 0.15);
     const first = pulse(0);
     const delight = texture === 'pillow' ? (f, d, v, at, p) => marimba(f, d * 2, v * 0.6, at, p) : honk;
-    delight(hz(sungTone(2 + step)), 0.1, 0.09, first, -0.08);
-    delight(hz(sungTone(3 + step)), 0.12, 0.1, pulse(1), 0.08);
+    const clownGain = musical.layers?.clowns ?? 1;
+    if (clownGain > 0.01) {
+      delight(hz(sungTone(2 + step)), 0.1, 0.09 * clownGain, first, -0.08);
+      delight(hz(sungTone(3 + step)), 0.12, 0.1 * clownGain, pulse(1), 0.08);
+    }
     if (step >= 1) tone('sine', hz(sound.minor ? 3 : sound.open ? 5 : 4), 0, 0.18, 0.03, first, { attack: 0.012, cents: 0 });
     if (step >= 3) celesta(hz(harmony.pcs[harmony.pcs.length - 1] + 12), 0.26, 0.016, pulse(1));
     if (recipe === 'set_jam' || recipe === 'royal') vibes(hz(sungTone(4) + 12), 0.36, 0.022, first, 0.15);
@@ -1591,7 +1604,7 @@ export function playTone(kind, param = 1, pan = 0, depth = 0) {
     if (heat === null) return;
     const role = ['step', 'climb', 'bump', 'slide'].includes(kind)
       ? 'step'
-      : ['catch', 'deft', 'berry', 'sweet', 'pantry', 'recipe', 'poise', 'aim', 'story_word', 'story_mark', 'story_feed', 'story_ask', 'room_cast', 'trick', 'power_story', 'story_pass', 'furrow', 'easter_egg', 'theme_flourish'].includes(kind)
+      : ['catch', 'deft', 'berry', 'sweet', 'pantry', 'recipe', 'poise', 'aim', 'story_word', 'story_mark', 'story_feed', 'story_ask', 'room_cast', 'trick', 'power_story', 'story_pass', 'furrow', 'easter_egg', 'theme_flourish', 'callback', 'response'].includes(kind)
         ? 'music'
         : 'fx';
     const kitMap = kit(outlet(heat, { depth, air: AIR[kind] ?? 0.2, song: SONG[kind] || 0, role }), t, pan + jitter(0.04));
@@ -1910,6 +1923,18 @@ export function playTone(kind, param = 1, pan = 0, depth = 0) {
         const plan = typeof param === 'object' ? param : null;
         const heardPlan = soften(plan, musical.ear);
         if (heardPlan?.notes?.length) renderNotes(heardPlan.notes, 0, heardPlan.lean || 'poised_69');
+        break;
+      }
+      case 'callback': {
+        const info = typeof param === 'object' && param ? param : { stage: String(param || 'setup') };
+        const plan = soften(callbackCuePlan(info), musical.ear);
+        if (plan?.notes?.length) renderNotes(plan.notes, info.stage === 'payoff' ? 0 : answer, plan.lean || 'poised_69');
+        break;
+      }
+      case 'response': {
+        const eventKind = typeof param === 'string' ? param : (param?.event || 'way_hit');
+        const plan = soften(responseGrammarPlan(eventKind), musical.ear);
+        if (plan?.notes?.length) renderNotes(plan.notes, 0, 'poised_69');
         break;
       }
       default: break;

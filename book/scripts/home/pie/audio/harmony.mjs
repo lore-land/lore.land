@@ -80,28 +80,36 @@ export function colourPlan(sigil, { jazz = false, minor = false, open = false } 
   return { sigil: table[sigil] ? sigil : '.', bass: fall(colour.bass), pcs, sung, scale: [...scale] };
 }
 
-/** @typedef {{ id: string, bridge?: string, comp?: string, harmony?: string, turnaround?: string, rising?: string, guide?: string }} LevelCell */
+/** @typedef {{ id: string, bridge?: string, comp?: string, harmony?: string, turnaround?: string, rising?: string, guide?: string, leadVoice?: 'marimba' | 'kalimba' | 'vibes' | 'celesta' | 'musicBox' | 'honk' }} LevelCell */
 
-/** One cell of the shared form, per chapter, taken from `.spw/runtime/pie-levels.spw`. @type {Readonly<Record<number, Readonly<LevelCell>>>} */
+/** One cell of the shared form, per chapter (all 26 chapters), taken from `.spw/runtime/pie-levels.spw`. @type {Readonly<Record<number, Readonly<LevelCell>>>} */
 export const LEVEL_CELLS = Object.freeze({
-  2: Object.freeze({ id: 'late_echo', bridge: 'backdoor' }),
-  6: Object.freeze({ id: 'threes', comp: 'charleston' }),
-  7: Object.freeze({ id: 'uneven_oath', harmony: 'swing_only' }),
-  9: Object.freeze({ id: 'missing_ninth', turnaround: 'withhold' }),
-  10: Object.freeze({ id: 'three_in_four', rising: 'pedal' }),
-  11: Object.freeze({ id: 'early_bloom', guide: 'anticipate' }),
-  12: Object.freeze({ id: 'two_currents', rising: 'complement' }),
-  14: Object.freeze({ id: 'one_beat', turnaround: 'single' }),
-  15: Object.freeze({ id: 'three_knocks', turnaround: 'tries' }),
-  16: Object.freeze({ id: 'scullery_rinse', bridge: 'backdoor' }),
-  17: Object.freeze({ id: 'unasked_stamp', harmony: 'swing_only' }),
-  18: Object.freeze({ id: 'flour_hush', turnaround: 'single' }),
-  19: Object.freeze({ id: 'snail_clear', comp: 'charleston' }),
-  20: Object.freeze({ id: 'every_third_chime', rising: 'complement' }),
-  22: Object.freeze({ id: 'copper_drop', guide: 'anticipate' }),
-  23: Object.freeze({ id: 'night_dividers', rising: 'pedal' }),
-  25: Object.freeze({ id: 'hearth_vent', comp: 'charleston' }),
-  26: Object.freeze({ id: 'uneven_slice', turnaround: 'tries' })
+  1: Object.freeze({ id: 'torch_march', leadVoice: 'marimba' }),
+  2: Object.freeze({ id: 'late_echo', bridge: 'backdoor', leadVoice: 'kalimba' }),
+  3: Object.freeze({ id: 'sand_signals', rising: 'complement', leadVoice: 'kalimba' }),
+  4: Object.freeze({ id: 'crosswind_gusts', comp: 'charleston', leadVoice: 'kalimba' }),
+  5: Object.freeze({ id: 'quiet_rift', turnaround: 'withhold', leadVoice: 'marimba' }),
+  6: Object.freeze({ id: 'threes', comp: 'charleston', leadVoice: 'celesta' }),
+  7: Object.freeze({ id: 'uneven_oath', harmony: 'swing_only', leadVoice: 'vibes' }),
+  8: Object.freeze({ id: 'well_drips', rising: 'pedal', leadVoice: 'vibes' }),
+  9: Object.freeze({ id: 'missing_ninth', turnaround: 'withhold', leadVoice: 'honk' }),
+  10: Object.freeze({ id: 'three_in_four', rising: 'pedal', leadVoice: 'marimba' }),
+  11: Object.freeze({ id: 'early_bloom', guide: 'anticipate', leadVoice: 'musicBox' }),
+  12: Object.freeze({ id: 'two_currents', rising: 'complement', leadVoice: 'kalimba' }),
+  13: Object.freeze({ id: 'shell_door', guide: 'anticipate', leadVoice: 'vibes' }),
+  14: Object.freeze({ id: 'one_beat', turnaround: 'single', leadVoice: 'celesta' }),
+  15: Object.freeze({ id: 'three_knocks', turnaround: 'tries', leadVoice: 'marimba' }),
+  16: Object.freeze({ id: 'scullery_rinse', bridge: 'backdoor', leadVoice: 'vibes' }),
+  17: Object.freeze({ id: 'unasked_stamp', harmony: 'swing_only', leadVoice: 'kalimba' }),
+  18: Object.freeze({ id: 'flour_hush', turnaround: 'single', leadVoice: 'musicBox' }),
+  19: Object.freeze({ id: 'snail_clear', comp: 'charleston', leadVoice: 'celesta' }),
+  20: Object.freeze({ id: 'every_third_chime', rising: 'complement', leadVoice: 'kalimba' }),
+  21: Object.freeze({ id: 'fourteen_inches', comp: 'charleston', leadVoice: 'marimba' }),
+  22: Object.freeze({ id: 'copper_drop', guide: 'anticipate', leadVoice: 'celesta' }),
+  23: Object.freeze({ id: 'night_dividers', rising: 'pedal', leadVoice: 'vibes' }),
+  24: Object.freeze({ id: 'four_shutters', rising: 'complement', leadVoice: 'celesta' }),
+  25: Object.freeze({ id: 'hearth_vent', comp: 'charleston', leadVoice: 'marimba' }),
+  26: Object.freeze({ id: 'uneven_slice', turnaround: 'tries', leadVoice: 'honk' })
 });
 
 /** A foreshadow's parked scale degrees (never the root). */
@@ -210,6 +218,7 @@ export function chapterArcPlan({ progress = 0, bar = 0, step = 0, stage = 1, cha
     harmonyRole,
     motifDeg,
     cell: cell?.id || '',
+    leadVoice: cell?.leadVoice || 'kalimba',
     pedalHolds,
     withhold,
     single,
@@ -217,6 +226,109 @@ export function chapterArcPlan({ progress = 0, bar = 0, step = 0, stage = 1, cha
     complement,
     anticipate,
     volMul: movement === 'turnaround' ? 1.15 : movement === 'bridge' ? 1.08 : 1
+  };
+}
+
+/**
+ * Per-chapter closing cadence plan (speaker-free): honours each chapter's LEVEL_CELLS character
+ * (withheld ninths hang open on V, kept Thursdays close on one spare beat, backdoor chapters step
+ * through bVII, three-knock chapters knock three times into home) and GF(13) field zero-rests.
+ * @param {{ chapter?: number, outcome?: string, jazz?: boolean, minor?: boolean, open?: boolean, field?: boolean, endsOnRest?: boolean }} [opts]
+ */
+export function chapterCadencePlan({ chapter = 1, outcome = 'carried', jazz = false, minor = false, open = false, field = false, endsOnRest = false } = {}) {
+  const ch = clamp(Math.round(Number(chapter) || 1), 1, 26);
+  const cell = LEVEL_CELLS[ch] || null;
+  const leadVoice = cell?.leadVoice || 'celesta';
+  const cleanOutcome = ['won', 'back', 'held', 'carried'].includes(outcome) ? outcome : 'carried';
+  if (field && endsOnRest) {
+    return {
+      chapter: ch,
+      cell: cell?.id || '',
+      outcome: cleanOutcome,
+      restOnly: true,
+      leadVoice,
+      approachBass: -17,
+      approachSemis: /** @type {number[]} */ ([]),
+      homeBass: -12,
+      homeSemis: /** @type {number[]} */ ([]),
+      homeVoice: leadVoice,
+      tailSteps: 4
+    };
+  }
+  const approachBass = cell?.bridge === 'backdoor' ? -14 : -17;
+  const approachSemis = cell?.turnaround === 'single'
+    ? [7]
+    : cell?.turnaround === 'tries'
+      ? [2, 7, 5]
+      : cell?.bridge === 'backdoor'
+        ? [10, 14]
+        : (minor || open ? [7, 10] : [7, 9]);
+  if (cleanOutcome === 'won') {
+    return {
+      chapter: ch, cell: cell?.id || '', outcome: cleanOutcome, restOnly: false, leadVoice,
+      approachBass, approachSemis,
+      homeBass: jazz ? -16 : -15,
+      homeSemis: jazz ? [12, 15, 19] : [12],
+      homeVoice: 'vibes',
+      tailSteps: 4
+    };
+  }
+  if (cleanOutcome === 'back') {
+    return {
+      chapter: ch, cell: cell?.id || '', outcome: cleanOutcome, restOnly: false, leadVoice,
+      approachBass, approachSemis,
+      homeBass: -12,
+      homeSemis: jazz ? [11, 14, 16, 19] : [12, 16, 19],
+      homeVoice: 'celesta',
+      tailSteps: 4
+    };
+  }
+  if (cleanOutcome === 'held') {
+    return {
+      chapter: ch, cell: cell?.id || '', outcome: cleanOutcome, restOnly: false, leadVoice,
+      approachBass, approachSemis,
+      homeBass: -12,
+      homeSemis: jazz ? [9, 14, 15] : [12, 15],
+      homeVoice: jazz ? 'vibes' : 'marimba',
+      tailSteps: 4
+    };
+  }
+  // 'carried' — colour the resolution with the chapter's own cell character.
+  if (cell?.turnaround === 'withhold') {
+    return {
+      chapter: ch, cell: cell.id, outcome: cleanOutcome, restOnly: false, leadVoice,
+      approachBass, approachSemis,
+      homeBass: -5,
+      homeSemis: jazz ? [11, 14, 17] : [7, 14],
+      homeVoice: leadVoice === 'honk' ? 'vibes' : leadVoice,
+      tailSteps: 4
+    };
+  }
+  if (cell?.turnaround === 'single') {
+    return {
+      chapter: ch, cell: cell.id, outcome: cleanOutcome, restOnly: false, leadVoice,
+      approachBass, approachSemis,
+      homeBass: -12,
+      homeSemis: [12],
+      homeVoice: leadVoice,
+      tailSteps: 3
+    };
+  }
+  const homeSemis = jazz
+    ? (minor ? [9, 14, 15] : [11, 14, 16])
+    : [12, minor ? 15 : open ? 17 : 16];
+  return {
+    chapter: ch,
+    cell: cell?.id || '',
+    outcome: cleanOutcome,
+    restOnly: false,
+    leadVoice,
+    approachBass,
+    approachSemis,
+    homeBass: -12,
+    homeSemis,
+    homeVoice: jazz ? 'vibes' : (leadVoice === 'honk' ? 'celesta' : leadVoice),
+    tailSteps: 4
   };
 }
 
