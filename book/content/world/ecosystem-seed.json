@@ -161,6 +161,62 @@
         "table"
       ],
       "presence": null
+    },
+    {
+      "id": "scullery",
+      "card": "Behind the green baize curtain. Plates taller than the meal.",
+      "tint": "steam",
+      "rain": true,
+      "kinds": [
+        "table",
+        "chair",
+        "clerk",
+        "dividers",
+        "puddle"
+      ],
+      "presence": null
+    },
+    {
+      "id": "belfry",
+      "card": "The bell-tower loft, hushed in white wheat.",
+      "tint": "flour",
+      "rain": false,
+      "kinds": [
+        "sack",
+        "sack",
+        "mime",
+        "post",
+        "pigeon"
+      ],
+      "presence": null
+    },
+    {
+      "id": "canal",
+      "card": "The swollen canal sill. Two springs take turns every third chime.",
+      "tint": "brine",
+      "rain": true,
+      "kinds": [
+        "ditch",
+        "puddle",
+        "mime",
+        "beaver",
+        "post"
+      ],
+      "presence": null
+    },
+    {
+      "id": "bakehouse",
+      "card": "Under one brick vault. Oak embers and forty polite clowns.",
+      "tint": "hearth",
+      "rain": false,
+      "kinds": [
+        "sack",
+        "table",
+        "mime",
+        "dividers",
+        "chair"
+      ],
+      "presence": "boon"
     }
   ],
   "recipes": [
@@ -5428,8 +5484,8 @@
       "period": "winter",
       "wordCount": 3015,
       "href": "/book/chapter/16/",
-      "pieScene": "table",
-      "pieDoor": "/pie/?scene=table&chapter=16",
+      "pieScene": "scullery",
+      "pieDoor": "/pie/?scene=scullery&chapter=16",
       "chapterRule": {
         "id": "scullery_pace",
         "name": "Scullery Pace",
@@ -5681,8 +5737,8 @@
       "period": "winter",
       "wordCount": 1215,
       "href": "/book/chapter/18/",
-      "pieScene": "lanes",
-      "pieDoor": "/pie/?scene=lanes&chapter=18",
+      "pieScene": "belfry",
+      "pieDoor": "/pie/?scene=belfry&chapter=18",
       "chapterRule": {
         "id": "velvet_hush",
         "name": "Velvet Hush",
@@ -5925,8 +5981,8 @@
       "period": "winter",
       "wordCount": 1373,
       "href": "/book/chapter/20/",
-      "pieScene": "field",
-      "pieDoor": "/pie/?scene=field&chapter=20",
+      "pieScene": "canal",
+      "pieDoor": "/pie/?scene=canal&chapter=20",
       "chapterRule": {
         "id": "third_chime",
         "name": "Every Third Chime",
@@ -6567,8 +6623,8 @@
       "period": "winter",
       "wordCount": 1108,
       "href": "/book/chapter/25/",
-      "pieScene": "plaza",
-      "pieDoor": "/pie/?scene=plaza&chapter=25",
+      "pieScene": "bakehouse",
+      "pieDoor": "/pie/?scene=bakehouse&chapter=25",
       "chapterRule": {
         "id": "open_damper",
         "name": "Open Damper",

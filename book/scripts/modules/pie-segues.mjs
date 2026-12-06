@@ -45,21 +45,21 @@ export const SEGUES = Object.freeze([
   { scene: 'field', chapter: 14, anchor: 'the-hat-above-the-furrow', door: 'Carry the pie through the missing Thursday', place: 'the furrow on Thursday', trope: 'the Thursday nobody kept' },
   { scene: 'gate', chapter: 15, anchor: 'the-parcel-gate', door: 'Carry the pie through the storm', place: 'the parcel gate', trope: 'a gate held open in a storm' },
   { scene: 'table', chapter: 15, find: 'a second place', door: 'Carry the pie to the second place', place: 'the long table', trope: 'a second place, set' },
-  { scene: 'table', chapter: 16, anchor: 'the-brass-place-marker', door: 'Carry the pie to the second place', place: 'the long table and the scullery curtain', trope: 'someone still washing plates behind the frame' },
+  { scene: 'scullery', chapter: 16, anchor: 'the-brass-place-marker', door: 'Carry the pie behind the scullery curtain', place: 'the long table and the scullery curtain', trope: 'someone still washing plates behind the frame' },
   { scene: 'court', chapter: 17, anchor: 'the-checkered-pavilion', door: 'Carry the pie past the inquiry pavilion', place: 'the checkered pavilion', trope: 'answers filed before any question' },
-  { scene: 'lanes', chapter: 18, anchor: 'the-steep-timber-stair', door: 'Carry the pie under the flour-hushed belfry', place: 'the bell-tower lane', trope: 'a bell muffled in white wheat' },
+  { scene: 'belfry', chapter: 18, anchor: 'the-steep-timber-stair', door: 'Carry the pie under the flour-hushed belfry', place: 'the bell-tower loft', trope: 'a bell muffled in white wheat' },
   { scene: 'lanes', chapter: 19, anchor: 'the-glaziers-alley', door: 'Carry the pie down the glaziers’ alley', place: 'the glaziers’ alley', trope: 'unpriced glass cleared by snails' },
-  { scene: 'field', chapter: 20, anchor: 'the-swollen-lock', door: 'Carry the pie across the swollen canal lock', place: 'the canal sill', trope: 'two springs taking turns every third chime' },
+  { scene: 'canal', chapter: 20, anchor: 'the-swollen-lock', door: 'Carry the pie across the swollen canal lock', place: 'the canal sill', trope: 'two springs taking turns every third chime' },
   { scene: 'lanes', chapter: 21, anchor: 'fourteen-inches-up', door: 'Carry the pie at fourteen inches up', place: 'the cobblestone kerb', trope: 'the city read from boot-height' },
   { scene: 'gate', chapter: 22, anchor: 'the-copper-drop', door: 'Carry the pie past the copper parcel chute', place: 'the guild cellar', trope: 'a parcel carried by hand' },
   { scene: 'table', chapter: 23, anchor: 'after-the-lamps-are-lit', door: 'Carry the pie past the night school bench', place: 'the adult night school', trope: 'three widths and an honest sliver' },
   { scene: 'court', chapter: 24, anchor: 'the-partitioned-booth', door: 'Carry the pie past the four masking shutters', place: 'the judging booth', trope: 'two shutters opened at once' },
-  { scene: 'plaza', chapter: 25, anchor: 'under-one-vault', door: 'Carry the pie past the warm bakehouse vault', place: 'the bakehouse vault', trope: 'forty clowns waiting politely outside' },
+  { scene: 'bakehouse', chapter: 25, anchor: 'under-one-vault', door: 'Carry the pie past the warm bakehouse vault', place: 'the bakehouse vault', trope: 'forty clowns waiting politely outside' },
   { scene: 'table', chapter: 26, anchor: 'the-great-table', door: 'Carry the pie along the Great Table', place: 'the Feast of the Uneven Slice', trope: 'exactly one spill to turn the ring' }
 ]);
 
 /** The chapter a bare ?scene= opens on, when `from` names no chapter of that scene. */
-const SCENE_HOME = Object.freeze({ field: 1, lanes: 6, plaza: 6, court: 11, table: 15, gate: 15 });
+const SCENE_HOME = Object.freeze({ field: 1, lanes: 6, plaza: 6, court: 11, table: 15, gate: 15, scullery: 16, belfry: 18, canal: 20, bakehouse: 25 });
 
 const chapterIn = (from) => {
   const found = /\/book\/chapter\/(\d{2})\//.exec(String(from || ''));

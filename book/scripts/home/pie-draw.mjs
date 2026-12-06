@@ -17,8 +17,21 @@ export function initPieDraw({
   /* A place's light: the paper, tinted. Between places, one crosses into the next. */
   const skyFor = (s) => {
     const colors = getColors();
-    const tint = { night: colors.night, bronze: colors.gold, ember: colors.hearth, gold: colors.gold, berry: colors.berry, frost: mix(colors.accent, 'rgb(236, 244, 248)', 0.55) }[s.tint];
-    return [mix(colors.paper, tint, s.tint === 'night' ? 0.32 : 0.16), mix(colors.deep, tint, s.tint === 'night' ? 0.22 : 0.08)];
+    const tint = {
+      night: colors.night,
+      bronze: colors.gold,
+      ember: colors.hearth,
+      gold: colors.gold,
+      berry: colors.berry,
+      frost: mix(colors.accent, 'rgb(236, 244, 248)', 0.55),
+      steam: mix(colors.accent, colors.paper, 0.35),
+      flour: mix(colors.paper, colors.muted, 0.2),
+      brine: mix(colors.accent, colors.night, 0.35),
+      hearth: mix(colors.hearth, colors.gold, 0.45)
+    }[s.tint] || colors.gold;
+    const topMix = s.tint === 'night' ? 0.32 : s.tint === 'hearth' || s.tint === 'brine' ? 0.22 : 0.16;
+    const botMix = s.tint === 'night' ? 0.22 : s.tint === 'hearth' ? 0.14 : 0.08;
+    return [mix(colors.paper, tint, topMix), mix(colors.deep, tint, botMix)];
   };
 
   /* The road's texture, row by row, from one row above the frame's top (above the world, in a filled screen's haze)
@@ -162,6 +175,89 @@ export function initPieDraw({
           ctx.fill();
         }
       }
+    } else if (sceneId === 'scullery') {
+      // Wet slate scullery tiles with cold spring-water shimmer seams & stacked plate rings.
+      const off = scroll % 34;
+      for (let y = roadFrom(34, off); y < board.y0 + board.h; y += 34) {
+        const rowIdx = Math.floor((y - off) / 34);
+        ctx.strokeStyle = stroke;
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        for (let lane = 0; lane < LANES; lane += 1) {
+          const lx = lane * LANE_W;
+          if ((rowIdx + lane) % 2 === 0) {
+            ctx.fillStyle = mix(colors.accent, colors.paper, 0.91);
+            ctx.fillRect(lx + 2, y + 2, LANE_W - 4, 30);
+          }
+          ctx.strokeStyle = stroke;
+          ctx.beginPath(); ctx.moveTo(lx + ((rowIdx % 2) ? LANE_W * 0.5 : 0), y); ctx.lineTo(lx + ((rowIdx % 2) ? LANE_W * 0.5 : 0), y + 34); ctx.stroke();
+          if ((rowIdx + lane) % 3 === 1) {
+            ctx.strokeStyle = mix(colors.accent, colors.paper, 0.72);
+            ctx.beginPath(); ctx.ellipse(lx + LANE_W * 0.5, y + 17, 9, 3.2, 0, 0, Math.PI * 2); ctx.stroke();
+          }
+        }
+      }
+    } else if (sceneId === 'belfry') {
+      // Flour-dusted oak bell-loft planks, drifting wheat motes & shadowed rope line.
+      const off = scroll % 42;
+      ctx.fillStyle = mix(colors.paper, colors.muted, 0.1);
+      ctx.fillRect(0, board.y0, W, board.h);
+      for (let lane = 0; lane < LANES; lane += 1) {
+        const lx = lane * LANE_W;
+        ctx.strokeStyle = stroke;
+        ctx.beginPath(); ctx.moveTo(lx + LANE_W * 0.33, board.y0); ctx.lineTo(lx + LANE_W * 0.33, board.y0 + board.h); ctx.stroke();
+      }
+      for (let y = roadFrom(42, off); y < board.y0 + board.h; y += 42) {
+        const rowIdx = Math.floor((y - off) / 42);
+        ctx.strokeStyle = stroke;
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        for (let lane = 0; lane < LANES; lane += 1) {
+          const fx = lane * LANE_W + 16 + ((rowIdx * 13 + lane * 19) % Math.max(12, Math.floor(LANE_W - 24)));
+          ctx.fillStyle = 'rgba(255, 253, 247, 0.65)';
+          ctx.beginPath(); ctx.arc(fx, y + 14, 2.2, 0, Math.PI * 2); ctx.fill();
+          if ((rowIdx + lane) % 2 === 0) {
+            ctx.beginPath(); ctx.ellipse(fx + 10, y + 28, 7, 2.6, 0.2, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      }
+    } else if (sceneId === 'canal') {
+      // Twin-current canal lock deck: divided sweet/bitter water ripples beneath timber cross-planks.
+      const off = scroll % 38;
+      ctx.fillStyle = mix(colors.accent, colors.paper, 0.89);
+      ctx.fillRect(0, board.y0, W * 0.5, board.h);
+      ctx.fillStyle = mix(colors.berry, colors.paper, 0.92);
+      ctx.fillRect(W * 0.5, board.y0, W * 0.5, board.h);
+      ctx.strokeStyle = mix(colors.gold, colors.paper, 0.68);
+      ctx.beginPath(); ctx.moveTo(W * 0.5, board.y0); ctx.lineTo(W * 0.5, board.y0 + board.h); ctx.stroke();
+      for (let y = roadFrom(38, off); y < board.y0 + board.h; y += 38) {
+        const rowIdx = Math.floor((y - off) / 38);
+        ctx.strokeStyle = stroke;
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        for (let lane = 0; lane < LANES; lane += 1) {
+          const cx = lane * LANE_W + LANE_W * 0.5;
+          const wave = Math.sin(rowIdx * 1.4 + lane) * 3;
+          ctx.strokeStyle = mix(lane < 2 ? colors.accent : colors.berry, colors.paper, 0.72);
+          ctx.beginPath();
+          ctx.moveTo(cx - 14, y + 18 + wave);
+          ctx.quadraticCurveTo(cx, y + 13 - wave, cx + 14, y + 18 + wave);
+          ctx.stroke();
+        }
+      }
+    } else if (sceneId === 'bakehouse') {
+      // Warm brick bakehouse floor laid in running bond with subtle oak-ember joints.
+      const off = scroll % 30;
+      for (let y = roadFrom(30, off); y < board.y0 + board.h; y += 30) {
+        const rowIdx = Math.floor((y - off) / 30);
+        const shift = (rowIdx % 2) * (LANE_W * 0.5);
+        ctx.strokeStyle = stroke;
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        for (let x = shift; x < W; x += LANE_W * 0.5) {
+          ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 30); ctx.stroke();
+        }
+        if (rowIdx % 3 === 0) {
+          ctx.strokeStyle = mix(colors.hearth, colors.paper, 0.74);
+          ctx.beginPath(); ctx.moveTo(4, y + 1.5); ctx.lineTo(W - 4, y + 1.5); ctx.stroke();
+        }
+      }
     } else {
       // Cobbles, scrolling with subtle highlight bevels.
       const off = scroll % 32;
@@ -289,6 +385,67 @@ export function initPieDraw({
             ctx.beginPath(); ctx.moveTo(x, y + step / 2 + 4); ctx.lineTo(x, y + step / 2 - 2); ctx.stroke();
             ctx.fillStyle = pale(colors.gold, 0.1);
             ctx.beginPath(); ctx.ellipse(x, y + step / 2 - 4.5, 1.3, 2.4, 0, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      } else if (sceneId === 'scullery') {
+        // Green baize curtain folds and neat stoneware plate stacks along the scullery wall.
+        const step = 46;
+        const off = scroll % step;
+        ctx.strokeStyle = pale(colors.accent, 0.35);
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(x, board.y0); ctx.lineTo(x, foot); ctx.stroke();
+        ctx.lineWidth = 1.1;
+        for (let y = roadFrom(step, off); y < foot; y += step) {
+          ctx.strokeStyle = pale(colors.accent, 0.4);
+          ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + inward * 6, y + step * 0.5, x, y + step); ctx.stroke();
+          // Tiny stoneware stack silhouette
+          ctx.strokeStyle = pale(colors.muted, 0.3);
+          for (let p = 0; p < 3; p += 1) {
+            ctx.beginPath(); ctx.ellipse(x + inward * 1.5, y + 16 - p * 3.2, 3.4, 1.3, 0, 0, Math.PI * 2); ctx.stroke();
+          }
+        }
+      } else if (sceneId === 'belfry') {
+        // Timber loft ribs, bell rope, and softly glowing flour motes.
+        const step = 52;
+        const off = scroll % step;
+        ctx.strokeStyle = pale(colors.muted, 0.4);
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(x, board.y0); ctx.lineTo(x, foot); ctx.stroke();
+        ctx.setLineDash([]);
+        for (let y = roadFrom(step, off); y < foot; y += step) {
+          ctx.strokeStyle = pale(colors.ink, 0.45);
+          ctx.beginPath(); ctx.moveTo(x - inward * 2, y); ctx.lineTo(x + inward * 6, y); ctx.stroke();
+          ctx.fillStyle = pale(colors.gold, 0.25);
+          ctx.beginPath(); ctx.arc(x + inward * 4, y + 18, 2.2, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (sceneId === 'canal') {
+        // Iron towpath bollards, rope loops, and lock-sill lanterns.
+        const step = 48;
+        const off = scroll % step;
+        for (let y = roadFrom(step, off); y < foot; y += step) {
+          const row = Math.floor((y - off) / step);
+          ctx.fillStyle = pale(colors.ink, 0.45);
+          ctx.beginPath(); ctx.arc(x, y, 2.8, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = pale(colors.accent, 0.45);
+          ctx.beginPath(); ctx.moveTo(x, y + 2); ctx.quadraticCurveTo(x + inward * 5, y + step * 0.5, x, y + step - 2); ctx.stroke();
+          if (((row % 3) + 3) % 3 === 0) {
+            glow(x + inward * 2, y - 6, 12, 0.1 + lamps * 0.34);
+            ctx.fillStyle = pale(colors.gold, 0.15);
+            ctx.beginPath(); ctx.arc(x + inward * 2, y - 6, 1.8, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      } else if (sceneId === 'bakehouse') {
+        // Brick piers, copper damper rings, and warm oak-ember sconces.
+        const step = 48;
+        const off = scroll % step;
+        for (let y = roadFrom(step, off); y < foot; y += step) {
+          const row = Math.floor((y - off) / step);
+          ctx.strokeStyle = pale(colors.hearth, 0.32);
+          ctx.strokeRect(x - 3, y - 4, 6, 12);
+          if (((row % 2) + 2) % 2 === 0) {
+            glow(x + inward * 2, y + 2, 16, 0.16 + lamps * 0.32);
+            ctx.fillStyle = pale(colors.hearth, 0.18);
+            ctx.beginPath(); ctx.arc(x + inward * 2, y + 2, 2.1, 0, Math.PI * 2); ctx.fill();
           }
         }
       } else {

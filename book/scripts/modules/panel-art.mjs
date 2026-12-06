@@ -99,6 +99,31 @@ const INKS = Object.freeze({
     const y = h * 0.66;
     const stool = (x) => `<path d="M${n1(x - 11)} ${n1(y + 26)} h22 M${n1(x - 7)} ${n1(y + 26)} l-3 24 M${n1(x + 7)} ${n1(y + 26)} l3 24" stroke-width="1.8"/>`;
     return `<path d="M${n1(w * 0.16)} ${n1(y)} H${n1(w * 0.84)}" stroke-width="3"/><path d="M${n1(w * 0.22)} ${n1(y)} v${n1(h * 0.3)} M${n1(w * 0.78)} ${n1(y)} v${n1(h * 0.3)}" stroke-width="2"/>${stool(w * 0.36)}${stool(w * 0.5)}${stool(w * 0.64)}<ellipse cx="${n1(w * 0.42)}" cy="${n1(y - 3)}" rx="14" ry="3" stroke-width="1.2"/><ellipse cx="${n1(w * 0.6)}" cy="${n1(y - 3)}" rx="14" ry="3" stroke-width="1.2"/>`;
+  },
+  scullery: (w, h) => {
+    const fold = [0.12, 0.24, 0.78, 0.9].map((k) => `<path d="M${n1(w * k)} 0 Q${n1(w * (k + 0.03))} ${n1(h * 0.38)} ${n1(w * (k - 0.02))} ${n1(h * 0.76)}" stroke-width="1.5" opacity="0.85"/>`).join('');
+    const stack = [0.84, 0.79, 0.74, 0.69, 0.64].map((k) => `<ellipse cx="${n1(w * 0.5)}" cy="${n1(h * k)}" rx="26" ry="4.5" stroke-width="1.3"/>`).join('');
+    const steam = [0.42, 0.5, 0.58].map((k, i) => `<path d="M${n1(w * k)} ${n1(h * 0.58)} q${i % 2 ? -6 : 6} -12 0 -24" stroke-width="1.1" opacity="0.7"/>`).join('');
+    return `${fold}${stack}${steam}<path d="M${n1(w * 0.28)} ${n1(h * 0.88)} H${n1(w * 0.72)}" stroke-width="2.2"/>`;
+  },
+  belfry: (w, h, rand) => {
+    const cx = w * 0.5;
+    const bell = `<path d="M${n1(cx - 28)} ${n1(h * 0.58)} Q${n1(cx - 20)} ${n1(h * 0.26)} ${n1(cx)} ${n1(h * 0.24)} Q${n1(cx + 20)} ${n1(h * 0.26)} ${n1(cx + 28)} ${n1(h * 0.58)} Z" stroke-width="2.2"/><circle cx="${n1(cx)}" cy="${n1(h * 0.61)}" r="4.5" stroke-width="1.6"/><path d="M${n1(cx)} 0 V${n1(h * 0.24)} M${n1(cx - 46)} ${n1(h * 0.14)} H${n1(cx + 46)}" stroke-width="2.4"/>`;
+    const motes = Array.from({ length: 22 }, () => `<circle cx="${n1(rand() * w)}" cy="${n1(rand() * h)}" r="${n1(0.8 + rand() * 1.4)}" fill="${INK}" stroke="none" opacity="0.55"/>`).join('');
+    return `${bell}${motes}`;
+  },
+  canal: (w, h) => {
+    const sill = h * 0.68;
+    const gates = `<path d="M${n1(w * 0.22)} ${n1(h * 0.34)} V${n1(sill + 18)} M${n1(w * 0.78)} ${n1(h * 0.34)} V${n1(sill + 18)} M${n1(w * 0.22)} ${n1(sill)} L${n1(w * 0.46)} ${n1(sill - 12)} M${n1(w * 0.78)} ${n1(sill)} L${n1(w * 0.54)} ${n1(sill - 12)}" stroke-width="2.4"/>`;
+    const ripples = [0.76, 0.84, 0.92].map((k, i) => `<path d="M${n1(w * 0.1)} ${n1(h * k)} Q${n1(w * 0.34)} ${n1(h * (k - 0.03))} ${n1(w * 0.5)} ${n1(h * k)} T${n1(w * 0.9)} ${n1(h * k)}" stroke-width="${i === 0 ? 1.4 : 1}" opacity="0.78"/>`).join('');
+    return `${gates}${ripples}`;
+  },
+  bakehouse: (w, h) => {
+    const cx = w * 0.5;
+    const arch = `<path d="M${n1(cx - 58)} ${n1(h * 0.9)} V${n1(h * 0.48)} Q${n1(cx)} ${n1(h * 0.12)} ${n1(cx + 58)} ${n1(h * 0.48)} V${n1(h * 0.9)}" stroke-width="2.6"/><path d="M${n1(cx - 38)} ${n1(h * 0.9)} V${n1(h * 0.56)} Q${n1(cx)} ${n1(h * 0.3)} ${n1(cx + 38)} ${n1(h * 0.56)} V${n1(h * 0.9)}" stroke-width="1.6"/>`;
+    const damper = `<path d="M${n1(cx + 46)} ${n1(h * 0.3)} H${n1(cx + 68)} M${n1(cx + 68)} ${n1(h * 0.3)} v14" stroke-width="2"/><circle cx="${n1(cx + 68)}" cy="${n1(h * 0.3 + 18)}" r="4" stroke-width="1.5"/>`;
+    const bricks = [0.74, 0.84].map((k) => `<path d="M${n1(w * 0.08)} ${n1(h * k)} H${n1(cx - 58)} M${n1(cx + 58)} ${n1(h * k)} H${n1(w * 0.92)}" stroke-width="1.1" opacity="0.7"/>`).join('');
+    return `${arch}${damper}${bricks}`;
   }
 });
 
@@ -109,7 +134,11 @@ export const PLACES = Object.freeze({
   lanes: { name: 'The lanes', says: 'Which curve for everyone.', ground: ['bronze', 'plum', 'olive', 'maroon'], far: 'maroon', near: 'bronze', horizon: { at: 0.5, rise: 0.14 }, discs: [{ x: 0.34, y: 0.2, r: 0.1, fill: 'bone', rim: 'amber' }, { x: 0.62, y: 0.28, r: 0.13, fill: 'grey', rim: 'pale' }], ink: 'lanes', lean: -0.14, stand: [0.5, 0.94] },
   plaza: { name: 'The plaza', says: 'Where the pie holds court.', ground: ['ember', 'maroon', 'amber', 'rose'], far: 'maroon', near: 'ember', horizon: { at: 0.8, rise: 0.08 }, discs: [{ x: 0.5, y: 0.3, r: 0.17, fill: 'amber', rim: 'bone', glow: 0.25 }], ink: 'columns', lean: -0.05, stand: [0.5, 0.93] },
   court: { name: 'The rented court', says: 'Arriving in pieces.', ground: ['plum', 'violet', 'maroon', 'dusk'], far: 'violet', near: 'plum', horizon: { at: 0.76, rise: 0.16 }, discs: [{ x: 0.78, y: 0.3, r: 0.12, fill: 'teal', rim: 'pale' }, { x: 0.22, y: 0.44, r: 0.07, fill: 'rose', rim: 'bone' }], ink: 'throne', lean: 0.12, stand: [0.5, 0.92] },
-  table: { name: 'The long table', says: 'A second place is set.', ground: ['teal', 'pale', 'dusk', 'storm'], far: 'dusk', near: 'storm', horizon: { at: 0.52, rise: 0.08 }, discs: [{ x: 0.74, y: 0.2, r: 0.11, fill: 'bone', rim: 'dusk' }], ink: 'table', lean: -0.2, stand: [0.5, 0.92] }
+  table: { name: 'The long table', says: 'A second place is set.', ground: ['teal', 'pale', 'dusk', 'storm'], far: 'dusk', near: 'storm', horizon: { at: 0.52, rise: 0.08 }, discs: [{ x: 0.74, y: 0.2, r: 0.11, fill: 'bone', rim: 'dusk' }], ink: 'table', lean: -0.2, stand: [0.5, 0.92] },
+  scullery: { name: 'Behind the curtain', says: 'Cold spring water and a stoneware stack.', ground: ['leaf', 'teal', 'storm', 'pale'], far: 'storm', near: 'leaf', horizon: { at: 0.64, rise: 0.09 }, discs: [{ x: 0.5, y: 0.24, r: 0.13, fill: 'bone', rim: 'pale', glow: 0.16 }], ink: 'scullery', lean: -0.1, stand: [0.5, 0.92] },
+  belfry: { name: 'The flour belfry', says: 'A bronze bell struck in white hush.', ground: ['grey', 'bone', 'dusk', 'bronze'], far: 'dusk', near: 'grey', horizon: { at: 0.68, rise: 0.12 }, discs: [{ x: 0.5, y: 0.28, r: 0.14, fill: 'bone', rim: 'amber', glow: 0.18 }], ink: 'belfry', lean: 0.06, stand: [0.5, 0.92] },
+  canal: { name: 'The swollen lock', says: 'Two springs taking turns every third chime.', ground: ['storm', 'teal', 'olive', 'dusk'], far: 'dusk', near: 'teal', horizon: { at: 0.6, rise: 0.11 }, discs: [{ x: 0.28, y: 0.24, r: 0.11, fill: 'pale', rim: 'bone' }, { x: 0.74, y: 0.26, r: 0.09, fill: 'amber', rim: 'bone' }], ink: 'canal', lean: -0.16, stand: [0.5, 0.92] },
+  bakehouse: { name: 'Under one vault', says: 'Oak embers, rising yeast, and forty clowns outside.', ground: ['ember', 'bronze', 'maroon', 'amber'], far: 'maroon', near: 'ember', horizon: { at: 0.66, rise: 0.1 }, discs: [{ x: 0.5, y: 0.34, r: 0.16, fill: 'amber', rim: 'bone', glow: 0.28 }], ink: 'bakehouse', lean: -0.06, warmth: [0.5, 0.68], stand: [0.5, 0.92] }
 });
 
 const LIGHTS = Object.freeze({

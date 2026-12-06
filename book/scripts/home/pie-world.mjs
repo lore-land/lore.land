@@ -27,7 +27,15 @@ export const SCENES = Object.freeze([
   { id: 'court', card: 'The rented court, arriving in pieces.', tint: 'berry', rain: false, kinds: ['throne', 'bread_neighbor', 'wasps', 'post', 'banner', 'mime', 'march'], presence: 'bane',
     acoustic: { ground: 'city', room: { secs: 2.1, early: [[0.019, 0.38], [0.037, 0.3], [0.058, 0.23], [0.083, 0.17]], damp: 0.1 }, ambience: 'court' } },
   { id: 'table', card: 'The long table. A second place is set.', tint: 'gold', rain: false, kinds: ['chair', 'chair', 'clerk', 'dividers', 'wasps', 'table'],
-    acoustic: { ground: 'city', room: { secs: 0.65, early: [[0.005, 0.36], [0.012, 0.27], [0.021, 0.18]], damp: 0.7 }, ambience: 'hall' } }
+    acoustic: { ground: 'city', room: { secs: 0.65, early: [[0.005, 0.36], [0.012, 0.27], [0.021, 0.18]], damp: 0.7 }, ambience: 'hall' } },
+  { id: 'scullery', card: 'Behind the green baize curtain. Plates taller than the meal.', tint: 'steam', rain: true, kinds: ['table', 'chair', 'clerk', 'dividers', 'puddle'], low: ['puddle'],
+    acoustic: { ground: 'city', room: { secs: 0.9, early: [[0.008, 0.36], [0.016, 0.28], [0.025, 0.22], [0.036, 0.16], [0.049, 0.12]], damp: 0.42 }, ambience: 'scullery' } },
+  { id: 'belfry', card: 'The bell-tower loft, hushed in white wheat.', tint: 'flour', rain: false, kinds: ['sack', 'sack', 'mime', 'post', 'pigeon'], low: ['pile'],
+    acoustic: { ground: 'city', room: { secs: 2.25, early: [[0.029, 0.32], [0.061, 0.25], [0.097, 0.19], [0.138, 0.14], [0.181, 0.1]], damp: 0.62 }, ambience: 'belfry' } },
+  { id: 'canal', card: 'The swollen canal sill. Two springs take turns every third chime.', tint: 'brine', rain: true, kinds: ['ditch', 'puddle', 'mime', 'beaver', 'post'], low: ['puddle', 'furrow'],
+    acoustic: { ground: 'field', room: { secs: 1.72, early: [[0.033, 0.28], [0.074, 0.2]], damp: 0.76 }, ambience: 'canal' } },
+  { id: 'bakehouse', card: 'Under one brick vault. Oak embers and forty polite clowns.', tint: 'hearth', rain: false, kinds: ['sack', 'table', 'mime', 'dividers', 'chair'], presence: 'boon', low: ['furrow', 'pile'],
+    acoustic: { ground: 'city', room: { secs: 0.52, early: [[0.004, 0.34], [0.011, 0.25], [0.019, 0.19], [0.029, 0.14]], damp: 0.58 }, ambience: 'bakehouse' } }
 ]);
 export const WIDE = new Set(['banner', 'table', 'ditch', 'march']);
 
@@ -137,7 +145,7 @@ export const MEET = Object.freeze({
 /* The voyage: every chapter is a leg of the carry, in the place it happens. */
 export const CHAPTER_SCENE = Object.freeze({
   1: 'field', 2: 'field', 3: 'lanes', 4: 'court', 5: 'lanes', 6: 'plaza', 7: 'lanes', 8: 'field', 9: 'lanes', 10: 'lanes', 11: 'court', 12: 'field', 13: 'table',
-  14: 'field', 15: 'gate', 16: 'table', 17: 'court', 18: 'lanes', 19: 'lanes', 20: 'field', 21: 'lanes', 22: 'gate', 23: 'table', 24: 'court', 25: 'plaza', 26: 'table'
+  14: 'field', 15: 'gate', 16: 'scullery', 17: 'court', 18: 'belfry', 19: 'lanes', 20: 'canal', 21: 'lanes', 22: 'gate', 23: 'table', 24: 'court', 25: 'bakehouse', 26: 'table'
 });
 /* Where the Egg is likelier to be passed: the field it was found in, the theft, the door. */
 export const EGG_ODDS = Object.freeze({ 1: 0.5, 11: 0.7, 13: 0.9, 14: 0.5 });
@@ -252,7 +260,9 @@ export const WHIMSY_DEFAULTS = Object.freeze({
 });
 export const SCENE_WHIMSY_DEFAULTS = Object.freeze({
   field: { drama: 0.9, material: 'frost' }, gate: { drama: 1, material: 'steam' }, lanes: { drama: 1.1, material: 'brass' },
-  plaza: { drama: 1.3, material: 'flour' }, court: { drama: 1.2, material: 'glass' }, table: { drama: 1, material: 'oak' }
+  plaza: { drama: 1.3, material: 'flour' }, court: { drama: 1.2, material: 'glass' }, table: { drama: 1, material: 'oak' },
+  scullery: { drama: 1, material: 'stoneware' }, belfry: { drama: 1.15, material: 'flour' },
+  canal: { drama: 1, material: 'copper' }, bakehouse: { drama: 1.25, material: 'oak' }
 });
 export const BIT_COLORS = Object.freeze({
   juice: ['#4d9f97', '#f4b25c', '#c86d2c'], crumbs: ['#e0a95a', '#b9773a', '#f2d29a'], feathers: ['#9aa3ad', '#d8dde3'],

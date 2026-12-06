@@ -148,8 +148,19 @@ export function initCastRenderer({
       ctx.beginPath(); ctx.ellipse(x - 6 - sl, y + 16, 4.5, 2, 0, 0, Math.PI * 2); ctx.ellipse(x + 6 + sr, y + 16, 4.5, 2, 0, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#e8c34a';
       ctx.beginPath(); ctx.roundRect(x - 11, y - 34, 22, 28, 8); ctx.fill();
+      ctx.save();
+      ctx.translate(x, y);
       ctx.fillStyle = '#ffffff';
-      for (let i = -2; i <= 2; i += 1) { ctx.beginPath(); ctx.arc(x + i * 3.8, y - 34, 2.5, 0, Math.PI * 2); ctx.fill(); }
+      ctx.strokeStyle = 'rgba(42, 32, 38, 0.35)';
+      ctx.lineWidth = 0.8;
+      drawVectorPart(ctx, 'clownRuff', {
+        fill: true,
+        stroke: true,
+        fallback: (c) => {
+          for (let i = -2; i <= 2; i += 1) { c.beginPath(); c.arc(i * 3.8, -34, 2.5, 0, Math.PI * 2); c.fill(); }
+        }
+      });
+      ctx.restore();
       ctx.fillStyle = '#d6473e';
       [[-5, -26], [5, -20], [0, -13]].forEach(([dx, dy]) => { ctx.beginPath(); ctx.arc(x + dx, y + dy, 2.4, 0, Math.PI * 2); ctx.fill(); });
       ctx.fillStyle = '#e0582e';
@@ -161,16 +172,30 @@ export function initCastRenderer({
       legs('#1e2c30');
       ctx.fillStyle = '#2e5d64';
       ctx.beginPath(); ctx.roundRect(x - 11, y - 34, 22, 28, 6); ctx.fill();
+      ctx.save();
+      ctx.translate(x, y);
       ctx.fillStyle = '#d8cfc0';
-      ctx.fillRect(x - 7, y - 28, 14, 21);
+      drawVectorPart(ctx, 'washerApron', {
+        fill: true,
+        fallback: (c) => { c.fillRect(-7, -28, 14, 21); }
+      });
       ctx.strokeStyle = '#c4922e';
       ctx.lineWidth = 1.4;
-      ctx.beginPath(); ctx.moveTo(x - 10, y - 28); ctx.lineTo(x + 10, y - 28); ctx.stroke();
-      // Stoneware plate tucked smoothly under one elbow
+      ctx.beginPath(); ctx.moveTo(-10, -28); ctx.lineTo(10, -28); ctx.stroke();
+      // Stoneware plate tucked smoothly under one elbow (Ch 16 scullery)
       ctx.fillStyle = '#f2ede3';
       ctx.strokeStyle = '#1e2c30';
       ctx.lineWidth = 1.1;
-      ctx.beginPath(); ctx.ellipse(x + 11, y - 19, 4.5, 6, 0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      drawVectorPart(ctx, 'washerPlate', {
+        fill: true,
+        stroke: true,
+        fallback: (c) => { c.beginPath(); c.ellipse(11, -19, 4.5, 6, 0.15, 0, Math.PI * 2); c.fill(); c.stroke(); }
+      });
+      // Damp spring-water cuff glint
+      ctx.strokeStyle = 'rgba(180, 224, 226, 0.72)';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(-11, -13); ctx.lineTo(-8, -13); ctx.moveTo(8, -13); ctx.lineTo(11, -13); ctx.stroke();
+      ctx.restore();
       head('#e9c8aa');
       ctx.fillStyle = '#1e2c30';
       ctx.beginPath(); ctx.arc(x, y - 54, 4, 0, Math.PI * 2); ctx.fill();
@@ -656,6 +681,19 @@ export function initCastRenderer({
       stroke: true,
       fallback: (c) => { c.beginPath(); c.moveTo(-28, 6); c.quadraticCurveTo(0, 12, 28, 6); c.stroke(); }
     });
+    // Book Two (Ch 16–26): Mr. BoonWAP notices the stack behind the curtain and carries warm stoneware plates himself.
+    if ((run?.chapter || 1) >= 16) {
+      ctx.fillStyle = '#f3ede0';
+      ctx.strokeStyle = '#4f4338';
+      ctx.lineWidth = 1.1;
+      drawVectorPart(ctx, 'boonPlateStack', {
+        fill: true,
+        stroke: true,
+        fallback: (c) => {
+          [11, 6, 1].forEach((py, idx) => { c.beginPath(); c.ellipse(-35, py, 10.5 - idx * 0.5, 2.8, 0, 0, Math.PI * 2); c.fill(); c.stroke(); });
+        }
+      });
+    }
     ctx.restore();
     ctx.strokeStyle = 'rgba(110, 50, 14, 0.55)';
     ctx.lineWidth = 1.2;
@@ -733,6 +771,19 @@ export function initCastRenderer({
     ctx.beginPath(); ctx.moveTo(29, -13); ctx.lineTo(33, -19); ctx.stroke();
     ctx.fillStyle = '#d6473e';
     ctx.beginPath(); ctx.arc(33, -19, 2, 0, Math.PI * 2); ctx.fill();
+    // Chapter Twenty onward: re-sweetened, he carries a small stone pot of bitter orchard jam beside the platter.
+    if ((run?.chapter || 1) >= 20) {
+      ctx.fillStyle = '#d6cbb8';
+      ctx.strokeStyle = '#4a2c5a';
+      ctx.lineWidth = 1.1;
+      drawVectorPart(ctx, 'baneJamPot', {
+        fill: true,
+        stroke: true,
+        fallback: (c) => { c.beginPath(); c.roundRect(-42, 2, 12, 13, 3); c.fill(); c.stroke(); }
+      });
+      ctx.fillStyle = '#6c1f4a';
+      ctx.beginPath(); ctx.ellipse(-36, 2, 5.2, 2, 0, 0, Math.PI * 2); ctx.fill();
+    }
     ctx.restore();
     const soon = b.id !== 'tax' && b.nextBeat < 0.7;
     if (b.id === 'wind' || b.id === 'relet') {
@@ -993,6 +1044,6 @@ export function initCastRenderer({
     drawEscorts,
     drawFlight,
     drawBursts,
-    listCarrierRenderers: () => ['figure', 'porter', 'clerk', 'genie', 'clown', ...CUSTOM_CARRIER_RENDERERS.keys()]
+    listCarrierRenderers: () => ['figure', 'porter', 'clerk', 'genie', 'clown', 'washer', ...CUSTOM_CARRIER_RENDERERS.keys()]
   };
 }

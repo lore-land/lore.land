@@ -139,6 +139,22 @@ const DARES_BY_PLACE = Object.freeze({
   table: [
     { id: 'table_kind', craft: 'kindness', need: 3, counts: 'satisfied', says: 'Three clowns satisfied at the long table.' },
     { id: 'table_garden', craft: 'garden', need: 2, counts: 'pollinated', says: 'Pollinate two sprouts between the chairs.' }
+  ],
+  scullery: [
+    { id: 'scullery_poise', craft: 'poise', need: 3, counts: 'poised_throw', says: 'Three poised throws behind the green baize curtain.' },
+    { id: 'scullery_steady', craft: 'poise', need: 0, counts: 'knocked', says: 'Keep the stoneware stack level for forty cobbles.', fails: 'knocked' }
+  ],
+  belfry: [
+    { id: 'belfry_time', craft: 'rhythm', need: 3, counts: 'in_time', says: 'Three hops in time under the flour-hushed bell.' },
+    { id: 'belfry_hops', craft: 'footwork', need: 4, counts: 'hop_clear', says: 'Hop clean over four sacks in the white loft.' }
+  ],
+  canal: [
+    { id: 'canal_time', craft: 'rhythm', need: 3, counts: 'in_time', says: 'Keep time on every third chime across the lock sill.' },
+    { id: 'canal_aim', craft: 'aim', need: 2, counts: 'perfect', says: 'Two Perfect throws between the swollen gates.' }
+  ],
+  bakehouse: [
+    { id: 'bakehouse_kind', craft: 'kindness', need: 4, counts: 'satisfied', says: 'Send four waiting clowns home warm from the vault.' },
+    { id: 'bakehouse_poise', craft: 'poise', need: 3, counts: 'poised_throw', says: 'Three poised throws before the damper pulls open.' }
   ]
 });
 

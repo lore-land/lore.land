@@ -8,7 +8,7 @@
  */
 import { readSwitches } from './reading-switches.mjs?v=2026_12_04.I';
 import { STAGES, revealStage, stageSpw, tropeSignals, noteCrossing, loadRhymes, chambersOf } from './trope-reveal.mjs?v=2026_11_13.B';
-import { tropeEmblemSVG } from './panel-art.mjs?v=2026_12_04.G';
+import { tropeEmblemSVG } from './panel-art.mjs?v=2026_12_04.I';
 import { leanScores } from './valence-lens.mjs?v=2026_09_27.A';
 import { renderSpell } from './spw-spell.mjs?v=2026_12_04.I';
 

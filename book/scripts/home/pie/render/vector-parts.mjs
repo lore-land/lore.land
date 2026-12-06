@@ -72,6 +72,31 @@ export const VECTOR_PARTS = Object.freeze({
     d: 'M 9 -12 Q 11 -3 8 3',
     origin: [0, 0],
     notes: 'Boof amber working collar.'
+  },
+  clownRuff: {
+    d: 'M -10 -34 Q -6 -30 -3 -34 Q 0 -30 3 -34 Q 6 -30 10 -34 Q 6 -38 0 -37 Q -6 -38 -10 -34 Z',
+    origin: [0, 0],
+    notes: 'Scalloped pleated ruff worn by a clown under the hat.'
+  },
+  washerApron: {
+    d: 'M -7 -28 L 7 -28 L 8 -7 L -8 -7 Z',
+    origin: [0, 0],
+    notes: 'Damp linen scullery apron worn by the washer-up.'
+  },
+  washerPlate: {
+    d: 'M 11 -25 A 4.5 6 0 1 0 11 -13 A 4.5 6 0 1 0 11 -25 Z',
+    origin: [0, 0],
+    notes: 'Warm stoneware plate tucked under the washer-up elbow.'
+  },
+  boonPlateStack: {
+    d: 'M -46 11 A 11 3 0 1 0 -24 11 A 11 3 0 1 0 -46 11 Z M -45 6 A 10 2.8 0 1 0 -25 6 A 10 2.8 0 1 0 -45 6 Z M -44 1 A 9.5 2.5 0 1 0 -25 1 A 9.5 2.5 0 1 0 -44 1 Z',
+    origin: [0, 0],
+    notes: 'Book Two stack of warm stoneware plates carried beside Mr. BoonWAP.'
+  },
+  baneJamPot: {
+    d: 'M -42 2 L -30 2 L -29 14 Q -36 17 -43 14 Z',
+    origin: [0, 0],
+    notes: 'Small stone pot of bitter orchard jam beside Mr. BaneWAP from Chapter Twenty.'
   }
 });
 

@@ -259,6 +259,19 @@ export function initThingsRenderer({
       ctx.moveTo(x - 3, y - 2); ctx.lineTo(x + 2, y + 10);
       ctx.moveTo(x - 10, y + 6); ctx.lineTo(x + 6, y - 10);
       ctx.stroke();
+      // Glazier's corner etch marks (Ch 6 canon: # toward the street, . inward), and chalk tariff ticks in Ch 19.
+      ctx.fillStyle = 'rgba(34, 72, 82, 0.72)';
+      ctx.font = '700 6px "JetBrainsMono", ui-monospace, monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('#', x - 11, y + 10);
+      ctx.beginPath(); ctx.arc(x + 9.5, y + 9.5, 1.1, 0, Math.PI * 2); ctx.fill();
+      if (run?.chapter === 19) {
+        ctx.strokeStyle = 'rgba(255, 250, 236, 0.75)';
+        ctx.lineWidth = 0.9;
+        for (let k = 0; k < 3; k += 1) {
+          ctx.beginPath(); ctx.moveTo(x - 9 + k * 3.2, y - 10); ctx.lineTo(x - 10 + k * 3.2, y - 4); ctx.stroke();
+        }
+      }
       if (run && run.sliceReady >= 1 && !thing.knocked && !thing.wapped) {
         ctx.strokeStyle = 'rgba(242, 193, 78, 0.65)';
         ctx.lineWidth = 1;
@@ -511,6 +524,10 @@ export function initThingsRenderer({
       glow.addColorStop(1, 'rgba(255, 186, 96, 0)');
       ctx.fillStyle = glow;
       ctx.beginPath(); ctx.arc(x, y - 4, 30, 0, Math.PI * 2); ctx.fill();
+      // Warm ground halo where frost melts under it (unnamed, unexplained).
+      ctx.strokeStyle = `rgba(246, 178, 74, ${0.32 + pulse})`;
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.ellipse(x, y + 8, 17, 5.5, 0, 0, Math.PI * 2); ctx.stroke();
       ctx.strokeStyle = '#a07a3c';
       ctx.lineWidth = 1.4;
       ctx.beginPath();
@@ -970,8 +987,14 @@ export function initThingsRenderer({
       ctx.strokeStyle = 'rgba(255, 244, 200, 0.55)';
       ctx.lineWidth = 1;
       ctx.beginPath(); ctx.arc(x, y - 1, 13.5, -Math.PI * 0.78, -Math.PI * 0.22); ctx.stroke();
-      ctx.fillStyle = 'rgba(255, 220, 140, 0.28)';
-      ctx.beginPath(); ctx.arc(x, y - 16, 7, 0, Math.PI * 2); ctx.fill();
+      // Curved bronze lantern bracket and finial (Ch 6 lamplighter bell posts).
+      ctx.strokeStyle = '#8c5d1c';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(x + 2, y - 12); ctx.quadraticCurveTo(x + 9, y - 20, x + 1, y - 20); ctx.stroke();
+      ctx.fillStyle = 'rgba(255, 226, 148, 0.42)';
+      ctx.beginPath(); ctx.arc(x, y - 16, 7.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffe59c';
+      ctx.beginPath(); ctx.arc(x, y - 16, 2.2, 0, Math.PI * 2); ctx.fill();
     },
     sack(ctx, thing) {
       const { x, y } = thing;
@@ -1121,6 +1144,10 @@ export function initThingsRenderer({
       ctx.beginPath(); ctx.moveTo(x + 10, y - 2); ctx.lineTo(x + 17, y + 4); ctx.stroke();
       ctx.fillStyle = thing.shared ? '#2e6f5e' : '#c0392b';
       ctx.fillRect(x + 15, y + 3, 5, 4);
+      if (thing.shared) {
+        ctx.fillStyle = '#2e6f5e';
+        ctx.beginPath(); ctx.arc(x + 4, y + 4.5, 2, 0, Math.PI * 2); ctx.fill();
+      }
     },
     wasps(ctx, thing, { run }) {
       const { x, y } = thing;
@@ -1247,6 +1274,11 @@ export function initThingsRenderer({
       ctx.setLineDash([2, 2]);
       ctx.beginPath(); ctx.arc(midX, y - 14, Math.abs(b - a) * 0.28, 0.18 * Math.PI, 0.82 * Math.PI); ctx.stroke();
       ctx.setLineDash([]);
+      // Honest uneven remainder tick (Ch 23 night school: three widths and a sliver).
+      const rArc = Math.abs(b - a) * 0.28;
+      ctx.strokeStyle = '#f2c14e';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(midX, y - 14, rArc, 0.74 * Math.PI, 0.84 * Math.PI); ctx.stroke();
       ctx.strokeStyle = '#c49a3a';
       ctx.lineWidth = 3.2;
       ctx.beginPath(); ctx.moveTo(a + 8, y + 2); ctx.lineTo(midX, y - 14); ctx.lineTo(b - 8, y + 2); ctx.stroke();
@@ -1333,6 +1365,15 @@ export function initThingsRenderer({
       ctx.setLineDash([3, 3]);
       ctx.strokeRect(gx - LANE_W / 2 + 4, top + 2, LANE_W - 8, thing.h - 4);
       ctx.setLineDash([]);
+      // The second place set in the open gap: a pale stoneware plate and folded cloth.
+      ctx.save();
+      ctx.globalAlpha *= 0.52;
+      ctx.strokeStyle = colors.gold;
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(gx, top + thing.h * 0.5, 6, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(gx, top + thing.h * 0.5, 3.2, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeRect(gx + 8, top + thing.h * 0.5 - 4, 4, 8);
+      ctx.restore();
     }
   }
 

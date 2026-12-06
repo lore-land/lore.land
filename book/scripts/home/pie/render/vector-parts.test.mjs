@@ -2,15 +2,45 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { VECTOR_PARTS, computeCarrierPose, createStampCache, drawVectorPart } from './vector-parts.mjs';
+import { SCENES, CHAPTER_SCENE, SCENE_WHIMSY_DEFAULTS } from '../../pie-world.mjs';
+import { PLACES, placeSVG } from '../../../modules/panel-art.mjs';
+import { segueFor } from '../../../modules/pie-segues.mjs';
+import { dareFor } from '../sim/crafts.mjs';
 
 test('VECTOR_PARTS defines non-empty SVG path grammar for carriers and presences', () => {
   const keys = Object.keys(VECTOR_PARTS);
   assert.ok(keys.includes('hatCrown'));
   assert.ok(keys.includes('baneCrown'));
   assert.ok(keys.includes('boofTail'));
+  assert.ok(keys.includes('clownRuff'));
+  assert.ok(keys.includes('washerApron'));
+  assert.ok(keys.includes('washerPlate'));
+  assert.ok(keys.includes('boonPlateStack'));
+  assert.ok(keys.includes('baneJamPot'));
   for (const key of keys) {
     assert.match(VECTOR_PARTS[key].d, /^M\s*-?\d/);
     assert.equal(VECTOR_PARTS[key].origin.length, 2);
+  }
+});
+
+test('all 10 Book One and Book Two scenes have painted panels, whimsy materials, dares, and segues', () => {
+  const ids = SCENES.map((s) => s.id);
+  for (const expected of ['scullery', 'belfry', 'canal', 'bakehouse']) {
+    assert.ok(ids.includes(expected), `missing Book Two scene ${expected}`);
+  }
+  assert.equal(CHAPTER_SCENE[16], 'scullery');
+  assert.equal(CHAPTER_SCENE[18], 'belfry');
+  assert.equal(CHAPTER_SCENE[20], 'canal');
+  assert.equal(CHAPTER_SCENE[25], 'bakehouse');
+
+  for (const sc of SCENES) {
+    assert.ok(PLACES[sc.id], `panel-art.mjs missing PLACES.${sc.id}`);
+    const svg = placeSVG(sc.id, { w: 320, h: 110, plain: true });
+    assert.ok(svg.startsWith('<svg') && svg.includes('</svg>'), `placeSVG(${sc.id}) failed`);
+    assert.ok(SCENE_WHIMSY_DEFAULTS[sc.id]?.material, `missing SCENE_WHIMSY_DEFAULTS.${sc.id}`);
+    assert.ok(segueFor(sc.id, ''), `missing segueFor(${sc.id})`);
+    const dare = dareFor(16, sc.id);
+    assert.ok(dare?.says.length > 10, `missing dareFor(${sc.id})`);
   }
 });
 
