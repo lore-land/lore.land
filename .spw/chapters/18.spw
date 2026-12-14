@@ -17,14 +17,14 @@ $[chapter/18/made_of]{
     .rooms[ ![belfry_stair]@porter !{flour_cloud}@the_land @[silent_rope]@mime
       .{settled_loft}@boof ~<kiln_alley_steps>@porter ]
     @told_by[narrator the_bonk echo reflection path]
-    $brass $flour $oak
+    $flour $brass $oak
     *wonders{ $belfry_louvres }
     =palette[belfry_flour]
     ~berries{ $boneberry[burnt_ends] }
   }
   rooms: "Five rooms: two [ ] windows, two { } rooms and a < > passage; two kept by porter, the rest by the land, mime and Boof."
   told_by: "Told by the narrator, the bonk, an echo, the record and the path."
-  made_of: "Made most of brass and bronze, then flour, then oak and frame."
+  made_of: "Made most of flour, then brass and bronze, then oak and frame."
   wonders: "First met here: the belfry louvres."
   palette: "Its palette is belfry flour, earned a layer at a time: suspended sifted wheat, sun-shaft bronze, and crisp black ink untouched by dust."
   berries: "A boneberry in this chapter tastes of burnt ends."

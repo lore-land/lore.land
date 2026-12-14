@@ -138,7 +138,7 @@
           "shallow rainwater puddles reflecting the upper roofs and chime-gutters upside down",
           "two crisp black ink shoes stepping at a neat right angle through the steam"
         ],
-        "hint": "extreme low-angle dog's-eye view fourteen inches above wet Bonk City cobblestones; tall adult boots and apron hems passing; rising steam from iron grates; tiny torch-ants rerouting around heels; puddles reflecting sky; two plain-line ink feet crossing at a right angle"
+        "hint": "fourteen inches above the cobbles beneath a long white tablecloth, twelve shiny shoes retreating at once, one boot uncovering a chalk line, gold lamplight filtered through linen and a black nose following the flour"
       },
       "content": [
         {
@@ -281,15 +281,23 @@
         },
         {
           "type": "paragraph",
-          "text": "“Motion to route all pastry trays down the upper promenade!” a booming voice declared above the starch. “Visibility is essential for civic morale!”"
+          "text": "“All in favour of taking the long way round?” called the voice at the head of the table. “Give the whole town a look at the pies!”"
         },
         {
           "type": "paragraph",
-          "text": "“Second the motion,” another chair creaked. “Provided the trays stay strictly dry until the bells ring.”"
+          "text": "Up went six hands."
         },
         {
           "type": "paragraph",
-          "text": "Every polished boot under the table was tapping a different impatience. One steward had tucked a crumpled delivery tally behind his left heel. Another had flour thick on his toes from visiting the bakehouse without telling the committee. A third stood directly on a found line chalked neatly across the flagstones pointing straight toward the cellar chute."
+          "text": "“All in favour of carrying them?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof knew that silence. It was the one just after somebody said bath."
+        },
+        {
+          "type": "paragraph",
+          "text": "Under the cloth, twelve feet drew back. One polished heel crushed a delivery tally. Two toes thick with flour tried to tuck themselves behind a chair leg. A boot slid sideways off a found line chalked on the stones. The line ran straight to the cellar chute."
         },
         {
           "type": "paragraph",
@@ -393,7 +401,7 @@
       }
     ],
     "hooks": [
-      "A committee steward dropped an unsigned feast tally under the table and kicked it into a warm grate; trace it down the steam trail before the ovens over-bake.",
+      "Half the company sits at a table and makes grand promises. The other half plays their feet. A dog below the table must decide who will actually help with the first tray. Swap halves and make good on the promise your feet made for you.",
       "Three distinct scents cross at the corner puddle — berry crust, canal iron, and fresh ink; choose which trail reaches the guild basement first.",
       "A torch-ant detour has revealed a forgotten chalk mark under the mortar pointing to an unmarked cellar hatch."
     ],

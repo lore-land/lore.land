@@ -53,34 +53,34 @@
 
 ^"stations"[
   s01: { title: "The back lane" .spw: "=<back_lane>@the_city" container: "passage" $material: "glass" =lean: "boon" %words: 282 %sentences: 17 %paragraphs: 5 }
-  s02: { title: "The Parcel Gate" .spw: "^<parcel_gate>@the_porter" container: "passage" $material: "flour" =lean: "bane" %words: 564 %sentences: 36 %paragraphs: 13 }
-  s03: { title: "The horn button" .spw: "@[horn_button]@boof" container: "window" $material: "flour" =lean: "bane" %words: 251 %sentences: 20 %paragraphs: 6 }
+  s02: { title: "The Parcel Gate" .spw: "^<parcel_gate>@the_porter" container: "passage" $material: "flour" =lean: "bane" %words: 568 %sentences: 43 %paragraphs: 13 }
+  s03: { title: "The horn button" .spw: "@[horn_button]@boof" container: "window" $material: "flour" =lean: "bane" %words: 236 %sentences: 20 %paragraphs: 6 }
   s04: { title: "The three records" .spw: "#{three_records}@the_city" container: "room" $material: "ink" =lean: "bone" %words: 665 %sentences: 45 %paragraphs: 13 }
   s05: { title: "Three Receipts" .spw: "&[arrivals_board]@bonewap" container: "window" $material: "glass" =lean: "bane" %words: 345 %sentences: 25 %paragraphs: 9 }
   s06: { title: "The long table" .spw: "=(long_table)@the_city" container: "gathering" $material: "oak" =lean: "bane" %words: 463 %sentences: 29 %paragraphs: 9 }
 ]
 
 %"scale"{
-  %words: 2570
-  %sentences: 172
+  %words: 2559
+  %sentences: 179
   %paragraphs: 55
   %rooms: 6
   %pages: 9.3
-  %reading_minutes: 11.2
-  %words_per_sentence: 14.9
-  %sentences_per_paragraph: 3.1
+  %reading_minutes: 11.1
+  %words_per_sentence: 14.3
+  %sentences_per_paragraph: 3.3
   %paragraphs_per_minute: 4.9
 }
 
 ~"flow"{
-  room_words: "282 564 251 665 345 463"
-  room_shape: "▄▇▄█▅▆"
-  %sentence_spread: 10.7
+  room_words: "282 568 236 665 345 463"
+  room_shape: "▄▇▃█▅▆"
+  %sentence_spread: 10.2
   %longest_sentence: 57
   %spoken_share: 0.06
   lane_pace: "4 7 4 4 5"
   %leg_cobbles: 480
-  %chars_per_cobble: 27.9
+  %chars_per_cobble: 27.8
   caption_load: "30 25 31 24 29"
   %caption_strain: 0.44
 }
@@ -93,7 +93,7 @@
   tropes: "exactly-one floating-title plain-lines forgiving-glass records"
   wonders_echoed: "pane-snails bonk-kiln dent-lanterns chime-gutters lamp-ladders brace-boxes listening-mallet rail-pins glassing-press pane-faces moonrun write-it-before-you-argue-it glass-over-never-scrape one-shard-at-a-time chalk-is-cheaper-than-oak keep-the-morning bridge-receipts"
   %title_on_page: 1
-  %biome_on_page: 0.57
+  %biome_on_page: 0.59
 }
 
 ^"assets"{

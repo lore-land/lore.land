@@ -55,32 +55,32 @@
   s01: { title: "The folded faces" .spw: ".[folded_faces]@the_well" container: "window" $material: "ink" =lean: "boon" %words: 364 %sentences: 21 %paragraphs: 5 }
   s02: { title: "The taproom" .spw: "%(taproom)@genie" container: "gathering" $material: "ink" =lean: "bane" %words: 483 %sentences: 35 %paragraphs: 6 }
   s03: { title: "The trapdoor" .spw: "=<trapdoor>@the_fool" container: "passage" $material: "brass" =lean: "bone" %words: 67 %sentences: 2 %paragraphs: 2 }
-  s04: { title: "The Unpriceable Want" .spw: "#{well_rim}@the_well" container: "room" $material: "glass" =lean: "boon" %words: 389 %sentences: 34 %paragraphs: 7 }
+  s04: { title: "The Unpriceable Want" .spw: "#{well_rim}@the_well" container: "room" $material: "glass" =lean: "boon" %words: 404 %sentences: 39 %paragraphs: 10 }
   s05: { title: "The rocky ridge" .spw: "~<rocky_ridge>@boof" container: "passage" $material: "oak" =lean: "" %words: 124 %sentences: 10 %paragraphs: 2 }
 ]
 
 %"scale"{
-  %words: 1427
-  %sentences: 102
-  %paragraphs: 22
+  %words: 1442
+  %sentences: 107
+  %paragraphs: 25
   %rooms: 5
   %pages: 5.2
-  %reading_minutes: 6.2
-  %words_per_sentence: 14
-  %sentences_per_paragraph: 4.6
-  %paragraphs_per_minute: 3.5
+  %reading_minutes: 6.3
+  %words_per_sentence: 13.5
+  %sentences_per_paragraph: 4.3
+  %paragraphs_per_minute: 4
 }
 
 ~"flow"{
-  room_words: "364 483 67 389 124"
+  room_words: "364 483 67 404 124"
   room_shape: "▆█▂▇▃"
-  %sentence_spread: 9.4
+  %sentence_spread: 9.3
   %longest_sentence: 42
   %spoken_share: 0.04
   lane_pace: "3 5 4 3 4"
-  %leg_cobbles: 336
+  %leg_cobbles: 339
   %chars_per_cobble: 22
-  caption_load: "22 25 27 16 19"
+  caption_load: "25 30 20 13 22"
   %caption_strain: 0.03
 }
 

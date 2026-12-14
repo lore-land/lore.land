@@ -52,7 +52,7 @@ $[chapter/25/made_of]{
     title: "Under One Vault"
     room: &{bakehouse_vault}@baker
     air: "Oak embers, rising yeast carbonation, and every ingredient from eleven chambers simmering under one arch."
-    excerpt: "An hour before dusk on the Turning of the Year, everything unfinished in Book Two landed under one curved brick ceiling. The great bakehouse vault shared a back flue with the bonk-kiln next door. Inside, oak embers hu..."
+    excerpt: "An hour before dusk on the Turning of the Year, the bakehouse smelled of {{vault-scent}}. The head baker stepped outside to see what had happened to the noise. Forty clowns stood waiting. He went back in and locked th..."
     route: ^[chapter/25/s01]{open}
   }
   s02: [
@@ -66,7 +66,7 @@ $[chapter/25/made_of]{
     type: "custom-boonberry"
     room: ~{warming_rack}@boonwap
     air: "Hungry clowns wait outdoors with astonishing manners while mimes lean invisibly against warm air."
-    excerpt: "Outside the arched doorway, forty hungry clowns stood in single file on the winter flagstones. Hats stayed tucked under elbows. Nobody jostled. Even a clown knows you open nothing before it has filled. Inside along th..."
+    excerpt: "The baker opened the door an inch. Forty hats came off. “What do you want?” “To wait here, please.” Forty mouths recited the rule. “Open nothing before it has filled.” He left the door wide open so he could keep an ey..."
     route: ^[chapter/25/s03]{open}
   >
   s04: <
@@ -82,7 +82,7 @@ $[chapter/25/made_of]{
     type: "custom-boof"
     room: %{ember_pressure}@boof
     air: "The room's charge climbs faster than the flues can pull, and the hat still hovers untouched."
-    excerpt: "Boof paced a slow circle around the brick pier, reading the heat through her paws. Neighbours from the last eleven chambers had wandered in for warmth. The porter stood with dry sleeves beside Ida Bell and Noor from n..."
+    excerpt: "Boof went round the brick pier, feeling the heat through her paws. The porter stood beside Ida Bell and Noor from night school. The lockkeeper smelled of canal oak. The oldest glazier had brought a window nobody had p..."
     route: ^[chapter/25/s05]{open}
   >
   s06: <

@@ -301,13 +301,19 @@ function parsedLevels(blocks) {
  * the file as the Spw interpreter does. */
 {
   const levelsText = await readFile(resolve(ROOT, '.spw/runtime/pie-levels.spw'), 'utf8');
-  const { levels, rhythms, problems } = readLevels(levelsText);
+  const { levels, rhythms, problems, raincheck } = readLevels(levelsText);
   problems.forEach((problem) => error('levels', problem));
   const blocks = parse ? spwBlocks(levelsText) : null;
   if (parse) {
     if (!blocks) error('levels', 'pie-levels.spw does not read whole with the Spw interpreter (it fell back to prose)');
     else {
       const parsed = parsedLevels(blocks);
+      if (blocks.raincheck?.length !== 2) error('levels', 'The rain check needs two speakers.');
+      for (const [who, fields] of blocks.raincheck || []) {
+        for (const stage of ['offer', 'again', 'answer']) {
+          if (raincheck[who]?.[stage] !== fields['#' + stage]?.[0]) error('levels', `Rain check readers disagree on ${who} #${stage}.`);
+        }
+      }
       const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
       new Set([...Object.keys(levels), ...Object.keys(parsed.levels)]).forEach((n) => {
         if (!same(levels[n], parsed.levels[n])) error('levels', `ch${pad(Number(n))}: the game's reader and the Spw interpreter read this level differently (${JSON.stringify(levels[n])} vs ${JSON.stringify(parsed.levels[n])})`);

@@ -142,7 +142,19 @@
       "content": [
         {
           "type": "paragraph",
-          "text": "At the windy crown of Council Hill stood the inquiry pavilion. Sixteen open timber pillars held up a slate roof over black-and-white tiles. Outside the eaves, iron weathercocks creaked in four disagreed directions at once, while cross-breeze dust drifted across clean blotter paper."
+          "text": "If you wanted an answer in Bonk City you climbed Council Hill. If you wanted to know the question, you stood on the steps and listened to the people coming down."
+        },
+        {
+          "type": "paragraph",
+          "text": "“In part,” said one."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Subject to geese,” said another."
+        },
+        {
+          "type": "paragraph",
+          "text": "A miller coming up the steps took off his cap to let the wind cool his head. He had a very simple question. He went into the checkered pavilion. Sixteen pillars held up the slate roof. The wind had a choice of fifteen ways in."
         },
         {
           "type": "paragraph",
@@ -161,11 +173,11 @@
         },
         {
           "type": "paragraph",
-          "text": "“Saves half the afternoon,” the senior clerk said to the cold air. He aligned his inkpot with the seam between a black tile and a white one. “File the answers dry at ten. When a question finally arrives at two, match it to the nearest pigeonhole and nobody loses their lunch.”"
+          "text": "“Saves half the afternoon,” said the man who ran the place. “We stamp the answers at ten. You bring your question at two. By five we’re all home.”"
         },
         {
           "type": "paragraph",
-          "text": "At the third desk, the junior blotter keeper chewed his ink-stained thumb and whispered sideways. “What if a citizen asks something that doesn’t fit either tray?”"
+          "text": "The youngest clerk, whose job was to blot the ink before anyone got it on a cuff, whispered, “What if the question won’t fit?”"
         },
         {
           "type": "paragraph",
@@ -441,7 +453,7 @@
       }
     ],
     "hooks": [
-      "The pavilion filed an answer three weeks early and now an entire street is trying to invent the question that matches it before the fine comes due.",
+      "Put two answers face down before the questioner comes in. The clerk must sell one of them, the miller must learn when to sow, and the owl can sit on any paper it likes. The first person to ask the owl a question gets the blank side.",
       "An unspent coincidence slipped out of the orphan tray in a crosswind; follow the oath-moths across Council Hill before a merchant tries to cash it twice.",
       "The shelf-owl has left her pigeonhole empty for the first time in ten years; discover which unasked question finally walked up the steps."
     ],

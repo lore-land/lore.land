@@ -226,3 +226,17 @@
   *banewap{ &from[12] !ends[schemes] &chapter[12] #term["re-sweetened him from the inside out"] ~"book/chapter/12#both-receipts-posted" }
   *egg{ &from[14] !ends[egg] &chapter[13] #term["On the desk sat the shell"] ~"book/chapter/13" }
 }
+
+# A slip travels between the rented court and the parcel gate, in either order.
+!raincheck{
+  *clerk{
+    #offer["The clerk draws a house on a slip marked DAMAGE. ‘For the woman with the loaf. Did I get it right?’"]
+    #again["‘I’ve drawn her six chimneys. If she says it’s still cold in there, I give up.’"]
+    #answer["‘A crumb?’ He presses it into the window. ‘Oh. Somebody’s home.’ He folds the slip into a roof for your pie."]
+  }
+  *bread_neighbor{
+    #offer["She breaks a crumb off her loaf. ‘Give this to the clerk who drew my house. Tell him it goes in the window.’"]
+    #again["‘He got the stairs right. Even the step we skip.’ She skips it, here in the road."]
+    #answer["‘He’s forgotten the light.’ She sets a golden crumb in the window. ‘Now I’m home.’ She folds the slip into a roof for your pie."]
+  }
+}

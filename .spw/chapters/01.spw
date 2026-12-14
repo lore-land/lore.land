@@ -54,7 +54,7 @@ $[chapter/01/made_of]{
     title: "The Warm Furrow"
     room: ~{warm_furrow}@boof
     air: "Frost everywhere but here. The ground is keeping something warm, and it hums."
-    excerpt: "Dawn smelled of {{dawn-smell}}. Boof put her nose to the ground and read the field the way she read it every morning: loam-dark under the rime, burr-rough along the fence-foot. Everything was where it belonged. The la..."
+    excerpt: "Dawn smelled of {{dawn-smell}}. Before the sun got over the fence, a dog called Boof set out to count every living soul in the field. How many? Well, she got as far as one. Then she turned over a leaf. Ants. The latch..."
     route: ^[chapter/01/s01]{open}
   }
   s02: <

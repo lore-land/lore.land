@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readGameSource } from '../game-sources.mjs';
-import { HEART, HEART_EVENTS, edgeHolds, handsOf, heartAfter, heartDrift, moodOfHeart, stepAtEdge } from './heart.mjs';
+import { HEART, catchPlan, HEART_EVENTS, edgeHolds, handsOf, heartAfter, heartDrift, moodOfHeart, stepAtEdge } from './heart.mjs';
 
 test('kindness and deftness raise the heart, a knock lowers it, and it stays between 0 and 1', () => {
   assert.ok(heartAfter(0.5, 'satisfied') > 0.5);
@@ -40,4 +40,17 @@ test('at the edge, a step toward the lean catches the pie, and any other falls',
   assert.equal(stepAtEdge(-1, 0.6), 'fell');
   assert.equal(stepAtEdge(1, 0), 'fell');
   assert.ok(edgeHolds({ cool: 0 }) && !edgeHolds({ cool: 2 }) && !edgeHolds({ cool: 0, spilling: true }));
+});
+
+test('the low rim points to a reachable catch and a sharp lean pays double', () => {
+  const run = { lane: 2, tiltDir: -0.65, wobble: 0.5 };
+  const early = catchPlan(run, 5);
+  const late = catchPlan({ ...run, tiltDir: -0.31 }, 5);
+  assert.equal(early.dir, -1);
+  assert.equal(late.dir, -1);
+  assert.equal(early.relief, 2 * late.relief);
+  assert.equal(catchPlan({ ...run, wobble: 0.23 }, 5).dir, 0);
+  assert.equal(catchPlan({ ...run, lane: 0 }, 5).dir, 0);
+  assert.equal(catchPlan({ ...run, lane: 4, tiltDir: 1 }, 5).dir, 0);
+  assert.equal(catchPlan({ ...run, teeter: true }, 5).quick, false);
 });

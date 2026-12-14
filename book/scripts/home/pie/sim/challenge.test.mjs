@@ -6,7 +6,7 @@ import { gradeOf, phraseAfter, TIMING } from './timing.mjs';
 import { readGameSource } from '../game-sources.mjs';
 import { SETUP } from '../../pie-frame.mjs';
 
-test('at the book’s own settings every number is what the lanes used before', () => {
+test('the default road, speed and edge stay familiar', () => {
   const c = challengeOf({}, { heart: 0.5 });
   assert.deepEqual(c.road, { mult: 1, add: 0, most: 3 });
   assert.equal(c.clowns, 1);
@@ -65,4 +65,12 @@ test('the lanes read the challenge from here, not from numbers of their own', ()
   assert.ok(!/\{ few: 0\.45, many: 1\.9 \}/.test(game), 'clown numbers still inline');
   assert.ok(!/\broadIs\b|setting\('(road|clowns|knocks|edge|settling|motive)'\)/.test(game), 'a challenge dial read around challenge.mjs');
   assert.match(game, /challengeOf\(/);
+});
+
+test('settling rewards a pause, from full recovery on a walk to none on the move in a rush', () => {
+  const days = [PRESETS.walk, PRESETS.written, PRESETS.day, PRESETS.rush].map(day => challengeOf(day.view));
+  assert.deepEqual(days.map(c => c.movingRecovery), [1, 0.35, 0.15, 0]);
+  assert.ok(days[3].settle > 0);
+  assert.equal(days[3].settle, days[1].settle * 0.4);
+  assert.equal(days[3].jostle, days[1].jostle * 1.3);
 });

@@ -1,0 +1,12 @@
+#>song_the_field_keeps_thursday
+!take{
+  *1{
+    .file["the-field-keeps-thursday.mp3"]
+    #says["The Field Keeps Thursday"]
+    &source[~"https://suno.com/song/c1fde576-b45a-4095-b5c6-8b81c8f0ba45"]
+    #author["Generated with Suno v6.1"]
+    #license["Suno Pro plan generation"]
+    #retrieved["2026-12-14"]
+    =@metadata{ @strip_id3 }
+  }
+}

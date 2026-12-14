@@ -525,7 +525,7 @@ export function initPieWorkbench({
     const danger = new Array(LANES).fill(0);
     if (run && state === 'running') {
       run.things.forEach((t) => {
-        if (t.wapped || !t.fatal || t.y > run.y || run.y - t.y > 300) return;
+        if (t.wapped || t.ghost || t.gone || t.knocked || t.cleared || !t.fatal || t.y > run.y || run.y - t.y > 300) return;
         const near = 1 - (run.y - t.y) / 300;
         if (WIDE.has(t.kind)) { for (let lane = 0; lane < LANES; lane += 1) if (lane !== t.gap) danger[lane] = Math.max(danger[lane], near); }
         else danger[laneAt(t.x)] = Math.max(danger[laneAt(t.x)], near);

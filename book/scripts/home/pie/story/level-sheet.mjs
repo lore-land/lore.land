@@ -163,7 +163,28 @@ export function readLevels(text = '') {
     if (rhythm) rhythms[id] = rhythm;
   }
 
-  return { levels, rhythms, problems };
+  /** @type {Record<string, Record<string, string>>} */
+  const raincheck = Object.create(null);
+  const scenes = sections.filter(section => section.head === '!raincheck');
+  if (scenes.length > 1) problems.push('Duplicate !raincheck.');
+  if (scenes.length) {
+    for (const { head, body } of blocksOf(scenes[0].body)) {
+      const who = head.slice(1);
+      if (!['*clerk', '*bread_neighbor'].includes(head) || raincheck[who]) {
+        problems.push(`Unexpected or repeated rain check part ${head}.`);
+        continue;
+      }
+      const field = readFrames(body);
+      raincheck[who] = {};
+      for (const stage of ['offer', 'again', 'answer']) {
+        const line = first(field('#', stage))?.trim();
+        if (line) raincheck[who][stage] = line;
+        else problems.push(`${who} needs a rain check #${stage}.`);
+      }
+    }
+    if (!raincheck.clerk || !raincheck.bread_neighbor) problems.push('A rain check needs both speakers.');
+  }
+  return { levels, rhythms, problems, raincheck };
 }
 
 export async function loadLevels() {

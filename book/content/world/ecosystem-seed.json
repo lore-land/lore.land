@@ -6,7 +6,7 @@
   "summary": {
     "books": 2,
     "chapters": 26,
-    "totalWords": 38999,
+    "totalWords": 39108,
     "cast": 17,
     "playableCarriers": 6,
     "wonders": 98,
@@ -3564,7 +3564,7 @@
       "epigraph": "A wish is not a thing. It is a direction the world has not agreed to turn yet.",
       "mood": "boon",
       "period": "spring",
-      "wordCount": 1895,
+      "wordCount": 1890,
       "href": "/book/chapter/01/",
       "pieScene": "field",
       "pieDoor": "/pie/?scene=field&chapter=1",
@@ -3642,16 +3642,16 @@
           {
             "name": "a frost-eared child",
             "want": "to hear every ant-street in the field, and to find out who taught the field to make warm snow",
-            "voice": "Lies down mid-conversation; explains things only to other children, and only if they swear."
+            "voice": "Cup an ear to the floor. Wait for the quietest person to make a sound. You hear a whole street in it."
           },
           {
             "name": "a torch-ant street-warden",
             "want": "every torch on its street lit from the right corner, and nothing dug through it",
-            "voice": "Businesslike. Answers in torch-flicks, and waits, holding its light, until you correct yourself."
+            "voice": "Carry a pin of light between finger and thumb. Every time a big boot comes near, hold perfectly still. The whole street stops with you."
           }
         ],
         "hooks": [
-          "The seventh press-stone. The archivist has decided this is the year, and would like help he will not quite ask for: rumour says the stone was carried off long ago to hold down something that would not lie flat. Follow it through kitchens, the mill and the ditch — and when it comes home, notice which of the other six has gone missing.",
+          "Get the last light home. One of you leads a torch-ant down a root with a fingertip. Another plays the child whose mitten is frozen to that very spot. The rest tap the marching feet. When the tapping stops, only the child can see why. What would make you leave a good mitten behind?",
           "A dark corner. A torch went out at the wrong corner overnight and a whole ant-street has stopped; one berry row is freezing through, and the frost is feeling its way toward the miller's cellar. The ants will not take a light from a lantern, a candle or a well-meaning stranger. Find the right corner, on streets no map has room for, and wait to be allowed.",
           "A boundary that will not take ink. Two neighbours bring a fence dispute to the map-house, and the good steel nib the archivist keeps for boundary disputes takes only one of their lines; the other beads off the page and drops into the trough. Something one of them is claiming has not happened yet. Find out what, before it does."
         ],
@@ -3697,7 +3697,7 @@
       "epigraph": "An echo is a wish practicing. Practice is not a granting.",
       "mood": "grove",
       "period": "spring",
-      "wordCount": 1574,
+      "wordCount": 1537,
       "href": "/book/chapter/02/",
       "pieScene": "field",
       "pieDoor": "/pie/?chapter=2",
@@ -3779,7 +3779,7 @@
           }
         ],
         "hooks": [
-          "Prints on the felling line. Cloven prints have started pressing into the moss along the line the sawyers mean to fell, and nobody will cut while something tall is standing there unseen. Find out what it is waiting for — by the prints, by the moss, by what the wrens repeat — without ever seeing it. Nobody has.",
+          "Two people stand back to back. One calls a friend home through the fog. The other, a wren, repeats each call a beat late. A third person must pick a voice to follow. The wren knows the way. The friend has never been here before.",
           "The end of the lullaby. A grandmother in the town has lost the end of the song she sang her children, and its first half presses out of the thicket's leaf-mold every seven paces. The thicket keeps only starts. The ending will have to be tried again, a little changed, until one holds; she will know it when she hears it.",
           "Warm the wild rows. A field-hand wants the thicket's berries to hold their light instead of flickering, but torch-ants will not settle where a light comes back to them twice. Find a hollow in the grove where nothing answers, or a way to hush one, and then persuade the most particular creatures in the land to move house."
         ],
@@ -3825,7 +3825,7 @@
       "epigraph": "Perfect version costs a miracle. Mediocre version costs one coincidence and a Thursday.",
       "mood": "paradox",
       "period": "spring",
-      "wordCount": 1412,
+      "wordCount": 1438,
       "href": "/book/chapter/03/",
       "pieScene": "lanes",
       "pieDoor": "/pie/?scene=field&chapter=3",
@@ -3902,7 +3902,7 @@
           }
         ],
         "hooks": [
-          "Tin needles. A peddler at the edge of the flats is selling want-needles of tin at a discount. Every one of them points down, customers keep stamping to make them work, and under the crust a whale has stopped mid-turn. Shut the stall without a scene, and get the whale moving again.",
+          "Lay a bottle on its side. The one inside wants a day off. The one outside needs two roads joined before a salt-whale turns in its sleep. Each time the bottle rolls, trade places. What can you offer that you would still agree to from inside?",
           "Another seam. The salt-rakers know two more old roads, out past the signal stones, that have been almost meeting for longer than anyone has raked. No genie will take the job; the only one about is closed. Build where the land already leans: find the place where both roads want the same next step, and give their leaning somewhere to go.",
           "Where the sign pointed. The sign-painter will not paint an arrow she cannot vouch for. The skinks point down the signpost's shadow, the stones answer in a code nobody reads, and every raker remembers the arrow differently. Find out where it pointed before the paint flaked — or decide, and live with it."
         ],
@@ -3948,7 +3948,7 @@
       "epigraph": "A key may be filed smaller in the open. It may never be grown in the dark.",
       "mood": "mirror",
       "period": "spring",
-      "wordCount": 1529,
+      "wordCount": 1541,
       "href": "/book/chapter/04/",
       "pieScene": "court",
       "pieDoor": "/pie/?scene=court&chapter=4",
@@ -4028,7 +4028,7 @@
           }
         ],
         "hooks": [
-          "A still afternoon. All seven weathercocks have agreed twice in living memory, and both times the hill went so still that papers stayed where they were put. Someone needs one still afternoon — to dry a harvest, to fly a lantern, to hear a whisper from the valley — and must get seven opinionated iron roosters to face the same way.",
+          "Auction the windless side of the table. One bidder needs to dry a map. One has a candle to keep alight. One has already sold the wind. Anyone may turn a weathercock with a finger, provided they can make the other two look away.",
           "The honest jar. The jar of filings has never once been emptied, which the hill considers the point. Last night someone tried. Find out who wanted the filings, and what key they meant to grow from them in secret.",
           "A motion for the slate. You need a permission from the hill: a ford, a mill-race, a path through a commons. Here a motion is chalked in braces on the pine before anyone may argue it, and the whole ring reads its shape before it hears a word. Write it so it holds, then argue it while tempers are cool."
         ],
@@ -4074,7 +4074,7 @@
       "epigraph": "Silence is not empty. It is two wants holding the same breath.",
       "mood": "song",
       "period": "spring",
-      "wordCount": 1221,
+      "wordCount": 1226,
       "href": "/book/chapter/05/",
       "pieScene": "lanes",
       "pieDoor": "/pie/?chapter=5",
@@ -4153,7 +4153,7 @@
           }
         ],
         "hooks": [
-          "The leaded floor. In a counting house across the avenue, someone once mended a singing crack without taking its note, and the floor has sung on underneath ever since, a tone lower and sulking; now every cup on the street rattles at night. Listen before you mend: find the note it sang before the lead, before anyone lifts a chisel.",
+          "Try a case with a chorus of humming crickets. Somebody needs a minute of quiet to hear the floor. Somebody else has sworn to tell the truth until sundown. A perfectly honest dog wants a nap. Give the dog the first move.",
           "A silence at noon. Every cricket in the hall went quiet at once this morning, and nobody was lying down. Somebody near the floor is lying — or lying in some way the crickets have never been told about. The clerks want to know which before tomorrow's note is taken.",
           "The rule on the sill. A carpenter's door-rule lies on the window sill, folded shut on a size that matches no door in the hall. Unfold it hinge by hinge and go looking for the door it was measuring — a cellar, a bread-oven, a dovecote, a vestry — and find every one wrong by a hair. Whoever set it down mid-measure has not come back for it, and the rule will not say whose it is."
         ],
@@ -4199,7 +4199,7 @@
       "epigraph": "A wish you can't say yet is still proofing.",
       "mood": "labyrinth",
       "period": "spring",
-      "wordCount": 1623,
+      "wordCount": 1627,
       "href": "/book/chapter/06/",
       "pieScene": "plaza",
       "pieDoor": "/pie/?scene=lanes&chapter=6",
@@ -4284,7 +4284,7 @@
           }
         ],
         "hooks": [
-          "A street has moved. The bakery that smelled of hot rye is gone from its lane, though its bread-smell still comes through the wall, and the only map to where it went is the crease one dent-lantern throws on the cobbles. Walk the street the light remembers, find the shop, and get the morning loaves to the plaza before dawn puts that lantern out.",
+          "Give the host one plate. Every time the host offers seconds, the server names another thing that needs doing before anyone gets them. A hungry guest can take a job or persuade the host to sit down. Who gets the first hot mouthful?",
           "Someone scraped a folio. A lane's page was rubbed clean to fix a mistake instead of being glassed over, and now three households remember three different streets and none of them can prove it. The glaziers will not press a new page over a hole. Find out what was scraped and why, and rebuild the lost layer from what neighbours, lanterns and pane-snail trails still remember.",
           "Something in the cobbler's lane has gone cold: the oven, the cat, the cobbler's temper. In a back room, a brace-box bought at the plaza stall — its lid smudged past reading — is fogging a small, glad weather on borrowed warmth. Trace what it is borrowing from, then decide: hold the box and keep its weather, or let it go cold in its week and give the lane its warmth back. The child who bought it has opinions."
         ],
@@ -4330,7 +4330,7 @@
       "epigraph": "Every wish is paid twice: once by the wisher, once by someone who never hears about it.",
       "mood": "shadow",
       "period": "spring",
-      "wordCount": 1233,
+      "wordCount": 1220,
       "href": "/book/chapter/07/",
       "pieScene": "lanes",
       "pieDoor": "/pie/?scene=plaza&chapter=7",
@@ -4408,7 +4408,7 @@
           }
         ],
         "hooks": [
-          "The milestone at the ford. The drover swore to stand it upright by market-day and paid an apple for it, and the stone weighs twice what his promise did. The party can help, but the oath is his: his hands have to be on the stone when it rises, and the oath-moths will know if they weren't.",
+          "Set a single berry between two neighbours. One needs the ford cleared by morning. The other has promised the same morning to a child. Anyone may play the mule and eat a piece of the proposed bargain. Which promise will fit on the stone?",
           "The stranger's bill. A wish was spent somewhere far off, and today someone in this square is paying its coincidence: a cart delayed, a letter gone astray, rain moved onto the wrong field. Nobody can undo a correction. But the party can find out who is paying it, and make their afternoon kinder than it was going to be.",
           "The moths stayed up. A respected merchant swore in public at noon, paid well, and not one oath-moth came down from the awning seams. The square has gone very quiet. Is the oath false, or only too big to be true yet? Find out before the close bell, without accusing anyone in daylight."
         ],
@@ -4450,7 +4450,7 @@
       "epigraph": "The well keeps every face; the tavern keeps every round. Between them, all debts are known.",
       "mood": "game",
       "period": "spring",
-      "wordCount": 1378,
+      "wordCount": 1393,
       "href": "/book/chapter/08/",
       "pieScene": "field",
       "pieDoor": "/pie/?scene=field&chapter=8",
@@ -4528,7 +4528,7 @@
           }
         ],
         "hooks": [
-          "A face that won't fold. On a still night the bucket came up with a face the remembrancers cannot fold flat; it keeps turning toward the stair. A face said into deep water stays its owner's — it can't be kept or spent — and somebody in the taproom tonight wore this one once and has forgotten the want they said into the well. Find them, and let them decide whether to remember.",
+          "A face at the bottom of the well mouths the words of a customer upstairs. The potboy knows the customer has gone home. One player mouths a request, one works the squeaking winch, one must fill a cup for the right face. What else comes up in the bucket?",
           "The Genie's game. Name a want, hear the price, pay or fold. Thrones are cheap; a supper everyone agrees on costs three coincidences and a fortnight of Thursdays. Each player names something they want, the table decides what they will pay and what they will fold, and somebody out in the valley catches the correction.",
           "The rope is going. The well-winch's hemp is fraying and the cooper wants to splice it tonight, before market. The potboy says listen before you mend: the winch sings a beat flat a turn before it fails, and a splice in the wrong place will knock a face on the way up. Someone has to listen through a whole night of songs to find the flat beat."
         ],
@@ -4570,7 +4570,7 @@
       "epigraph": "An unspent wish is an unsounded note. Everything else in the set was arranged around its silence.",
       "mood": "puzzle",
       "period": "spring",
-      "wordCount": 1086,
+      "wordCount": 1123,
       "href": "/book/chapter/09/",
       "pieScene": "lanes",
       "pieDoor": "/pie/?chapter=9",
@@ -4630,12 +4630,12 @@
           {
             "name": "the Fool",
             "want": "someone to learn a set properly, one shard at a time, and return each one changed",
-            "voice": "Interrupts, hands your last phrase back changed, and never — ever — chalks a name into the blank."
+            "voice": "Offer the crowd a beat, then hold out a palm for the change. The worse the joke, the longer you wait."
           },
           {
             "name": "the roofer",
             "want": "his ladders lashed before the dew, and the signal-skinks out of his cart; they rode up from the flats with him and will not go home",
-            "voice": "Slate-dust in his eyebrows; talks about weather as if it owed him money."
+            "voice": "You have to be up at dawn. Answer every flourish overhead with one increasingly musical bang."
           },
           {
             "name": "the shutter-closer",
@@ -4644,7 +4644,7 @@
           }
         ],
         "hooks": [
-          "A note in the wrong house. The chimney-swifts carried a shard's hum down off the ridge and it lodged in a kitchen: a woman who never sang now hums it closing her shutters, and her kettle has started answering. Bring the note back up to the ridge before its shard forgets how to ring — and persuade her to give it up, which she may not want to do.",
+          "Borrow a beat. The Fool taps it on a cup, the roofer wants to sleep, and the wedding party downstairs has paid for nine notes. Pass the beat around, changing one sound at a time. When the ninth place comes round, who can make a whole room lean in without making a sound?",
           "Learn a honk. The Fool will teach one player one honk: an old tale sampled, sounded in a new mouth, and returned changed, with interest. The law is short enough for a dog to carry, and a honk that only repeats is a debt the ridge collects — so the player has to find what, in their own story, the old tale gets back.",
           "The missing turnip. For years the Fool kept a turnip in the rack's ninth slot so it would not look sad. The turnip is gone, and down in the town someone is boasting of a vegetable that hums. Get it back, without asking out loud what the slot was for."
         ],
@@ -4690,7 +4690,7 @@
       "epigraph": "Skeleton first. A wish, like a roof, is only as grand as the spine that must hold it.",
       "mood": "bonk",
       "period": "spring",
-      "wordCount": 1403,
+      "wordCount": 1425,
       "href": "/book/chapter/10/",
       "pieScene": "lanes",
       "pieDoor": "/pie/?scene=court&chapter=10",
@@ -4770,7 +4770,7 @@
           }
         ],
         "hooks": [
-          "A beam that was lied to. A barn-frame is chalked, cut and ready for raising day, and every beam must be told its load out loud. But somewhere in it a load-beetle clicks at a weight nobody admits setting down. Find what the plan is hiding before the frame goes up, or before somebody stands under it.",
+          "One player is the beam. Two others have to get a sleeping child and a hot pie across it. The beam may answer questions only by knocking. Hand the listening-mallet to the person with the least free hands and let the negotiations begin.",
           "The bench by the door. It was cut from the one beam in living memory raised before it was chalked. Someone wants it burned; someone wants it kept as a lesson; it is very comfortable either way. Find out what it was meant to hold, and why it failed, before the joiners decide with their heels.",
           "Ask a bridge. A footbridge downriver must carry the harvest carts next week, and nobody knows what it will bear. BoneWAP lends the listening mallet — felt-headed, for asking, never for striking. The party must ask the bridge properly and carry its note back up the pass, true, before the telling softens it into a rumour."
         ],
@@ -4816,7 +4816,7 @@
       "epigraph": "A grand wish grants easily. It is the finishing that never comes.",
       "mood": "awakening",
       "period": "spring",
-      "wordCount": 1316,
+      "wordCount": 1345,
       "href": "/book/chapter/11/",
       "pieScene": "court",
       "pieDoor": "/pie/?scene=court&chapter=11",
@@ -4895,7 +4895,7 @@
           }
         ],
         "hooks": [
-          "The players want their throne back by evening, but the grant keeps returning it to the garden gate one convenient rut at a time. Find the one coincidence that would let a throne go — somebody, somewhere, who honestly needs a chair.",
+          "The rented throne is due back for a play. A neighbour needs it moved to get her bread home. The actor who rented it has an entrance in three breaths. The emperor will grant any request that lets him stay seated. Start the scene by lifting one corner.",
           "A clerk far off misfiled a fortune in the emperor’s name, and the deed it belonged to blew against his crust this morning. Carry it back to the household it was meant for before the correction reaches them the slow way, one bent coincidence at a time.",
           "The beekeeper asks the party to keep the garden shut for a week — no picking, no wishing, no shortcuts — while the flowers fill. Everyone who passes through has an excellent reason to open something now."
         ],
@@ -4918,7 +4918,7 @@
           },
           {
             "wonder": "rehearsal-moths",
-            "use": "Catch one gently and read tomorrow’s weather off its wings, a little smudged. The smudge always falls across the hour you most need to know."
+            "use": "Tilt the wings of a rehearsal moth towards the nearest light. One player describes the patch of tomorrow’s weather that shows through. Give the moth to someone with washing out, bread to carry or a crown made of paper. How do they spend the next five minutes?"
           }
         ],
         "bracework": {
@@ -4941,7 +4941,7 @@
       "epigraph": "The honest price of a small true wish: everything he had left, plus one Thursday.",
       "mood": "path",
       "period": "spring",
-      "wordCount": 1475,
+      "wordCount": 1488,
       "href": "/book/chapter/12/",
       "pieScene": "field",
       "pieDoor": "/pie/?scene=field&chapter=12",
@@ -5023,7 +5023,7 @@
           }
         ],
         "hooks": [
-          "One receipt on the rail-pins has no oath-moth on it, and every other receipt does. Find which word in it is not true, and who pinned it there, before the next traveller relies on it.",
+          "Two of you hold the ends of a ferry rope. A third has a Thursday to spend and a perfectly ordinary plan for it. Say the plan aloud before anyone asks the price of crossing. What would persuade you to put the rope down?",
           "Two eel-catchers have bet their boats on whether there are one or two kinds of otter at the seam. Prove it without catching a single otter, and without either of them losing a boat.",
           "A traveller who has lost someone means to stand in the moonrun tonight and stay. Get them through the passage and out on the far side before the light leaves the water — without once telling them they cannot."
         ],
@@ -5069,7 +5069,7 @@
       "epigraph": "Every trope you sample must be returned changed, with interest.",
       "mood": "reflection",
       "period": "spring",
-      "wordCount": 1548,
+      "wordCount": 1517,
       "href": "/book/chapter/13/",
       "pieScene": "table",
       "pieDoor": "/pie/?scene=table&chapter=13",
@@ -5144,7 +5144,7 @@
           }
         ],
         "hooks": [
-          "A record in the catalogue will not close its brace: something it lists is still happening out in the land. Go and find what is still going on, and let it finish by itself — a brace closed by force is a page that lies.",
+          "Make the archive ring. One voice sends a note across the room. Each person answers with the noise of a place it passes through. The person holding the last press-stone must choose which sound to save under glass and which to let out the door.",
           "Two copies of the same map lie on the shelf: in one a path runs between a garden wall and the river, in the other the lines touch. Someone means to build the wall. Walk the real place and learn which copy smells of wet grass.",
           "One press-stone is always missing, so one corner of every map curls over whatever matters. Track down the stone that went missing tonight, knowing that the moment you find it, another will be gone."
         ],
@@ -5190,7 +5190,7 @@
       "epigraph": "A week can lose a day. A field never has.",
       "mood": "path",
       "period": "winter",
-      "wordCount": 2837,
+      "wordCount": 2839,
       "href": "/book/chapter/14/",
       "pieScene": "field",
       "pieDoor": "/pie/?scene=field&chapter=14",
@@ -5296,7 +5296,7 @@
           }
         ],
         "hooks": [
-          "The mill has stood all Thursday with water running under it, and Friday’s bread depends on Thursday’s grinding. Grind it yourselves — and accept that on Friday nobody will remember anyone did.",
+          "Play dawn with your eyes shut. One person clicks a kitchen latch, one knocks a bucket against a well, one taps the ants’ feet. On the next morning only the ants answer. Give Boof a trail she can follow by ear. Who keeps it going when you need both hands?",
           "The hob-deer have never been taught to run, and on Friday the lane will be full of carts. Get the little herd off the road before the light goes, without teaching them fear.",
           "On Friday the crier wants word of any stranger received without a receipt. Tell her what you saw on a day she never had, and find out which of your words her ink will keep."
         ],
@@ -5342,7 +5342,7 @@
       "epigraph": "Every record of him was correct. That was the trouble.",
       "mood": "labyrinth",
       "period": "winter",
-      "wordCount": 2586,
+      "wordCount": 2575,
       "href": "/book/chapter/15/",
       "pieScene": "gate",
       "pieDoor": "/pie/?scene=gate&chapter=15",
@@ -5436,7 +5436,7 @@
           }
         ],
         "hooks": [
-          "Three sacks of feast flour were spoiled at the parcel gate, and the porter signed the damage in his own name. Find three sacks of fine flour in a city where every baker is baking for the feast, before the feast clerks come asking.",
+          "Hold a doorway open with your outstretched arm. You’re the gate. One player has eleven sacks to get inside, another is kneeling over something precious on the threshold. The others start the rain with one finger apiece. When your arm tires, who takes the weight?",
           "Something small and precious went missing in the plaza — a ring, a key, a letter — and has been kicked from lane to lane by the city’s feet ever since. Find it the way lost things are found in Bonk City: where nobody looks down.",
           "A gate across the city was left open in the storm, and a whole lane of glass came down; the bonk-kiln is booked until spring. Keep that lane through the winter with pane-snails, chime-gutters and the goodwill of a glazier who owes nobody anything."
         ],
@@ -5482,7 +5482,7 @@
       "epigraph": "A pie may stay whole all evening. A plate never washes itself.",
       "mood": "boon",
       "period": "winter",
-      "wordCount": 3015,
+      "wordCount": 3033,
       "href": "/book/chapter/16/",
       "pieScene": "scullery",
       "pieDoor": "/pie/?scene=scullery&chapter=16",
@@ -5561,21 +5561,21 @@
           {
             "name": "the washer-up",
             "want": "dry towels, warm water for once, and a seat where nobody slides another tray past her elbow",
-            "voice": "dry humour, steady hands; wastes neither soap nor speeches"
+            "voice": "Keep one hand busy until someone takes the cloth. When you ask a question, wait for a real answer. You want your supper hot."
           },
           {
             "name": "Mr. BoonWAP",
             "want": "every guest fed and every place marker admired",
-            "voice": "generous, loud, genuinely astonished to learn plates do not clean themselves"
+            "voice": "Offer seconds before anyone finishes a sentence. The moment somebody offers you a job, find out exactly how it’s done."
           },
           {
             "name": "a feast steward",
             "want": "the chosen dog back on her stool before the second toast",
-            "voice": "flustered, clutching a brass seating chart"
+            "voice": "You set out chairs and know every name on the list. Count the guests under your breath. You have one chair too few."
           }
         ],
         "hooks": [
-          "The scullery drain has backed up with berry pips mid-feast, and the plaza refuses to pause its toasts. Clear the cold-water trap before the stacks topple.",
+          "Pass one cup round the table. The person holding it is expected to wash everything. The person with the ribbon may change one condition of the feast. Get the washer-up a hot supper before the cup comes back round. She can turn down any offer.",
           "Someone walked off with the brass place marker for the second place; three guests now claim the seat and none of them will touch a dishcloth.",
           "Find out who first hung the baize curtain between the trestle and the tub, and whether the old builders left a warm flue bricked behind the wall."
         ],
@@ -5590,7 +5590,7 @@
         "finds": [
           {
             "wonder": "stacked-plate",
-            "use": "Set it at the bottom of any burden you share; it reminds everyone in the room who carried the last round before the next round starts."
+            "use": "Put the stacked plate under an empty cup. Whoever last carried a tray gets to sit until the cup is filled and passed on. To learn who has been doing two jobs, watch which two things come to a stop."
           },
           {
             "wonder": "pie-dividers",
@@ -5617,7 +5617,7 @@
       "epigraph": "An answer filed early has nowhere to put the stranger who arrives with four corners.",
       "mood": "inquiry",
       "period": "winter",
-      "wordCount": 1428,
+      "wordCount": 1445,
       "href": "/book/chapter/17/",
       "pieScene": "court",
       "pieDoor": "/pie/?scene=court&chapter=17",
@@ -5693,7 +5693,7 @@
           }
         ],
         "hooks": [
-          "The pavilion filed an answer three weeks early and now an entire street is trying to invent the question that matches it before the fine comes due.",
+          "Put two answers face down before the questioner comes in. The clerk must sell one of them, the miller must learn when to sow, and the owl can sit on any paper it likes. The first person to ask the owl a question gets the blank side.",
           "An unspent coincidence slipped out of the orphan tray in a crosswind; follow the oath-moths across Council Hill before a merchant tries to cash it twice.",
           "The shelf-owl has left her pigeonhole empty for the first time in ten years; discover which unasked question finally walked up the steps."
         ],
@@ -5735,7 +5735,7 @@
       "epigraph": "A bell does not need to ring to make the whole square look up.",
       "mood": "labyrinth",
       "period": "winter",
-      "wordCount": 1215,
+      "wordCount": 1223,
       "href": "/book/chapter/18/",
       "pieScene": "belfry",
       "pieDoor": "/pie/?scene=belfry&chapter=18",
@@ -5811,7 +5811,7 @@
           }
         ],
         "hooks": [
-          "The muffled four-o'clock puff drifted over the watchmakers' street and stopped seven pendulum clocks; trace which watch kept moving and why.",
+          "The bell must strike in four breaths. The person climbing the stairs can see a split seam in the sack ahead. The person carrying it has both ears full of flour. A mime has one landing to get the warning across. Let the audience count the breaths.",
           "One of the brass load-bells has started ringing softly even though no new sacks were brought up the stair; find what invisible weight is leaning on the tie-beam.",
           "Rehearsal moths dusted in flour have scattered illegible weather forecasts over the market; gather three clean wings before the baker sets tomorrow's ovens."
         ],
@@ -5826,7 +5826,7 @@
         "finds": [
           {
             "wonder": "load-bells",
-            "use": "Hang one from any beam or bargain; it rings clearly the instant someone asks a structure to carry more than it agreed to."
+            "use": "Each person takes a brass load-bell and a patch of floor. Pick a sound for safe and a different sound for too much. Guide a carrier with eyes shut across a map traced on a table. One bell has flour in it. How can the carrier find out which?"
           },
           {
             "wonder": "chimney-swifts",
@@ -5853,7 +5853,7 @@
       "epigraph": "Light passes straight through unpriced glass, and snags on every corner of a chalk sticker.",
       "mood": "labyrinth",
       "period": "winter",
-      "wordCount": 1727,
+      "wordCount": 1705,
       "href": "/book/chapter/19/",
       "pieScene": "lanes",
       "pieDoor": "/pie/?scene=lanes&chapter=19",
@@ -5937,7 +5937,7 @@
           }
         ],
         "hooks": [
-          "A chalk tariff ticked so high overnight that the pane has become too valuable to move out of the alley, blocking the baker's delivery cart.",
+          "Frame a view with your hands. The person behind it needs daylight for one last stitch. The person selling it adds a finger to the price every time a cart passes. Toma has three coppers and a pane-snail. Which part of the view does he buy back first?",
           "Someone replaced the alley's chalk with wax grease so the pane-snails cannot graze it; find who is hoarding the clear view of the perigee moon before dusk.",
           "Looking through Toma's unpriced sash at moonrise shows a stone sill reflected in the dark lunar basin that vanishes the moment someone quotes a fee."
         ],
@@ -5952,7 +5952,7 @@
         "finds": [
           {
             "wonder": "pane-snails",
-            "use": "Set one on any over-priced notice or clouded pane at dusk; by morning it leaves a clean silver loop straight through the clutter."
+            "use": "Trace a snail trail through the price on a pane. The person on the far side describes one thing the cleared stripe reveals. Give the snail to the person who most wants the rest of the window left alone."
           },
           {
             "wonder": "dent-lanterns",
@@ -5979,7 +5979,7 @@
       "epigraph": "Two waters need never pretend to be one in order to share a sill.",
       "mood": "path",
       "period": "winter",
-      "wordCount": 1373,
+      "wordCount": 1349,
       "href": "/book/chapter/20/",
       "pieScene": "canal",
       "pieDoor": "/pie/?scene=canal&chapter=20",
@@ -6063,7 +6063,7 @@
           }
         ],
         "hooks": [
-          "A reed ring knotted by seam-otters has snagged the lower rail-pin; retrieve it without disturbing the ink-herons' dried bank reflections.",
+          "Two hands make the gates of a lock. The boatman has promised to be home for supper. The gate keeper has promised sweet water for tea. Give a third player a cup and a spoon to sound the hours. Find a rhythm both gates can live with before the bill doubles.",
           "Two barges — one carrying sweet flour, one carrying bitter cider apples — arrive at opposite gates at dusk and both claim the third chime.",
           "Mr. BaneWAP asks the party to carry a small stone jar of bitter jam to the bakehouse vault before the feast, swearing there is no scheme inside it."
         ],
@@ -6105,7 +6105,7 @@
       "epigraph": "Above the cloth they debate who leads the feast; below it, every crumb already points to the ovens.",
       "mood": "path",
       "period": "winter",
-      "wordCount": 1008,
+      "wordCount": 1009,
       "href": "/book/chapter/21/",
       "pieScene": "lanes",
       "pieDoor": "/pie/?scene=lanes&chapter=21",
@@ -6189,7 +6189,7 @@
           }
         ],
         "hooks": [
-          "A committee steward dropped an unsigned feast tally under the table and kicked it into a warm grate; trace it down the steam trail before the ovens over-bake.",
+          "Half the company sits at a table and makes grand promises. The other half plays their feet. A dog below the table must decide who will actually help with the first tray. Swap halves and make good on the promise your feet made for you.",
           "Three distinct scents cross at the corner puddle — berry crust, canal iron, and fresh ink; choose which trail reaches the guild basement first.",
           "A torch-ant detour has revealed a forgotten chalk mark under the mortar pointing to an unmarked cellar hatch."
         ],
@@ -6231,7 +6231,7 @@
       "epigraph": "Never camp inside a chute; gravity takes the bundle, and the draft keeps the paper.",
       "mood": "labyrinth",
       "period": "winter",
-      "wordCount": 1069,
+      "wordCount": 1110,
       "href": "/book/chapter/22/",
       "pieScene": "gate",
       "pieDoor": "/pie/?scene=gate&chapter=22",
@@ -6316,7 +6316,7 @@
           }
         ],
         "hooks": [
-          "A vital bakehouse spice bundle came down the chute as a careful written description of a locksmith's toolbox; track the locksmith before supper.",
+          "Whisper an object to the player on your left. Describe the object you received to the player on your right. The porter may carry one real object upstairs. Convince the porter yours is worth three flights without ever saying its name.",
           "The return duct has started blowing back receipts from three winters ago, including one signed for an extra Thursday.",
           "Find where the unmarked inspection hatch leads without staying inside the copper pipe longer than three breaths."
         ],
@@ -6358,7 +6358,7 @@
       "epigraph": "Three widths and a stubborn sliver: a circle does not ask to be rounded off.",
       "mood": "reflection",
       "period": "winter",
-      "wordCount": 1017,
+      "wordCount": 1056,
       "href": "/book/chapter/23/",
       "pieScene": "table",
       "pieDoor": "/pie/?scene=table&chapter=23",
@@ -6447,7 +6447,7 @@
           }
         ],
         "hooks": [
-          "The school's brass pie-dividers have lost their center pin before the feast rehearsal; borrow a true pin from Bone.land without promising to round the circle off.",
+          "Wrap a string round a cup and lay it out in widths. One player has already paid for three widths of wood. One has to sit on the join. The rest are the beetles in the bench. Click whenever the string gets pinched. Where does the extra bit go in your town?",
           "A municipal surveyor insists the night school round its circles to an even three so the feast benches fit the plaza; demonstrate why the sliver keeps the tables standing.",
           "Remainder-moths from the chalk ledge have settled on the attendance roll, glowing faintly beside the blank bottom line."
         ],
@@ -6489,7 +6489,7 @@
       "epigraph": "Each shutter proved a flawless law and missed three quarters of the courtyard.",
       "mood": "labyrinth",
       "period": "winter",
-      "wordCount": 763,
+      "wordCount": 689,
       "href": "/book/chapter/24/",
       "pieScene": "court",
       "pieDoor": "/pie/?scene=court&chapter=24",
@@ -6579,7 +6579,7 @@
           }
         ],
         "hooks": [
-          "Four contradictory municipal fines were issued in the same ten seconds from the booth; show all four judges the single errand that caused them before the baker's cart is impounded.",
+          "Four judges look through four little windows made with their hands. One player crosses the room doing a perfectly ordinary job. Each judge gives an order that makes sense from their window. The clerk has one lunch and must get the player safely back again.",
           "One of the four masking shutters has jammed shut with fresh paint, leaving three judges arguing over a corner nobody can see.",
           "A pair of brace-boxes left on the booth stool has begun projecting shadows of what happened in the courtyard last winter."
         ],
@@ -6621,7 +6621,7 @@
       "epigraph": "Open nothing before it has filled; wait one breath too long, and the vault opens itself.",
       "mood": "boon",
       "period": "winter",
-      "wordCount": 1108,
+      "wordCount": 1152,
       "href": "/book/chapter/25/",
       "pieScene": "bakehouse",
       "pieDoor": "/pie/?scene=bakehouse&chapter=25",
@@ -6705,7 +6705,7 @@
           }
         ],
         "hooks": [
-          "The shared flue between the bakehouse and the bonk-kiln has trapped too much ember pressure; release the high damper before the sugar glass melts.",
+          "Put a pie where everyone can see it. The baker needs someone to take the first slice before it cools. Each clown has a secret reason to offer it to somebody else. The person with the apron can end the wait by asking for a favour. What do they ask?",
           "Someone misplaced Mr. BaneWAP's small jar of bitter jam; find it before the bakers glaze the main pie too sweet to hold its crust.",
           "Early bees woken by the kiln warmth have settled on the oven latch; persuade them onto a saucer of warm syrup without losing a minute."
         ],
@@ -6747,7 +6747,7 @@
       "epigraph": "Exactly one pie spills, the sliver stays unrounded, and the ring turns cleanly on.",
       "mood": "reflection",
       "period": "turning",
-      "wordCount": 1160,
+      "wordCount": 1153,
       "href": "/book/chapter/26/",
       "pieScene": "table",
       "pieDoor": "/pie/?scene=table&chapter=26",
@@ -6837,7 +6837,7 @@
           }
         ],
         "hooks": [
-          "The feast confetti contains one un-voided Thursday slip still valid until midnight; decide who gets an extra quiet day before the Turning strikes.",
+          "One guest has come to eat and is tired of being asked to work. One has quietly set an extra place. One is carrying the last slice. Pass a saucer round the circle. When somebody calls “Count again!” leave a gap and let the next player invent who comes through it, what they brought and whom they came to thank.",
           "Nine jazz-geese have landed on the far end of the trestle in the river mist and will not rise until somebody shares the uneven ninth sliver.",
           "Trace the warm glow beneath the dawnward furrow after the lamps go down — knowing beforehand that the Egg will answer no question directly."
         ],
@@ -6852,7 +6852,7 @@
         "finds": [
           {
             "wonder": "jazz-geese",
-            "use": "Call out in nine uneven beats at a gathering's turn; the missing ninth note answers cleanly when the whole table listens."
+            "use": "Give out eight sounds of a meal. A spoon on a cup, a chair drawn in, a crust torn. Keep one beat empty for a guest who arrived late. Take their sound back to the start and see whose tune it has become."
           },
           {
             "wonder": "open-brace",

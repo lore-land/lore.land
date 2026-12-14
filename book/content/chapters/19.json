@@ -137,7 +137,7 @@
           "dent-lanterns hung along the eaves throwing bright double halos onto the alley walls",
           "a plain-line figure standing behind the one unpriced pane, perfectly sharp and undistorted"
         ],
-        "hint": "a narrow lantern-lit glaziers' alley lined with framed window panes marked with chalk tariffs; warm amber light catching sticker corners while flowing cleanly through one unpriced frame holding a plain-line ink figure"
+        "hint": "seen from the dark side of a window thick with chalk prices, a pane-snail has grazed a thin clear path, a seamstress holds a needle to the one thread of amber light, three copper coins reflected in the glass"
       },
       "content": [
         {
@@ -165,15 +165,23 @@
         },
         {
           "type": "paragraph",
-          "text": "Toma, the youngest apprentice putty-knife on the lane, sighed and lifted his chalk to a tall ash-framed sash. Seven older numerals already crowded its upper glass like frost feathers, crossing out two coppers at noon, four at two, and eight after the dray cart squeezed past."
+          "text": "Toma was learning to set glass in a frame. His first job each hour was to take a stick of chalk and write on the glass what it was worth. Two coppers at noon. Four at two. Eight after a cart squeezed past. The better the window did its job, the less you could see through it."
         },
         {
           "type": "paragraph",
-          "text": "“If we chalk much lower, sir, nobody will tell whether they are buying a window or a slate board,” Toma said to the oldest glazier, rolling dry putty off his thumb."
+          "text": "“What’s it worth now?” he asked the old man who taught him."
         },
         {
           "type": "paragraph",
-          "text": "“The ledger likes to see how bravely a pane stood in the draft,” the oldest glazier murmured, squinting at the bevel. “Though a window thick with its own survival makes poor company for a lamp.”"
+          "text": "“Depends. What can you see?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Eight.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "The old man handed him the putty knife. “And yesterday you could see the hills.”"
         },
         {
           "type": "paragraph",
@@ -456,7 +464,7 @@
       }
     ],
     "hooks": [
-      "A chalk tariff ticked so high overnight that the pane has become too valuable to move out of the alley, blocking the baker's delivery cart.",
+      "Frame a view with your hands. The person behind it needs daylight for one last stitch. The person selling it adds a finger to the price every time a cart passes. Toma has three coppers and a pane-snail. Which part of the view does he buy back first?",
       "Someone replaced the alley's chalk with wax grease so the pane-snails cannot graze it; find who is hoarding the clear view of the perigee moon before dusk.",
       "Looking through Toma's unpriced sash at moonrise shows a stone sill reflected in the dark lunar basin that vanishes the moment someone quotes a fee."
     ],
@@ -471,7 +479,7 @@
     "finds": [
       {
         "wonder": "pane-snails",
-        "use": "Set one on any over-priced notice or clouded pane at dusk; by morning it leaves a clean silver loop straight through the clutter."
+        "use": "Trace a snail trail through the price on a pane. The person on the far side describes one thing the cleared stripe reveals. Give the snail to the person who most wants the rest of the window left alone."
       },
       {
         "wonder": "dent-lanterns",

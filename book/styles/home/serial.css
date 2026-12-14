@@ -269,6 +269,28 @@ body[data-surface='monument'] .serial-recap-doors {
   gap: 0.5rem 1.4rem;
 }
 
+.room-invite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  padding-block: clamp(1rem, 3vw, 2rem);
+  border-block: 1px solid var(--hub-line);
+  scroll-margin-top: 6rem;
+}
+.room-invite > div { flex: 1 1 32rem; max-width: 68ch; }
+.room-invite h2 { font: 400 clamp(1.7rem, 4vw, 2.6rem)/1.12 var(--hub-display); margin: .35rem 0; }
+.room-invite p { margin: .45rem 0; }
+.room-invite .room-invite-note { font-size: .9rem; color: var(--hub-muted); }
+.room-invite button {
+  background: var(--hub-ink);
+  color: var(--hub-paper);
+  font: 600 1rem/1.4 system-ui, sans-serif;
+  border-radius: 2rem;
+  padding: .85rem 1.4rem;
+  cursor: pointer;
+}
+
 @media (min-width: 44rem) {
   body[data-surface='monument'] .serial-stones {
     grid-template-columns: repeat(2, minmax(0, 1fr));

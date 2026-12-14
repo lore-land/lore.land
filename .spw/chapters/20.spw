@@ -17,7 +17,7 @@ $[chapter/20/made_of]{
     .rooms[ &{canal_lock}@lockkeeper ?[dry_bank]@mime &<third_chime>@the_land
       @{bitter_jam}@boof .{tide_sill}@lockkeeper ~<grate_step>@boof ]
     @told_by[narrator mirror path boof reflection]
-    $flour $ink $brass
+    $oak $flour $ink
     *wonders{ *bitter_orchard_jam }
     &met[lockkeeper]
     =palette[lock_sill]
@@ -25,7 +25,7 @@ $[chapter/20/made_of]{
   }
   rooms: "Six rooms: three { } rooms, two < > passages and a [ ] window; two kept by lockkeeper, the rest by Boof, mime and the land."
   told_by: "Told by the narrator, the mirror, the path, Boof and the record."
-  made_of: "Made most of flour, then ink and line, then brass and bronze."
+  made_of: "Made most of oak and frame, then flour, then ink and line."
   wonders: "First met here: bitter orchard jam."
   met: "Met here for the first time: the canal lockkeeper."
   palette: "Its palette is the lock sill, earned a layer at a time: wet oak green, berry-dark brine, and bitter plum jam on dry canal stone."

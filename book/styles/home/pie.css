@@ -5541,6 +5541,15 @@ html.pie-settling .pie-voyage {
   border-radius: 0.44rem;
 }
 
+.pie-setup-panel [data-row="playlist"] .pie-setup-opts {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+}
+
+.pie-setup-panel [data-row="playlist"] .pie-setup-opt {
+  white-space: normal;
+  text-wrap: balance;
+}
+
 @media (pointer: coarse) {
   /* On touch screens: crisp side-by-side composable chips so multi-option rows stay scannable without clunky wrapping. */
   .pie-setup-opts { grid-template-columns: repeat(auto-fit, minmax(5.2rem, 1fr)); gap: 0.26rem; }
@@ -6773,12 +6782,12 @@ html.pie-settling .pie-voyage {
 }
 
 :is(.pie-voyage, .pie-setup-specimen)[data-flow-face='plain'] :is(.pie-flow-para, .pie-setup-specimen-words),
-.pie-voyage[data-flow-face='plain'] .pie-toast-line {
+.pie-voyage[data-flow-face='plain'] :is(.pie-toast-line, .pie-reread p) {
   font-family: system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', sans-serif;
 }
 
 :is(.pie-voyage, .pie-setup-specimen)[data-flow-face='spaced'] :is(.pie-flow-para, .pie-setup-specimen-words),
-.pie-voyage[data-flow-face='spaced'] .pie-toast-line {
+.pie-voyage[data-flow-face='spaced'] :is(.pie-toast-line, .pie-reread p) {
   font-family: system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', sans-serif;
   letter-spacing: 0.035em;
   word-spacing: 0.16em;
@@ -7955,3 +7964,37 @@ html.pie-settling .pie-voyage {
   width: 2.5rem;
   height: 2.5rem;
 }
+
+/* The pause reader stays below Resume, inside the card’s own scroll area. */
+.pie-card > .pie-reread {
+  order: 4;
+  inline-size: min(100%, 34rem);
+  min-inline-size: 0;
+  text-align: start;
+  overflow-wrap: anywhere;
+  border-block-start: 1px solid var(--pie-film-gold);
+  padding-block-start: .75rem;
+  font: 1rem/var(--flow-lead, 1.5) Georgia, serif;
+}
+.pie-reread > div:first-child {
+  display: flex;
+  gap: .35rem;
+  flex-wrap: wrap;
+  margin-block-end: .65rem;
+}
+.pie-reread button {
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+  border-radius: .4rem;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: .25rem .55rem;
+  font: 600 .84rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+.pie-reread button[aria-pressed='true'] { background: var(--pie-film-gold); color: #171617; }
+.pie-reread button:disabled { opacity: .48; cursor: default; }
+.pie-reread :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.pie-reread strong, .pie-reread a { color: var(--pie-film-gold); font: 600 .85rem/1.4 system-ui, sans-serif; }
+.pie-reread p { margin: .4rem 0; color: inherit; font: inherit; }

@@ -153,8 +153,12 @@
         },
         {
           "type": "paragraph",
-          "text": "Boof had been here before. Not here exactly: at the end of a berry, in the field, for less time than a sniff. Trees. The sack warm against her ribs. Nothing wrong. Now it was all round her, real enough to sneeze at, and she could not tell whether the berry had seen it coming or the grove was only saying it back. In a place that answers a beat late, it is hard to be sure which came first. She decided, as dogs do, that it did not much matter, since nothing was wrong.",
+          "text": "She knew this place. She had spent half a sniff here, inside a berry. The same trees. The same warm sack. Only now there was a fern up her nose.",
           "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "She held very still. Somewhere ahead of her a small brown somebody drew a long, expectant breath."
         },
         {
           "type": "paragraph",
@@ -182,8 +186,12 @@
         },
         {
           "type": "paragraph",
-          "text": "Echo-wrens, the woodcutters called them; every hollow cedar kept a pair, and they sang everything a beat behind, axes included. At the grove's edge a wren-call meant anything that came back to you. Boof sneezed. Three cedars sneezed after her, politely, one at a time.",
+          "text": "Echo-wrens, the woodcutters called them. Every hollow cedar kept a pair. Swing an axe here and a beat later another axe went to work for you. The woodcutters had been trying for years to get it to do the other half of the tree.",
           "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof sneezed. Three cedars sneezed after her, politely, one at a time."
         },
         {
           "type": "paragraph",
@@ -206,7 +214,7 @@
           "hearthward, one path out — the only line the circles do not close",
           "in the hollow cedar, a walnut-sized brown wren sits beak-open in shredded bark, finishing the hum a beat late"
         ],
-        "hint": "forest clearing at green noon seen from ground level; concentric rings of hanging pollen and light around a lamp-dark cracked egg on a bare center stone; a ghost of a second egg in the rings; trunks curved in echo arcs; one dark path breaking the circles; deep green cut by pale gold rings"
+        "hint": "inside a hollow cedar looking out past a wren’s open beak at a dog about to sneeze, pollen in three distinct sunlit rings receding through green woods, one loose feather caught in the nearest ring"
       }
     },
     {
@@ -538,7 +546,7 @@
       }
     ],
     "hooks": [
-      "Prints on the felling line. Cloven prints have started pressing into the moss along the line the sawyers mean to fell, and nobody will cut while something tall is standing there unseen. Find out what it is waiting for — by the prints, by the moss, by what the wrens repeat — without ever seeing it. Nobody has.",
+      "Two people stand back to back. One calls a friend home through the fog. The other, a wren, repeats each call a beat late. A third person must pick a voice to follow. The wren knows the way. The friend has never been here before.",
       "The end of the lullaby. A grandmother in the town has lost the end of the song she sang her children, and its first half presses out of the thicket's leaf-mold every seven paces. The thicket keeps only starts. The ending will have to be tried again, a little changed, until one holds; she will know it when she hears it.",
       "Warm the wild rows. A field-hand wants the thicket's berries to hold their light instead of flickering, but torch-ants will not settle where a light comes back to them twice. Find a hollow in the grove where nothing answers, or a way to hush one, and then persuade the most particular creatures in the land to move house."
     ],

@@ -40,3 +40,10 @@ test('chapter keys reject aliases and report duplicate levels before they can ov
   assert.equal(duplicate.levels[16].tempo, 104);
   assert.deepEqual(duplicate.problems, ['Chapter 16 has more than one level.']);
 });
+
+test('an incomplete rain check cannot replace the live scene', () => {
+  const scene = '!raincheck{ *clerk{ #offer["Under a roof."] } }';
+  const { problems } = readLevels(scene);
+  assert.ok(problems.some(line => line.includes('both speakers')));
+  assert.ok(problems.some(line => line.includes('#answer')));
+});

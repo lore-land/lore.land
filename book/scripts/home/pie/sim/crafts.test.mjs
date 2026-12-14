@@ -60,3 +60,10 @@ test('a dare is kept by counting, and a steady dare is missed by a single knock'
   assert.equal(dareStanding(steady, {}, { cobbles: STEADY_COBBLES }).state, 'kept');
   assert.equal(dareStanding(steady, { knocked: 1 }, { cobbles: 90 }).state, 'missed');
 });
+
+test('Footwork softens hurried steps only while practice grows', () => {
+  assert.equal(perksOf({ footwork: 29 }).rushFactor, 1);
+  assert.equal(perksOf({ footwork: 30 }).rushFactor, 0.85);
+  assert.equal(perksOf({ footwork: 90 }).rushFactor, 0.7);
+  assert.equal(perksOf({ footwork: 90 }, { grows: false }).rushFactor, 1);
+});

@@ -72,7 +72,7 @@ $[chapter/24/made_of]{
     type: "custom-echo"
     room: &(clerk_hesitation)@clerk
     air: "Four airtight fines land on one stool, and stamping all four makes walking across the yard illegal."
-    excerpt: "Down behind the stalls, the young docket clerk gathered all four scorecards onto his knees and stared at the crimson ink. His brass stamp hovered two inches above the pad. “Stall One says the yard is unsafe for anyone..."
+    excerpt: "Down behind the stalls, the young docket clerk gathered all four scorecards onto his knees and stared at the crimson ink. His brass stamp hovered two inches above the pad. “Let me get this down,” he called. “Too dange..."
     route: ^[chapter/24/s04]{open}
   >
   s05: <
@@ -80,7 +80,7 @@ $[chapter/24/made_of]{
     type: "custom-game"
     room: ![double_shutter]@boof
     air: "Boof leans her shoulder against two latches, and crossing shadows put the courtyard back in one piece."
-    excerpt: "Hearing the squeak of four furious quills and smelling four flavours of municipal panic through the cracks, Boof trotted round the side step of the gallery, slipped inside the open back door past the relieved clerk, a..."
+    excerpt: "Boof came in the back way. She ate the corner. The clerk had the sense to hold the rest of his lunch up against the latch between the two middle stalls. Boof put her shoulder to it. Click. Both shutters flew wide. Two..."
     route: ^[chapter/24/s05]{open}
   >
   s06: <

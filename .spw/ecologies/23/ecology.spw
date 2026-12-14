@@ -52,8 +52,8 @@
 }
 
 ^"stations"[
-  s01: { title: "After the Lamps Are Lit" .spw: ".(night_bench)@teacher" container: "gathering" $material: "ink" =lean: "boon" %words: 200 %sentences: 8 %paragraphs: 4 }
-  s02: { title: "The chalk circle" .spw: "%(chalk_circle)@the_land" container: "gathering" $material: "brass" =lean: "bone" %words: 233 %sentences: 19 %paragraphs: 6 }
+  s01: { title: "After the Lamps Are Lit" .spw: ".(night_bench)@teacher" container: "gathering" $material: "steam" =lean: "boon" %words: 209 %sentences: 14 %paragraphs: 7 }
+  s02: { title: "The chalk circle" .spw: "%(chalk_circle)@the_land" container: "gathering" $material: "ink" =lean: "bone" %words: 263 %sentences: 25 %paragraphs: 10 }
   s03: { title: "The fourth sliver" .spw: "?[fourth_sliver]@teacher" container: "window" $material: "frost" =lean: "boon" %words: 255 %sentences: 13 %paragraphs: 6 }
   s04: { title: "The night choir" .spw: "&(night_choir)@teacher" container: "gathering" $material: "ink" =lean: "boon" %words: 152 %sentences: 7 %paragraphs: 3 }
   s05: { title: "Roll Called Quietly" .spw: "^(sliver_left)@boof" container: "gathering" $material: "ink" =lean: "bone" %words: 115 %sentences: 4 %paragraphs: 2 }
@@ -61,39 +61,39 @@
 ]
 
 %"scale"{
-  %words: 1009
-  %sentences: 53
-  %paragraphs: 22
+  %words: 1048
+  %sentences: 65
+  %paragraphs: 29
   %rooms: 6
-  %pages: 3.7
-  %reading_minutes: 4.4
-  %words_per_sentence: 19
-  %sentences_per_paragraph: 2.4
-  %paragraphs_per_minute: 5
+  %pages: 3.8
+  %reading_minutes: 4.6
+  %words_per_sentence: 16.1
+  %sentences_per_paragraph: 2.2
+  %paragraphs_per_minute: 6.4
 }
 
 ~"flow"{
-  room_words: "200 233 255 152 115 54"
-  room_shape: "▆▇█▅▄▂"
-  %sentence_spread: 10.8
+  room_words: "209 263 255 152 115 54"
+  room_shape: "▇██▅▄▂"
+  %sentence_spread: 11.1
   %longest_sentence: 47
-  %spoken_share: 0.27
+  %spoken_share: 0.24
   lane_pace: "2 3 5 4 3"
-  %leg_cobbles: 259
+  %leg_cobbles: 266
   %chars_per_cobble: 22
-  caption_load: "23 21 21 22 24"
-  %caption_strain: 0.02
+  caption_load: "19 20 13 27 34"
+  %caption_strain: 0
 }
 
 ^"dimensions"{
   lean: "bone 3, boon 3"
-  material: "ink 4, brass 1, frost 1"
+  material: "ink 4, frost 1, steam 1"
   container: "gathering 4, passage 1, window 1"
   cast: "boof 2"
   tropes: "exactly-one plain-lines slow-gift torch-arm"
   wonders_echoed: "load-beetles pie-dividers chalk-is-cheaper-than-oak remainder-moths"
   %title_on_page: 1
-  %biome_on_page: 0.64
+  %biome_on_page: 0.66
 }
 
 ^"assets"{

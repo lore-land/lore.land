@@ -52,7 +52,7 @@
 }
 
 ^"stations"[
-  s01: { title: "The arched hall" .spw: "={arched_hall}@boof" container: "room" $material: "ink" =lean: "bane" %words: 341 %sentences: 27 %paragraphs: 7 }
+  s01: { title: "The arched hall" .spw: "={arched_hall}@boof" container: "room" $material: "ink" =lean: "bane" %words: 346 %sentences: 30 %paragraphs: 9 }
   s02: { title: "The note stair" .spw: "^<note_stair>@the_song" container: "passage" $material: "" =lean: "" %words: 85 %sentences: 6 %paragraphs: 2 }
   s03: { title: "The split desk" .spw: "$<split_desk>@the_floor" container: "passage" $material: "" =lean: "boon" %words: 58 %sentences: 5 %paragraphs: 2 }
   s04: { title: "Wish-Physics Over the Crack" .spw: "%{crack_gauge}@genie" container: "room" $material: "brass" =lean: "bone" %words: 495 %sentences: 45 %paragraphs: 9 }
@@ -60,28 +60,28 @@
 ]
 
 %"scale"{
-  %words: 1249
-  %sentences: 100
-  %paragraphs: 24
+  %words: 1254
+  %sentences: 103
+  %paragraphs: 26
   %rooms: 5
-  %pages: 4.5
-  %reading_minutes: 5.4
-  %words_per_sentence: 12.5
-  %sentences_per_paragraph: 4.2
-  %paragraphs_per_minute: 4.4
+  %pages: 4.6
+  %reading_minutes: 5.5
+  %words_per_sentence: 12.2
+  %sentences_per_paragraph: 4
+  %paragraphs_per_minute: 4.8
 }
 
 ~"flow"{
-  room_words: "341 85 58 495 270"
+  room_words: "346 85 58 495 270"
   room_shape: "▆▂▂█▅"
-  %sentence_spread: 9.2
+  %sentence_spread: 9.1
   %longest_sentence: 47
   %spoken_share: 0.05
   lane_pace: "4 6 4 5 4"
-  %leg_cobbles: 295
+  %leg_cobbles: 296
   %chars_per_cobble: 22
-  caption_load: "23 15 28 19 28"
-  %caption_strain: 0.03
+  caption_load: "25 11 24 24 26"
+  %caption_strain: 0.04
 }
 
 ^"dimensions"{

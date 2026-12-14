@@ -38,8 +38,33 @@ const HOUR_HANDLES = Object.freeze({
   clock: { shelf: 'bone', teach: 'The hour on your own clock. Carry at midnight and the lanes know.' }
 });
 
+/**
+ * @param {string} name
+ * @returns {Record<string, Handle>}
+ */
+function volumeHandles(name) {
+  return Object.fromEntries([0, 0.25, 0.5, 0.75, 1].map(value => [
+    value, { shelf: 'bone', teach: value ? `${name} at ${value * 100}% of the original level.` : `${name} muted. Your other choices are kept.` }
+  ]));
+}
+
 /** @type {Readonly<Record<string, Readonly<Record<string, Handle>>>>} */
 export const HANDLES = Object.freeze({
+  master: volumeHandles('All game audio'),
+  score: volumeHandles('Music and character themes'),
+  effects: volumeHandles('Actions and menu sounds'),
+  signals: volumeHandles('Approaches, tilt and lane warnings'),
+  ambience: volumeHandles('Weather and background sounds'),
+  focus: {
+    steady: { shelf: 'bone', teach: 'Keep the mix steady during lane warnings.' },
+    gentle: { shelf: 'bone', teach: 'Let other sounds recede briefly under each lane warning.' },
+    strong: { shelf: 'bone', teach: 'Lower the music and surroundings further while the warning plays.' }
+  },
+  narration: {
+    all: { shelf: 'bone', teach: 'Show the full range of events as you carry.' },
+    key: { shelf: 'bone', teach: 'Keep chapter turns, meetings and important events. Pause to read the rest.' },
+    pause: { shelf: 'bone', teach: 'Only urgent notices interrupt play. Pause to read recent events and passages.' }
+  },
   feel: {
     written: { shelf: 'bone', teach: 'The chapter keeps the pocket it was written in.' },
     jazz: { shelf: 'honk', teach: 'The upper voice quotes the chapter a beat late, the way a person repeats a joke they only half heard.', joke: 'late_quote', nudge: 'a quote that arrives late' }
@@ -89,7 +114,14 @@ export const HANDLES = Object.freeze({
   music: {
     quiet: { shelf: 'bone', teach: 'Only what happens. The room does not accompany you.' },
     groove: { shelf: 'honk', teach: 'Rhythms you have found, still under the carry, the way a chorus sticks after you leave.' },
+    songs: { shelf: 'boon', teach: 'The soundtrack keeps your place across chapters and retries.' },
     full: { shelf: 'boon', teach: 'The room’s chord, held. You are inside the song, and the song has noticed.' }
+  },
+  playlist: {
+    all: { shelf: 'boon', teach: 'Play all three songs in order, then start again.' },
+    furrow: { shelf: 'boon', teach: 'Repeat Furrow Swing.' },
+    ninth: { shelf: 'honk', teach: 'Repeat A Warm Place for the Ninth.' },
+    thursday: { shelf: 'bone', teach: 'Repeat The Field Keeps Thursday.' }
   },
   themes: {
     calls: { shelf: 'honk', teach: 'A short call, three notes, and they leave. The chapter does not answer.' },
@@ -295,8 +327,9 @@ export const HANDLES = Object.freeze({
   },
   settling: {
     '1.25': { shelf: 'boon', teach: 'The pie comes back to level quickly, and a step barely stirs it: hands that have slept.' },
-    '1': { shelf: 'bone', teach: 'The pie settles as the one under the hat settles it.' },
-    '0.8': { shelf: 'bane', teach: 'Slow to settle, quick to stir: too much coffee, or not enough.' }
+    '1': { shelf: 'bone', teach: 'Rush and the tilt builds. Pause to settle or step toward the low side. Gold catches take off twice as much tilt.' },
+    '0.8': { shelf: 'bane', teach: 'Moving barely settles the pie. Give it a moment between dashes.' },
+    '0.4': { shelf: 'bane', teach: 'Precarious. No passive recovery on the move. Resting settles at 40% speed. Steps add 30% more tilt.' }
   },
   edge: {
     long: { shelf: 'boon', teach: 'At the edge of a spill there is a good long moment to catch it, and it is soon ready to hold again.' },
@@ -332,6 +365,8 @@ export function handleVector(view = {}) {
   /** @type {Record<Shelf, number>} */
   const v = { boon: 0, bane: 0, bone: 0, bonk: 0, honk: 0 };
   Object.entries(view).forEach(([key, value]) => {
+    // Listening and reading preferences must not change the odds in the lanes.
+    if (['master', 'score', 'effects', 'signals', 'ambience', 'focus', 'narration'].includes(key)) return;
     const handle = handleOf(key, value);
     if (handle) v[handle.shelf] += 1;
   });

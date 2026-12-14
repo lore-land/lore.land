@@ -50,7 +50,7 @@ $[chapter/17/made_of]{
     title: "The Checkered Pavilion"
     room: ?[blank_ledger]@clerk
     air: "Black-and-white tiles, blotter paper, and six shelves of stamped answers waiting for a question."
-    excerpt: "At the windy crown of Council Hill stood the inquiry pavilion. Sixteen open timber pillars held up a slate roof over black-and-white tiles. Outside the eaves, iron weathercocks creaked in four disagreed directions at ..."
+    excerpt: "If you wanted an answer in Bonk City you climbed Council Hill. If you wanted to know the question, you stood on the steps and listened to the people coming down. “In part,” said one. “Subject to geese,” said another. ..."
     route: ^[chapter/17/s01]{open}
   }
   s02: [

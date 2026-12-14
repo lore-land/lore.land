@@ -15,7 +15,7 @@ const FLICK_MS = 220;
  */
 export function initPieInput({
   root, canvas, voyage, card, cardAction, left, right, soundToggle, record,
-  W, LANE_W, PLAYER_Y, ROWS, ROW_H, AIM_MAX, TUNE,
+  W, LANES, LANE_W, PLAYER_Y, ROWS, ROW_H, AIM_MAX, TUNE,
   clamp, laneX, rowY, laneAt, viewScale, throwFrom, spawnRing,
   getRun, getState, getBoard, getColors, setColors, palette,
   setting, isAsking, inspect,
@@ -44,6 +44,13 @@ export function initPieInput({
     if (moves[lower] && steering) {
       event.preventDefault();
       const [move, dir] = moves[lower];
+      // Holding a key at the boundary is one bump at most. A rescue
+      // needs a deliberate press after the edge appears.
+      if (event.repeat && state === 'running') {
+        const run = getRun();
+        const next = (move === step ? run.lane : run.row) + dir;
+        if (run.teeter || next < 0 || next >= (move === step ? LANES : ROWS)) return;
+      }
       move(dir);
     } else if ((key === ' ' || lower === 'j') && state === 'running') {
       event.preventDefault();

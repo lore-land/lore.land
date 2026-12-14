@@ -52,7 +52,7 @@
 }
 
 ^"stations"[
-  s01: { title: "The timber hall" .spw: ".{timber_hall}@boof" container: "room" $material: "oak" =lean: "bone" %words: 541 %sentences: 39 %paragraphs: 10 }
+  s01: { title: "The timber hall" .spw: ".{timber_hall}@boof" container: "room" $material: "oak" =lean: "bone" %words: 564 %sentences: 44 %paragraphs: 13 }
   s02: { title: "The sill beam" .spw: "?{sill_beam}@bonewap" container: "room" $material: "oak" =lean: "bone" %words: 222 %sentences: 17 %paragraphs: 5 }
   s03: { title: "The collar beam" .spw: "!<collar_beam>@the_fool" container: "passage" $material: "oak" =lean: "bone" %words: 37 %sentences: 5 %paragraphs: 2 }
   s04: { title: "What the Frame Would Bear" .spw: "^(anchor_stones)@the_valley" container: "gathering" $material: "oak" =lean: "bone" %words: 472 %sentences: 28 %paragraphs: 8 }
@@ -60,28 +60,28 @@
 ]
 
 %"scale"{
-  %words: 1435
-  %sentences: 102
-  %paragraphs: 28
+  %words: 1458
+  %sentences: 107
+  %paragraphs: 31
   %rooms: 5
-  %pages: 5.2
-  %reading_minutes: 6.2
-  %words_per_sentence: 14.1
-  %sentences_per_paragraph: 3.6
-  %paragraphs_per_minute: 4.5
+  %pages: 5.3
+  %reading_minutes: 6.3
+  %words_per_sentence: 13.6
+  %sentences_per_paragraph: 3.5
+  %paragraphs_per_minute: 4.9
 }
 
 ~"flow"{
-  room_words: "541 222 37 472 163"
+  room_words: "564 222 37 472 163"
   room_shape: "█▄▁▇▃"
-  %sentence_spread: 8.9
-  %longest_sentence: 42
-  %spoken_share: 0.02
+  %sentence_spread: 8.5
+  %longest_sentence: 35
+  %spoken_share: 0.03
   lane_pace: "3 4 6 4 8"
-  %leg_cobbles: 345
+  %leg_cobbles: 349
   %chars_per_cobble: 22
-  caption_load: "20 25 18 24 24"
-  %caption_strain: 0.13
+  caption_load: "16 18 25 25 26"
+  %caption_strain: 0.27
 }
 
 ^"dimensions"{
@@ -92,7 +92,7 @@
   tropes: "never-smaller warm-question records missing-day right-angle-companion"
   wonders_echoed: "remembrancers chimney-swifts crack-gauge well-winch build-where-it-leans write-it-before-you-argue-it waxed-slice"
   %title_on_page: 1
-  %biome_on_page: 0.6
+  %biome_on_page: 0.58
 }
 
 ^"assets"{

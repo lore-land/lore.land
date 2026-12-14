@@ -1185,3 +1185,28 @@ export function carrierRhythmSignature(carrierId) {
       return Object.freeze({ carrier: 'figure', idiom: 'rests', accentedSteps: Object.freeze([0, 4, 8, 12]), toleranceMul: 1, voiced: false, restsCount: true });
   }
 }
+
+/**
+ * The clerk taps up, the neighbour answers down. On delivery the other
+ * instrument returns and the carrier finds a place for a third voice.
+ * @param {string} who @param {string} stage @param {string} carrier
+ * @param {number} step seconds per sixteenth
+ * @returns {{notes: StoryNote[]}}
+ */
+export function rainCheckPlan(who, stage, carrier, step) {
+  const clerk = who === 'clerk';
+  const voice = clerk ? 'kalimba' : 'marimba';
+  const unit = Number.isFinite(step) ? Math.max(0.075, Math.min(0.25, step)) : 0.15;
+  const side = clerk ? -0.18 : 0.18;
+  const notes = [
+    { voice, deg: clerk ? 0 : 4, at: 0, dur: 0.22, vol: 0.043, side },
+    { voice, deg: 2, at: unit * (stage === 'again' ? 2 : 1), dur: 0.25, vol: 0.033, side }
+  ];
+  if (stage === 'answer') {
+    const rhythm = carrierRhythmSignature(carrier);
+    const accent = rhythm.accentedSteps.find(n => n >= 2) ?? 4;
+    if (rhythm.voiced) notes.push({ voice: 'vibes', deg: 4, at: accent * unit / 2, dur: 0.24, vol: 0.02, side: 0 });
+    notes.push({ voice: clerk ? 'marimba' : 'kalimba', deg: 0, at: 5 * unit, dur: 0.42, vol: 0.04, side: -side });
+  }
+  return { notes };
+}

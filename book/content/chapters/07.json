@@ -196,7 +196,15 @@
         },
         {
           "type": "paragraph",
-          "text": "Behind Boof and her one berry, a young drover who smelled of mule waited with a whole basket of last autumn's apples. He had come to swear the whole pass road mended, as long as he lived. The clerk lifted the basket back into his arms. “Promise the next stone, not the road,” she said. “A road is for hoping.” He went red, and thought, and settled on the fallen milestone at the ford: upright by market-day. He kept one apple out to pay with. The rest went to his mule, who had sworn nothing and was delighted."
+          "text": "Behind Boof stood a young drover, a basket of apples on his arm and a mule breathing down his collar. He meant to swear he’d mend the whole pass road for the rest of his life."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Promise the next stone, not the road,” said the oath-clerk. “A road is for hoping.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "He thought it over. The fallen milestone at the ford, then. Upright by market-day. He traded one apple for a blueberry. The rest went to the mule, who had sworn nothing and was delighted."
         },
         {
           "type": "paragraph",
@@ -463,7 +471,7 @@
       }
     ],
     "hooks": [
-      "The milestone at the ford. The drover swore to stand it upright by market-day and paid an apple for it, and the stone weighs twice what his promise did. The party can help, but the oath is his: his hands have to be on the stone when it rises, and the oath-moths will know if they weren't.",
+      "Set a single berry between two neighbours. One needs the ford cleared by morning. The other has promised the same morning to a child. Anyone may play the mule and eat a piece of the proposed bargain. Which promise will fit on the stone?",
       "The stranger's bill. A wish was spent somewhere far off, and today someone in this square is paying its coincidence: a cart delayed, a letter gone astray, rain moved onto the wrong field. Nobody can undo a correction. But the party can find out who is paying it, and make their afternoon kinder than it was going to be.",
       "The moths stayed up. A respected merchant swore in public at noon, paid well, and not one oath-moth came down from the awning seams. The square has gone very quiet. Is the oath false, or only too big to be true yet? Find out before the close bell, without accusing anyone in daylight."
     ],

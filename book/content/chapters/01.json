@@ -172,7 +172,7 @@
       "content": [
         {
           "type": "paragraph",
-          "text": "Dawn smelled of {{dawn-smell}}. Boof put her nose to the ground and read the field the way she read it every morning: loam-dark under the rime, burr-rough along the fence-foot.",
+          "text": "Dawn smelled of {{dawn-smell}}. Before the sun got over the fence, a dog called Boof set out to count every living soul in the field.",
           "slots": {
             "dawn-smell": {
               "clock": "hour",
@@ -188,15 +188,39 @@
         },
         {
           "type": "paragraph",
-          "text": "Everything was where it belonged. The latch lifted at the kitchen. The bucket knocked the well. A blackbird tried the same few notes until one pleased it. Beneath the berry rows, the torch-ants kept their little hearths, and their patient magic warmed the roots through winter; above them, the boonberries slept under ice, each holding a drop of light. What light they let slip ran downhill with the meltwater to the miller's pond, which is why that pond never freezes quite dark."
+          "text": "How many?"
         },
         {
           "type": "paragraph",
-          "text": "On the coldest nights, when the frost split a furrow, you could see the hearths at work: a pin of light no bigger than a seed, carried down along a root by something with more legs than Boof cared to count, and behind it another, and another, a whole small procession going home along streets no map had room for. Boof did not dig. Some business is not a dog's, and the ants had never once asked her for anything."
+          "text": "Well, she got as far as one. Then she turned over a leaf."
         },
         {
           "type": "paragraph",
-          "text": "Torch-ants were businesslike, and very particular about torches. If one went out at the wrong corner, the whole street stopped until it was relit from the right one. Children lay with an ear to the frost to hear them keeping their corners: a dry, small ticking, like seeds in a gourd.",
+          "text": "Ants."
+        },
+        {
+          "type": "paragraph",
+          "text": "The latch lifted at the kitchen. The bucket knocked the well. A blackbird tried the same few notes until one pleased it. Boof went down the rows again, nose to the ground. Loam under the rime. Burrs at the fence. A thousand little fires under her feet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Down there the torch-ants warmed the roots all winter. Up here the boonberries slept under ice, each holding a drop of light. What light they let slip ran downhill with the meltwater to the miller's pond. That pond never freezes quite dark."
+        },
+        {
+          "type": "paragraph",
+          "text": "On the coldest nights a crack would open in the frost. You could see a pin of fire go down a root. Then another. Then a whole street going home to supper."
+        },
+        {
+          "type": "paragraph",
+          "text": "“All home?” the children would call, flat on their bellies in the snow."
+        },
+        {
+          "type": "paragraph",
+          "text": "And every time a last little light came bobbing round the bend, somebody had to yell, “Count again!”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof knew better than to put a paw through a street. Let one torch go out at the wrong corner and the whole row stopped. Ear to the frost, you could hear the feet start up again, a dry ticking like seeds in a gourd.",
           "lean": "boon"
         },
         {
@@ -647,16 +671,16 @@
       {
         "name": "a frost-eared child",
         "want": "to hear every ant-street in the field, and to find out who taught the field to make warm snow",
-        "voice": "Lies down mid-conversation; explains things only to other children, and only if they swear."
+        "voice": "Cup an ear to the floor. Wait for the quietest person to make a sound. You hear a whole street in it."
       },
       {
         "name": "a torch-ant street-warden",
         "want": "every torch on its street lit from the right corner, and nothing dug through it",
-        "voice": "Businesslike. Answers in torch-flicks, and waits, holding its light, until you correct yourself."
+        "voice": "Carry a pin of light between finger and thumb. Every time a big boot comes near, hold perfectly still. The whole street stops with you."
       }
     ],
     "hooks": [
-      "The seventh press-stone. The archivist has decided this is the year, and would like help he will not quite ask for: rumour says the stone was carried off long ago to hold down something that would not lie flat. Follow it through kitchens, the mill and the ditch — and when it comes home, notice which of the other six has gone missing.",
+      "Get the last light home. One of you leads a torch-ant down a root with a fingertip. Another plays the child whose mitten is frozen to that very spot. The rest tap the marching feet. When the tapping stops, only the child can see why. What would make you leave a good mitten behind?",
       "A dark corner. A torch went out at the wrong corner overnight and a whole ant-street has stopped; one berry row is freezing through, and the frost is feeling its way toward the miller's cellar. The ants will not take a light from a lantern, a candle or a well-meaning stranger. Find the right corner, on streets no map has room for, and wait to be allowed.",
       "A boundary that will not take ink. Two neighbours bring a fence dispute to the map-house, and the good steel nib the archivist keeps for boundary disputes takes only one of their lines; the other beads off the page and drops into the trough. Something one of them is claiming has not happened yet. Find out what, before it does."
     ],

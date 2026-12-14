@@ -54,7 +54,7 @@ $[chapter/10/made_of]{
     type: "custom-boof"
     room: .{timber_hall}@boof
     air: "Nothing painted, nothing glued: a caret where a beam lifts, a dot where it stands, and the sling set on the dot."
-    excerpt: "Bone.land did not pretend to be theater. Its square-hewn oak beams rose into the morning like the ribcage of a sleeping leviathan, every mortise and peg left exposed to the weather, because this hall was the small con..."
+    excerpt: "“How much does a dog weigh?” called somebody high in the rafters of Bone.land. “Which foot?” called somebody underneath. Boof stood on three. A pencil went racing across a board. Here every oak beam showed where it jo..."
     route: ^[chapter/10/s01]{open}
   >
   s02: <

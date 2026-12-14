@@ -55,33 +55,33 @@
   s01: { title: "The kiln gate" .spw: "${kiln_gate}@boof" container: "room" $material: "brass" =lean: "boon" %words: 360 %sentences: 25 %paragraphs: 8 }
   s02: { title: "The mirrored alley" .spw: ".<mirrored_alley>@the_labyrinth" container: "passage" $material: "glass" =lean: "boon" %words: 169 %sentences: 16 %paragraphs: 5 }
   s03: { title: "The lamp ladder" .spw: "^<lamp_ladder>@the_fool" container: "passage" $material: "brass" =lean: "boon" %words: 54 %sentences: 4 %paragraphs: 2 }
-  s04: { title: "The Pie at the Table" .spw: "?(round_plaza)@boonwap" container: "gathering" $material: "steam" =lean: "boon" %words: 836 %sentences: 74 %paragraphs: 20 }
+  s04: { title: "The Pie at the Table" .spw: "?(round_plaza)@boonwap" container: "gathering" $material: "steam" =lean: "boon" %words: 840 %sentences: 81 %paragraphs: 25 }
   s05: { title: "The iron gate" .spw: "~<iron_gate>@boof" container: "passage" $material: "glass" =lean: "boon" %words: 212 %sentences: 13 %paragraphs: 4 }
 ]
 
 %"scale"{
-  %words: 1631
-  %sentences: 132
-  %paragraphs: 39
+  %words: 1635
+  %sentences: 139
+  %paragraphs: 44
   %rooms: 5
   %pages: 5.9
   %reading_minutes: 7.1
-  %words_per_sentence: 12.4
-  %sentences_per_paragraph: 3.4
-  %paragraphs_per_minute: 5.5
+  %words_per_sentence: 11.8
+  %sentences_per_paragraph: 3.2
+  %paragraphs_per_minute: 6.2
 }
 
 ~"flow"{
-  room_words: "360 169 54 836 212"
+  room_words: "360 169 54 840 212"
   room_shape: "▄▂▁█▃"
-  %sentence_spread: 9.2
+  %sentence_spread: 9.1
   %longest_sentence: 43
   %spoken_share: 0.08
   lane_pace: "6 5 3 4 6"
-  %leg_cobbles: 403
+  %leg_cobbles: 405
   %chars_per_cobble: 22
-  caption_load: "23 23 27 16 21"
-  %caption_strain: 0.18
+  caption_load: "25 28 29 8 21"
+  %caption_strain: 0.27
 }
 
 ^"dimensions"{
@@ -92,7 +92,7 @@
   tropes: "exactly-one never-smaller wap glimpse plain-lines forgiving-glass"
   wonders_echoed: "gate-pigeons pie-dividers storm-weight first-ink-stays horn-button stacked-plate"
   %title_on_page: 1
-  %biome_on_page: 0.65
+  %biome_on_page: 0.67
 }
 
 ^"assets"{

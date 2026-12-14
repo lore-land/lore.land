@@ -55,34 +55,34 @@
   s01: { title: "The cobble level" .spw: "@{cobble_level}@boof" container: "room" $material: "flour" =lean: "boon" %words: 183 %sentences: 10 %paragraphs: 5 }
   s02: { title: "The three scents" .spw: "&[three_scents]@boof" container: "window" $material: "flour" =lean: "boon" %words: 258 %sentences: 14 %paragraphs: 5 }
   s03: { title: "The wet ring" .spw: "?[wet_ring]@boof" container: "window" $material: "steam" =lean: "bone" %words: 228 %sentences: 12 %paragraphs: 5 }
-  s04: { title: "Under the Tall Tables" .spw: "@(under_table)@the_land" container: "gathering" $material: "ink" =lean: "boon" %words: 194 %sentences: 13 %paragraphs: 5 }
+  s04: { title: "Under the Tall Tables" .spw: "@(under_table)@the_land" container: "gathering" $material: "ink" =lean: "boon" %words: 195 %sentences: 16 %paragraphs: 7 }
   s05: { title: "The drain steam" .spw: ".{drain_steam}@boof" container: "room" $material: "ink" =lean: "bone" %words: 83 %sentences: 4 %paragraphs: 2 }
   s06: { title: "The cellar draught" .spw: "~<cellar_draught>@boof" container: "passage" $material: "flour" =lean: "bone" %words: 56 %sentences: 2 %paragraphs: 1 }
 ]
 
 %"scale"{
-  %words: 1002
-  %sentences: 55
-  %paragraphs: 23
+  %words: 1003
+  %sentences: 58
+  %paragraphs: 25
   %rooms: 6
   %pages: 3.6
   %reading_minutes: 4.4
-  %words_per_sentence: 18.2
-  %sentences_per_paragraph: 2.4
-  %paragraphs_per_minute: 5.3
+  %words_per_sentence: 17.3
+  %sentences_per_paragraph: 2.3
+  %paragraphs_per_minute: 5.7
 }
 
 ~"flow"{
-  room_words: "183 258 228 194 83 56"
+  room_words: "183 258 228 195 83 56"
   room_shape: "▆█▇▆▃▃"
-  %sentence_spread: 9.6
+  %sentence_spread: 9.9
   %longest_sentence: 50
-  %spoken_share: 0.09
+  %spoken_share: 0.08
   lane_pace: "3 4 5 5 4"
-  %leg_cobbles: 262
+  %leg_cobbles: 258
   %chars_per_cobble: 22
-  caption_load: "19 26 21 21 23"
-  %caption_strain: 0.08
+  caption_load: "21 29 25 10 25"
+  %caption_strain: 0.07
 }
 
 ^"dimensions"{
@@ -93,7 +93,7 @@
   tropes: "glimpse plain-lines right-angle-companion"
   wonders_echoed: "torch-ants chime-gutters build-where-it-leans found-line"
   %title_on_page: 0.75
-  %biome_on_page: 0.62
+  %biome_on_page: 0.61
 }
 
 ^"assets"{

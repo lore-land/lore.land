@@ -134,7 +134,7 @@
           "small brass load-bells hanging quietly from the tie-beams to warn when the loft takes too many sacks",
           "crisp black footprints of a plain-line figure climbing without lifting a speck of flour"
         ],
-        "hint": "steep timber belfry stairs coated in fine flour; golden shafts of light through louvres; stacked flour sacks beneath a great bronze bell; chimney-swifts banking in the white haze"
+        "hint": "looking straight down the spiral of a wooden bell tower, shoulder-wide sacks and flour-white eyebrows, toes turning on narrow oak treads, tiny brass bells on waxed threads catching one bar of dusty daylight"
       },
       "content": [
         {
@@ -154,15 +154,31 @@
         },
         {
           "type": "paragraph",
-          "text": "“Easy on the turns,” the tower porter called down the stairwell, shifting a forty-pound sack onto his other shoulder. “Oak shrinks in frost. Rush a landing and the pegs complain.”"
+          "text": "“How many more?” called the apprentice, bringing up the rear."
         },
         {
           "type": "paragraph",
-          "text": "Behind him panted the apprentice bell-ringer, eyebrows already pale with wheat dust. “The feast warden inspects at four, sir! If the sacks aren’t squared off before the chime, he’ll dock the loft’s dry allowance.”"
+          "text": "“Eight,” called the porter, a sack of flour on his shoulder."
         },
         {
           "type": "paragraph",
-          "text": "“Let him climb ninety stairs first,” the porter grunted. “Wardens talk slower when they’re out of breath.”"
+          "text": "“Eight steps?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Eight turns.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "The apprentice had to ring the hour at four. To ring the hour he had to get past the sack. On the left of the sack was a wall. On the right of the sack was a wall."
+        },
+        {
+          "type": "paragraph",
+          "text": "“The feast warden’s coming to inspect us at four!”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Let him climb ninety stairs first,” said the porter. “Wardens talk slower when they’re out of breath.”"
         },
         {
           "type": "paragraph",
@@ -404,7 +420,7 @@
       }
     ],
     "hooks": [
-      "The muffled four-o'clock puff drifted over the watchmakers' street and stopped seven pendulum clocks; trace which watch kept moving and why.",
+      "The bell must strike in four breaths. The person climbing the stairs can see a split seam in the sack ahead. The person carrying it has both ears full of flour. A mime has one landing to get the warning across. Let the audience count the breaths.",
       "One of the brass load-bells has started ringing softly even though no new sacks were brought up the stair; find what invisible weight is leaning on the tie-beam.",
       "Rehearsal moths dusted in flour have scattered illegible weather forecasts over the market; gather three clean wings before the baker sets tomorrow's ovens."
     ],
@@ -419,7 +435,7 @@
     "finds": [
       {
         "wonder": "load-bells",
-        "use": "Hang one from any beam or bargain; it rings clearly the instant someone asks a structure to carry more than it agreed to."
+        "use": "Each person takes a brass load-bell and a patch of floor. Pick a sound for safe and a different sound for too much. Guide a carrier with eyes shut across a map traced on a table. One bell has flour in it. How can the carrier find out which?"
       },
       {
         "wonder": "chimney-swifts",

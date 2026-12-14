@@ -10,7 +10,7 @@
  * that is not meant to be hard: the road is gentle, and what is counted is moving in time, phrase by phrase (a
  * maneuver graded on the beat by timing.mjs). Nothing here changes what a carry is; only what it keeps score of.
  *
- * Pure: the game asks; this answers. At the book's own settings every number is what it was before this module.
+ * Recovery at rest and recovery on the move are separate so a pause matters.
  */
 import { handsOf } from './heart.mjs';
 
@@ -29,9 +29,9 @@ export const DIALS = Object.freeze({
  * and keeps its score in song. */
 export const PRESETS = Object.freeze({
   walk: Object.freeze({ name: 'A walk home', says: 'Nowhere to be. A gentle road, a forgiving pie, and the score kept in phrases played in time.', view: { pace: 0.8, road: 'gentle', clowns: 'few', knocks: 0.75, edge: 'long', settling: 1.25, motive: 'song' } }),
-  written: Object.freeze({ name: 'As written', says: 'The road as each chapter makes it.', view: { ...DIALS } }),
-  day: Object.freeze({ name: 'A full day', says: 'Brisker and busier, and the edge holds only a moment.', view: { pace: 1.2, road: 'busy', clowns: 'written', knocks: 1, edge: 'brief', settling: 1, motive: 'carry' } }),
-  rush: Object.freeze({ name: 'Everything at once', says: 'A crowd that wants something, hard knocks, restless hands, and no edge to catch it on.', view: { pace: 1.2, road: 'busy', clowns: 'many', knocks: 1.25, edge: 'off', settling: 0.8, motive: 'carry' } })
+  written: Object.freeze({ name: 'As written', says: 'Quick steps build tilt. Pause to settle, or step toward the low side. A gold catch doubles the relief.', view: { ...DIALS } }),
+  day: Object.freeze({ name: 'A full day', says: 'Brisker and busier, and the edge holds only a moment.', view: { pace: 1.2, road: 'busy', clowns: 'written', knocks: 1, edge: 'brief', settling: 0.8, motive: 'carry' } }),
+  rush: Object.freeze({ name: 'Everything at once', says: 'A crowd that wants something, hard knocks, restless hands, and no edge to catch it on.', view: { pace: 1.2, road: 'busy', clowns: 'many', knocks: 1.25, edge: 'off', settling: 0.4, motive: 'carry' } })
 });
 
 /** mult × the chapter's busyness, + add; most: the most things a full row holds. */
@@ -72,6 +72,7 @@ export function challengeOf(view = {}, { heart = 0.5, drillBusy = 1 } = {}) {
     clowns: CLOWNS[/** @type {keyof typeof CLOWNS} */ (d.clowns)] ?? 1,
     knock: Number(d.knocks) || 1,
     settle: settling * hands.settle,
+    movingRecovery: settling > 1 ? 1 : settling === 1 ? 0.35 : settling >= 0.8 ? 0.15 : 0,
     jostle: hands.jostle * (1 + (1 - settling) * 0.5),
     edge: { holds: edge.holds, time: hands.teeter * edge.time, cool: edge.cool },
     motive: d.motive === 'song' ? 'song' : 'carry'

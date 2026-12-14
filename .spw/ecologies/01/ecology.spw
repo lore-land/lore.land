@@ -52,7 +52,7 @@
 }
 
 ^"stations"[
-  s01: { title: "The Warm Furrow" .spw: "~{warm_furrow}@boof" container: "room" $material: "steam" =lean: "boon" %words: 584 %sentences: 47 %paragraphs: 13 }
+  s01: { title: "The Warm Furrow" .spw: "~{warm_furrow}@boof" container: "room" $material: "steam" =lean: "boon" %words: 579 %sentences: 59 %paragraphs: 19 }
   s02: { title: "The furrow rim" .spw: ".[furrow_rim]@boof" container: "window" $material: "flour" =lean: "boon" %words: 138 %sentences: 11 %paragraphs: 3 }
   s03: { title: "When a Berry Remembers" .spw: "=[berry_row]@the_berries" container: "window" $material: "berry" =lean: "boon" %words: 319 %sentences: 30 %paragraphs: 6 }
   s04: { title: "The Maps That Look Away" .spw: "#{map_house}@the_archivist" container: "room" $material: "ink" =lean: "bone" %words: 469 %sentences: 43 %paragraphs: 13 }
@@ -61,28 +61,28 @@
 ]
 
 %"scale"{
-  %words: 1894
-  %sentences: 169
-  %paragraphs: 46
+  %words: 1889
+  %sentences: 181
+  %paragraphs: 52
   %rooms: 6
   %pages: 6.9
   %reading_minutes: 8.2
-  %words_per_sentence: 11.2
-  %sentences_per_paragraph: 3.7
-  %paragraphs_per_minute: 5.6
+  %words_per_sentence: 10.4
+  %sentences_per_paragraph: 3.5
+  %paragraphs_per_minute: 6.3
 }
 
 ~"flow"{
-  room_words: "584 138 319 469 207 177"
-  room_shape: "█▃▅▇▃▃"
-  %sentence_spread: 9.1
-  %longest_sentence: 60
-  %spoken_share: 0
+  room_words: "579 138 319 469 207 177"
+  room_shape: "█▃▅▇▄▃"
+  %sentence_spread: 7.8
+  %longest_sentence: 45
+  %spoken_share: 0.01
   lane_pace: "2 6 4 3 7"
-  %leg_cobbles: 463
+  %leg_cobbles: 457
   %chars_per_cobble: 22
-  caption_load: "26 22 22 20 19"
-  %caption_strain: 0.15
+  caption_load: "16 24 27 21 22"
+  %caption_strain: 0.22
 }
 
 ^"dimensions"{

@@ -161,7 +161,7 @@
           "a mill wheel standing still with water running under it",
           "a boot-scraper with last night's mud still on its blade"
         ],
-        "hint": "a winter farmyard at dawn with every sign of people and no people; a working dog listening at a shut kitchen door; berry-light under ice; utterly still"
+        "hint": "same low view along a frosty farm lane at first light, no smoke, a bucket hanging perfectly still, a dog waiting for a sound at a kitchen door, under a lip of white earth a tiny procession of red coals"
       },
       "content": [
         {
@@ -170,11 +170,23 @@
         },
         {
           "type": "paragraph",
-          "text": "Boof put her nose to the ground and read the field the way she read it every morning. Frost on the furrows. Loam under the frost. The berry rows asleep beneath their ice, each holding its drop of light, and down among the roots the torch-ants at their hearths, keeping the winter honest. Everything was where it belonged."
+          "text": "Boof put her nose to the ground and read the field the way she read it every morning. Frost on the furrows. Loam under the frost. A drop of light in every berry. Under the roots, the quick tick of a thousand torch-ants on their way home."
         },
         {
           "type": "paragraph",
-          "text": "Nothing was happening to any of it."
+          "text": "The last little light came bobbing round the bend."
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof waited for the children to shout."
+        },
+        {
+          "type": "paragraph",
+          "text": "Count again."
+        },
+        {
+          "type": "paragraph",
+          "text": "She did."
         },
         {
           "type": "paragraph",
@@ -718,7 +730,7 @@
       }
     ],
     "hooks": [
-      "The mill has stood all Thursday with water running under it, and Friday’s bread depends on Thursday’s grinding. Grind it yourselves — and accept that on Friday nobody will remember anyone did.",
+      "Play dawn with your eyes shut. One person clicks a kitchen latch, one knocks a bucket against a well, one taps the ants’ feet. On the next morning only the ants answer. Give Boof a trail she can follow by ear. Who keeps it going when you need both hands?",
       "The hob-deer have never been taught to run, and on Friday the lane will be full of carts. Get the little herd off the road before the light goes, without teaching them fear.",
       "On Friday the crier wants word of any stranger received without a receipt. Tell her what you saw on a day she never had, and find out which of your words her ink will keep."
     ],

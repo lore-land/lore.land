@@ -81,7 +81,7 @@
  *              comes; squashed, it never says; sweetened, it foretells boonberries. Boneberries
  *              promise nothing and feed you: savoury, tasting of the region, and fed (steps
  *              tilt less).
- *   sound      pie-sound.mjs: one bus, panned to where things happen; a few CC0 samples colour
+ *   sound      pie-sound.mjs: four channels, panned to where things happen; a few CC0 samples colour
  *              the physical moments and the synth plays if they have not arrived; what the land gives plays
  *              in the chapter's pentatonic key, climbing as it comes (minor while the mimes hold
  *              it); knocks are out of key; slow time muffles, the mimes' lead thins; footsteps
@@ -191,7 +191,7 @@ import { placeSVG, tropeEmblemSVG, PLACES, COLORS as PLACE_COLORS } from '../mod
 import { renderSpell } from '../modules/spw-spell.mjs?v=2026_12_04.I';
 import { createShow, LEGEND } from './pie-show.mjs?v=2026_11_11.A';
 import { createHeights, clearance, HEIGHTS_DEFAULTS } from './pie-heights.mjs?v=2026_12_04.I';
-import { primeAudio, uiSound, wapSound, playTone, setSoundPlace, setSoundMood, setSoundRoom, setSoundTilt, markBeat, rhythmHit, rhythmFound, chapterIncipit, chapterCadence, leitmotif, setMusicBed, landQuality, landPulse, approachCue, characterMotif, dimensionFanfare, characterTheme, mimeRest, curtainCall, setThemes, setSoundCarrier, setSoundConfig, setBoardHarmonicState, playBoardMotifCue, setBoardPosition } from './pie-sound.mjs?v=2026_12_04.I';
+import { primeAudio, syncSoundtrack, uiSound, wapSound, playTone, setSoundPlace, setSoundMood, setSoundRoom, setSoundTilt, markBeat, rhythmHit, rhythmFound, chapterIncipit, chapterCadence, leitmotif, setMusicBed, landQuality, landPulse, approachCue, characterMotif, dimensionFanfare, characterTheme, mimeRest, curtainCall, setThemes, setSoundCarrier, setSoundConfig, setBoardHarmonicState, playBoardMotifCue, setBoardPosition } from './pie-sound.mjs?v=2026_12_04.I';
 import { shelfColor, chainSting, tropeMotif, cadenceVoice, foreshadowHear, setSoundScene, setAmbience, sceneMaterial, laneWarning, powerEnding, TEXTURES, setSoundTextures, setSoundFeel, feelSample, auditionChapterProgression } from './pie-sound.mjs?v=2026_12_04.I';
 import { TUNING_DOMAINS, DOMAIN_ORDER, patternStep, loadAudioTropes, parseAudioTropes, TROPES_URL as AUDIO_TROPES_URL, parseTuningDomains, writeTuningDomains, effectiveDomain } from '../modules/pie-tuning.mjs';
 import { VALUE_DEFS, VALUE_IDS, newValueState, noteValueEvent, rankValues, valueBlessing, parallelReflection, recordChapterParallel, readChapterParallels } from '../modules/pie-values.mjs';
@@ -213,7 +213,8 @@ import { thresholdBranch } from './pie/story/thresholds.mjs';
 import { formerLife, grudgeOf, marchWeight, mimeInstead, formerWords, BAKERY_FLOUR } from './pie-mimes.mjs?v=2026_11_11.A';
 import { vectorOf, deedsFrom, branchOdds, SCHEME_SIGNATURES, schemeChose, chainStart, chainStep, CHAINS, SHELVES } from '../modules/valence-shelves.mjs?v=2026_12_03.A';
 import { reasonFor } from './pie-reasons.mjs?v=2026_12_03.A';
-import { createPacer, foldedWords } from './pie-pacing.mjs?v=2026_12_04.I';
+import { rememberLine, reread } from './pie/ui/reread.mjs';
+import { createPacer, foldedWords, narrate, captionSeconds } from './pie-pacing.mjs?v=2026_12_04.I';
 import { STAGES, revealStage, noteCrossing, tropeSignals, refrainsFor, loadRhymes } from '../modules/trope-reveal.mjs?v=2026_11_13.B';
 import { cadenceOf } from '../modules/spw-cadence.mjs?v=2026_12_04.G';
 import { gossipFrom, ANT_KINDS, ANT_SAYS, antBerryGift } from './pie-ants.mjs?v=2026_12_03.A';
@@ -221,7 +222,8 @@ import { reactionFor, powerMoments, ended as timersEnded, REACTIONS } from './pi
 import { meet as meetCallback, saving as callbacksSaving, wordsOf as callbackWords, callbackStage, jokeDeed, QUOTED as CALLBACK_CHAPTERS } from './pie-jokes.mjs?v=2026_12_04.I';
 import { SEASONS, SEASON_KINDS, SEASON_SAYS, SEASON_EXTRAS, openSeason, standing as seasonStanding, take as takeSeason, receive as receiveKept, keptProblems } from './pie-seasons.mjs?v=2026_12_03.A';
 import { orderAsRead } from '../modules/wish-kitchen.mjs?v=2026_12_03.A';
-import { initLive, GIFT_ART, BOON_ROSE, liveFound, markLiveFound } from './pie-live.mjs?v=2026_11_13.A';
+import { registerRoomGame } from '../modules/room-host.mjs';
+import { initLive, giftOf, GIFT_ART, BOON_ROSE, liveFound, markLiveFound } from './pie-live.mjs?v=2026_11_13.A';
 import { initStoryLane } from './pie-story-lane.mjs?v=2026_12_04.I';
 import { initPieDraw } from './pie-draw.mjs?v=2026_12_04.I';
 import { initPieSetupUI } from './pie-setup-ui.mjs?v=2026_12_04.I';
@@ -266,7 +268,7 @@ import { initStepping } from './pie/sim/stepping.mjs';
 import { initBerriesRun } from './pie/sim/berries-run.mjs';
 import { DRILLS, drillWeight, rungOf } from './pie/sim/crafts.mjs';
 import { fallOf } from './pie/sim/ground.mjs';
-import { knowsYou, loafLift, visitChance, crustFor } from './pie/sim/neighbour.mjs';
+import { knowsYou, loafLift, visitChance, crustFor, shareSlip, slipHint } from './pie/sim/neighbour.mjs';
 import { sillQuestion, SILL_GIFT } from './pie/sim/sill.mjs';
 import { bubblesOf, drawBubble } from './pie/render/bubbles.mjs';
 import { guideSays } from './pie/tune/guide.mjs';
@@ -276,7 +278,7 @@ import { INGREDIENTS, SEQUENCES, bowlAfter, towardOf, marksOf, orderWords } from
 import { challengeOf } from './pie/sim/challenge.mjs';
 import { gradeOf, phraseAfter, TIMING } from './pie/sim/timing.mjs';
 import { drawSpecimenCard, SPECIMEN_HOLD } from './pie/render/specimen-card.mjs';
-import { HEART, heartAfter, heartDrift, edgeHolds, stepAtEdge } from './pie/sim/heart.mjs';
+import { HEART, catchPlan, heartAfter, heartDrift, edgeHolds, stepAtEdge } from './pie/sim/heart.mjs';
 import { drawEdge, drawEdgeShade } from './pie/render/edge.mjs';
 import { ledgerNote } from './pie/ui/ledger-io.mjs';
 import { setAfterKeep } from '../modules/almanac-sets.mjs';
@@ -365,7 +367,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     if (!el.parentNode) toast.prepend(el);
     return el;
   })();
-  let toastTimer = 0;
+  let quietAt = Infinity;
   const live = root.querySelector('[data-pie-live]');
   const bestOut = document.querySelector('[data-pie-best]');
   const left = root.querySelector('[data-pie-step="-1"]');
@@ -985,6 +987,9 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     kept: 0,
     eggs: 0,
     shared: 0,
+    slip: '',
+    passages: [],
+    events: [],
     sweetened: 0,
     row: 0,
     y: PLAYER_Y,
@@ -1079,7 +1084,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     steadied: 0,
     t: 0,
     lastClimb: -9,
-    stepBuffer: null,
+    queuedStep: 0,
+    queuedClimb: 0,
     jazzPocketT: 0,
     jazzChain: 0,
     autoHopCharges: 0,
@@ -1802,12 +1808,15 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
 
   /* ─── The lane from the side (pie-heights.mjs): what the game will do, handed over each frame ─── */
   const inLaneOf = (th) => (WIDE.has(th.kind) ? th.gap !== run.lane : Math.abs(th.x - run.x) < ((th.w || 24) + run.carrier.width) / 2);
+  function laneThreat(thing) {
+    const gap = run.y - thing.y;
+    return thing.fatal && !thing.ghost && !thing.gone && !thing.wapped && !thing.knocked && !thing.cleared
+      && !(run.unkept > 0) && gap > 50 && gap < 170 && inLaneOf(thing);
+  }
   function heightsSnap() {
     if (!run || state === 'title' || state === 'over') return null;
     const speed = Math.max(40, run.speed || 120);
-    const windowFull = TUNE.hop_window * (run.carrier.id === 'clerk' ? 1.4 : 1) * (practice?.perks().chainWindow ?? 1);
-    const sinceLand = run.t - (run.lastLand ?? -9);
-    const windowLeft = run.jumpT <= 0 && run.lastHopGood ? Math.max(0, windowFull - sinceLand) : 0;
+    const { full: windowFull, left: windowLeft } = hopTiming();
     const chain = run.hopChain || 0;
     const things = run.things
       .filter((th) => !th.wapped && !th.cleared && !th.knocked && !th.gone && th.y < run.y + 30 && inLaneOf(th))
@@ -1911,7 +1920,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
       return;
     }
     meanwhileAt = now;
-    if (!force) pacer.hold(now / 1000 + 0.9);   // a face reacting has the eye a moment; the next caption waits for it
+    if (!force) pacer.hold(storyTime() + 0.9);   // a face reacting has the eye a moment; the next caption waits for it
     const art = meanwhileOut.querySelector('.pie-meanwhile-art');
     const balloon = meanwhileOut.querySelector('.pie-meanwhile-says');
     const name = meanwhileOut.querySelector('.pie-meanwhile-who');
@@ -2153,8 +2162,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
   });
 
   /* ─── Stepping: across the scene, a lane at a time (pie/sim/stepping.mjs) ─── */
-  const { airborne, climb, hopPhase, inHang, jump, jumpLift, shove, step } = initStepping({
-    bakeRecipe, byMoments, challenge, CHARACTERS, clamp, domainTune,
+  const { airborne, climb, flushSteps, hopTiming, hopPhase, inHang, jump, jumpLift, shove, step } = initStepping({
+    bakeRecipe, byMoments, catchPlan, challenge, CHARACTERS, clamp, domainTune,
     heardAct, HEART, HOP_HANG, hopCurve, impact, JUMP_DUR,
     LANES, laneX, lean, LOW, maneuver, meanwhile,
     noteSpark, panOf, patternStep, playBoardMotifCue, rand, recipeHandlingFor,
@@ -2637,31 +2646,30 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
         run.shared += 1;
         lean('shared');
         shot.done = true;
-        sfx('share');
+        const slip = levelData.raincheck?.[thing.kind] && shareSlip(run.slip, thing.kind);
+        sfx('share', slip ? { who: thing.kind, stage: slip.stage } : 0, thing.x, thing.y);
         spawnRing(thing.x, thing.y, 26, colors.gold, 0.5);
         if (thing.kind === 'clerk') {
           run.wobble = Math.max(0, run.wobble - 0.16);
           run.tags.push({ x: thing.x, y: thing.y - 28, t: 0, text: 'SETTLED · NO DAMAGE' });
-          if (!run.sharedClerkSaid) {
-            run.sharedClerkSaid = true;
-            say('Shared a slice with the clerk. He writes SETTLED on the slip, and steps aside.');
-          }
         } else {
           run.townShares += 1;
           const knew = knowsYou(record.neighbourly);
           record.neighbourly = (record.neighbourly || 0) + 1;
           const welcome = Math.min(0.12, Math.max(0, run.townShares - 1) * 0.04);
           // She likes a savoury slice best (pie/sim/neighbour.mjs).
-          run.aura = Math.min(1, run.aura + crustFor(0.24 + welcome, tasteOfRecipe(recipeIdNow())));
+          run.aura = Math.min(1, run.aura + crustFor(0.24 + welcome, tasteOfRecipe(shot.recipe || recipeIdNow())));
           if (!knew) guide('neighbour');
           run.tags.push({ x: thing.x, y: thing.y - 28, t: 0, text: welcome ? 'BREAD FOR PIE · TOWN WELCOME' : 'BREAD FOR PIE · + CRUST' });
-          if (!run.sharedSubjectSaid) {
-            run.sharedSubjectSaid = true;
-            say('Shared a slice with the neighbor carrying bread home. She offers some crust from her loaf.');
-          } else if (run.townShares === 2) {
-            say('Another neighbor offers bread for pie. Word of the exchange is traveling along the road.');
-          }
         }
+        const trade = thing.kind === 'clerk' ? 'Slip settled.' : 'Crust for pie.';
+        if (slip) {
+          run.slip = slip.state;
+          const line = levelData.raincheck[thing.kind][slip.stage];
+          const hint = slipHint(run.slip);
+          showToast(hint, line, 5200, 'flour', 2, 'note');
+          say(`${trade} ${line} ${hint}.`);
+        } else say(trade);
         return undefined;
       }
       if (thing.kind === 'mimewall' && mimesOn() && !thing.shattered) {
@@ -2971,6 +2979,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     card.hidden = false;
   };
   const hideCard = () => {
+    card.querySelector('.pie-reread')?.remove();
     card.hidden = true;
     card.querySelector('[data-pie-card-next]')?.setAttribute('hidden', '');
     if (cardArt) cardArt.hidden = true;
@@ -2986,22 +2995,36 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
    * line, and whatever is left at the end of a carry is said on its card. */
   const pacer = createPacer();
   let foldedNow = [];
+  let pauseStarted = null;
+  let pausedTime = 0;
+  const storyTime = () => ((pauseStarted ?? performance.now()) - pausedTime) / 1000;
   const guessKind = (title, voice, weight) => (/has a scheme|foiled|^Pushed back/i.test(title) ? 'urgent'
     : /^First meeting|holds court|keeps talking|withdraws/i.test(title) ? 'meeting'
       : /^Room \d/.test(title) ? 'room' : weight >= 2 ? 'story' : 'note');
   const paintPaced = (b) => {
-    const also = foldedNow.length ? ` ${foldedWords(foldedNow)}` : '';
+    if (!narrate(setting('narration'), b) || record.view.zen) return;
+    const also = setting('narration') === 'all' && foldedNow.length ? ` ${foldedWords(foldedNow)}` : '';
     foldedNow = [];
-    paintCaption(b.title, `${b.line || ''}${also}`, b.ms || 2600, b.voice || '', b.weight || 1, b.art || '');
+    const text = `${b.line || ''}${also}`;
+    const ms = Math.max(b.ms || 2600, captionSeconds(text) * 1000) * setting('captionHold');
+    pacer.hold(storyTime() + ms / 1000);
+    paintCaption(b.title, text, ms, b.voice || '', b.weight || 1, b.art || '');
   };
   const showToast = (title, line, ms = 2600, voice = '', weight = 1, kind = '', art = '') => {
-    if (!toast || record.view.zen) return;   // zen: nothing pops up; the live region still says it
     const k = kind || guessKind(title, voice, weight);
-    const due = pacer.offer({ title, line, ms, voice, weight, kind: k === 'urgent' ? 'scheme' : k, urgent: k === 'urgent', art }, performance.now() / 1000);
+    const beat = { title, line, ms, voice, weight, kind: k === 'urgent' ? 'scheme' : k, urgent: k === 'urgent', art };
+    if (run && (state === 'running' || state === 'paused')) {
+      rememberLine(run.events, { chapter: run.chapter, title, text: line || title });
+    }
+    if (!toast || record.view.zen || !narrate(setting('narration'), beat)) return;
+    const due = pacer.offer(beat, storyTime());
     if (due) paintPaced(due);
   };
   const pacerTick = () => {
-    const { due, folded } = pacer.tick(performance.now() / 1000);
+    if (state === 'paused') return;
+    const now = storyTime();
+    if (now >= quietAt) hideToast();
+    const { due, folded } = pacer.tick(now);
     if (folded.length) foldedNow.push(...folded);
     if (due) paintPaced(due);
   };
@@ -3019,12 +3042,11 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     toast.classList.remove('is-in');
     void toast.offsetWidth;
     toast.classList.add('is-in');
-    clearTimeout(toastTimer);
     // The words stay, quieter, until the next ones: a caption can be read again.
-    toastTimer = setTimeout(() => toast.classList.remove('is-in'), ms);
+    quietAt = storyTime() + ms / 1000;
   }
   const hideToast = () => {
-    clearTimeout(toastTimer);
+    quietAt = Infinity;
     toast?.classList.remove('is-in');
   };
 
@@ -3520,6 +3542,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     }
     run.legStart = cobbles();
     run.leg = null;
+    Object.assign(laneStory, { para: -1, at: -1, capQ: [], cap: '', capVoice: '', roadQ: [], sentences: [], capHeld: 0, stepT: run.t });
     run.wonderQueue = [];
     run.eggAt = Math.random() < (tunedLeg(n)?.egg != null ? tunedLeg(n).egg / 100 : EGG_ODDS[n] ?? 0.2) ? rand(0.3, 0.8) : Infinity;
     if (!first) run.rowIn = Math.max(run.rowIn, 1.2);
@@ -3579,7 +3602,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     const total = ROOM_TOTALS[n] || 0;
     const knownWords = known ? ` You have read ${known}${total ? ` of ${total}` : ''} room${known === 1 ? '' : 's'} here: the pie knows the way${total && known >= total ? ', and the pies will tell you what they know of it' : ''}.` : '';
     pacer.setTempo(levelData.levels[n]?.tempo || 96);
-    pacer.startChapter(performance.now() / 1000);
+    pacer.startChapter(storyTime());
     run.endingMarked = false;
     showToast(place, biased('toast.chapter', `${line}${knownWords}`, { where: place }), note || held || known ? 4600 : 3200, run.tally.held ? 'bane' : '', 2, 'chapter');
     meanwhile(held ? 'mime' : 'boof', held ? 'thinking' : 'calm', held ? '…' : 'sniff.', { force: true });
@@ -3598,14 +3621,17 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     episodeList?.replaceChildren();
     episodePanel?.setAttribute('hidden', '');
     run = fresh();
-    pacer.startCarry(performance.now() / 1000);
+    pauseStarted = null;
+    pausedTime = 0;
+    foldedNow = [];
+    pacer.startCarry(storyTime());
     setSoundCarrier(themesOn() ? run.carrier.id : '');
     run.intro = introMode;
     show.reset();
-    Object.assign(laneStory, { para: -1, at: -1, capQ: [], cap: '', roadQ: [] });
     roomShown = '';
     hideCard();
     state = 'running';
+    paintPauseBtn();
     // Immersion: on Play, the whole cabinet comes into view (⚙ Setup can leave the page where it is).
     if (record.view.focusOnPlay !== false) {
       // Measured a frame later, once the card is gone; the cabinet sticks at its own top on a wide screen.
@@ -3865,6 +3891,11 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
       run.tags.push({ x: run.x, y: run.y - 120, t: 0, text: fall.sure ? `SURE-FOOTED · ${{ fed: 'FED', steadied: 'STEADIED', heavy: 'HEAVY CRUST', footwork: 'FOOTWORK' }[fall.sure]}` : 'SHAKEN · THE EDGE IS NEAR', hurt: !fall.sure });
       if (!fall.sure) guide('shaken');
     }
+    const sheltered = run.slip === 'roof' && tilt > 0;
+    if (sheltered) {
+      tilt *= 0.5;
+      run.slip = 'spent';
+    }
     const frilled = run.frill > 0;
     if (frilled) {
       // Frill-lichen: more edge than room, and a knock lands on the edge.
@@ -3891,6 +3922,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     if (frilled) sfx('trick', { kind: 'frill_catch' }, thing.x, thing.y);
     impact(thing.kind, thing.x, thing.y - 26, { hurt: true });
     const lines = [`${cost.label || 'KNOCK'} · TILT +${Math.round(tilt * 100)}%`];
+    if (sheltered) lines.push('PAPER ROOF · HALF TILT');
     if (cost.crust) { run.aura = Math.max(0, run.aura - cost.crust); lines.push('− CRUST'); }
     if (cost.filling) { run.filling = Math.max(0, run.filling - cost.filling); lines.push('− FILLING'); }
     if (cost.tax && run.bane?.id !== 'tax') lines.push('PAPERWORK');
@@ -3903,7 +3935,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     }
     lines.forEach((text, i) => run.tags.push({ x: clamp(run.x, 60, W - 60), y: run.y - 92 - i * 14, t: 0, text, hurt: true }));
     teach(cost.crust || cost.filling ? 'take' : 'knock');
-    say(`Knocked by ${thing.kind === 'dividers' ? 'the pie-dividers' : thing.kind === 'banerose' ? 'a bane rose' : `a ${thing.kind}`}. The pie tilts${cost.crust ? ' and loses crust' : ''}${cost.filling ? ' and loses filling' : ''}.`);
+    say(`${sheltered ? 'The paper roof halves the tilt. ' : ''}Knocked by ${thing.kind === 'dividers' ? 'the pie-dividers' : thing.kind === 'banerose' ? 'a bane rose' : `a ${thing.kind}`}. The pie tilts${cost.crust ? ' and loses crust' : ''}${cost.filling ? ' and loses filling' : ''}.`);
     if (run.wobble >= 1) return teeterOrSpill(thing.kind);
     return false;
   }
@@ -3917,6 +3949,9 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     if (!edge.holds || !edgeHolds({ cool: run.edgeCool || 0 })) { spill(cause); return true; }
     // Shaken by a fall, the edge holds only part as long (pie/sim/ground.mjs).
     const holds = edge.time * (run.shaken > 0 ? (run.shakenEdge || 1) : 1);
+    // A last-chance catch must be a fresh decision, never a queued step.
+    run.queuedStep = run.queuedClimb = 0;
+    run.target = null;
     run.teeter = { t: holds, max: holds, cause };
     guide('edge');
     run.wobble = 0.99;
@@ -4099,6 +4134,13 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
         recordHeardTelling(run.chapter, slot.name, slot.index);
       });
     }
+    // Capture the telling chosen above, including variants absent from the base prose.
+    const text = para.slotNodes?.length ? para.rawText.replace(/\{\{([a-z0-9-]+)\}\}/gi, (_, key) =>
+      para.slotNodes.find(slot => slot.name === key)?.node.textContent ?? para.slots[key]?.variants?.[0] ?? '') : para.text;
+    rememberLine(run.passages, {
+      chapter: run.chapter, title: para.voice || para.title || run.leg.title,
+      text, href: passageHref({ leg: run.leg, para })
+    });
     // A new section is a breath: a row or two with nothing to knock, and a rule across the lanes.
     if (run.lastSection !== undefined && para.sec !== run.lastSection) {
       run.breath = 1.5;
@@ -4192,7 +4234,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
 
   const update = (rawDt) => {
     // A chapter's last stretch: kept for its ending (pie-pacing.mjs).
-    if (run && state === 'running' && !run.endingMarked && run.legLength && progress() > 0.94) { run.endingMarked = true; pacer.chapterEnding(performance.now() / 1000); }
+    if (run && state === 'running' && !run.endingMarked && run.legLength && progress() > 0.94) { run.endingMarked = true; pacer.chapterEnding(storyTime()); }
     // Hit-stop: the world holds its breath a moment at a great impact (the pops and bits still move).
     let dt = rawDt;
     if (run?.hitStop > 0) { run.hitStop = Math.max(0, run.hitStop - rawDt); dt = rawDt * 0.12; }
@@ -4420,12 +4462,6 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     // Stepping: a line segment, quickly drawn (scaled by the active pie recipe's lateral snap).
     run.moveT = Math.min(1, run.moveT + (dt / run.carrier.step) * recipeHandlingFor(recipeIdNow()).laneSnap);
     run.x = run.from + (laneX(run.lane) - run.from) * (1 - (1 - run.moveT) ** 3);
-    if (run.stepBuffer && state === 'running' && ((run.stepBuffer.fn === 'step' && run.moveT >= 0.72) || (run.stepBuffer.fn === 'climb' && run.moveYT >= 0.72))) {
-      const queued = run.stepBuffer;
-      run.stepBuffer = null;
-      if (queued.fn === 'step') step(queued.arg);
-      else climb(queued.arg);
-    }
     run.dust = Math.max(0, run.dust - dt * 0.18);
     if (run.jumpT > 0) {
       run.jumpT = Math.max(0, run.jumpT - dt);
@@ -4483,6 +4519,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     }
     run.moveYT = Math.min(1, run.moveYT + dt / run.carrier.step);
     run.y = run.fromY + (rowY(run.row) - run.fromY) * (1 - (1 - run.moveYT) ** 3);
+    flushSteps();
     if (state === 'running' && run.moveT >= 1 && run.moveYT >= 1 && run.jumpT <= 0) {
       const wasPoised = poised();
       run.stillT += dt;
@@ -4516,13 +4553,14 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     }
     // The pie settles if you let it.
     // A knock rattles it for a moment; after that it settles, faster with something warm close by or when held in poise.
-    if (!(run.rattled > 0)) {
-      run.wobble = Math.max(0, run.wobble - dt * carrierSettle() * challenge().settle * (run.warm > 0 ? 1.8 : 1) * (poised() ? 1.65 : 1));
+    if (!(run.rattled > 0) && !run.teeter) {
+      const hands = challenge();
+      run.wobble = Math.max(0, run.wobble - dt * carrierSettle() * hands.settle * (run.stillT < 0.18 ? hands.movingRecovery : 1) * (run.warm > 0 ? 1.8 : 1) * (poised() ? 1.65 : 1));
     }
-    if (state === 'running' && run.wobble > 0.44 && Math.abs(run.tiltDir) >= 0.35 && run.hurtT <= 0) {
+    if (state === 'running' && run.wobble > 0.44 && catchPlan(run, LANES).dir && run.hurtT <= 0) {
       teach('catch', 'Catching the tilt');
     }
-    run.tiltDir *= Math.max(0, 1 - dt * (run.wobble < 0.08 ? 6 : 1.8));
+    if (!run.teeter) run.tiltDir *= Math.exp(-dt * (run.wobble < 0.08 ? 6 : 1.25));
     run.phase += dt * (6 + run.wobble * 10);
     if (run.steadied > 0) run.steadied -= dt;
     if (run.floured > 0) run.floured -= dt;
@@ -4543,9 +4581,9 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     }
     // The pad's target: the carrier walks there a step at a time, at its own pace (no hurried steps).
     if (state === 'running' && run.target) {
-      if (run.target.lane !== run.lane && run.moveT >= TUNE.pad_pace) step(Math.sign(run.target.lane - run.lane));
-      else if (run.target.lane === run.lane && run.target.row !== run.row && run.moveT >= TUNE.pad_pace && run.moveYT >= TUNE.pad_pace) climb(Math.sign(run.target.row - run.row));
-      else if (run.target.lane === run.lane && run.target.row === run.row && !run.target.held) run.target = null;
+      if (run.target.lane !== run.lane && run.moveT >= TUNE.pad_pace) step(Math.sign(run.target.lane - run.lane), true);
+      else if (run.target.lane === run.lane && run.target.row !== run.row && run.moveT >= TUNE.pad_pace && run.moveYT >= TUNE.pad_pace) climb(Math.sign(run.target.row - run.row), true);
+      else if (run.target.lane === run.lane && run.target.row === run.row && run.moveT >= 1 && run.moveYT >= 1 && !run.target.held) run.target = null;
     }
     if (state === 'running') {
       tickForetold(dt);
@@ -4809,7 +4847,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
           // Heard first: something that knocks, close in the carrier's own lane, is said by sound, so the lanes can be
           // carried by ear. Said again if the carrier steps into its lane; not while nothing can hold the carrier.
           const gap = run.y - thing.y;
-          if (thing.fatal && !thing.knocked && !thing.cleared && !(run.unkept > 0) && gap > 50 && gap < 170 && laneAt(thing.x) === run.lane && thing.warnedIn !== run.lane) {
+          if (laneThreat(thing) && thing.warnedIn !== run.lane) {
             thing.warnedIn = run.lane;
             // Shaped (Setup, Heard first): two pulses that rise for something low enough to hop, two that fall for
             // something that stands tall, so the ear knows which way to go; or one warning for all; or none.
@@ -5320,7 +5358,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
   /* ─── Standard ARIA semantic board mirror (pie/sim/aria-mirror.mjs, PLAN.F#f36) ─── */
   const ariaMirror = createAriaMirror({ root, say });
   const boardMirrorSnapshot = () => {
-    const ahead = run ? run.things.filter((t) => !t.wapped && !t.knocked && !t.cleared && t.y < run.y + 8 && run.y - t.y < 280 && (WIDE.has(t.kind) ? t.gap !== run.lane : Math.abs(t.x - run.x) < (t.w + 26) / 2)).sort((a, b) => b.y - a.y) : [];
+    const balance = run && catchPlan(run, LANES);
+    const ahead = run ? run.things.filter((t) => !t.ghost && !t.gone && !t.wapped && !t.knocked && !t.cleared && t.y < run.y + 8 && run.y - t.y < 280 && inLaneOf(t)).sort((a, b) => b.y - a.y) : [];
     const threat = ahead.find((t) => t.fatal || SLIPS.has(t.kind));
     const friend = ahead.find((t) => !t.fatal && !SLIPS.has(t.kind));
     const labelFor = (t) => (t ? (t.wonder?.name || CARDS[t.kind]?.name || t.kind) : null);
@@ -5337,7 +5376,11 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
       cobbles: cobbles(),
       recipeName: RECIPES[recipeIdNow()]?.short || 'Warm pie',
       presence: run?.boon ? 'Mr. BoonWAP' : run?.bane ? 'Mr. BaneWAP' : null,
-      aheadThreat: labelFor(threat),
+      aheadThreat: threat ? [labelFor(threat), LOW.has(threat.kind) ? 'low' : 'tall', WIDE.has(threat.kind) && threat.gap >= 0 && threat.gap < LANES ? 'gap in lane ' + (threat.gap + 1) : ''].filter(Boolean).join(', ') : null,
+      balance: balance?.dir ? (balance.quick ? 'quick catch ' : 'catch ') + (balance.dir > 0 ? 'right' : 'left')
+        : run?.wobble >= 0.34 ? 'hold still to settle' : null,
+      movement: run?.hopWant ? 'hop queued' : run?.jumpT > 0 ? (run.highHop ? 'high hop' : 'hopping')
+        : run?.lastHopGood && hopTiming().left > 0 ? (run.hopChain >= 1 ? 'high hop ready' : 'chain ready') : null,
       aheadFriend: labelFor(friend),
       caption
     };
@@ -5454,7 +5497,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
   const {
     drawCorvids, drawBands, drawScene, drawAim, drawDust, drawRules, drawRain,
     drawHud, drawForetold, drawDepthGuide, drawDimensionFlash, drawLandQuality,
-    drawCarrierTune, warpLongView, drawMiniBanner, drawHopGauge, drawWhimsy
+    drawCarrierTune, warpLongView, drawMiniBanner, drawMovement, drawWhimsy
   } = initHudRenderer({
     getCtx: () => ctx,
     getCanvas: () => canvas,
@@ -5511,6 +5554,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     mawAhead,
     fmtPts,
     jumpLift,
+    hopTiming,
+    catchPlan, laneThreat, LOW, WIDE,
     inHang,
     longK,
     viewScale,
@@ -5552,9 +5597,9 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     things.filter((t) => (Z[t.kind] ?? 2) >= 3).forEach(drawThing);
     drawBubbles();
     drawCorvids();
-    drawHopGauge();
     drawMechanics();
     drawFlight();
+    drawMovement();
     drawSpill();
     drawBursts();
     drawGiftArt();
@@ -5593,6 +5638,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     if (show.mode === 'board' && run) {
       show.drawBoard(ctx, run, colors);
       drawMechanics();
+      drawMovement();
       drawAim();
       drawFlight();
       drawWhimsy();
@@ -5608,6 +5654,11 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
   }
 
   let paintPadHook = () => {};   // the thumbs' pad (set once the pad is built, further down)
+  function syncMusic() {
+    const choice = record.view.music === 'songs' ? record.view.playlist || 'all' : '';
+    syncSoundtrack(choice, Boolean(choice && record.sound && state === 'running' && !document.hidden));
+  }
+
   function loop() {
     cancelAnimationFrame(frame);
     const tick = (now) => {
@@ -5616,6 +5667,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
       last = now;
       // Pace (⚙ Setup): the whole world at a gentler or brisker clock, carrier and all.
       if (state === 'running' || state === 'spilling') update(dt * (record.view.pace || 1));
+      syncMusic();
       draw();
       paintPadHook();
       if (state !== 'paused' && state !== 'title' && state !== 'over' && state !== 'revealing') frame = requestAnimationFrame(tick);
@@ -5627,16 +5679,26 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
   const pause = () => {
     if (state !== 'running') return;
     state = 'paused';
+    syncMusic();
+    pauseStarted = performance.now();
     setSoundTilt(0);
     setAmbience(null);
     showCard('A pause.', 'The pie is held very still. The city waits, politely.', '▶ Keep playing');
     const home = returnAnchor();
     if (home) cardLinks?.replaceChildren(home);
-    say('Paused.');
+    const reader = reread(run.passages, run.events, setting('narration') === 'pause');
+    if (reader) {
+      reader.style.fontSize = `${setting('flowSize')}rem`;
+      cardAction.after(reader);
+      card.scrollTop = 0;
+    }
+    say(reader ? 'Paused. Recent passages and events are below Keep playing.' : 'Paused.');
     paintPauseBtn();
   };
   const resume = () => {
     if (state !== 'paused') return;
+    if (pauseStarted != null) pausedTime += performance.now() - pauseStarted;
+    pauseStarted = null;
     hideCard();
     state = 'running';
     if (placesOn() && record.sound && run) setAmbience(scene().acoustic?.ambience || null);
@@ -5650,9 +5712,18 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     if (!pauseBtn) return;
     const paused = state === 'paused';
     pauseBtn.textContent = paused ? '▶ Resume' : '❚❚ Pause';
+    pauseBtn.title = paused ? 'Resume this carry' : 'Pause and reread passages and events (Esc or P)';
     pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
     pauseBtn.disabled = !(state === 'running' || state === 'paused');
   }
+  registerRoomGame({
+    state: () => state,
+    pause, resume,
+    send(name) {
+      if (state !== 'paused' || !['dolphin', 'donut', 'hand heart'].includes(name)) return;
+      landGift(giftOf(name, 1));
+    }
+  });
   pauseBtn?.addEventListener('click', () => { if (state === 'running') pause(); else if (state === 'paused') resume(); });
   setInterval(paintPauseBtn, 600);
 
@@ -5675,7 +5746,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
       return {
         live,
         brief: live ? [berries && `${berries} boonberr${berries === 1 ? 'y' : 'ies'}`, pinches && `${pinches} pinch${pinches === 1 ? '' : 'es'}`].filter(Boolean).join(', ') : '',
-        stock: live ? [['Boonberries', String(berries)], ['Bane pinches', String(pinches)], ['Flour', pct(run.aura)], ['Filling', pct(run.filling)], ['Slices', slices], ...(setting('tastes') === 'own' ? [['A slice now is', TASTES[tasteOfRecipe(recipeIdNow())].name.toLowerCase()]] : []), ...(byMoments() ? [] : [['In the bowl', run.bowl.length ? run.bowl.map((i) => INGREDIENTS[i].word).join(', ') : 'nothing yet'], ['Toward', bowlToward()]]), ['Room', roomNow()?.sigil || '—']] : [],
+        stock: live ? [['Boonberries', String(berries)], ['Bane pinches', String(pinches)], ['Flour', pct(run.aura)], ['Filling', pct(run.filling)], ['Slices', slices], ...(slipHint(run.slip) ? [['Rain check', slipHint(run.slip)]] : []), ...(setting('tastes') === 'own' ? [['A slice now is', TASTES[tasteOfRecipe(recipeIdNow())].name.toLowerCase()]] : []), ...(byMoments() ? [] : [['In the bowl', run.bowl.length ? run.bowl.map((i) => INGREDIENTS[i].word).join(', ') : 'nothing yet'], ['Toward', bowlToward()]]), ['Room', roomNow()?.sigil || '—']] : [],
         needs: pantryNeeds({ live, berries, pinches, crust: live ? run.aura : 0, filling: live ? run.filling : 0, sigil: live ? roomNow()?.sigil : null, minimum: SLICE_COST,
           lockedUntil: (id) => (live && tunedOn() && !recipeAvailableInChapter(id, run.chapter) ? Number(RECIPES[id]?.chapter) || 0 : 0) })
       };
@@ -5934,7 +6005,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
   /* ─── Controls & live observers (pie/sim/input.mjs) ─── */
   const destroyInput = initPieInput({
     root, canvas, voyage, card, cardAction, left, right, soundToggle, record,
-    W, LANE_W, PLAYER_Y, ROWS, ROW_H, AIM_MAX, TUNE,
+    W, LANES, LANE_W, PLAYER_Y, ROWS, ROW_H, AIM_MAX, TUNE,
     clamp, laneX, rowY, laneAt, viewScale, throwFrom, spawnRing,
     getRun: () => run,
     getState: () => state,
@@ -6003,6 +6074,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
 
   return () => {
     cancelAnimationFrame(frame);
+    syncSoundtrack('', false);
     destroyInput();
     destroyResonance?.();
   };

@@ -10,7 +10,7 @@
 /** @param {Record<string, any>} deps */
 export function initStepping(deps) {
   const {
-    bakeRecipe, byMoments, challenge, CHARACTERS, clamp, domainTune, getColors, getPractice,
+    bakeRecipe, byMoments, catchPlan, challenge, CHARACTERS, clamp, domainTune, getColors, getPractice,
     getRun, getState, getTUNE, heardAct, HEART, HOP_HANG, hopCurve, impact,
     JUMP_DUR, LANES, laneX, lean, LOW, maneuver, meanwhile, noteSpark,
     panOf, patternStep, playBoardMotifCue, rand, recipeHandlingFor, recipeIdNow, reduced, resolveMotifTension,
@@ -19,16 +19,29 @@ export function initStepping(deps) {
   } = deps;
 
   /* ─── Stepping: across the scene, a lane at a time ─── */
-  const step = (dir) => {
+  // One pending direction per axis. A new destination supersedes both.
+  const readyAt = 0.45;
+  function flushSteps() {
+    const run = getRun();
+    if (run.target) {
+      run.queuedStep = run.queuedClimb = 0;
+      return;
+    }
+    if (getState() !== 'running') return;
+    if (run.queuedStep && run.moveT >= readyAt) step(run.queuedStep);
+    if (run.queuedClimb && run.moveYT >= readyAt) climb(run.queuedClimb);
+  }
+
+  const step = (dir, following = false) => {
     if (getState() === 'title' || getState() === 'over') {
       start();
       return;
     }
     if (getState() !== 'running') return;
-    if (getRun().moveT < 0.45) {
-      getRun().stepBuffer = { fn: 'step', arg: dir };
-      return;
-    }
+    if (!following) getRun().target = null;
+    const waiting = !getRun().teeter && getRun().moveT < readyAt;
+    getRun().queuedStep = waiting ? dir : 0;
+    if (waiting) return;
     // Frost underfoot: the next step slides a lane further.
     const slid = getRun().slideT > 0 && clamp(getRun().lane + dir * 2, 0, LANES - 1) !== clamp(getRun().lane + dir, 0, LANES - 1);
     const next = clamp(getRun().lane + dir * (slid ? 2 : 1), 0, LANES - 1);
@@ -44,6 +57,7 @@ export function initStepping(deps) {
       getRun().slideT = 0;
       getRun().tags.push({ x: laneX(next), y: getRun().y - 84, t: 0, text: 'SLID' });
     }
+    const plan = catchPlan(getRun(), LANES);
     const swung = maneuver('step');
     const prevLane = getRun().lane;
     const towardSafe = Boolean(getRun().motifState?.tension && getRun().motifState.safeDir === Math.sign(dir));
@@ -73,13 +87,13 @@ export function initStepping(deps) {
       return;
     }
     // Stepping under the tilt catches the balance instead of adding to the wobble.
-    if (getRun().wobble >= 0.24 && Math.abs(getRun().tiltDir) >= 0.3 && Math.sign(dir) === Math.sign(getRun().tiltDir)) {
+    if (plan.dir === dir) {
       const steep = getRun().wobble;
       const jazzCatchBonus = swung.swung ? 0.05 : 0;
-      getRun().wobble = Math.max(0, getRun().wobble - (0.14 + jazzCatchBonus));
+      getRun().wobble = Math.max(0, getRun().wobble - (plan.relief + jazzCatchBonus));
       getRun().tiltDir *= 0.25;
       getRun().steadied = Math.max(getRun().steadied, swung.swung ? 0.95 : 0.75);
-      getRun().tags.push({ x: laneX(next), y: getRun().y - 84, t: 0, text: swung.swung ? 'SWUNG CATCH · STEADIED' : 'CAUGHT · STEADIED' });
+      getRun().tags.push({ x: laneX(next), y: getRun().y - 84, t: 0, text: (plan.quick ? 'QUICK' : swung.swung ? 'SWUNG' : 'CATCH') + ' −' + Math.round((plan.relief + jazzCatchBonus) * 100) + '%' });
       spawnRing(laneX(next), getRun().y - 18, 28, getColors().gold);
       setBoardPosition({ lane: getRun().lane, row: getRun().row, lanes: LANES, rows: ROWS });
       if (getRun().motifState?.tension) resolveMotifTension('caught');
@@ -90,7 +104,7 @@ export function initStepping(deps) {
       }
       if (!getRun().caughtSaid) {
         getRun().caughtSaid = true;
-        say('Caught the tilt: stepping under the lean steadies the plate.');
+        say('Step toward the low side. Catch it early for double relief.');
       }
       return;
     }
@@ -109,16 +123,16 @@ export function initStepping(deps) {
   };
 
   /* Ahead and back: up the lanes toward what is coming, or down toward the start line. */
-  const climb = (dir) => {
+  const climb = (dir, following = false) => {
     if (getState() === 'title' || getState() === 'over') {
       start();
       return;
     }
     if (getState() !== 'running') return;
-    if (getRun().moveYT < 0.45) {
-      getRun().stepBuffer = { fn: 'climb', arg: dir };
-      return;
-    }
+    if (!following) getRun().target = null;
+    const waiting = getRun().moveYT < readyAt;
+    getRun().queuedClimb = waiting ? dir : 0;
+    if (waiting) return;
     const next = clamp(getRun().row + dir, 0, ROWS - 1);
     if (next === getRun().row) {
       getRun().wobble = Math.min(1, getRun().wobble + 0.06);
@@ -152,6 +166,13 @@ export function initStepping(deps) {
   const inHang = () => { const u = hopPhase(); return u >= HOP_HANG[0] && u <= HOP_HANG[1]; };
   const jumpLift = () => (getRun()?.jumpT > 0 ? hopCurve(hopPhase()) * getTUNE().hop_lift * (getRun().hopPower || 1) * recipeHandlingFor(recipeIdNow()).hopLift : 0);
   const airborne = () => jumpLift() > 9;
+  function hopTiming(swung = false) {
+    const run = getRun();
+    const jazz = swung || run.jazzPocketT > 0 ? 1.24 : 1;
+    const full = getTUNE().hop_window * (run.carrier.id === 'clerk' ? 1.4 : 1) * jazz * (getPractice()?.perks().chainWindow ?? 1);
+    const left = run.jumpT <= 0 && run.lastHopGood ? Math.max(0, full - (run.t - (run.lastLand ?? -9))) : 0;
+    return { full, left };
+  }
   const jump = () => {
     if (getState() === 'title' || getState() === 'over') {
       start();
@@ -173,12 +194,12 @@ export function initStepping(deps) {
       && (WIDE.has(th.kind) ? th.gap !== getRun().lane : Math.abs(th.x - getRun().x) < (th.w + 24) / 2));
     getRun().deftHop = grazing;
     getRun().stillT = 0;
-    getRun().jumpT = JUMP_DUR;
+
     // A chain: hop again soon after a good landing and the next hop goes higher; the third is a high
     // hop, which clears the lighter tall things too (=hop_window, =hop_chain).
-    const jazzWindow = swung.swung || getRun().jazzPocketT > 0 ? 1.24 : 1;
-    const quick = getRun().t - (getRun().lastLand ?? -9) < getTUNE().hop_window * (getRun().carrier.id === 'clerk' ? 1.4 : 1) * jazzWindow * (getPractice()?.perks().chainWindow ?? 1);
-    getRun().hopChain = quick && getRun().lastHopGood ? Math.min(3, (getRun().hopChain || 0) + 1) : 0;
+    const quick = hopTiming(swung.swung).left > 0;
+    getRun().jumpT = JUMP_DUR;
+    getRun().hopChain = quick ? Math.min(3, (getRun().hopChain || 0) + 1) : 0;
     getRun().hopPower = 1 + getRun().hopChain * getTUNE().hop_chain;
     getRun().highHop = getRun().hopChain >= 2;
     if (getRun().hopChain) impact('hop', getRun().x, getRun().y - 74, { scale: 0.45 + getRun().hopChain * 0.25, word: getRun().highHop ? 'HIGH HOP!' : 'HOP HOP!' });
@@ -197,7 +218,7 @@ export function initStepping(deps) {
     const hurried = getRun().t - getRun().lastStep < 0.28;
     getRun().lastStep = getRun().t;
     const taxed = (getRun().bane?.id === 'tax' ? 1.8 + getRun().dust * 0.6 : 1) * (whole() ? 1 : 1.35);
-    getRun().wobble = Math.min(1.2, getRun().wobble + (hurried ? getRun().carrier.hurried : getRun().carrier.wobble) * taxed * k * (getRun().fed > 0 ? 0.6 : 1) * challenge().jostle);
+    getRun().wobble = Math.min(1.2, getRun().wobble + (hurried ? getRun().carrier.hurried * (getPractice()?.perks().rushFactor ?? 1) : getRun().carrier.wobble) * taxed * k * (getRun().fed > 0 ? 0.6 : 1) * challenge().jostle);
     if (getRun().bane?.id === 'tax') getRun().tags.push({ x: getRun().x, y: getRun().y - 76, t: 0, text: 'TAX' });
   }
 
@@ -217,5 +238,5 @@ export function initStepping(deps) {
     getRun().wobble = Math.min(1.2, getRun().wobble + 0.1);
   };
 
-  return { airborne, climb, hopPhase, inHang, jump, jumpLift, shove, step };
+  return { airborne, climb, flushSteps, hopTiming, hopPhase, inHang, jump, jumpLift, shove, step };
 }

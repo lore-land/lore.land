@@ -73,3 +73,18 @@ export const edgeHolds = ({ cool = 0, spilling = false } = {}) => !spilling && c
  * @returns {'caught' | 'fell'}
  */
 export const stepAtEdge = (dir, tiltDir) => (Math.sign(dir) !== 0 && Math.sign(dir) === Math.sign(tiltDir) ? 'caught' : 'fell');
+
+/**
+ * The same lean drives the plate, the prompt and the reward. At a wall an
+ * ordinary outward lean needs rest. The last-chance edge turns it inward.
+ * @param {{lane:number, wobble:number, tiltDir:number, teeter?:unknown}} run
+ * @param {number} lanes
+ */
+export function catchPlan(run, lanes) {
+  const strength = Math.abs(run.tiltDir);
+  const dir = Math.sign(run.tiltDir);
+  const room = run.lane + dir >= 0 && run.lane + dir < lanes;
+  const active = room && dir && (run.teeter || (run.wobble >= 0.24 && strength >= 0.3));
+  const quick = Boolean(active && !run.teeter && run.wobble >= 0.34 && strength >= 0.42);
+  return { dir: active ? dir : 0, quick, relief: quick ? 0.28 : 0.14 };
+}

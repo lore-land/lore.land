@@ -52,47 +52,47 @@
 }
 
 ^"stations"[
-  s01: { title: "The council table" .spw: "&(council_table)@boof" container: "gathering" $material: "oak" =lean: "bane" %words: 733 %sentences: 49 %paragraphs: 12 }
-  s02: { title: "The weather pane" .spw: "@[weather_pane]@the_mirror" container: "window" $material: "flour" =lean: "bone" %words: 131 %sentences: 9 %paragraphs: 3 }
+  s01: { title: "The council table" .spw: "&(council_table)@boof" container: "gathering" $material: "oak" =lean: "bane" %words: 738 %sentences: 55 %paragraphs: 17 }
+  s02: { title: "The weather pane" .spw: "@[weather_pane]@the_mirror" container: "window" $material: "glass" =lean: "bone" %words: 138 %sentences: 12 %paragraphs: 5 }
   s03: { title: "The tabletop" .spw: "!<tabletop>@the_fool" container: "passage" $material: "" =lean: "bane" %words: 81 %sentences: 6 %paragraphs: 2 }
   s04: { title: "No Key Covers the Egg" .spw: "?{key_rack}@boof" container: "room" $material: "oak" =lean: "bane" %words: 434 %sentences: 28 %paragraphs: 8 }
   s05: { title: "The hill stairs" .spw: "~<hill_stairs>@boof" container: "passage" $material: "ink" =lean: "bane" %words: 178 %sentences: 12 %paragraphs: 4 }
 ]
 
 %"scale"{
-  %words: 1557
-  %sentences: 104
-  %paragraphs: 29
+  %words: 1569
+  %sentences: 113
+  %paragraphs: 36
   %rooms: 5
   %pages: 5.7
   %reading_minutes: 6.8
-  %words_per_sentence: 15
-  %sentences_per_paragraph: 3.6
-  %paragraphs_per_minute: 4.3
+  %words_per_sentence: 13.9
+  %sentences_per_paragraph: 3.1
+  %paragraphs_per_minute: 5.3
 }
 
 ~"flow"{
-  room_words: "733 131 81 434 178"
+  room_words: "738 138 81 434 178"
   room_shape: "█▂▂▅▃"
-  %sentence_spread: 9.6
+  %sentence_spread: 9.7
   %longest_sentence: 46
-  %spoken_share: 0.03
+  %spoken_share: 0.04
   lane_pace: "4 4 7 4 6"
-  %leg_cobbles: 379
+  %leg_cobbles: 378
   %chars_per_cobble: 22
-  caption_load: "21 27 21 23 17"
-  %caption_strain: 0.22
+  caption_load: "27 7 25 30 22"
+  %caption_strain: 0.42
 }
 
 ^"dimensions"{
   lean: "bane 4, bone 1"
-  material: "oak 2, flour 1, ink 1"
+  material: "oak 2, glass 1, ink 1"
   container: "passage 2, gathering 1, room 1, window 1"
   cast: "boof 3"
   tropes: "said-so plain-lines records"
   wonders_echoed: "chalk-is-cheaper-than-oak two-springs-one-bed a-box-for-what-you-do-not-know"
   %title_on_page: 1
-  %biome_on_page: 0.57
+  %biome_on_page: 0.54
 }
 
 ^"assets"{

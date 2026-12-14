@@ -52,7 +52,7 @@
 }
 
 ^"stations"[
-  s01: { title: "The Glaziers’ Alley" .spw: "*[tariff_pane]@glazier" container: "window" $material: "glass" =lean: "boon" %words: 361 %sentences: 18 %paragraphs: 8 }
+  s01: { title: "The Glaziers’ Alley" .spw: "*[tariff_pane]@glazier" container: "window" $material: "glass" =lean: "boon" %words: 339 %sentences: 25 %paragraphs: 10 }
   s02: { title: "The putty frame" .spw: "@[putty_frame]@glazier" container: "window" $material: "ink" =lean: "bone" %words: 311 %sentences: 16 %paragraphs: 7 }
   s03: { title: "The chalk thumb" .spw: "!(chalk_thumb)@glazier" container: "gathering" $material: "brass" =lean: "boon" %words: 361 %sentences: 27 %paragraphs: 9 }
   s04: { title: "The silver trail" .spw: "*{silver_trail}@boof" container: "room" $material: "glass" =lean: "boon" %words: 306 %sentences: 16 %paragraphs: 6 }
@@ -61,28 +61,28 @@
 ]
 
 %"scale"{
-  %words: 1724
-  %sentences: 94
-  %paragraphs: 37
+  %words: 1702
+  %sentences: 101
+  %paragraphs: 39
   %rooms: 6
-  %pages: 6.3
-  %reading_minutes: 7.5
-  %words_per_sentence: 18.3
-  %sentences_per_paragraph: 2.5
-  %paragraphs_per_minute: 4.9
+  %pages: 6.2
+  %reading_minutes: 7.4
+  %words_per_sentence: 16.9
+  %sentences_per_paragraph: 2.6
+  %paragraphs_per_minute: 5.3
 }
 
 ~"flow"{
-  room_words: "361 311 361 306 282 103"
+  room_words: "339 311 361 306 282 103"
   room_shape: "█▇█▇▆▃"
-  %sentence_spread: 8
+  %sentence_spread: 8.5
   %longest_sentence: 33
-  %spoken_share: 0.17
+  %spoken_share: 0.16
   lane_pace: "4 5 6 4 3"
-  %leg_cobbles: 459
+  %leg_cobbles: 451
   %chars_per_cobble: 22
-  caption_load: "21 22 19 23 26"
-  %caption_strain: 0.12
+  caption_load: "13 23 22 25 28"
+  %caption_strain: 0.17
 }
 
 ^"dimensions"{

@@ -136,12 +136,12 @@
           "a crowd of hungry clowns waiting with extraordinary politeness in single file outside the open courtyard arch",
           "the plain-line ink figure holding an iron oven-latch coolly ajar under his still-floating bowler hat"
         ],
-        "hint": "a warm glowing brick bakehouse vault filled with amber berry steam and rising loaves; bakers tending oak embers; polite clowns peering warmly through the arched doorway outside; mimes leaning against invisible warming racks; a plain-line figure beside the oven door"
+        "hint": "cold blue street seen through a glowing brick arch, a queue of hungry clowns holding their hats, a baker peering round the door, in the foreground an empty cider mug and the print of a tub in white flour"
       },
       "content": [
         {
           "type": "paragraph",
-          "text": "An hour before dusk on the Turning of the Year, everything unfinished in Book Two landed under one curved brick ceiling. The great bakehouse vault shared a back flue with the bonk-kiln next door. Inside, oak embers hummed red-gold. Rising yeast filled the room with a bright, prickling {{vault-scent}}.",
+          "text": "An hour before dusk on the Turning of the Year, the bakehouse smelled of {{vault-scent}}. The head baker stepped outside to see what had happened to the noise.",
           "slots": {
             "vault-scent": {
               "clock": "hour",
@@ -153,6 +153,18 @@
               ]
             }
           }
+        },
+        {
+          "type": "paragraph",
+          "text": "Forty clowns stood waiting."
+        },
+        {
+          "type": "paragraph",
+          "text": "He went back in and locked the door."
+        },
+        {
+          "type": "paragraph",
+          "text": "Inside the bakehouse vault the oak embers glowed. A handful of early bees woke in the warmth and tried the window. The bonk-kiln next door shared the flue."
         },
         {
           "type": "paragraph",
@@ -195,7 +207,7 @@
       "content": [
         {
           "type": "paragraph",
-          "text": "Outside the arched doorway, forty hungry clowns stood in single file on the winter flagstones. Hats stayed tucked under elbows. Nobody jostled. Even a clown knows you open nothing before it has filled.",
+          "text": "The baker opened the door an inch. Forty hats came off. “What do you want?” “To wait here, please.” Forty mouths recited the rule. “Open nothing before it has filled.” He left the door wide open so he could keep an eye on them.",
           "lean": "boon"
         },
         {
@@ -212,7 +224,19 @@
         },
         {
           "type": "paragraph",
-          "text": "In the center stood Mr. BoonWAP, directing three oven doors at once like a choirmaster. On an upturned flour tub sat the washer-up from the scullery, drinking hot cider nobody had asked her to pour. Along the sunlit window ledge, early bees woken by the kiln warmth hummed steadily against the glass."
+          "text": "Mr. BoonWAP stood in the middle of the floor directing three oven doors at once. On an upturned flour tub sat the washer-up, drinking hot cider."
+        },
+        {
+          "type": "paragraph",
+          "text": "“I’ve saved you a seat,” he called."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Have you?” She took the folded slip out of her pocket. “And who’s on plates?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "He looked round for the person who generally knew the answer to that question. She blew on her cider."
         }
       ]
     },
@@ -240,7 +264,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Boof ate the first boneberry slowly. She nudged the paper twist back toward his heel with a small, approving huff. It was neither payment nor charity. It was the exact sort of reward a hound remembers all winter."
+          "text": "Boof ate one boneberry. She rolled the second to the Fool. The third she kept between her paws. The Fool ate his in two bites, which is difficult with a berry. He was trying to make it last."
         },
         {
           "type": "paragraph",
@@ -249,7 +273,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Nobody in the queue called him back. Nobody asked why he left before the forks chimed. The Fool watched the yellow sleeves turn the corner and nodded once, as if a ledger nobody kept had just balanced itself."
+          "text": "The line closed up. At the back the last clown moved forward one place, looked at the empty space behind him and took off his hat to it."
+        },
+        {
+          "type": "paragraph",
+          "text": "The Fool rubbed a little salt off his lip. Boof rolled him the third berry."
         }
       ]
     },
@@ -268,7 +296,7 @@
       "content": [
         {
           "type": "paragraph",
-          "text": "Boof paced a slow circle around the brick pier, reading the heat through her paws. Neighbours from the last eleven chambers had wandered in for warmth. The porter stood with dry sleeves beside Ida Bell and Noor from night school. The lockkeeper smelled of canal oak, and the oldest glazier carried one unpriced windowpane as a serving tray.",
+          "text": "Boof went round the brick pier, feeling the heat through her paws. The porter stood beside Ida Bell and Noor from night school. The lockkeeper smelled of canal oak. The oldest glazier had brought a window nobody had put a price on. It made a splendid tray.",
           "lean": "bone"
         },
         {
@@ -351,7 +379,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Above the rooftops, the winter moon stood pale as a coin pressed into wet chalk. Boof checked once that the washer-up had set down her empty mug with dry hands, then trotted out into the lantern light. Behind her, the vault opened itself, as it does once a year. Forty clowns said thank you. Not one went in first."
+          "text": "In the flour on the floor lay a perfect print of the bottom of a tub. The washer-up was on her way to supper. Mr. BoonWAP stood in her place, tying on an apron with his teeth."
+        },
+        {
+          "type": "paragraph",
+          "text": "Behind them the vault opened itself, as it does once a year. Thirty-nine clowns said thank you. From the far end of the street came the fortieth."
         }
       ]
     }
@@ -390,7 +422,7 @@
       }
     ],
     "hooks": [
-      "The shared flue between the bakehouse and the bonk-kiln has trapped too much ember pressure; release the high damper before the sugar glass melts.",
+      "Put a pie where everyone can see it. The baker needs someone to take the first slice before it cools. Each clown has a secret reason to offer it to somebody else. The person with the apron can end the wait by asking for a favour. What do they ask?",
       "Someone misplaced Mr. BaneWAP's small jar of bitter jam; find it before the bakers glaze the main pie too sweet to hold its crust.",
       "Early bees woken by the kiln warmth have settled on the oven latch; persuade them onto a saucer of warm syrup without losing a minute."
     ],

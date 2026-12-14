@@ -138,7 +138,7 @@
           "brass and oak pie-dividers beside coils of measured twine and a warm tin pie",
           "at the bench end, the plain-line figure sitting upright with his floating hat calm under the rafters while Boof rests her chin on the doorframe"
         ],
-        "hint": "a lantern-lit adult evening classroom after work; grown-up porters, laundresses, and millers gathered at a long oak bench with wooden dividers, string, and a pie tin; a chalk circle on a slate board with a tiny unclosed sliver; the plain-line figure sitting quietly at the bench end"
+        "hint": "night school by tallow light, three workers bending over a warm pie tin, chalk and brass dividers, one bright loose end of twine hanging over the bench, a pencil poised in the cold blue doorway"
       },
       "content": [
         {
@@ -166,7 +166,19 @@
         },
         {
           "type": "paragraph",
-          "text": "“Tonight is rehearsal,” the mistress said, tapping the dark slate board behind her. “Before the Great Table goes out in the plaza, every hand in this room is going to measure a circle honestly and find out why it will not sit still.”"
+          "text": "The woman teaching night school cut a length of string. “I need a bench that goes all the way round the table. How much wood shall I order?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Who’s sitting on it?” asked Ida."
+        },
+        {
+          "type": "paragraph",
+          "text": "“You are.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ida took the string away from Clem. “Then we measure twice.” She handed it to Noor."
         }
       ]
     },
@@ -206,7 +218,11 @@
         },
         {
           "type": "paragraph",
-          "text": "From the doorway, a visiting municipal proctor tapped his brass watch-chain. “Just pinch the twine a sixteenth, Furrow. The plaza carpenters need an even three so the feast benches lock flush before midnight.”"
+          "text": "A man at the door had been sent to get a number for the carpenters. They were waiting in the cold. He had promised them three."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Couldn’t you just pinch the string a little, Clem?”"
         },
         {
           "type": "paragraph",
@@ -218,7 +234,19 @@
         },
         {
           "type": "paragraph",
-          "text": "“Ease off, Kettle,” Ida Bell laughed softly. “Chalk is cheaper than oak, and you cannot bully a circumference into a whole number.”"
+          "text": "“Chalk is cheaper than oak,” said Ida. “You cannot bully a circumference into a whole number.” She looked at the short bench on the drawing. “Put him on the join.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Who?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“The fellow who wants it short.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "From the doorway came the sound of a pencil crossing out a three."
         }
       ]
     },
@@ -396,7 +424,7 @@
       }
     ],
     "hooks": [
-      "The school's brass pie-dividers have lost their center pin before the feast rehearsal; borrow a true pin from Bone.land without promising to round the circle off.",
+      "Wrap a string round a cup and lay it out in widths. One player has already paid for three widths of wood. One has to sit on the join. The rest are the beetles in the bench. Click whenever the string gets pinched. Where does the extra bit go in your town?",
       "A municipal surveyor insists the night school round its circles to an even three so the feast benches fit the plaza; demonstrate why the sliver keeps the tables standing.",
       "Remainder-moths from the chalk ledge have settled on the attendance roll, glowing faintly beside the blank bottom line."
     ],

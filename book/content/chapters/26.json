@@ -139,7 +139,7 @@
           "nine jazz-geese banking in uneven rhythm high across the lantern-lit dusk",
           "standing ninety degrees to the entire seating plan, the unnamed plain-line figure beneath his calm floating hat beside one spilled amber slice"
         ],
-        "hint": "a panoramic lantern-lit twilight feast table stretching from Bonk City plaza through the parcel gate into river mist; confetti of voided slips drifting; every character seated; Boof watching beside the leg; the unnamed plain-line figure standing ninety degrees to the table beside one single spilled slice of pie"
+        "hint": "at cobblestone height under the feast table, a crumb road lit by tiny torches, a fallen slice crust-up, tangled mop heads, through a gap in the tablecloth two clean hands buttering a roll, many lanterns dissolving into river mist"
       },
       "content": [
         {
@@ -159,11 +159,15 @@
         },
         {
           "type": "paragraph",
-          "text": "Every voice from Books One and Two found a bench without needing a brass marker. The porter sat beside the carpenter who had measured the lintel, using three official parcel receipts as napkins. The night school’s pupils filled a whole stretch with Clem Furrow’s laugh and Noor’s cider cups. Mx. BoneWAP tapped the longest trestle leg once with a felt mallet and declared the joinery sound."
+          "text": "The porter turned his brass place marker upside down. He sat beside the carpenter who’d measured the gate. Between them they had three official receipts for one arrival. They tucked two under their chins and used the third to steady the cider jug. Far down the table Clem Furrow was laughing. You could follow that laugh home in a fog."
         },
         {
           "type": "paragraph",
-          "text": "Benches had been hauled in from river locks, foundry yards, prairie kitchens, and brick hallways alike. None matched in height. All sat level enough to hold a saucer. One long cloth draped the gaps and turned twenty different neighborhoods into a single supper."
+          "text": "The benches came from locks and kitchens, foundries and schoolrooms. A long cloth covered the gaps. Mx. BoneWAP went under it with a felt mallet. Knock, knock, knock. Halfway down, a small fist knocked back."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Sound,” said the pie, and came out at the other end with a child riding on the handle."
         }
       ]
     },
@@ -193,12 +197,32 @@
       "content": [
         {
           "type": "paragraph",
-          "text": "At the head of the linen sat the washer-up from behind the curtain, with dry hands and a clean napkin in her lap. Beside her stood Mr. BoonWAP, beaming wider than ever. He carried a stack of warm stoneware plates out from the bakehouse himself.",
+          "text": "At the head of the table sat the woman who had washed four hundred and forty-eight plates. Both hands were dry. Here came BoonWAP, picking his way over the cobbles. He carried a stack of warm stoneware plates out from the bakehouse himself.",
           "lean": "boon"
         },
         {
           "type": "paragraph",
-          "text": "“Heavy, aren’t they?” she asked lightly, resting her elbows on the starched cloth while he set six bowls down without chipping a rim. Mr. BoonWAP shifted his grip and wiped his forehead on his new linen apron. For the first time in print, he admitted that wet crockery weighed twice as much as a speech."
+          "text": "She knew him by his feet."
+        },
+        {
+          "type": "paragraph",
+          "text": "“How many pies?” she called."
+        },
+        {
+          "type": "paragraph",
+          "text": "“One!” cried the table."
+        },
+        {
+          "type": "paragraph",
+          "text": "“How many plates?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“I could tell you,” said Mr. BoonWAP from behind the stack, “if somebody would come and take the top six off my eyes.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Six hands reached out. Six more followed. By the time he got to her, he was carrying one plate. She slid along the bench and made him room."
         },
         {
           "type": "paragraph",
@@ -206,8 +230,20 @@
         },
         {
           "type": "paragraph",
-          "text": "Across from them sat the Genie off-season, balancing a teacup on one palm. He refused to price a single laugh within earshot, and quietly closed his old tab without a word. Even Judge Four had left his brass stamp indoors, trading salt across the bread basket with the young clerk who had hesitated over the docket.",
+          "text": "Across from them sat the Genie, off-season, balancing a teacup on his palm. Judge Four offered him a little book of dates to settle on a day for tea.",
           "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Thursday,” he said, without looking at the book."
+        },
+        {
+          "type": "paragraph",
+          "text": "“What shall we do?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“This.”"
         }
       ]
     },
@@ -231,7 +267,19 @@
         },
         {
           "type": "paragraph",
-          "text": "“We kept the porch dry,” the Fool said softly to the hound, tossing one last smoked boneberry onto the clean stone between her front paws. “And nobody had to sign a receipt for it.” Boof thumped her tail once against the cobbles. She was well paid in the only coin she cared to carry."
+          "text": "“All fed?” called the Fool."
+        },
+        {
+          "type": "paragraph",
+          "text": "“All fed!” came the answer, down the linen and back."
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof got up. The Fool knew that look. He laid down his spoon."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Count again.”"
         },
         {
           "type": "paragraph",
@@ -239,7 +287,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The figure in plain lines stood ninety degrees to the entire seating plan, facing out toward the open lane rather than down the benches. One circle, one rectangle, four lines, two dots — always ink, never named. Above him, the black bowler hat hovered steady in the lantern breeze. It neither landed nor left.",
+          "text": "The figure in plain lines stood ninety degrees to the entire seating plan, facing out toward the open lane rather than down the benches. One circle, one rectangle, four lines, two dots. Always ink. Above him, the black bowler hat hovered steady in the lantern breeze. It neither landed nor left.",
           "lean": "bone"
         }
       ]
@@ -265,17 +313,41 @@
         },
         {
           "type": "paragraph",
-          "text": "The carrier was neither hero nor herald, only a laughing feast clerk stepping backward out of a clown’s enthusiastic bow. His left boot caught a curled scrap of voided Thursday confetti on the damp stones. The saucer tilted two degrees past saving. Exactly one warm slice slid cleanly off the rim and landed crust-up on the cobblestones — right in front of the washer-up, between the table leg and the figure’s ink shoes."
+          "text": "The young clerk who had slipped his lunch under the door was carrying the saucer. A clown bowed. The clerk bowed back. The clown, delighted, bowed lower. The clerk took one step back to give him room."
         },
         {
           "type": "paragraph",
-          "text": "For three heartbeats the Great Table went quiet. For once, the washer-up did not lift a finger to clean it; the rest of Bonk City tried to, badly, in a cloud of paper confetti. Overhead, nine jazz-geese banked through the dusk, honking all nine notes cleanly across the plaza. Between the granite setts, a polite column of torch-ants hurried out with tiny embers to warm the fallen berries so nothing went to waste.",
+          "text": "Under his heel, a wet curl of Thursday."
+        },
+        {
+          "type": "paragraph",
+          "text": "Up went the saucer. Down came exactly one warm slice, crust-up on the cobblestones between the table leg and the figure’s ink shoes, right in front of the washer-up."
+        },
+        {
+          "type": "paragraph",
+          "text": "One heartbeat. Two. Three.",
           "lean": "boon"
         },
         {
           "type": "paragraph",
-          "text": "Nobody could say afterward whether the spill was prophecy, clumsy boots, arithmetic, or simple manners toward the street. Nobody tried to force it into a yes-or-no tray. A circle closed too tight can only repeat itself; an uneven slice lets the ring turn onward without resetting.",
+          "text": "Four hundred and forty-eight plates she’d washed. Every eye went to her hands."
+        },
+        {
+          "type": "paragraph",
+          "text": "She used them to butter a roll."
+        },
+        {
+          "type": "paragraph",
+          "text": "Then the whole town dived under the table. Real mops tangled with invisible ones. Nine jazz-geese banked over the plaza, honking all nine notes cleanly, and there in the crack between two stones came a pin of fire. Then another. Then a whole street coming out to supper."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Mind where you put that mop,” said the woman with the loaf. She broke the heel into crumbs and laid them end to end along the kerb. “We’ve got company.”",
           "lean": "bone"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ask the clerk what made him spill and he’ll show you the wet paper. Ask the clown and you’ll get a bow so low you’ll have to catch him. Ask a torch-ant and see how long you can keep up."
         }
       ]
     },
@@ -298,7 +370,7 @@
         },
         {
           "type": "paragraph",
-          "text": "A ripple of clinking cups ran from the bakery cobbles all the way out to the misty bank. Rhythm passed hand to hand across the linen: part street brass, part foundry pulse, part prairie wind turning a wide corner without hurrying."
+          "text": "A ripple of clinking cups ran from the bakery cobbles all the way out to the misty bank. Ida sang the long line they’d made up at school. “An uneven slice lets the ring turn onward without resetting.” She made the last word last three bars. By the end even the carpenter had found a part."
         },
         {
           "type": "paragraph",
@@ -333,7 +405,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Late that night, Boof trotted past the Round Archive, where the shell-shaped door stood cracked open on its quiet open brace. Leave room for the path, the archive’s oldest law said. Beyond the wall, the dawnward field lay quiet under {{midnight-frost}}. Under the roots where the story began, the warmth that remembered the Egg sat calm, whole, and utterly unexplained. Exactly one slice had spilled. The ring closed anyway, a little uneven, which was how everyone could tell it was theirs.",
+          "text": "Late that night Boof trotted past the Round Archive. The shell-shaped door stood ajar, an open brace of light on the grass. Leave room for the path. Beyond the wall the dawnward field lay under {{midnight-frost}}.",
           "slots": {
             "midnight-frost": {
               "clock": "day",
@@ -345,6 +417,22 @@
               ]
             }
           }
+        },
+        {
+          "type": "paragraph",
+          "text": "The last little light went bobbing round the bend."
+        },
+        {
+          "type": "paragraph",
+          "text": "All home?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof lay down with her ear to the ground."
+        },
+        {
+          "type": "paragraph",
+          "text": "Go on. You count."
         }
       ]
     }
@@ -391,7 +479,7 @@
       }
     ],
     "hooks": [
-      "The feast confetti contains one un-voided Thursday slip still valid until midnight; decide who gets an extra quiet day before the Turning strikes.",
+      "One guest has come to eat and is tired of being asked to work. One has quietly set an extra place. One is carrying the last slice. Pass a saucer round the circle. When somebody calls “Count again!” leave a gap and let the next player invent who comes through it, what they brought and whom they came to thank.",
       "Nine jazz-geese have landed on the far end of the trestle in the river mist and will not rise until somebody shares the uneven ninth sliver.",
       "Trace the warm glow beneath the dawnward furrow after the lamps go down — knowing beforehand that the Egg will answer no question directly."
     ],
@@ -406,7 +494,7 @@
     "finds": [
       {
         "wonder": "jazz-geese",
-        "use": "Call out in nine uneven beats at a gathering's turn; the missing ninth note answers cleanly when the whole table listens."
+        "use": "Give out eight sounds of a meal. A spoon on a cup, a chair drawn in, a crust torn. Keep one beat empty for a guest who arrived late. Take their sound back to the start and see whose tune it has become."
       },
       {
         "wonder": "open-brace",

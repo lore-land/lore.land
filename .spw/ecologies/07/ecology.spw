@@ -52,7 +52,7 @@
 }
 
 ^"stations"[
-  s01: { title: "The oath stone" .spw: "=(oath_stone)@boof" container: "gathering" $material: "berry" =lean: "bone" %words: 689 %sentences: 45 %paragraphs: 10 }
+  s01: { title: "The oath stone" .spw: "=(oath_stone)@boof" container: "gathering" $material: "berry" =lean: "bone" %words: 676 %sentences: 46 %paragraphs: 12 }
   s02: { title: "The oath shadow" .spw: "#[oath_shadow]@genie" container: "window" $material: "ink" =lean: "boon" %words: 132 %sentences: 13 %paragraphs: 3 }
   s03: { title: "The awning beam" .spw: "*<awning_beam>@the_fool" container: "passage" $material: "berry" =lean: "boon" %words: 93 %sentences: 8 %paragraphs: 2 }
   s04: { title: "The Shadow Price" .spw: ".{cooling_stone}@boof" container: "room" $material: "berry" =lean: "bone" %words: 317 %sentences: 20 %paragraphs: 5 }
@@ -60,28 +60,28 @@
 ]
 
 %"scale"{
-  %words: 1274
-  %sentences: 90
-  %paragraphs: 22
+  %words: 1261
+  %sentences: 91
+  %paragraphs: 24
   %rooms: 5
   %pages: 4.6
   %reading_minutes: 5.5
-  %words_per_sentence: 14.2
-  %sentences_per_paragraph: 4.1
-  %paragraphs_per_minute: 4
+  %words_per_sentence: 13.9
+  %sentences_per_paragraph: 3.8
+  %paragraphs_per_minute: 4.4
 }
 
 ~"flow"{
-  room_words: "689 132 93 317 43"
+  room_words: "676 132 93 317 43"
   room_shape: "█▂▂▄▁"
-  %sentence_spread: 8.9
+  %sentence_spread: 9
   %longest_sentence: 37
-  %spoken_share: 0.06
+  %spoken_share: 0.07
   lane_pace: "4 3 6 3 2"
-  %leg_cobbles: 310
+  %leg_cobbles: 308
   %chars_per_cobble: 22
-  caption_load: "23 27 20 21 19"
-  %caption_strain: 0
+  caption_load: "24 16 24 23 21"
+  %caption_strain: 0.06
 }
 
 ^"dimensions"{

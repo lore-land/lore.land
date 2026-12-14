@@ -111,7 +111,7 @@ $[chapter/16/made_of]{
     title: "The Back Lane"
     room: !<back_lane>@boof
     air: "A clerk finds the ribbon on a peg, the floating title settles on the wrong shoulder for one quiet beat, and the trail stays warm."
-    excerpt: "Ten minutes later the baize curtain flew back with a startled swoosh, and a breathless feast clerk hurried in clutching a clipboard and a half-filled DAMAGE slip. “Excuse me!” the clerk panted, adjusting his round spe..."
+    excerpt: "Ten minutes later the baize curtain flew back with a startled swoosh, and a breathless feast clerk hurried in clutching a clipboard and a half-filled DAMAGE slip. “Has anybody seen a dog? We’ve got the whole council s..."
     route: ^[chapter/16/s08]{open}
   }
 ]

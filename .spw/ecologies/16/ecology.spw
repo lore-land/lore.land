@@ -56,25 +56,25 @@
   s02: { title: "The second place" .spw: "@{second_place}@boof" container: "room" $material: "oak" =lean: "boon" %words: 347 %sentences: 27 %paragraphs: 9 }
   s03: { title: "The Tray Run" .spw: "~<tray_passage>@steward" container: "passage" $material: "glass" =lean: "boon" %words: 247 %sentences: 23 %paragraphs: 9 }
   s04: { title: "Behind the Curtain" .spw: "&[scullery_steam]@washer" container: "window" $material: "ink" =lean: "bone" %words: 668 %sentences: 46 %paragraphs: 16 }
-  s05: { title: "Broken Crusts by the Tub" .spw: "&(broken_crusts)@washer" container: "gathering" $material: "flour" =lean: "boon" %words: 563 %sentences: 45 %paragraphs: 15 }
+  s05: { title: "Broken Crusts by the Tub" .spw: "&(broken_crusts)@washer" container: "gathering" $material: "flour" =lean: "boon" %words: 599 %sentences: 54 %paragraphs: 19 }
   s06: { title: "The endless stack" .spw: "?{endless_stack}@the_land" container: "room" $material: "oak" =lean: "bone" %words: 194 %sentences: 11 %paragraphs: 6 }
-  s07: { title: "The Back Lane" .spw: "!<back_lane>@boof" container: "passage" $material: "oak" =lean: "bone" %words: 370 %sentences: 27 %paragraphs: 10 }
+  s07: { title: "The Back Lane" .spw: "!<back_lane>@boof" container: "passage" $material: "oak" =lean: "bone" %words: 352 %sentences: 33 %paragraphs: 15 }
 ]
 
 %"scale"{
-  %words: 3015
-  %sentences: 233
-  %paragraphs: 82
+  %words: 3033
+  %sentences: 248
+  %paragraphs: 91
   %rooms: 7
   %pages: 11
-  %reading_minutes: 13.1
-  %words_per_sentence: 12.9
-  %sentences_per_paragraph: 2.8
-  %paragraphs_per_minute: 6.3
+  %reading_minutes: 13.2
+  %words_per_sentence: 12.2
+  %sentences_per_paragraph: 2.7
+  %paragraphs_per_minute: 6.9
 }
 
 ~"flow"{
-  room_words: "626 347 247 668 563 194 370"
+  room_words: "626 347 247 668 599 194 352"
   room_shape: "█▅▄█▇▃▅"
   %sentence_spread: 7.9
   %longest_sentence: 37
@@ -82,8 +82,8 @@
   lane_pace: "3 5 6 4 3"
   %leg_cobbles: 480
   %chars_per_cobble: 34.9
-  caption_load: "35 33 38 35 34"
-  %caption_strain: 0.7
+  caption_load: "38 37 44 30 27"
+  %caption_strain: 0.86
 }
 
 ^"dimensions"{

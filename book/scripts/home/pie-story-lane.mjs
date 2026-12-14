@@ -31,9 +31,19 @@ export function initStoryLane({
     const run = getRun();
     const flowProse = getFlowProse();
     if (!run || !flowProse) return;
+    const mode = storyInMode();
+    const changedMode = mode !== laneStory.mode;
+    if (changedMode) {
+      laneStory.mode = mode;
+      laneStory.capQ = [];
+      laneStory.cap = '';
+      laneStory.roadQ = [];
+      laneStory.at = -1;
+      if (mode !== 'road' && mode !== 'both') run.roadWords = [];
+    }
     if (i !== laneStory.para) {
       // What was left of the last passage is still offered: the carry moved on before its end was reached.
-      if (laneStory.para >= 0 && ['caption', 'both'].includes(storyInMode())) for (let k = laneStory.at + 1; k < laneStory.sentences.length; k += 1) laneStory.capQ.push(laneStory.sentences[k]);
+      if (!changedMode && laneStory.para >= 0 && ['caption', 'both'].includes(mode)) for (let k = laneStory.at + 1; k < laneStory.sentences.length; k += 1) laneStory.capQ.push(laneStory.sentences[k]);
       const el = flowProse.children[i];
       laneStory.para = i;
       // The paragraph's words without its voice's name (the strip shows who speaks beside them; a caption would run
@@ -44,7 +54,7 @@ export function initStoryLane({
       let opening = true;
       laneStory.sentences = captionsOf((words?.textContent || '').replace(/\s+/g, ' ').trim()).map((line, k) => {
         if (k && line.opens) opening = false;
-        return { ...line, leads: opening };
+        return { ...line, leads: opening, voice: run.leg?.paras[i]?.voice || '' };
       });
       laneStory.terms = new Set([...(el?.querySelectorAll('.pie-flow-term') || [])].map((m) => m.textContent.toLowerCase()));
       laneStory.at = -1;
@@ -71,9 +81,8 @@ export function initStoryLane({
     if (at !== laneStory.at) {
       // Every piece between the last one offered and this one is offered, in order: the carry can pass several in a
       // frame, and only falling behind (skipAhead, at a sentence's start) lets any go.
-      const from = at > laneStory.at ? laneStory.at + 1 : at;
+      const from = !changedMode && at > laneStory.at ? laneStory.at + 1 : at;
       laneStory.at = at;
-      const mode = storyInMode();
       if (mode === 'caption' || mode === 'both') for (let k = from; k <= at; k += 1) laneStory.capQ.push(list[k]);
       if (mode === 'road' || mode === 'both') {
         // A phrase a row: short enough to read in one look as it comes down.
@@ -142,7 +151,9 @@ export function initStoryLane({
       if (skip) L.capQ.splice(0, skip);
       L.skipped += skip;
       L.shown += 1;
-      L.cap = L.capQ.shift().text;
+      const next = L.capQ.shift();
+      L.cap = next.text;
+      L.capVoice = next.voice;
       L.capAt = run.t;
       L.capHeld = 0;
       L.shownAt = run.t;
@@ -294,7 +305,7 @@ export function initStoryLane({
     const run = getRun();
     const mode = storyInMode();
     if (!run || getState() !== 'running' || (mode !== 'caption' && mode !== 'both') || !laneStory.cap) return;
-    const text = laneStory.cap;
+    const text = laneStory.capVoice ? `${laneStory.capVoice} · ${laneStory.cap}` : laneStory.cap;
     if (!text) return;
     const ctx = getCtx();
     const colors = getColors();

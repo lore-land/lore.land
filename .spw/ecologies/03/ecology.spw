@@ -53,35 +53,35 @@
 
 ^"stations"[
   s01: { title: "The signal stones" .spw: "?{signal_stones}@boof" container: "room" $material: "flour" =lean: "boon" %words: 441 %sentences: 24 %paragraphs: 7 }
-  s02: { title: "The green bottle" .spw: "!(green_bottle)@genie" container: "gathering" $material: "brass" =lean: "" %words: 216 %sentences: 21 %paragraphs: 5 }
+  s02: { title: "The green bottle" .spw: "!(green_bottle)@genie" container: "gathering" $material: "brass" =lean: "" %words: 242 %sentences: 26 %paragraphs: 9 }
   s03: { title: "The dune ridge" .spw: "*<dune_ridge>@the_fool" container: "passage" $material: "brass" =lean: "boon" %words: 93 %sentences: 9 %paragraphs: 2 }
   s04: { title: "The Seam in the Sand" .spw: "%{sand_seam}@genie" container: "room" $material: "glass" =lean: "bone" %words: 506 %sentences: 40 %paragraphs: 9 }
   s05: { title: "The one turn" .spw: "&<one_turn>@boof" container: "passage" $material: "flour" =lean: "bone" %words: 230 %sentences: 15 %paragraphs: 4 }
 ]
 
 %"scale"{
-  %words: 1486
-  %sentences: 109
-  %paragraphs: 27
+  %words: 1512
+  %sentences: 114
+  %paragraphs: 31
   %rooms: 5
-  %pages: 5.4
-  %reading_minutes: 6.5
-  %words_per_sentence: 13.6
-  %sentences_per_paragraph: 4
-  %paragraphs_per_minute: 4.2
+  %pages: 5.5
+  %reading_minutes: 6.6
+  %words_per_sentence: 13.3
+  %sentences_per_paragraph: 3.7
+  %paragraphs_per_minute: 4.7
 }
 
 ~"flow"{
-  room_words: "441 216 93 506 230"
+  room_words: "441 242 93 506 230"
   room_shape: "▇▄▂█▄"
-  %sentence_spread: 9.9
+  %sentence_spread: 9.8
   %longest_sentence: 56
-  %spoken_share: 0.1
+  %spoken_share: 0.11
   lane_pace: "3 5 4 6 3"
-  %leg_cobbles: 354
+  %leg_cobbles: 358
   %chars_per_cobble: 22
-  caption_load: "23 19 20 23 24"
-  %caption_strain: 0.09
+  caption_load: "26 13 20 22 30"
+  %caption_strain: 0.11
 }
 
 ^"dimensions"{

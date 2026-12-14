@@ -52,7 +52,7 @@
 }
 
 ^"stations"[
-  s01: { title: "The roof ridge" .spw: "#{roof_ridge}@boof" container: "room" $material: "glass" =lean: "bone" %words: 426 %sentences: 24 %paragraphs: 7 }
+  s01: { title: "The roof ridge" .spw: "#{roof_ridge}@boof" container: "room" $material: "glass" =lean: "bone" %words: 417 %sentences: 40 %paragraphs: 14 }
   s02: { title: "The eight shards" .spw: "&(eight_shards)@boof" container: "gathering" $material: "glass" =lean: "bane" %words: 125 %sentences: 14 %paragraphs: 2 }
   s03: { title: "The chimney rim" .spw: "~<chimney_rim>@the_fool" container: "passage" $material: "steam" =lean: "" %words: 42 %sentences: 6 %paragraphs: 2 }
   s04: { title: "The Shape with One Hole" .spw: "^{shard_ring}@boof" container: "room" $material: "glass" =lean: "boon" %words: 467 %sentences: 26 %paragraphs: 8 }
@@ -60,28 +60,28 @@
 ]
 
 %"scale"{
-  %words: 1163
-  %sentences: 76
-  %paragraphs: 21
+  %words: 1154
+  %sentences: 92
+  %paragraphs: 28
   %rooms: 5
   %pages: 4.2
-  %reading_minutes: 5.1
-  %words_per_sentence: 15.3
-  %sentences_per_paragraph: 3.6
-  %paragraphs_per_minute: 4.2
+  %reading_minutes: 5
+  %words_per_sentence: 12.5
+  %sentences_per_paragraph: 3.3
+  %paragraphs_per_minute: 5.6
 }
 
 ~"flow"{
-  room_words: "426 125 42 467 103"
+  room_words: "417 125 42 467 103"
   room_shape: "▇▃▂█▃"
-  %sentence_spread: 9.8
+  %sentence_spread: 8.6
   %longest_sentence: 44
-  %spoken_share: 0.02
+  %spoken_share: 0.04
   lane_pace: "5 4 7 4 4"
-  %leg_cobbles: 263
+  %leg_cobbles: 274
   %chars_per_cobble: 22
-  caption_load: "14 29 20 25 21"
-  %caption_strain: 0.23
+  caption_load: "7 11 32 36 25"
+  %caption_strain: 0.64
 }
 
 ^"dimensions"{

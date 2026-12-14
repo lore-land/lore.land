@@ -63,7 +63,7 @@ $[chapter/15/made_of]{
     title: "The Parcel Gate"
     room: ^<parcel_gate>@the_porter
     air: "One rule kept thirty years, the gate before the storm, and tonight he holds it up anyway."
-    excerpt: "The porter was hauling the gate shut when they came. He was a broad man with a lantern on a hook at his belt and the face of someone who has been told by a great many storms exactly what they think of open gates. The ..."
+    excerpt: "The porter was hauling the gate shut. All day long he had been getting things in. Come the first big drop of rain, his job was to keep one thing out. He could smell it coming. So could Boof. It took three people to li..."
     route: ^[chapter/15/s02]{open}
   }
   s03: <

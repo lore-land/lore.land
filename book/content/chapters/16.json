@@ -532,7 +532,23 @@
         },
         {
           "type": "paragraph",
-          "text": "“Oh, I like him well enough,” she said, blowing across her mug. “I just wish arithmetic had hands. Keep the morning, not the week, the old shepherds say—and a scullery keeps the evening after everyone else walks home.”"
+          "text": "“Oh, I like him,” she said. “I just wish arithmetic had hands.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "She set her mug down. “Look. If I sit at that table, who washes my plate?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“I will,” said the porter. “Keep the morning, not the week. Give me one morning in here and you can lie in.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Lovely. Who washes yours?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "His mug stopped halfway to his mouth. She reached over and tipped it the rest of the way for him."
         },
         {
           "type": "paragraph",
@@ -609,7 +625,7 @@
         },
         {
           "type": "paragraph",
-          "text": "“Excuse me!” the clerk panted, adjusting his round spectacles in the dim tallow light. “The Second Place is vacant! The aldermen are ready for the closing photograph, and the destined dog has—has absconded!”"
+          "text": "“Has anybody seen a dog? We’ve got the whole council smiling for a photograph and there’s a hole in it the shape of a dog.”"
         },
         {
           "type": "paragraph",
@@ -625,11 +641,31 @@
         },
         {
           "type": "paragraph",
-          "text": "Yet the clerk had already lifted the ribbon off the peg and draped it gently across her sleeve as if laying a seal on an urgent parcel. “For the ledger only!” he pleaded. “Just until Council Hill opens tomorrow! A chosen title cannot simply sit on a peg overnight, madam—it gets damp!”"
+          "text": "The clerk held the ribbon up by its two ends. “Could you take it till morning? Just in your pocket? If I go out there without a chosen one they’ll choose me. I’ve seen the list.”"
         },
         {
           "type": "paragraph",
-          "text": "The porter hid a cough behind his wool cap. The washer-up rolled her eyes, tucked the ribbon into her apron pocket so it would not trail in the wet cobbles, and said, “Fine. One evening. And tomorrow I’m charging Bonk City for hot water.”"
+          "text": "“What’s the first duty?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Attend the feast.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Sitting down?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "He found a clean patch of paper. “It could be.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Write it.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "He wrote it. She watched him dot both i’s in sitting. Then she tucked the ribbon into her apron pocket. “And tomorrow I’m charging Bonk City for hot water.”"
         },
         {
           "type": "paragraph",
@@ -680,21 +716,21 @@
       {
         "name": "the washer-up",
         "want": "dry towels, warm water for once, and a seat where nobody slides another tray past her elbow",
-        "voice": "dry humour, steady hands; wastes neither soap nor speeches"
+        "voice": "Keep one hand busy until someone takes the cloth. When you ask a question, wait for a real answer. You want your supper hot."
       },
       {
         "name": "Mr. BoonWAP",
         "want": "every guest fed and every place marker admired",
-        "voice": "generous, loud, genuinely astonished to learn plates do not clean themselves"
+        "voice": "Offer seconds before anyone finishes a sentence. The moment somebody offers you a job, find out exactly how it’s done."
       },
       {
         "name": "a feast steward",
         "want": "the chosen dog back on her stool before the second toast",
-        "voice": "flustered, clutching a brass seating chart"
+        "voice": "You set out chairs and know every name on the list. Count the guests under your breath. You have one chair too few."
       }
     ],
     "hooks": [
-      "The scullery drain has backed up with berry pips mid-feast, and the plaza refuses to pause its toasts. Clear the cold-water trap before the stacks topple.",
+      "Pass one cup round the table. The person holding it is expected to wash everything. The person with the ribbon may change one condition of the feast. Get the washer-up a hot supper before the cup comes back round. She can turn down any offer.",
       "Someone walked off with the brass place marker for the second place; three guests now claim the seat and none of them will touch a dishcloth.",
       "Find out who first hung the baize curtain between the trestle and the tub, and whether the old builders left a warm flue bricked behind the wall."
     ],
@@ -709,7 +745,7 @@
     "finds": [
       {
         "wonder": "stacked-plate",
-        "use": "Set it at the bottom of any burden you share; it reminds everyone in the room who carried the last round before the next round starts."
+        "use": "Put the stacked plate under an empty cup. Whoever last carried a tray gets to sit until the cup is filled and passed on. To learn who has been doing two jobs, watch which two things come to a stop."
       },
       {
         "wonder": "pie-dividers",

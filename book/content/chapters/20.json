@@ -161,11 +161,19 @@
         },
         {
           "type": "paragraph",
-          "text": "“Perigee tide,” the lockkeeper muttered, squinting up at the white disc while he wiped grease off his knuckles. “Folks at the tavern swear there’s a portal to Boon.land tucked into the dark crater on the upper rim. All I know is when she swings close, my oak swells tight as a barrel.”"
+          "text": "“When the moon comes this close,” said the man who worked the gates, “the oak swells up and sticks.” He wiped the grease off his knuckles. “Folk at the tavern say there’s a door to Boon.land up there.”"
         },
         {
           "type": "paragraph",
-          "text": "From the bow of a low cider barge, the toll-guild boatman spat neatly into the foam. “Portal on the moon is fine for engineers with brass pockets. Down here I’ve got forty casks of late-pressed apples and an invoice that doubles if I miss evening bell.”"
+          "text": "“How wide?” called the boatman."
+        },
+        {
+          "type": "paragraph",
+          "text": "The lockkeeper looked down. The boatman was measuring his barge."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Forty casks of cider,” he said. “If I’m late, the bill doubles. I’ll try any door you’ve got.”"
         },
         {
           "type": "paragraph",
@@ -260,11 +268,19 @@
         },
         {
           "type": "paragraph",
-          "text": "“If I pull the commons leaf first,” the boatman warned, “the sweet brine floods my toll gate and the clerk bills me for undeclared sugar.”"
+          "text": "“Open your gate first,” said the boatman, “and sweet water comes through mine. They’ll charge me for bringing sugar into town.”"
         },
         {
           "type": "paragraph",
-          "text": "“And if I pull yours first,” the lockkeeper answered, “the bitter runoff sours the town cistern. So we stand here until the moon swings away?”"
+          "text": "“Open yours first and the whole town gets bitter tea.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“How bitter?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "The lockkeeper dipped a cup and passed it up. The boatman’s left eye closed. They waited for it to open."
         },
         {
           "type": "paragraph",
@@ -425,7 +441,7 @@
       }
     ],
     "hooks": [
-      "A reed ring knotted by seam-otters has snagged the lower rail-pin; retrieve it without disturbing the ink-herons' dried bank reflections.",
+      "Two hands make the gates of a lock. The boatman has promised to be home for supper. The gate keeper has promised sweet water for tea. Give a third player a cup and a spoon to sound the hours. Find a rhythm both gates can live with before the bill doubles.",
       "Two barges — one carrying sweet flour, one carrying bitter cider apples — arrive at opposite gates at dusk and both claim the third chime.",
       "Mr. BaneWAP asks the party to carry a small stone jar of bitter jam to the bakehouse vault before the feast, swearing there is no scheme inside it."
     ],

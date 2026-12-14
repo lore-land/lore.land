@@ -425,16 +425,36 @@
         },
         {
           "type": "paragraph",
-          "text": "“People take it for a boast,” said the pie, to the table at large, though nobody had said a word. “Never smaller. It is only arithmetic, and I am very good at arithmetic.” A lamplighter nodded with her mouth full. The pie took this for agreement and beamed at the whole plaza, which is a long way to beam.",
+          "text": "“Enough for everyone!” cried Mr. BoonWAP. He was a pie who could serve himself all night and never get any smaller. “Look at me. Eleven plates gone. How many pies left?”",
           "lean": "boon"
         },
         {
           "type": "paragraph",
-          "text": "A server set down another plate and rubbed her wrist. “Enough for everyone,” she told Boof. “Always.” She looked at the washing-up."
+          "text": "“One!” shouted the table."
+        },
+        {
+          "type": "paragraph",
+          "text": "“There you are. Arithmetic.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Count again,” said the woman who had brought the plates."
+        },
+        {
+          "type": "paragraph",
+          "text": "He counted himself very carefully."
+        },
+        {
+          "type": "paragraph",
+          "text": "She held out both hands. Red across the knuckles. A white ring where the handle of the tray had rested. “How many of me?”"
         },
         {
           "type": "paragraph",
           "text": "Boof got off the stool. The server sat."
+        },
+        {
+          "type": "paragraph",
+          "text": "“One,” said the pie, much more quietly."
         },
         {
           "type": "paragraph",
@@ -467,7 +487,7 @@
           "two children with brass pie-dividers and a paper pie that will not come out even",
           "a glassed folio on the table's edge, a second page layered beneath"
         ],
-        "hint": "a round lantern-lit plaza at night; a wide glowing berry pie at a great oak table serving slices to townsfolk and a dog with a coal-warm cracked egg; a bitter lattice shadow at the far gate arch"
+        "hint": "at stool height in a wet lantern plaza, a whole golden berry pie behind eleven empty plates, two red hands held palm up, a dog slipping off the only stool, rain steaming off the diners’ shoulders"
       }
     },
     {
@@ -568,7 +588,7 @@
       }
     ],
     "hooks": [
-      "A street has moved. The bakery that smelled of hot rye is gone from its lane, though its bread-smell still comes through the wall, and the only map to where it went is the crease one dent-lantern throws on the cobbles. Walk the street the light remembers, find the shop, and get the morning loaves to the plaza before dawn puts that lantern out.",
+      "Give the host one plate. Every time the host offers seconds, the server names another thing that needs doing before anyone gets them. A hungry guest can take a job or persuade the host to sit down. Who gets the first hot mouthful?",
       "Someone scraped a folio. A lane's page was rubbed clean to fix a mistake instead of being glassed over, and now three households remember three different streets and none of them can prove it. The glaziers will not press a new page over a hole. Find out what was scraped and why, and rebuild the lost layer from what neighbours, lanterns and pane-snail trails still remember.",
       "Something in the cobbler's lane has gone cold: the oven, the cat, the cobbler's temper. In a back room, a brace-box bought at the plaza stall — its lid smudged past reading — is fogging a small, glad weather on borrowed warmth. Trace what it is borrowing from, then decide: hold the box and keep its weather, or let it go cold in its week and give the lane its warmth back. The child who bought it has opinions."
     ],

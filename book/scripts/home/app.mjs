@@ -5,6 +5,7 @@
  * - dynamic field lighting (pointer + scroll)
  * - resume path, service worker, light polish
  */
+import { initRoomHost } from '../modules/room-host.mjs';
 import {
   bootstrapExperience,
   enhanceLazyImages,
@@ -606,6 +607,7 @@ function initMonumentEntrance() {
   }
 
   const { announce, destroy: destroyBootstrap } = bootstrapExperience();
+  initRoomHost();
   let destroySwUpdate = null;
   registerStoryServiceWorker({
     swPath: '/sw.js',

@@ -1,0 +1,12 @@
+#>song_furrow_swing
+!take{
+  *1{
+    .file["furrow-swing.mp3"]
+    #says["Furrow Swing"]
+    &source[~"https://suno.com/song/df5de9f2-5440-4c93-8e6d-ffc174085120"]
+    #author["Generated with Suno v6.1"]
+    #license["Suno Pro plan generation"]
+    #retrieved["2026-12-14"]
+    =@metadata{ @strip_id3 }
+  }
+}

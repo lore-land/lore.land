@@ -248,16 +248,16 @@
           "eleven flour sacks stamped for the feast taking the first drops",
           "gutters along the wall ringing like small bells as the rain finds them"
         ],
-        "hint": "low stone gateway at storm dusk; a porter straining to hold the gate open; a floating bowler hat that cannot fit beneath the lintel; a sparse drawn figure crouched under it; rain on sacks of flour; lantern light"
+        "hint": "an iron gate braced on one shoulder at storm dusk, two sleeping pigeons riding an immense counterweight, the first dark raindrops striking eleven pale flour sacks, a high black bowler clearing the wall"
       },
       "content": [
         {
           "type": "paragraph",
-          "text": "The porter was hauling the gate shut when they came. He was a broad man with a lantern on a hook at his belt and the face of someone who has been told by a great many storms exactly what they think of open gates."
+          "text": "The porter was hauling the gate shut. All day long he had been getting things in. Come the first big drop of rain, his job was to keep one thing out. He could smell it coming. So could Boof."
         },
         {
           "type": "paragraph",
-          "text": "The parcel gate was hung for three porters and has had one for thirty years, because of the storm-weight: an iron counterweight the size of a bread-oven, riding in a slot in the wall, that lets one man lift what three were meant to."
+          "text": "It took three people to lift that gate. For thirty years two of them had been a lump of iron the size of a bread-oven. Up went the gate, down went the storm-weight in its slot in the wall. The porter had a lantern on his belt. The other two worked in the dark."
         },
         {
           "type": "paragraph",
@@ -346,7 +346,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The porter, meanwhile, had gone out through the wicket into the rain and come back with the flour on his shoulders, a sack at a time, and stacked it by the lamp. Three sacks were spoiled through. The feast clerks keep a slip for this. DAMAGE, it says at the top, and under that, a line for the cause. Most porters write weather. It is nearly always true.",
+          "text": "Eleven times the porter went out through the wicket, eleven times back with a sack on his shoulder. Eight good, three spoiled through. The feast clerks keep a slip for this. DAMAGE, it says at the top, with a line beneath for the cause. Most porters write weather. It is nearly always true.",
           "lean": "bane"
         },
         {
@@ -640,7 +640,7 @@
       }
     ],
     "hooks": [
-      "Three sacks of feast flour were spoiled at the parcel gate, and the porter signed the damage in his own name. Find three sacks of fine flour in a city where every baker is baking for the feast, before the feast clerks come asking.",
+      "Hold a doorway open with your outstretched arm. You’re the gate. One player has eleven sacks to get inside, another is kneeling over something precious on the threshold. The others start the rain with one finger apiece. When your arm tires, who takes the weight?",
       "Something small and precious went missing in the plaza — a ring, a key, a letter — and has been kicked from lane to lane by the city’s feet ever since. Find it the way lost things are found in Bonk City: where nobody looks down.",
       "A gate across the city was left open in the storm, and a whole lane of glass came down; the bonk-kiln is booked until spring. Keep that lane through the winter with pane-snails, chime-gutters and the goodwill of a glazier who owes nobody anything."
     ],

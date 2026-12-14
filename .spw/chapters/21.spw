@@ -17,14 +17,14 @@ $[chapter/21/made_of]{
     .rooms[ @{cobble_level}@boof &[three_scents]@boof ?[wet_ring]@boof
       @(under_table)@the_land .{drain_steam}@boof ~<cellar_draught>@boof ]
     @told_by[boof echo narrator reflection path]
-    $steam $flour $brass
+    $steam $flour $ink
     *wonders{ $kitchen_drain_grates }
     =palette[cobble_nose]
     ~berries{ boonberry $boneberry[burnt_ends] }
   }
   rooms: "Six rooms: two [ ] windows, two { } rooms, a ( ) gathering and a < > passage; five kept by Boof, the rest by the land."
   told_by: "Told by Boof, an echo, the narrator, the record and the path."
-  made_of: "Made most of steam and warmth, then flour, then brass and bronze."
+  made_of: "Made most of steam and warmth, then flour, then ink and line."
   wonders: "First met here: the iron drain grates."
   palette: "Its palette is cobble level, earned a layer at a time: wet granite setts, grate steam, and teal puddle sky seen fourteen inches up."
   berries: "Here boonberries foresee; a boneberry in this chapter tastes of burnt ends."

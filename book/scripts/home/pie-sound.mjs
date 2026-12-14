@@ -10,6 +10,8 @@
  *   - `./pie/audio/synth-kit.mjs`    Web Audio impulse generator, shared noise/pluck bank, voice kit, and ambience beds
  */
 
+import { createSoundtrack } from './pie/audio/soundtrack.mjs';
+import { createMixer, STEMS } from './pie/audio/mixer.mjs';
 import { acousticEffectPlan, acousticPositionPlan, motifMemoryPlan } from '../modules/audio-model.mjs';
 import { soften, takeSense } from './pie/tune/personality.mjs';
 import {
@@ -25,7 +27,7 @@ import {
   TEXTURES, boardStepPlan, trickPlan, powerStoryPlan, obstacleStoryPlan,
   wonderSyntaxPlan, easterEggPlan, themeFlourishPlan, characterArcPlan, composePhraseVariation,
   temporalThemePlan, tropeChallengePlan, piApproximationPlan, characterCounterpointPlan, chapterIncipitPlan,
-  callbackCuePlan, responseGrammarPlan, companionAcousticPlan, carrierRhythmSignature,
+  callbackCuePlan, responseGrammarPlan, companionAcousticPlan, carrierRhythmSignature, rainCheckPlan,
   registerWonderSyntax, registerThemeFlourish
 } from './pie/audio/story-plans.mjs';
 import {
@@ -46,7 +48,7 @@ export {
   TEXTURES, boardStepPlan, trickPlan, powerStoryPlan, obstacleStoryPlan,
   wonderSyntaxPlan, easterEggPlan, themeFlourishPlan, characterArcPlan, composePhraseVariation,
   temporalThemePlan, tropeChallengePlan, piApproximationPlan, characterCounterpointPlan, chapterIncipitPlan,
-  callbackCuePlan, responseGrammarPlan, companionAcousticPlan, carrierRhythmSignature,
+  callbackCuePlan, responseGrammarPlan, companionAcousticPlan, carrierRhythmSignature, rainCheckPlan,
   registerWonderSyntax, registerThemeFlourish,
   roomPlan, SCORED_SHELVES, shelfColorParams, stingPlan, STING_GAP, admitSting,
   TROPE_STAGES, tropeShape, motifPlan, cadencePlan, ambiencePlan, placePlan, materialPlan,
@@ -56,6 +58,7 @@ export {
 let audio = null;
 let bus = null;
 const sound = { root: 293.66, writtenRoot: 293.66, minor: false, open: false, ground: 'field', muffled: false, thin: false, pulse: 96, swing: 0.5, written: 0.5, jazz: false, field: false, endsOnRest: false, motif: null, writtenMotif: null, development: null, carrier: '', rest: 0, harmonicTension: 0, styleInterval: 0, lane: 2, row: 0, prevLane: 2, prevRow: 0, chapter: 1, room: null, dry: 0, padTone: 1 };
+const levels = { master: 1, score: 1, effects: 1, signals: 1, ambience: 1, focus: 'gentle' };
 const musical = { swing: 'chapter', voicing: 'folk', motifCues: 'room', songSpace: 'natural', mix: 'balanced', ear: 'open', patternMode: 'chapter', styleVoicing: '', jazzLean: 1, roomAir: 1, layers: { carrier: 1, clowns: 1, mimes: 1, bees: 1, crickets: 1, land: 1 } };
 
 const swingTarget = () => {
@@ -296,7 +299,6 @@ function ensureBus() {
   comp.threshold.value = -20;
   comp.ratio.value = 4;
   const master = audio.createGain();
-  master.gain.value = 0.85;
   const echo = audio.createDelay(0.6);
   echo.delayTime.value = 0.14;
   const dark = audio.createBiquadFilter();
@@ -348,7 +350,9 @@ function ensureBus() {
   darkB.connect(sideOf(0.55));
   darkB.connect(again).connect(songA);
   songOut.connect(muffle);
-  bus = { input, muffle, thin, air, room, roomOut, song, songA, songB, soft, feedback, wet, ground: roomKey(), door: null };
+  const mixer = createMixer(audio, { input, air, song, master }, levels);
+  const soundtrack = createSoundtrack(audio, mixer.channels.score);
+  bus = { mixer, soundtrack, input, muffle, thin, air, room, roomOut, song, songA, songB, soft, feedback, wet, ground: roomKey(), door: null };
   return bus;
 }
 
@@ -475,8 +479,8 @@ const SONG = Object.freeze({ catch: 0.2, deft: 0.14, glass: 0.3, post: 0.2, berr
 const outletAcoustics = new WeakMap();
 const buffers = createBufferBank(() => audio);
 
-function outlet(heat, { depth = 0, air = 0, song = 0, role = 'fx' } = {}) {
-  const b = ensureBus();
+function outlet(heat, { depth = 0, air = 0, song = 0, role = 'fx', stem = role === 'cue' ? 'signals' : 'effects' } = {}) {
+  const b = ensureBus().mixer.channels[stem];
   const level = audio.createGain();
   const plan = acousticEffectPlan({ heat, depth, air, song, role, space: musical.songSpace, mix: musical.mix, voicing: musical.voicing, dry: sound.dry });
   const spatial = plan.distance > 1.001 && typeof audio.createPanner === 'function';
@@ -542,7 +546,7 @@ function leadVoices(from, pcs) {
 
 function ensurePad() {
   if (pad.voices) return;
-  const b = ensureBus();
+  const b = ensureBus().mixer.channels.score;
   const out = audio.createGain();
   out.gain.value = 0.0001;
   const tone = audio.createBiquadFilter();
@@ -638,10 +642,14 @@ function bloomStage(now, stage) {
   pad.shown = stage;
   try {
     const fresh = padNow().filter((semi) => admit(semi, stage) > 0.5 && admit(semi, prev) <= 0.5);
-    const k = kit(outlet(0, { air: 0.4 }), now, 0);
+    const k = kit(outlet(0, { stem: 'score', air: 0.4 }), now, 0);
     if (!fresh.length) k.tone('sine', hz(bassLow()), 0, 0.35, 0.028, 0, { attack: 0.03, cents: 0 });
     else fresh.forEach((semi, i) => k.celesta(hz(semi + 12), 0.42, 0.02, i * sixteenth()));
   } catch { /* pad still rises */ }
+}
+
+export function syncSoundtrack(choice, playing) {
+  bus?.soundtrack(choice, playing && levels.master > 0 && levels.score > 0);
 }
 
 export function setMusicBed(on) {
@@ -715,7 +723,7 @@ function sayRoom() {
     const wait = clamp(toBeat(now), 0, 1.2);
     const heat = hear('room', now + wait);
     if (heat === null || heat > 1.6) return;
-    const k = kit(outlet(heat, { depth: 0.3, air: 0.5, song: 0.22 }), now + wait, 0);
+    const k = kit(outlet(heat, { stem: 'score', depth: 0.3, air: 0.5, song: 0.22 }), now + wait, 0);
     const tones = harmony.sigil === '.' ? roomTones().reverse() : roomTones();
     const gap = sixteenth() / 2;
     const strumAt = (i) => (sound.jazz ? i * gap * (i % 2 ? 1.18 : 0.92) : i * gap);
@@ -745,7 +753,7 @@ export function setSoundTilt(wobble = 0, dir = 0) {
     if (Math.abs(w - tilt.level) < 0.04 && w > 0 && now - tilt.said < 0.2) return;
     tilt.said = now;
     if (!tilt.out) {
-      const b = ensureBus();
+      const b = ensureBus().mixer.channels.signals;
       tilt.out = audio.createGain();
       tilt.out.gain.value = 0.0001;
       tilt.a = audio.createOscillator();
@@ -825,7 +833,7 @@ export function rhythmHit({ voice = 'tock', strong = false, level = 1, whisper =
     const landGain = musical.layers?.land ?? 1;
     if (landGain <= 0.01) return;
     const stepPan = pan + (interlock === 'answer' ? 0.22 : interlock === 'complement' ? -0.18 : 0) + ((step % 4) - 1.5) * 0.04;
-    const k = kit(outlet(heat * 0.28, { depth: whisper ? 0.55 : 0.14, air: whisper ? 0.55 : 0.22 }), t, clamp(stepPan + jitter(0.05), -0.85, 0.85));
+    const k = kit(outlet(heat * 0.28, { stem: 'score', depth: whisper ? 0.55 : 0.14, air: whisper ? 0.55 : 0.22 }), t, clamp(stepPan + jitter(0.05), -0.85, 0.85));
     rhythmVoice(k, voice, strong, level * lift * landGain * (strong ? 1 : 0.74) * placeInBar(step), 0, { step, interlock });
   } catch { /* kept silently */ }
 }
@@ -835,7 +843,7 @@ export function rhythmFound(rhythm) {
     if (!audio || audio.state !== 'running' || !rhythm) return;
     const t = audio.currentTime + 0.02;
     const s = sixteenth() * 0.8;
-    const k = kit(outlet(0, { air: 0.35 }), t, 0);
+    const k = kit(outlet(0, { stem: 'score', air: 0.35 }), t, 0);
     rhythm.hits.forEach((h) => rhythmVoice(k, rhythm.voice, rhythm.steps[h] === 'X', 1.3, h * s, { step: h }));
     const after = 16 * s + 0.05;
     (sound.motif || [0, 4, 7, 12]).forEach((semi, i, all) => k.musicBox(hz(fallen(semi) + 12), i === all.length - 1 ? 0.8 : 0.35, 0.04, after + i * s * 2, (i - 1.5) * 0.12));
@@ -906,7 +914,7 @@ export function landPulse({ step = 0, bar = 0, in: wait = 0, progress = 0, wobbl
       if (!pocket.walkingBass && stage < 1 && !bed.on) return;
       const heat = hear('land-pulse', t);
       if (heat === null) return;
-      const k = kit(outlet(heat * 0.22, { air: 0.25 }), t, 0);
+      const k = kit(outlet(heat * 0.22, { stem: 'score', air: 0.25 }), t, 0);
       const bassNote = downbeatBass(bassLow() + fallen(walk ? walk.notes[0] : arc.bassOffset), { jz: steer, arc, step });
       const volScale = stage === 3 ? 1.25 : stage === 2 ? 1.05 : stage === 1 ? 0.85 : 0.68;
       if (sound.jazz) k.uprightBass(hz(bassNote), stage < 2 ? 0.3 : 0.24, 0.03 * volScale * arc.volMul, 0);
@@ -922,7 +930,7 @@ export function landPulse({ step = 0, bar = 0, in: wait = 0, progress = 0, wobbl
     if (step === 4 || step === 12) {
       if (!pocket.backbeat && !pocket.walkingBass) return;
       if (hear(`land-backbeat:${step}`, t) === null) return;
-      const k = kit(outlet(0.18, { air: 0.2, role: 'music' }), t, step === 4 ? -0.08 : 0.08);
+      const k = kit(outlet(0.18, { stem: 'score', air: 0.2, role: 'music' }), t, step === 4 ? -0.08 : 0.08);
       const gain = (stage >= 2 ? 1 : 0.76) * (pocket.backbeatStrong ? 1.12 : 0.95);
       if (pocket.walkingBass && (stage >= 1 || bed.on)) {
         if (sound.jazz && walk) k.uprightBass(hz(bassLow() + (step === 4 ? fallen(walk.notes[1]) : walk.notes[3])), 0.21, 0.022 * gain, jz ? jz.layback * 0.5 : 0);
@@ -941,12 +949,12 @@ export function landPulse({ step = 0, bar = 0, in: wait = 0, progress = 0, wobbl
     if (step === 2 || step === 6) {
       if (step === 6 && jz && jz.charleston && (stage >= 1 || combo >= 2) && !duck.skipOffComp) {
         if (hear('land-comp', t) === null) return;
-        playJazzComp(kit(outlet(0.2, { air: 0.3, song: 0.18, role: 'music' }), t, 0), jz, arc, duck, { dur: 0.22, gain: 1, roll: 0.008 });
+        playJazzComp(kit(outlet(0.2, { stem: 'score', air: 0.3, song: 0.18, role: 'music' }), t, 0), jz, arc, duck, { dur: 0.22, gain: 1, roll: 0.008 });
         return;
       }
       if (pocket.ridePing && (stage >= 2 || combo >= 3)) {
         if (hear(`land-sub:${step}`, t) === null) return;
-        kit(outlet(0.25, { air: 0.16, role: 'music' }), t, step === 2 ? -0.14 : 0.14).hiss(6800, 5100, 0.032, 0.008 * duck.rideGain, 2.4, 0, 'bandpass', 0.1);
+        kit(outlet(0.25, { stem: 'score', air: 0.16, role: 'music' }), t, step === 2 ? -0.14 : 0.14).hiss(6800, 5100, 0.032, 0.008 * duck.rideGain, 2.4, 0, 'bandpass', 0.1);
       }
       return;
     }
@@ -954,7 +962,7 @@ export function landPulse({ step = 0, bar = 0, in: wait = 0, progress = 0, wobbl
     if (step === 7 || step === 15) {
       if (!pocket.ridePing && !pocket.pickupFill) return;
       if (hear(`land-skip:${step}`, t) === null) return;
-      const k = kit(outlet(0.2, { air: 0.2, role: 'music' }), t, step === 7 ? 0.16 : -0.16);
+      const k = kit(outlet(0.2, { stem: 'score', air: 0.2, role: 'music' }), t, step === 7 ? 0.16 : -0.16);
       if (sound.jazz) k.ride(0.009 * (stage >= 2 ? 1.15 : 0.85) * duck.rideGain, jz ? jz.layback * 0.6 : 0, { accent: false, skip: true, side: step === 7 ? 0.16 : -0.16 });
       else k.hiss(7800, 5600, 0.036, 0.01 * (stage >= 2 ? 1.15 : 0.85), 2.5, jz ? jz.layback * 0.6 : 0, 'bandpass', 0.18);
       if (step === 15 && arc.anticipate && stage >= 2 && arc.movement !== 'opening') k.vibes(hz(fallen(arc.guideToneOffset) + 12), 0.2, 0.01 * duck.compGain, 0, 0.12);
@@ -965,7 +973,7 @@ export function landPulse({ step = 0, bar = 0, in: wait = 0, progress = 0, wobbl
     if (step === 8) {
       if (!pocket.walkingBass && stage < 1) return;
       if (hear('land-motif', t) === null) return;
-      const k = kit(outlet(0.2, { air: 0.3, song: 0.18, role: 'music' }), t, arc.movement === 'bridge' ? -0.18 : 0.12);
+      const k = kit(outlet(0.2, { stem: 'score', air: 0.3, song: 0.18, role: 'music' }), t, arc.movement === 'bridge' ? -0.18 : 0.12);
       const halfBass = downbeatBass(bassLow() + fallen(walk ? walk.notes[2] : (arc.bassOffset + (arc.movement === 'opening' ? 0 : 7))), { jz: steer, arc, step });
       if (sound.jazz) {
         k.uprightBass(hz(halfBass), 0.22, 0.023 * (stage >= 2 ? 1 : 0.78) * arc.volMul, 0);
@@ -988,16 +996,16 @@ export function landPulse({ step = 0, bar = 0, in: wait = 0, progress = 0, wobbl
     if (step === 10) {
       if (!jz || (stage < 1 && combo < 2)) return;
       if (jz.charleston && !duck.skipOffComp && hear('land-comp:10', t) !== null) {
-        playJazzComp(kit(outlet(0.2, { air: 0.28, song: 0.16, role: 'music' }), t, 0), jz, arc, duck, { dur: 0.19, gain: 0.92, roll: 0.007 });
+        playJazzComp(kit(outlet(0.2, { stem: 'score', air: 0.28, song: 0.16, role: 'music' }), t, 0), jz, arc, duck, { dur: 0.19, gain: 0.92, roll: 0.007 });
       }
       if (!jz.walkingPass || hear('land-walk', t) === null) return;
-      kit(outlet(0.15, { air: 0.22 }), t, 0).uprightBass(hz(bassLow() + jz.passOffset), 0.16, 0.017, jz.layback);
+      kit(outlet(0.15, { stem: 'score', air: 0.22 }), t, 0).uprightBass(hz(bassLow() + jz.passOffset), 0.16, 0.017, jz.layback);
       return;
     }
 
     if ((arc.inPhrase !== 3 && arc.movement !== 'turnaround') || (stage < 1 && !bed.on)) return;
     if (hear('land-turn', t) === null) return;
-    const k = kit(outlet(0, { air: 0.25 }), t, 0);
+    const k = kit(outlet(0, { stem: 'score', air: 0.25 }), t, 0);
     const turnSemi = bassLow() + (jz ? jz.passOffset : arc.turnOffset);
     if (sound.jazz) k.uprightBass(hz(turnSemi), 0.18, 0.022, jz ? jz.layback * 0.5 : 0);
     else k.tone('sine', hz(turnSemi), 0, 0.2, 0.022, 0, { attack: 0.012, cents: 0 });
@@ -1024,7 +1032,7 @@ export function approachCue(kind, pan = 0, depth = 0) {
     const t = audio.currentTime + 0.005;
     const heat = hear(`near:${kind}`, t);
     if (heat === null || heat > 2.4) return;
-    const k = kit(outlet(heat, { depth, air: 0.32 }), t, pan);
+    const k = kit(outlet(heat, { stem: 'signals', depth, air: 0.32 }), t, pan);
     const f = hz(bassLow() + 12);
     if (mat === 'stone') [1, 1.59, 2.14].forEach((p, i) => k.tone('sine', f * p, f * p * 0.82, 0.07, 0.022 / (i + 1), i * 0.006, { attack: 0.002, cents: 16 }));
     else if (mat === 'glass') { k.tone('sine', f * 2.756, 0, 0.2, 0.016, 0, { attack: 0.004, cents: 3 }); k.tone('sine', f * 5.4, 0, 0.07, 0.006, 0.012, { attack: 0.002 }); }
@@ -1046,7 +1054,7 @@ export function powerEnding() {
     const t = audio.currentTime + 0.005;
     const heat = hear('power-ending', t);
     if (heat === null || heat > 1.5) return;
-    const k = kit(outlet(heat, { air: 0.3 }), t, 0);
+    const k = kit(outlet(heat, { stem: 'signals', air: 0.3 }), t, 0);
     const p = hz(sungTone(4) + 12);
     k.tone('sine', p, 0, 0.16, 0.016, 0, { attack: 0.006 });
     k.tone('sine', p / 1.19, 0, 0.24, 0.014, 0.13, { attack: 0.006 });
@@ -1059,6 +1067,7 @@ export function laneWarning(pan = 0, near = 0.5, shape = 'one') {
     const t = audio.currentTime + 0.005;
     const heat = hear('lane-warn', t);
     if (heat === null || heat > 3) return;
+    bus.mixer.signal();
     const k = kit(outlet(heat, { air: 0.08, role: 'cue' }), t, clamp(pan, -1, 1) * 0.3);
     const f = hz(bassLow() + 7);
     const level = 0.03 + 0.02 * clamp(near, 0, 1);
@@ -1081,7 +1090,7 @@ export function characterMotif(who, pan = 0, { settled = false } = {}) {
     const t = audio.currentTime + 0.01;
     const heat = hear(`who:${who}`, t);
     if (heat === null || heat > 2.5) return;
-    const k = kit(outlet(heat, { air: 0.28 }), t, pan);
+    const k = kit(outlet(heat, { stem: 'score', air: 0.28 }), t, pan);
     const s = sixteenth();
     const honkAt = (i, delay, vol = 0.04) => k.honk(hz(sungTone(i)), 0.09, vol, delay, pan * 0.2);
     if (who === 'boon') [1, 2, 4].forEach((i, n) => honkAt(i, toPulse(t, 0.02) + n * s, 0.038));
@@ -1164,18 +1173,18 @@ export function characterTheme(who, pan = 0, { settled = false, answer = '' } = 
     const t = audio.currentTime + 0.01;
     const heat = hear(`who:${who}`, t);
     if (heat === null || heat > 2.5) return false;
-    const k = kit(outlet(heat, { air: 0.28 }), t, pan);
+    const k = kit(outlet(heat, { stem: 'score', air: 0.28 }), t, pan);
     const at = toPulse(t, 0.02);
     playTheme(k, who, at, { settled });
     // Weave a soft chapter-coloured counterpoint reply beneath the character's motif.
     const cp = characterCounterpointPlan(who, sound.chapter, { motif: sound.motif, settled });
-    const cpKit = kit(outlet(heat, { depth: 0.5, air: 0.45 }), t, -pan * 0.45);
+    const cpKit = kit(outlet(heat, { stem: 'score', depth: 0.5, air: 0.45 }), t, -pan * 0.45);
     cp.notes.forEach((n) => {
       const fn = cpKit[n.voice] || cpKit.vibes;
       fn(hz(fallen(n.semi || 0)), n.dur, n.vol, at + n.at * sixteenth(), n.side || 0);
     });
     if (answer && MOTIFS[answer]) {
-      playTheme(kit(outlet(heat, { depth: 0.7, air: 0.55 }), t, -pan), answer, at + sixteenth() * 16, { vol: 0.62 });
+      playTheme(kit(outlet(heat, { stem: 'score', depth: 0.7, air: 0.55 }), t, -pan), answer, at + sixteenth() * 16, { vol: 0.62 });
     }
     return true;
   } catch { return false; }
@@ -1192,7 +1201,7 @@ export function curtainCall(cast = [], wait = 1.4) {
   try {
     if (!audio || audio.state !== 'running' || !cast.length) return;
     const t = audio.currentTime + 0.01;
-    const k = kit(outlet(0, { air: 0.42 }), t, 0);
+    const k = kit(outlet(0, { stem: 'score', air: 0.42 }), t, 0);
     const s = sixteenth() * 1.5;
     let at = clamp(wait, 0, 4);
     cast.slice(0, 5).forEach((who, i) => {
@@ -1210,7 +1219,7 @@ export function dimensionFanfare(id) {
   try {
     if (!audio || audio.state !== 'running') return;
     const t = audio.currentTime + 0.04;
-    const k = kit(outlet(0, { air: 0.48 }), t, 0);
+    const k = kit(outlet(0, { stem: 'score', air: 0.48 }), t, 0);
     const s = sixteenth();
     if (id === 'height') {
       [0, 2, 4].forEach((i, n) => k.pluck(hz(sungTone(i)), 0.05, n * s));
@@ -1246,7 +1255,7 @@ export function chapterCadence(outcome = 'carried') {
       hushPad(t);
       return home;
     }
-    const k = kit(outlet(0, { air: 0.4, song: 0.18 }), t, 0);
+    const k = kit(outlet(0, { stem: 'score', air: 0.4, song: 0.18 }), t, 0);
     const stepGap = plan.approachSemis.length >= 3 ? 1 : 2;
     plan.approachSemis.forEach((semi, i) => k.marimba(hz(semi), 0.24, 0.042, at(i * stepGap), (i - (plan.approachSemis.length - 1) / 2) * 0.2));
     k.tone('sine', hz(plan.approachBass), 0, 0.34, 0.045, at(0), { attack: 0.012, cents: 0 });
@@ -1278,7 +1287,7 @@ export function chapterIncipit(wait = 0) {
     const t = audio.currentTime + 0.05 + clamp(Number(wait) || 0, 0, 4);
     incipitAt = t;
     const s = sixteenth();
-    const k = kit(outlet(0, { air: 0.45, depth: 0.25, song: 0.2 }), t, 0);
+    const k = kit(outlet(0, { stem: 'score', air: 0.45, depth: 0.25, song: 0.2 }), t, 0);
     const inc = chapterIncipitPlan(sound.chapter, sound.motif, { jazz: sound.jazz, minor: sound.minor, open: sound.open });
     inc.notes.forEach((note, idx, all) => {
       const isMelody = idx > 0 && idx < all.length - 1;
@@ -1297,7 +1306,7 @@ export function leitmotif(who, pan = 0) {
     const t = audio.currentTime + 0.01;
     const heat = hear(`motif:${who}`, t);
     if (heat === null || heat > 2) return;
-    const k = kit(outlet(heat, { air: 0.3 }), t, pan);
+    const k = kit(outlet(heat, { stem: 'score', air: 0.3 }), t, pan);
     const start = toPulse(t, 0.02);
     m.notes.forEach((semi, i) => {
       const when = start + i * sixteenth() * m.gap;
@@ -1324,7 +1333,7 @@ export function setSoundFeel(feel = 'written') {
   try { setHarmony(harmony.sigil); } catch { /* room keeps chord */ }
 }
 
-const SOUND_CONFIG_KEYS = new Set(['swing', 'voicing', 'motifCues', 'songSpace', 'mix', 'ear', 'hopSound', 'styleVoicing', 'styleInterval', 'patternMode', 'jazzLean', 'roomAir', 'layers']);
+const SOUND_CONFIG_KEYS = new Set(['master', 'focus', ...STEMS, 'swing', 'voicing', 'motifCues', 'songSpace', 'mix', 'ear', 'hopSound', 'styleVoicing', 'styleInterval', 'patternMode', 'jazzLean', 'roomAir', 'layers']);
 const LAYER_NAMES = ['carrier', 'clowns', 'mimes', 'bees', 'crickets', 'land'];
 
 export function setSoundConfig(opts = {}) {
@@ -1362,6 +1371,9 @@ export function setSoundConfig(opts = {}) {
     applied.push(name);
     if (bounded !== n) clamped.push({ key: name, given: n, applied: bounded, range: [lo, hi] });
   };
+  accept('focus', input.focus, ['steady', 'gentle', 'strong'], v => { levels.focus = v; });
+  for (const key of ['master', ...STEMS]) acceptNumber(key, input[key], 0, 1, v => { levels[key] = v; });
+  if (bus && applied.some(key => key === 'focus' || key === 'master' || STEMS.includes(key))) bus.mixer.update();
   acceptNumber('styleInterval', styleInterval, 0, 14, (v) => { sound.styleInterval = v; });
   acceptNumber('roomAir', roomAir, 0.4, 1.8, (v) => { musical.roomAir = v; });
   acceptNumber('jazzLean', leaning, 0, 2, (v) => { musical.jazzLean = v; });
@@ -1461,7 +1473,7 @@ export function feelSample(feel = 'written') {
   try {
     if (!context()) return;
     const t = audio.currentTime + 0.05;
-    const k = kit(outlet(0, { air: 0.35, song: 0.1 }), t, 0);
+    const k = kit(outlet(0, { stem: 'score', air: 0.35, song: 0.1 }), t, 0);
     const jazz = feel === 'jazz';
     const chords = jazz ? [[2, 5, 9, 12], [-1, 2, 5, 8], [0, 4, 7, 11]] : [[2, 5, 9], [-1, 2, 7], [0, 4, 7]];
     const roots = [2, 7, 0];
@@ -1479,7 +1491,7 @@ export function auditionChapterProgression(feel = sound.jazz ? 'jazz' : 'written
   try {
     if (!context()) return;
     const t = audio.currentTime + 0.04;
-    const k = kit(outlet(0, { air: 0.38, song: 0.16, role: 'music' }), t, 0);
+    const k = kit(outlet(0, { stem: 'score', air: 0.38, song: 0.16, role: 'music' }), t, 0);
     const jazz = feel === 'jazz';
     const beat = 60 / (tempo || sound.pulse || 96);
     const swung = clamp(swing ?? (jazz ? 2 / 3 : 0.5), 0.5, 0.67);
@@ -1607,7 +1619,7 @@ export function playTone(kind, param = 1, pan = 0, depth = 0) {
       : ['catch', 'deft', 'berry', 'sweet', 'pantry', 'recipe', 'poise', 'aim', 'story_word', 'story_mark', 'story_feed', 'story_ask', 'room_cast', 'trick', 'power_story', 'story_pass', 'furrow', 'easter_egg', 'theme_flourish', 'callback', 'response'].includes(kind)
         ? 'music'
         : 'fx';
-    const kitMap = kit(outlet(heat, { depth, air: AIR[kind] ?? 0.2, song: SONG[kind] || 0, role }), t, pan + jitter(0.04));
+    const kitMap = kit(outlet(heat, { depth, air: AIR[kind] ?? 0.2, song: SONG[kind] || 0, role, stem: kind === 'theme_flourish' ? 'score' : 'effects' }), t, pan + jitter(0.04));
     const { tone, hiss, pluck, swell, celesta, marimba, vibes, kalimba, musicBox, tock, sample } = kitMap;
     const activeVoicing = musical.styleVoicing || musical.voicing;
     const voiceLead = activeVoicing === 'warm' ? vibes : activeVoicing === 'bright' ? musicBox : activeVoicing === 'velvet' ? kalimba : celesta;
@@ -1828,7 +1840,17 @@ export function playTone(kind, param = 1, pan = 0, depth = 0) {
         if (!sample('beaver')) { tock(520, 380, 0.12); tock(470, 340, 0.1, 0.32); }
         else sample('beaver', 0.9, 0.38);
         break;
-      case 'share': { const a = nextNote(t); kalimba(hz(a), 0.3, 0.05, 0, -0.25); kalimba(hz(sungFrom(a, -1)), 0.3, 0.045, 0.012, 0.25); break; }
+      case 'share': {
+        if (param?.stage && musical.motifCues !== 'off') {
+          const plan = rainCheckPlan(param.who, param.stage, sound.carrier, sixteenth());
+          renderNotes(soften(plan, musical.ear).notes, 0, sound.carrier);
+        } else {
+          const a = nextNote(t);
+          kalimba(hz(a), 0.3, 0.05, 0, -0.25);
+          kalimba(hz(sungFrom(a, -1)), 0.3, 0.045, 0.012, 0.25);
+        }
+        break;
+      }
       case 'flour':
         if (!sample('flour')) hiss(640, 170, 0.2, 0.085, 0.8, 0, 'bandpass', 0.28);
         marimba(hz(bassLow() + 7), 0.22, 0.024, s32);
@@ -1984,8 +2006,8 @@ let stingState = null;
 
 function playPlan(notes, { vol = 1, air = 0.3, pan = 0, voice: forced = '' } = {}) {
   const t = audio.currentTime + 0.01;
-  const near = kit(outlet(0, { air, song: 0.2 }), t, pan);
-  const far = kit(outlet(0, { depth: 0.65, air: air + 0.2, song: 0.35 }), t, -pan * 0.5);
+  const near = kit(outlet(0, { stem: 'score', air, song: 0.2 }), t, pan);
+  const far = kit(outlet(0, { stem: 'score', depth: 0.65, air: air + 0.2, song: 0.35 }), t, -pan * 0.5);
   const at0 = toPulse(t, 0.02);
   const s = sixteenth();
   let end = 0;
@@ -2069,7 +2091,7 @@ export function cadenceVoice(who, pattern, { at = 0, lean: leanName = '' } = {})
     if (now < voiceBusy || now - (voiceAt.get(who) ?? -99) < 8) return false;
     voiceAt.set(who, now);
     const t = now + 0.01;
-    const k = kit(outlet(0, { depth: 0.35, air: 0.32 }), t, jitter(0.3));
+    const k = kit(outlet(0, { stem: 'score', depth: 0.35, air: 0.32 }), t, jitter(0.3));
     const beat = 60 / sound.pulse;
     const start = toBeat(t, 0.03) + clamp(Number(at) || 0, 0, 2);
     const play = k[plan.voice] || k.kalimba;
@@ -2107,7 +2129,7 @@ function rainDrop() {
     if (t + wait < sound.rest) return;
     const heat = hear('drop', t + wait);
     if (heat === null) return;
-    const k = kit(outlet(heat, { depth: 0.2 + Math.random() * 0.6, air: 0.3 }), t, jitter(0.8));
+    const k = kit(outlet(heat, { stem: 'ambience', depth: 0.2 + Math.random() * 0.6, air: 0.3 }), t, jitter(0.8));
     const f = 4200 * 2 ** jitter(0.4);
     k.hiss(f, f * 0.6, 0.016, drops.level, 1.2, wait);
   } catch { /* rains all the same */ }
@@ -2135,7 +2157,7 @@ export function setAmbience(name = null) {
     Object.assign(ambience, { name: null, bed: null, timer: 0 });
     if (was) stopAmbienceBed(audio, was);
     if (!want) return false;
-    ambience.bed = startAmbienceBed(audio, ensureBus(), buffers.noise, plan);
+    ambience.bed = startAmbienceBed(audio, ensureBus().mixer.channels.ambience, buffers.noise, plan);
     ambience.name = want;
     if (plan.drops) ambience.timer = setTimeout(rainDrop, plan.drops.everySec * 1000);
     return true;

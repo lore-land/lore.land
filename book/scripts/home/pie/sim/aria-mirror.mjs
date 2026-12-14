@@ -25,6 +25,8 @@
  * @property {string | null} presence
  * @property {string | null} aheadThreat
  * @property {string | null} aheadFriend
+ * @property {string | null} [balance]
+ * @property {string | null} [movement]
  * @property {string | null} caption
  */
 
@@ -45,6 +47,8 @@ export function formatBoardReadout(snap) {
     `${snap.carrierName}, lane ${snap.lane + 1} of ${snap.lanes}${snap.row > 0 ? `, row ${snap.row + 1}` : ''}`,
     `tilt ${Math.round(Math.max(0, Math.min(1, snap.wobble)) * 100)}%`
   ];
+  if (snap.balance) parts.push(snap.balance);
+  if (snap.movement) parts.push(snap.movement);
   if (snap.recipeName && snap.recipeName !== 'Warm pie') parts.push(`pie ${snap.recipeName}`);
   if (snap.presence) parts.push(`${snap.presence} present`);
   if (snap.aheadThreat) parts.push(`ahead: ${snap.aheadThreat}`);

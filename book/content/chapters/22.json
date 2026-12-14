@@ -252,12 +252,32 @@
         },
         {
           "type": "paragraph",
-          "text": "“Well, that’s charming,” the porter groaned, holding the pink slip up to the lantern. “You can’t bake a crust out of a description of a joiner’s pocket.”"
+          "text": "“Supper!” cried the Fool. He spread a pink slip on the floor, tucked a second one under his chin and offered the porter a description of a spoon."
         },
         {
           "type": "paragraph",
-          "text": "The cellar mice hopped cheerfully off the ribbon ends and curled up inside the hamper while the porter turned the paper over twice. “Promise the next stone, not the road,” he muttered, eyeing the whistling return duct. “At least when you carry a tin by hand, it stays a tin.”",
+          "text": "“After you,” said the porter."
+        },
+        {
+          "type": "paragraph",
+          "text": "The Fool took a great mouthful of air. He chewed. He swallowed. He went rather quiet."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Well?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“I’ve just remembered what I had for breakfast.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "The cellar mice made a bed of the menu. The porter put one hand flat on the last real tin. Boof put a paw beside it.",
           "lean": "bone"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Three flights,” he said. “Will you go ahead and get them to open the doors?” Boof gave him one bark. “Fair enough. Promise the next stone, not the road. Get me the first door.”"
         }
       ]
     },
@@ -396,7 +416,7 @@
       }
     ],
     "hooks": [
-      "A vital bakehouse spice bundle came down the chute as a careful written description of a locksmith's toolbox; track the locksmith before supper.",
+      "Whisper an object to the player on your left. Describe the object you received to the player on your right. The porter may carry one real object upstairs. Convince the porter yours is worth three flights without ever saying its name.",
       "The return duct has started blowing back receipts from three winters ago, including one signed for an extra Thursday.",
       "Find where the unmarked inspection hatch leads without staying inside the copper pipe longer than three breaths."
     ],

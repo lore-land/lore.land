@@ -17,14 +17,14 @@ $[chapter/26/made_of]{
     .rooms[ ^{great_table}@boonwap &{washer_honour}@washer @(seating_plan)@boof
       !{uneven_slice}@the_land ~(hallway_brass)@the_city ^{open_ring}@boof ]
     @told_by[narrator boonberry boof awakening reflection]
-    $brass $steam $flour
+    $oak $ink $flour
     *wonders{ *voided_thursday_confetti #uneven_slice_saying }
     =palette[uneven_feast]
     ~berries{ boonberry $boneberry[burnt_ends] }
   }
   rooms: "Six rooms: four { } rooms and two ( ) gatherings; two kept by Boof, the rest by Mr. BoonWAP, washer, the land and the city."
   told_by: "Told by the narrator, the boonberries, Boof, the bloom and the record."
-  made_of: "Made most of brass and bronze, then steam and warmth, then flour."
+  made_of: "Made most of oak and frame, then ink and line, then flour."
   wonders: "First met here: voided Thursday confetti and a saying, “An uneven slice lets the ring turn”."
   palette: "Its palette is the uneven slice, earned a layer at a time: parchment linen, lantern gold, and deep feast teal at the Turning of the Year."
   berries: "Here boonberries foresee; a boneberry in this chapter tastes of burnt ends."
@@ -63,7 +63,7 @@ $[chapter/26/made_of]{
     type: "custom-boonberry"
     room: &{washer_honour}@washer
     air: "The washer-up sits with dry hands while Mr. BoonWAP learns the honest weight of stoneware."
-    excerpt: "At the head of the linen sat the washer-up from behind the curtain, with dry hands and a clean napkin in her lap. Beside her stood Mr. BoonWAP, beaming wider than ever. He carried a stack of warm stoneware plates out ..."
+    excerpt: "At the head of the table sat the woman who had washed four hundred and forty-eight plates. Both hands were dry. Here came BoonWAP, picking his way over the cobbles. He carried a stack of warm stoneware plates out from..."
     route: ^[chapter/26/s03]{open}
   >
   s04: <

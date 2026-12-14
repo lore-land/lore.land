@@ -23,7 +23,7 @@ import { PRESETS } from '../home/pie/sim/challenge.mjs';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 /* Reaches the game's closure as the file is served. The repository carries no test hook. */
 const HOOK_AT = '  const update = (rawDt) => {';
-const HOOK = 'window.__pieTest = { makeThing: (k, l) => makeThing(k, l), get run() { return run; }, get state() { return state; }, get board() { return board; }, actOutChain: (f) => actOutChain(f), scheme: () => scheme(), enterChapter: (...a) => enterChapter(...a), closeLeg: () => closeLeg(), knock: (t) => knock(t), setClock: (iso) => { seasonClock = () => new Date(iso); }, paste: (t) => pasteSpell(t), carrier: (id) => { run.carrier = carrierById(id); }, jump: () => jump(), laneX: (l) => laneX(l), ring: (...a) => spawnRing(...a), get levels() { return levelData; }, get tempo() { return conductor.tempo; }, allowed: (k) => allowed(k), makeThing: (kind, lane) => makeThing(kind, lane), spawnRow: () => spawnRow(), tension: () => legTension(), progress: () => progress(), bakeRecipe: (...a) => bakeRecipe(...a) };\n';
+const HOOK = 'window.__pieTest = { flySlice, get run() { return run; }, get state() { return state; }, get board() { return board; }, actOutChain: (f) => actOutChain(f), scheme: () => scheme(), enterChapter: (...a) => enterChapter(...a), closeLeg: () => closeLeg(), knock: (t) => knock(t), setClock: (iso) => { seasonClock = () => new Date(iso); }, paste: (t) => pasteSpell(t), carrier: (id) => { run.carrier = carrierById(id); }, jump: () => jump(), laneX: (l) => laneX(l), ring: (...a) => spawnRing(...a), get levels() { return levelData; }, get tempo() { return conductor.tempo; }, allowed: (k) => allowed(k), makeThing: (kind, lane) => makeThing(kind, lane), spawnRow: () => spawnRow(), tension: () => legTension(), progress: () => progress(), bakeRecipe: (...a) => bakeRecipe(...a) };\n';
 const SWITCHES = { cohort: 'returning', choices: { 'way-through': 'on', reasons: 'on' }, tried: [], resolved: { 'way-through': 'on', reasons: 'on' } };
 /* A new player's story cards stop the clock. */
 const PLAYER = { best: 1, runs: 3, view: { story: false, zen: true, focusOnPlay: false }, sound: false, met: [], cards: [] };
@@ -78,6 +78,88 @@ async function setupAt(page, id) {
 
 /** @type {[string, (page: Page) => Promise<void>][]} */
 const SCENARIOS = [
+  ['host mode opens a shared reading, shows choices and turns off across pages', async (page) => {
+    await seed(page, {});
+    await page.setViewport(390, 820, { mobile: true });
+    await page.goto('/');
+    await page.waitFor(`document.querySelector('[data-room-start]:not([hidden])')`);
+    await page.ev(`document.querySelector('[data-room-start]').click()`);
+    await page.waitFor(`document.querySelectorAll('.room-options button').length === 3`);
+    await page.ev(`document.querySelector('.room-options button').click()`);
+    await page.ev(`document.querySelector('.room-host footer button:last-child').click()`);
+    await page.waitFor(`location.pathname === '/book/chapter/01/' && document.querySelector('.room-host[open] .room-prose')`, { timeoutMs: 8000 });
+    const read = await page.ev(`(() => {
+      const panel = document.querySelector('.room-host');
+      const first = panel.querySelector('.room-prose').textContent;
+      panel.querySelector('footer button:nth-child(2)').click();
+      const second = panel.querySelector('.room-prose').textContent;
+      panel.querySelector('footer button:first-child').click();
+      const back = first === panel.querySelector('.room-prose').textContent;
+      panel.querySelector('footer button:nth-child(3)').click();
+      return first && second && first !== second && back && panel.scrollWidth <= panel.clientWidth + 1;
+    })()`);
+    if (!read) throw new Error('Read-aloud navigation or layout failed');
+    await page.ev(`document.querySelector('.room-host footer button:last-child').click()`);
+    await page.goto('/characters/');
+    await page.waitFor(`document.querySelector('.room-launch')?.hidden`);
+  }],
+  ['host mode follows a real connection on Boof’s map', async (page) => {
+    await seed(page, {});
+    await page.setViewport(1280, 800);
+    await page.goto('/');
+    await page.waitFor(`document.querySelector('[data-room-start]:not([hidden])')`);
+    await page.ev(`(() => {
+      document.querySelector('[data-room-start]').click();
+      document.querySelector('.room-options button:last-child').click();
+      document.querySelector('.room-host footer button:last-child').click();
+    })()`);
+    await page.waitFor(`location.hash === '#boofs-map' && !!document.querySelector('.boof-map-walk')`);
+    const moved = await page.ev(`(() => {
+      const here = () => document.querySelector('.boof-map-note-name').textContent;
+      const before = here();
+      const path = document.querySelector('.boof-map-walk').textContent.slice(2);
+      const launch = document.querySelector('.room-launch');
+      const bounds = launch.getBoundingClientRect();
+      if (bounds.top < 0 || bounds.bottom > innerHeight) return false;
+      launch.click();
+      const pick = document.querySelector('.room-options button');
+      if (pick.querySelector('strong').textContent !== path) return false;
+      pick.click();
+      document.querySelector('.room-host footer button:last-child').click();
+      return here() !== before;
+    })()`);
+    if (!moved) throw new Error('The selected trail did not change the map.');
+  }],
+  ['host mode asks a custom question without changing the game and sends one selected gift', async (page) => {
+    await seed(page, { 'lore.pie.v1': PLAYER });
+    await page.goto('/pie/?host');
+    await page.waitFor(`window.__pieTest && document.querySelector('.room-launch:not([hidden])')`);
+    await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
+    await page.waitFor(`__pieTest.state === 'running'`);
+    const result = await page.ev(`(() => {
+      const launch = document.querySelector('.room-launch');
+      const panel = document.querySelector('.room-host');
+      launch.click();
+      const paused = __pieTest.state === 'paused';
+      panel.querySelector('footer button:nth-child(2)').click();
+      const fields = panel.querySelectorAll('input');
+      [fields[0].value, fields[1].value, fields[2].value] = ['Who gets <pie>?', 'The clerk', 'Boof'];
+      panel.querySelector('form').requestSubmit();
+      const safe = !panel.querySelector('pie') && panel.textContent.includes('<pie>') && panel.querySelectorAll('.room-options button').length === 2;
+      panel.querySelector('footer button:nth-child(3)').click();
+      const count = () => __pieTest.run.things.filter(t => t.kind === 'dolphin' && t.gift).length;
+      const before = count();
+      panel.querySelector('.room-options button').click();
+      const pending = count() === before && __pieTest.state === 'paused';
+      panel.querySelector('footer button:last-child').click();
+      const resumed = __pieTest.state === 'running' && count() === before + 1;
+      document.querySelector('[data-pie-pause]').click();
+      launch.click();
+      panel.querySelector('header button').click();
+      return { paused, safe, pending, resumed, held: __pieTest.state === 'paused' };
+    })()`);
+    if (!Object.values(result).every(Boolean)) throw new Error(JSON.stringify(result));
+  }],
   ['a chosen day persists every dial even when a shared board is visiting', async (page) => {
     await seed(page, { 'lore.pie.v1': PLAYER });
     const rush = /** @type {Record<string, string | number>} */ (PRESETS.rush.view);
@@ -131,6 +213,31 @@ const SCENARIOS = [
     await page.ev(`(() => { const r = __pieTest.run; r.aura = 0.2; r.filling = 0.2; __pieTest.enterChapter(2, { closed: 'carried' }); })()`);
     const warmth = await page.ev(`({ crust: __pieTest.run.aura, filling: __pieTest.run.filling })`);
     if (Math.abs(warmth.crust - 0.26) > 0.001 || Math.abs(warmth.filling - 0.26) > 0.001) throw new Error(`furrow warmth did not travel to the next chapter: ${JSON.stringify(warmth)}`);
+  }],
+  ['steering keeps both axes, takes over from a destination and rewards an early catch', async (page) => {
+    await seed(page, { 'lore.pie.v1': PLAYER });
+    await page.goto('/pie/');
+    await page.waitFor("window.__pieTest && document.querySelector('[data-pie-card-action]')");
+    await page.ev("document.querySelector('[data-pie-card-action]').click()");
+    await page.waitFor("window.__pieTest.state === 'running'");
+    const buffered = await page.ev(`(() => {
+      const r = __pieTest.run;
+      Object.assign(r, { lane: 2, row: 0, moveT: 1, moveYT: 1, target: { lane: 0, row: 0 } });
+      for (const key of ['ArrowRight', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'ArrowUp']) {
+        document.body.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+      }
+      return [r.queuedStep, r.queuedClimb, r.target];
+    })()`);
+    if (JSON.stringify(buffered) !== '[1,1,null]') throw new Error(JSON.stringify(buffered));
+    await page.waitFor('__pieTest.run.moveT === 1 && __pieTest.run.moveYT === 1');
+    const result = await page.ev(`(() => {
+      const r = __pieTest.run;
+      const arrived = r.lane === 4 && r.row === 2;
+      Object.assign(r, { wobble: 0.64, tiltDir: -0.65 });
+      document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+      return { arrived, lane: r.lane, relief: 0.64 - r.wobble };
+    })()`);
+    if (!result.arrived || result.lane !== 3 || result.relief < 0.28) throw new Error(JSON.stringify(result));
   }],
   ['a ditch tips the pie where it leans and leaves the carrier where they stood', async (page) => {
     await seed(page, { 'lore.pie.v1': PLAYER });
@@ -206,6 +313,32 @@ const SCENARIOS = [
     const fed = await fall(3);
     if (plain.row !== 1 || !(plain.shaken > 0)) throw new Error(`a hole moved or did not shake the carrier: ${JSON.stringify(plain)}`);
     if (fed.shaken > 0 || !(fed.tilt < plain.tilt)) throw new Error(`a fed carrier was shaken: ${JSON.stringify({ plain, fed })}`);
+  }],
+  ['a rain check needs two whole shares and halves just one knock', async (page) => {
+    await seed(page, { 'lore.pie.v1': { ...PLAYER, sound: true, view: { ...PLAYER.view, zen: false } } });
+    await page.goto('/pie/?chapter=15');
+    await page.waitFor(`window.__pieTest?.levels.raincheck && document.querySelector('[data-pie-card-action]')`);
+    await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
+    await page.waitFor(`__pieTest.state === 'running'`);
+    const got = await page.ev(`(() => {
+      const t = __pieTest, r = t.run;
+      const share = (kind, missing = null) => {
+        const target = t.makeThing(kind, r.lane);
+        target.y = r.y - 80;
+        r.things = [target];
+        t.flySlice({ x: target.x, y: target.y, t: 0, vx: 0, vy: -1, reach: 100, ramped: new Set(), missing }, 0);
+        return r.slip;
+      };
+      const stages = [share('clerk', 'crust'), share('clerk'), share('bread_neighbor')];
+      const heard = document.querySelector('[data-pie-live]').textContent;
+      const hit = () => {
+        r.hurtT = r.wobble = r.frill = 0;
+        t.knock({ kind: 'post', x: r.x, y: r.y });
+        return r.wobble;
+      };
+      return { stages, heard, first: hit(), second: hit(), after: r.slip };
+    })()`);
+    if (!got.heard.includes('Next knock tips half as far') || got.stages.join('/') !== '/clerk/roof' || got.after !== 'spent' || !got.first || got.first * 2 !== got.second) throw new Error(JSON.stringify(got));
   }],
   ['the neighbour who knows you is by the road in other chapters, with a heel of her loaf', async (page) => {
     await seed(page, { 'lore.pie.v1': { ...PLAYER, neighbourly: 3, view: { ...PLAYER.view, bubbles: 'few' } } });
@@ -726,6 +859,87 @@ const SCENARIOS = [
     await setupAt(page, 'cast');
     const ledger = await page.ev(`(() => { const shelf = document.querySelector('.pie-setup-recipe-ledger'); return { text: shelf?.textContent || '', open: shelf?.querySelector('details')?.open, found: shelf?.textContent.includes('Found in Chapter 20'), recipe: [...(shelf?.querySelectorAll('li') || [])].some((li) => li.textContent.includes('Third-Chime Brine Tart') && li.textContent.includes('canal tide')) }; })()`);
     if (!ledger.open || !ledger.found || !ledger.recipe) throw new Error(`the unlocked chapter ledger is incomplete: ${JSON.stringify(ledger)}`);
+  }],
+  ['offline mix keeps signals clear, ducks repeated warnings and mutes every send', async (page) => {
+    await page.goto('/pie/');
+    const result = await page.ev(`(async () => {
+      const { createMixer } = await import('/book/scripts/home/pie/audio/mixer.mjs');
+      const ctx = new OfflineAudioContext(4, 48000, 48000);
+      const merger = ctx.createChannelMerger(4);
+      const master = ctx.createGain();
+      merger.connect(master).connect(ctx.destination);
+      const sinks = [0,1,2].map(i => {
+        const node = ctx.createGain();
+        node.connect(merger, 0, i);
+        return node;
+      });
+      const levels = { master: 1, score: 1, effects: 0, signals: 1, ambience: 0, focus: 'strong' };
+      const m = createMixer(ctx, { input: sinks[0], air: sinks[1], song: sinks[2], master }, levels);
+      const source = ctx.createConstantSource();
+      source.offset.value = 0.25;
+      source.connect(m.channels.score.input);
+      source.connect(m.channels.signals.air);
+      source.connect(m.channels.effects.song);
+      source.connect(m.channels.ambience.song);
+      source.start();
+      m.signal();
+      m.signal();
+      const buffer = await ctx.startRendering();
+      return [0,1,2].map(i => [0,4800,47000].map(t => buffer.getChannelData(i)[t]));
+    })()`);
+    const [score, signal, silent] = result;
+    if (!(score[0] > 0.2 && score[1] > 0.075 && score[1] < 0.09 && score[2] > 0.21)
+      || signal.some((/** @type {number} */ v) => v !== score[0]) || silent.some(Boolean)) throw new Error(JSON.stringify(result));
+  }],
+  ['mixer preferences persist across sound presets and reloads', async (page) => {
+    await seed(page, { 'lore.pie.v1': PLAYER });
+    await page.goto('/pie/');
+    await setupAt(page, 'music');
+    const picks = { master: 0.75, score: 0.5, effects: 0, ambience: 0.25, signals: 1, focus: 'strong', menuSounds: 'soft' };
+    for (const [key, value] of Object.entries(picks)) {
+      await page.ev(`document.querySelector('.pie-setup-opt[data-key=${key}][data-value="${value}"]').click()`);
+    }
+    await page.ev(`document.querySelector('[data-cluster=storybook]').click()`);
+    await page.goto('/pie/');
+    await setupAt(page, 'music');
+    for (const [key, value] of Object.entries(picks)) {
+      if (!await page.ev(`!!document.querySelector('.pie-setup-opt[data-key=${key}][data-value="${value}"][aria-pressed=true]')`)) throw new Error(key);
+    }
+  }],
+  ['pause reader recovers events and chapter text on a narrow screen', async (page) => {
+    await page.setViewport(360, 740);
+    await seed(page, { 'lore.pie.v1': { ...PLAYER, view: { ...PLAYER.view, zen: false, narration: 'pause' } } });
+    await page.goto('/pie/?chapter=15');
+    await page.waitFor(`window.__pieTest?.levels.raincheck && document.querySelector('[data-pie-card-action]')`);
+    await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
+    await page.waitFor(`__pieTest.state === 'running' && __pieTest.run.passages.length`);
+    const got = await page.ev(`(() => {
+      const t = __pieTest, r = t.run;
+      for (const kind of ['clerk', 'bread_neighbor']) {
+        const target = t.makeThing(kind, r.lane);
+        target.y = r.y - 80;
+        r.things = [target];
+        t.flySlice({ x: target.x, y: target.y, t: 0, vx: 0, vy: -1, reach: 100, ramped: new Set() }, 0);
+      }
+      document.querySelector('[data-pie-pause]').click();
+      const panel = document.querySelector('.pie-reread');
+      const [passages, events, prev, next] = panel.querySelectorAll('button');
+      const answer = panel.textContent.includes('half as far');
+      // The first trade can also teach a pantry or neighbour rule between these events.
+      for (let i = 0; i < 12 && !prev.disabled && !panel.textContent.includes('woman with the loaf'); i++) prev.click();
+      const before = panel.textContent.includes('woman with the loaf');
+      passages.click();
+      const link = panel.querySelector('a').pathname;
+      const prose = panel.querySelector('p').textContent === r.passages.at(-1).text;
+      events.click();
+      const restored = panel.textContent.includes('woman with the loaf');
+      for (let i = 0; i < 12 && !next.disabled; i++) next.click();
+      const card = panel.parentElement;
+      const fits = card.scrollWidth <= card.clientWidth + 1 && panel.textContent.includes('half as far');
+      document.querySelector('[data-pie-card-action]').click();
+      return { answer, before, restored, prose, fits, link, resumed: !panel.isConnected && t.state === 'running' };
+    })()`);
+    if (!Object.values(got).every(Boolean) || !got.link.includes('/chapter/15/')) throw new Error(JSON.stringify(got));
   }],
   ['a chapter tune can be read with sound off', async (page) => {
     await page.setViewport(1200, 900);

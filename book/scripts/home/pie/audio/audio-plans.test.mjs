@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 
 import { colourPlan, LEVEL_CELLS, harmonicBridgePlan, chapterArcPlan, chapterCadencePlan, FIELD_PITCH_SEMITONES, FIELD_DOUBLING_WALK, FIELD_TRIADS, FIELD_QUARTETS, fieldChapterPlan, callAnswerTimingPlan } from './harmony.mjs';
 import { jazzStyleFor, registerJazzStyle, registerJazzLean, jazzPhrasePlan, compVoicingPlan, walkingBassPlan } from './jazz.mjs';
-import { composePhraseVariation, themeFlourishPlan, characterArcPlan, temporalThemePlan, tropeChallengePlan, piApproximationPlan, characterCounterpointPlan, chapterIncipitPlan, callbackCuePlan, responseGrammarPlan, companionAcousticPlan, carrierRhythmSignature } from './story-plans.mjs';
+import { composePhraseVariation, themeFlourishPlan, characterArcPlan, temporalThemePlan, tropeChallengePlan, piApproximationPlan, characterCounterpointPlan, chapterIncipitPlan, callbackCuePlan, responseGrammarPlan, companionAcousticPlan, carrierRhythmSignature, rainCheckPlan } from './story-plans.mjs';
 import { setSoundConfig, setSoundFeel, setSoundPlace } from '../../pie-sound.mjs';
 import { roomPlan, shelfColorParams, stingPlan, ambiencePlan, materialPlan } from './scored-plans.mjs';
 import { readLevels } from '../../pie-rhythm.mjs';
@@ -297,5 +297,21 @@ test('all 26 chapters own LEVEL_CELLS, distinct incipit voices, chapterCadencePl
     for (const note of cue.notes) {
       assert.ok(note.vol > 0 && note.vol <= 0.035);
     }
+  }
+});
+
+test('rain check resolves in the first speaker’s voice and leaves the silent carrier a rest', () => {
+  for (const who of ['clerk', 'bread_neighbor']) {
+    const offer = rainCheckPlan(who, 'offer', 'porter', 0.125).notes;
+    const repeat = rainCheckPlan(who, 'again', 'porter', 0.125).notes;
+    assert.equal(repeat[1].at, offer[1].at * 2);
+    const other = who === 'clerk' ? 'bread_neighbor' : 'clerk';
+    const answer = (carrier) => rainCheckPlan(other, 'answer', carrier, 0.125).notes;
+    assert.equal(answer('figure').length, 3);
+    assert.equal(answer('figure').at(-1).voice, offer[0].voice);
+    assert.equal(answer('figure').at(-1).deg, 0);
+    assert.equal(answer('porter').length, 4);
+    assert.ok(answer('porter')[2].at > answer('clown')[2].at);
+    assert.equal(answer('porter').at(-1).at, 0.625);
   }
 });

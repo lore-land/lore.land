@@ -109,6 +109,8 @@ const HOUR_WORDS = Object.freeze({
 /** @type {Array<[Choice, string]>} */
 const HOUR_CHOICES = HOUR_MODES.map((mode) => [mode, HOUR_WORDS[mode]]);
 
+const VOLUME = /** @type {Array<[Choice, string]>} */ ([[0, 'Mute'], [0.25, '25%'], [0.5, '50%'], [0.75, '75%'], [1, 'Full']]);
+
 /* ─── ⚙ Setup: every choice, its words, and its default (one table; the game and the line both read it) ─── */
 /** @type {ReadonlyArray<SetupRow>} */
 export const SETUP = Object.freeze([
@@ -132,7 +134,8 @@ export const SETUP = Object.freeze([
   ['swipeUp', 'Swipe up', [['step', 'Step'], ['hop', 'Hop']], 'step'],
   ['panels', 'Panels', [['auto', 'Auto'], ['manual', 'Manual']], 'manual'],
   ['cardPace', 'New cards', [['at-once', 'At once'], ['breath', 'After breath'], ['quiet', 'Never pause']], 'at-once'],
-  ['music', 'Music', [['quiet', 'Quiet'], ['groove', 'Groove'], ['full', 'Full room']], 'quiet'],
+  ['music', 'Music', [['quiet', 'Quiet'], ['groove', 'Groove'], ['full', 'Full room'], ['songs', 'Songs']], 'quiet'],
+  ['playlist', 'Play', [['all', 'Cycle all'], ['furrow', 'Furrow Swing'], ['ninth', 'A Warm Place for the Ninth'], ['thursday', 'The Field Keeps Thursday']], 'all'],
   ['themes', 'Characters', [['calls', 'Short calls'], ['themes', 'Full themes']], 'calls'],
   ['glow', 'Lane glow', [['off', 'Off'], ['beat', 'Every beat'], ['bar', 'Downbeat']], 'off'],
   ['cues', 'Warnings', [['shaped', 'Shaped'], ['one', 'One chime'], ['off', 'Off']], 'one'],
@@ -141,6 +144,12 @@ export const SETUP = Object.freeze([
   ['voicing', 'Voicing', [['folk', 'Folk'], ['warm', 'Parlour'], ['bright', 'Bell & brass'], ['velvet', 'Velvet']], 'folk'],
   ['motifCues', 'Motif cues', [['off', 'Open/close'], ['room', 'Room & tilt'], ['board', 'Full board']], 'room'],
   ['songSpace', 'Space', [['natural', 'By place'], ['close', 'Close dry'], ['hall', 'Hall']], 'natural'],
+  ['master', 'Overall volume', VOLUME, 1],
+  ['score', 'Music volume', VOLUME, 1],
+  ['effects', 'Action sounds', VOLUME, 1],
+  ['signals', 'Lane signals', VOLUME, 1],
+  ['ambience', 'Background sounds', VOLUME, 1],
+  ['focus', 'Lower other sounds for warnings', [['steady', 'Never'], ['gentle', 'A little'], ['strong', 'More']], 'gentle'],
   ['mix', 'Balance', [['balanced', 'Balanced'], ['music', 'Lead music'], ['ear', 'Lead ear']], 'balanced'],
   ['ear', 'Tone', [['open', 'Open'], ['bright', 'Bright'], ['warm', 'Warm'], ['near', 'Near'], ['hush', 'Hush']], 'open'],
   ['wap', 'The WAP', [['splat', 'Splat'], ['pillow', 'Pillow'], ['cream', 'Cream'], ['bell', 'Bell']], 'splat'],
@@ -152,6 +161,7 @@ export const SETUP = Object.freeze([
   ['storyMotion', 'Story scroll', [['passage', 'Passage'], ['smooth', 'Smooth']], 'passage'],
   ['storyLine', 'Reading line', [[0.3, 'High'], [0.5, 'Middle'], [0.66, 'Low']], 0.5],
   ['flowSize', 'Story size', [[0.88, 'Small'], [1, 'Medium'], [1.18, 'Large'], [1.36, 'Larger']], 1],
+  ['narration', 'Narrator detail', [['all', 'All events'], ['key', 'Key moments'], ['pause', 'On pause']], 'all'],
   ['caption', 'Narrator box', [[true, 'Shown'], [false, 'Hidden']], true],
   ['heightsShown', '⤒ Heights', [[true, 'Shown'], [false, 'Hidden']], true],
   ['focusOnPlay', 'On Play', [[true, 'Scroll in'], [false, 'Stay put']], true],
@@ -192,7 +202,7 @@ export const SETUP = Object.freeze([
   ['road', 'The road', [['gentle', 'Gentle'], ['written', 'As written'], ['busy', 'Busy']], 'written'],
   ['clowns', 'Clowns', [['few', 'A few'], ['written', 'As written'], ['many', 'A crowd']], 'written'],
   ['knocks', 'Knocks', [[0.75, 'Soft'], [1, 'As written'], [1.25, 'Hard']], 1],
-  ['settling', 'Settling', [[1.25, 'Steady'], [1, 'As written'], [0.8, 'Restless']], 1],
+  ['settling', 'Settling', [[1.25, 'Steady'], [1, 'As written'], [0.8, 'Restless'], [0.4, 'Precarious']], 1],
   ['edge', 'The edge', [['long', 'Generous'], ['written', 'As written'], ['brief', 'Brief'], ['off', 'None']], 'written'],
   ['motive', 'Kept score of', [['carry', 'How far'], ['song', 'In time']], 'carry'],
   // Practice: what the road asks of you, and what it bends toward.
@@ -209,9 +219,9 @@ export const SETUP_GROUPS = Object.freeze([
   ['touch', 'Taps and swipes', 'touch', ['tap', 'doubleTap', 'swipeUp']],
   ['story', 'Where the story runs', 'book', ['storyAt', 'storyIn', 'storyMotion', 'storyLine']],
   ['reading', 'How it reads', 'story', ['flowSize', 'flowFace', 'flowLead', 'flowMeasure', 'flowInk', 'flowMark', 'captionSize', 'captionHold']],
-  ['cards', 'Cards and captions', 'cards', ['cardPace', 'caption', 'explains', 'voice']],
+  ['cards', 'Cards and captions', 'cards', ['cardPace', 'caption', 'narration', 'explains', 'voice']],
   ['board', 'The board', 'panels', ['boardInk', 'boardHour', 'boardEdge', 'wildlife', 'boardTrack', 'boardSill', 'motion']],
-  ['music', 'Music and rhythm', 'sound', ['music', 'themes', 'glow', 'feel', 'swing', 'voicing', 'motifCues', 'songSpace', 'mix', 'ear', 'cues', 'wap', 'steps', 'hopSound', 'menuSounds']],
+  ['music', 'Music and rhythm', 'sound', ['music', 'playlist', 'themes', 'glow', 'feel', 'swing', 'voicing', 'motifCues', 'songSpace', 'master', 'score', 'effects', 'signals', 'ambience', 'focus', 'mix', 'ear', 'cues', 'wap', 'steps', 'hopSound', 'menuSounds']],
   ['cast', 'The company', 'hands', ['carrier', 'hat', 'garden', 'tastes', 'recipes', 'sill', 'bubbles']],
   ['challenge', 'The day', 'day', ['pace', 'road', 'clowns', 'knocks', 'settling', 'edge', 'motive']],
   ['practice', 'Practice', 'play', ['dares', 'drill', 'practice']]

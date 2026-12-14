@@ -98,7 +98,7 @@ export function createPacer(tuning = {}) {
 
   return {
     /** A carry begins (or begins again). @param {number} now */
-    startCarry(now) { carryAt = now; lastAt = -99; lastLoud = false; waiting = []; endingFrom = Infinity; chapterAt = -99; },
+    startCarry(now) { folded = []; holdUntil = -99; carryAt = now; lastAt = -99; lastLoud = false; waiting = []; endingFrom = Infinity; chapterAt = -99; },
     /** Sync beat gaps to the chapter's tempo (1 bar gap, 1.5 bars first minute, 2 bars after loud). Pass null to restore defaults. @param {number | null} tempoBpm */
     setTempo(tempoBpm) {
       if (tempoBpm == null || !Number.isFinite(Number(tempoBpm))) {
@@ -254,4 +254,11 @@ export function skipAhead(waiting, behind = CAPTION.behind) {
   let start = waiting.length - 1;
   while (start > 0 && !waiting[start].opens) start -= 1;
   return start;
+}
+
+
+/** @param {string} mode @param {Beat} beat */
+export function narrate(mode, beat) {
+  if (beat.urgent || mode === 'all') return true;
+  return mode === 'key' && ((beat.weight ?? 1) >= 2 || LOUD.has(beat.kind || '') || beat.kind === 'ending');
 }

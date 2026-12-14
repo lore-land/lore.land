@@ -318,7 +318,7 @@ export function initRowsRun(deps) {
     }
     // The neighbour, once she knows you, is by the road in other chapters too: a friend who steps aside, leaving a
     // heel of her loaf in the next lane.
-    if (allowed('bread_neighbor') && !calm && !kinds.includes('bread_neighbor') && free.length > 1 && getRun().supply.due('neighbour', visitChance(getRecord().neighbourly))) {
+    if (allowed('bread_neighbor') && !calm && !kinds.includes('bread_neighbor') && free.length > 1 && getRun().supply.due('neighbour', visitChance(getRecord().neighbourly, getRun().slip))) {
       const lane = spareLane();
       const her = makeThing('bread_neighbor', lane);
       Object.assign(her, { fatal: false, visit: true, loaf: true });

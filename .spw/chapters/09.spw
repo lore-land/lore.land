@@ -52,7 +52,7 @@ $[chapter/09/made_of]{
     type: "custom-boof"
     room: #{roof_ridge}@boof
     air: "Eight shards ring back to eight geese. The ninth honk passes over and finds nothing to answer it."
-    excerpt: "The Fool had an art, and on the ridge above the town he finally showed Boof its bones. He laid his set out on the slates shard by shard — a lineage in nine pieces — for the unit of the art is the honk: a trope sampled..."
+    excerpt: "High on the roof the Fool opened a long wooden case. Out came what he called a lineage in nine pieces . He laid the pieces in a crescent on the slates. Each little shard hummed an old tale. Boof counted eight. The Foo..."
     route: ^[chapter/09/s01]{open}
   >
   s02: <

@@ -30,8 +30,31 @@ export const knowsYou = (shared) => (Number(shared) || 0) > 0;
 /** How much more often flour comes, by what she remembers. @param {number} shared */
 export const loafLift = (shared) => 1 + NEIGHBOUR.loaf * Math.min(NEIGHBOUR.most, Math.max(0, Number(shared) || 0));
 
-/** Her chance to be by the road in a row, in a chapter that is not her court. @param {number} shared */
-export const visitChance = (shared) => (knowsYou(shared) ? NEIGHBOUR.visit : 0);
+/** The clerk can introduce her even on a first carry.
+ * @param {number} shared @param {string} [slip] */
+export const visitChance = (shared, slip = '') => slip.startsWith('clerk') ? 0.12 : (knowsYou(shared) ? NEIGHBOUR.visit : 0);
 
 /** Crust she gives for a slice, by the slice's taste. @param {number} base @param {string} taste */
 export const crustFor = (base, taste) => (taste === 'savoury' ? base * NEIGHBOUR.savoury : base);
+
+/**
+ * One slip per carry. The first repeated visit reveals a detail but cannot
+ * finish the errand. A spent slip never starts a second one.
+ * @param {string} state
+ * @param {string} who
+ */
+export function shareSlip(state, who) {
+  if (!['clerk', 'bread_neighbor'].includes(who) || state === 'roof' || state === 'spent') return null;
+  if (!state) return { state: who, stage: 'offer' };
+  if (state === who) return { state: who + '_again', stage: 'again' };
+  if (state === who + '_again') return null;
+  return { state: 'roof', stage: 'answer' };
+}
+
+/** @param {string} state */
+export function slipHint(state) {
+  if (state === 'roof') return 'Next knock tips half as far';
+  if (state.startsWith('clerk')) return 'Share with the neighbor carrying bread';
+  if (state.startsWith('bread_neighbor')) return 'Share with a feast clerk';
+  return '';
+}

@@ -1,0 +1,12 @@
+#>song_a_warm_place_for_the_ninth
+!take{
+  *1{
+    .file["a-warm-place-for-the-ninth.mp3"]
+    #says["A Warm Place for the Ninth"]
+    &source[~"https://suno.com/song/ed5d29a0-3132-4da3-a904-c8e5680dafe8"]
+    #author["Generated with Suno v6.1"]
+    #license["Suno Pro plan generation"]
+    #retrieved["2026-12-14"]
+    =@metadata{ @strip_id3 }
+  }
+}

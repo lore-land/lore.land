@@ -160,7 +160,7 @@
           "the roof-beams are cut with joiners' marks, a caret where each lifts toward the oculus and a dot where it stands on the wall",
           "a jar of dusk moths on a high shelf, a half-open drawer of small cold glass boxes, a drying-line of maps along the back wall"
         ],
-        "hint": "circular stone archive at night; rings of shelves with open gaps, a small grey owl nesting in each gap; a shaft of light illuminating a central reading desk; maps hung on a drying-line along the back wall; in the background, a massive cracked eggshell doorway leaking radiant gold morning light; a warm egg about to sound; quiet majesty"
+        "hint": "inside a round slate archive as a single note arrives, a ring of ripples in every inkwell, wing feathers standing up on a shelf-owl, loose map corners lifting in a wave away from the warm shell"
       },
       "content": [
         {
@@ -169,11 +169,19 @@
         },
         {
           "type": "paragraph",
-          "text": "It was here, on the polished slate at the center of the rotunda, that the finished wish did the one last thing a finished wish is required to do. It sounded."
+          "text": "The Fool put a finger to his lips. In the round room a hundred little noises stopped. A pen. A paw. A mouse with a mouthful of paste."
         },
         {
           "type": "paragraph",
-          "text": "The ninth honk — the one the Fool had carried unsounded through eight chambers of sampled tropes, the shard that had slept in the shell since before the frost — left the egg as one clean note and rolled out over the whole land at once. Over the dawnward field and its one kept furrow, over the grove with its newest echo, over Bonk City serving itself in slices, over Bone.land's honest joists, over two rivers sharing a bed without forgetting their springs, where the ferry-bell shivered on its post with no hand on the rope."
+          "text": "If you have been saving a breath, this is where to spend it."
+        },
+        {
+          "type": "paragraph",
+          "text": "The ninth honk!"
+        },
+        {
+          "type": "paragraph",
+          "text": "Out of the shell, over the fields, down the length of the grove. The grove gave it back. It rang in the glass of Bonk City and went booming through the joists of Bone.land. Where the two rivers shared a bed, the ferry-bell swung on its post with nobody pulling the rope."
         },
         {
           "type": "paragraph",
@@ -576,7 +584,7 @@
       }
     ],
     "hooks": [
-      "A record in the catalogue will not close its brace: something it lists is still happening out in the land. Go and find what is still going on, and let it finish by itself — a brace closed by force is a page that lies.",
+      "Make the archive ring. One voice sends a note across the room. Each person answers with the noise of a place it passes through. The person holding the last press-stone must choose which sound to save under glass and which to let out the door.",
       "Two copies of the same map lie on the shelf: in one a path runs between a garden wall and the river, in the other the lines touch. Someone means to build the wall. Walk the real place and learn which copy smells of wet grass.",
       "One press-stone is always missing, so one corner of every map curls over whatever matters. Track down the stone that went missing tonight, knowing that the moment you find it, another will be gone."
     ],

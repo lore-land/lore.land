@@ -52,7 +52,7 @@
 }
 
 ^"stations"[
-  s01: { title: "A Beat Late" .spw: "?{hollow_cedar}@boof" container: "room" $material: "flour" =lean: "boon" %words: 424 %sentences: 37 %paragraphs: 7 }
+  s01: { title: "A Beat Late" .spw: "?{hollow_cedar}@boof" container: "room" $material: "flour" =lean: "boon" %words: 387 %sentences: 38 %paragraphs: 9 }
   s02: { title: "The listening thicket" .spw: "$[listening_thicket]@boof" container: "window" $material: "berry" =lean: "boon" %words: 208 %sentences: 13 %paragraphs: 3 }
   s03: { title: "The wild vines" .spw: "%[wild_vines]@the_berries" container: "window" $material: "steam" =lean: "boon" %words: 226 %sentences: 13 %paragraphs: 4 }
   s04: { title: "The forked path" .spw: "~<forked_path>@the_echo" container: "passage" $material: "" =lean: "boon" %words: 101 %sentences: 4 %paragraphs: 2 }
@@ -61,28 +61,28 @@
 ]
 
 %"scale"{
-  %words: 1657
-  %sentences: 116
-  %paragraphs: 29
+  %words: 1620
+  %sentences: 117
+  %paragraphs: 31
   %rooms: 6
-  %pages: 6
-  %reading_minutes: 7.2
-  %words_per_sentence: 14.3
-  %sentences_per_paragraph: 4
-  %paragraphs_per_minute: 4
+  %pages: 5.9
+  %reading_minutes: 7
+  %words_per_sentence: 13.8
+  %sentences_per_paragraph: 3.8
+  %paragraphs_per_minute: 4.4
 }
 
 ~"flow"{
-  room_words: "424 208 226 101 459 239"
+  room_words: "387 208 226 101 459 239"
   room_shape: "▇▄▄▃█▅"
-  %sentence_spread: 9.5
+  %sentence_spread: 9.4
   %longest_sentence: 46
   %spoken_share: 0.01
   lane_pace: "3 4 4 6 4"
-  %leg_cobbles: 383
+  %leg_cobbles: 374
   %chars_per_cobble: 22
-  caption_load: "24 22 21 22 21"
-  %caption_strain: 0.04
+  caption_load: "20 18 24 25 23"
+  %caption_strain: 0.08
 }
 
 ^"dimensions"{

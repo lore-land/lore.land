@@ -52,7 +52,7 @@
 }
 
 ^"stations"[
-  s01: { title: "The round archive" .spw: "!{round_archive}@the_land" container: "room" $material: "ink" =lean: "bone" %words: 793 %sentences: 53 %paragraphs: 19 }
+  s01: { title: "The round archive" .spw: "!{round_archive}@the_land" container: "room" $material: "ink" =lean: "bone" %words: 764 %sentences: 60 %paragraphs: 21 }
   s02: { title: "The great book" .spw: "#[great_book]@the_book" container: "window" $material: "ink" =lean: "bone" %words: 119 %sentences: 15 %paragraphs: 4 }
   s03: { title: "The starlight aisle" .spw: ".<starlight_aisle>@the_fool" container: "passage" $material: "glass" =lean: "boon" %words: 128 %sentences: 6 %paragraphs: 3 }
   s04: { title: "The Blank Last Line" .spw: "~{last_line}@boof" container: "room" $material: "ink" =lean: "bone" %words: 332 %sentences: 28 %paragraphs: 5 }
@@ -60,28 +60,28 @@
 ]
 
 %"scale"{
-  %words: 1602
-  %sentences: 127
-  %paragraphs: 38
+  %words: 1573
+  %sentences: 134
+  %paragraphs: 40
   %rooms: 5
-  %pages: 5.8
-  %reading_minutes: 7
-  %words_per_sentence: 12.6
-  %sentences_per_paragraph: 3.3
-  %paragraphs_per_minute: 5.5
+  %pages: 5.7
+  %reading_minutes: 6.8
+  %words_per_sentence: 11.7
+  %sentences_per_paragraph: 3.4
+  %paragraphs_per_minute: 5.8
 }
 
 ~"flow"{
-  room_words: "793 119 128 332 230"
+  room_words: "764 119 128 332 230"
   room_shape: "█▂▂▄▃"
-  %sentence_spread: 10
-  %longest_sentence: 50
+  %sentence_spread: 8.8
+  %longest_sentence: 46
   %spoken_share: 0
   lane_pace: "6 1 2 3 4"
-  %leg_cobbles: 374
+  %leg_cobbles: 365
   %chars_per_cobble: 22
-  caption_load: "30 15 13 34 18"
-  %caption_strain: 0.07
+  caption_load: "19 24 15 32 19"
+  %caption_strain: 0.06
 }
 
 ^"dimensions"{

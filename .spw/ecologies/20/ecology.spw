@@ -52,37 +52,37 @@
 }
 
 ^"stations"[
-  s01: { title: "The Swollen Lock" .spw: "&{canal_lock}@lockkeeper" container: "room" $material: "oak" =lean: "bone" %words: 275 %sentences: 15 %paragraphs: 6 }
+  s01: { title: "The Swollen Lock" .spw: "&{canal_lock}@lockkeeper" container: "room" $material: "oak" =lean: "bone" %words: 248 %sentences: 18 %paragraphs: 8 }
   s02: { title: "The dry bank" .spw: "?[dry_bank]@mime" container: "window" $material: "flour" =lean: "bone" %words: 321 %sentences: 19 %paragraphs: 7 }
-  s03: { title: "The third chime" .spw: "&<third_chime>@the_land" container: "passage" $material: "ink" =lean: "bone" %words: 353 %sentences: 15 %paragraphs: 7 }
+  s03: { title: "The third chime" .spw: "&<third_chime>@the_land" container: "passage" $material: "ink" =lean: "bone" %words: 356 %sentences: 19 %paragraphs: 9 }
   s04: { title: "The bitter jam" .spw: "@{bitter_jam}@boof" container: "room" $material: "flour" =lean: "bane" %words: 250 %sentences: 20 %paragraphs: 6 }
   s05: { title: "The tide sill" .spw: ".{tide_sill}@lockkeeper" container: "room" $material: "" =lean: "bane" %words: 85 %sentences: 4 %paragraphs: 2 }
   s06: { title: "The grate step" .spw: "~<grate_step>@boof" container: "passage" $material: "glass" =lean: "bone" %words: 84 %sentences: 3 %paragraphs: 2 }
 ]
 
 %"scale"{
-  %words: 1368
-  %sentences: 76
-  %paragraphs: 30
+  %words: 1344
+  %sentences: 83
+  %paragraphs: 34
   %rooms: 6
-  %pages: 5
-  %reading_minutes: 5.9
-  %words_per_sentence: 18
-  %sentences_per_paragraph: 2.5
-  %paragraphs_per_minute: 5
+  %pages: 4.9
+  %reading_minutes: 5.8
+  %words_per_sentence: 16.2
+  %sentences_per_paragraph: 2.4
+  %paragraphs_per_minute: 5.8
 }
 
 ~"flow"{
-  room_words: "275 321 353 250 85 84"
+  room_words: "248 321 356 250 85 84"
   room_shape: "▆▇█▆▃▃"
-  %sentence_spread: 9.7
+  %sentence_spread: 10.2
   %longest_sentence: 44
-  %spoken_share: 0.17
+  %spoken_share: 0.15
   lane_pace: "3 5 5 6 4"
-  %leg_cobbles: 360
+  %leg_cobbles: 354
   %chars_per_cobble: 22
-  caption_load: "22 22 20 26 20"
-  %caption_strain: 0.18
+  caption_load: "17 25 16 30 23"
+  %caption_strain: 0.32
 }
 
 ^"dimensions"{
@@ -93,7 +93,7 @@
   tropes: "silent-protest off-switch said-so plain-lines slow-gift"
   wonders_echoed: "seam-otters ink-herons rail-pins two-springs-one-bed"
   %title_on_page: 1
-  %biome_on_page: 0.82
+  %biome_on_page: 0.76
 }
 
 ^"assets"{

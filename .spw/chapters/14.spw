@@ -56,7 +56,7 @@ $[chapter/14/made_of]{
     title: "The Wrong Quiet"
     room: ?{kitchen_door}@boof
     air: "Frost, loam, the berry rows asleep, and nobody at all behind the kitchen door."
-    excerpt: "Dawn smelled of frost and wet fur, and of nothing else at all. Boof put her nose to the ground and read the field the way she read it every morning. Frost on the furrows. Loam under the frost. The berry rows asleep be..."
+    excerpt: "Dawn smelled of frost and wet fur, and of nothing else at all. Boof put her nose to the ground and read the field the way she read it every morning. Frost on the furrows. Loam under the frost. A drop of light in every..."
     route: ^[chapter/14/s01]{open}
   }
   s02: <

@@ -52,7 +52,7 @@
 }
 
 ^"stations"[
-  s01: { title: "The plank bridge" .spw: "*{plank_bridge}@boof" container: "room" $material: "ink" =lean: "boon" %words: 449 %sentences: 32 %paragraphs: 8 }
+  s01: { title: "The plank bridge" .spw: "*{plank_bridge}@boof" container: "room" $material: "ink" =lean: "boon" %words: 463 %sentences: 40 %paragraphs: 11 }
   s02: { title: "The far furrow" .spw: "^<far_furrow>@the_land" container: "passage" $material: "steam" =lean: "boon" %words: 163 %sentences: 12 %paragraphs: 3 }
   s03: { title: "The upstream grove" .spw: "~<upstream_grove>@genie" container: "passage" $material: "brass" =lean: "" %words: 83 %sentences: 4 %paragraphs: 2 }
   s04: { title: "Both Receipts Posted" .spw: "&(bridge_deck)@boof" container: "gathering" $material: "flour" =lean: "bane" %words: 686 %sentences: 41 %paragraphs: 13 }
@@ -60,27 +60,27 @@
 ]
 
 %"scale"{
-  %words: 1516
-  %sentences: 103
-  %paragraphs: 29
+  %words: 1530
+  %sentences: 111
+  %paragraphs: 32
   %rooms: 5
-  %pages: 5.5
-  %reading_minutes: 6.6
-  %words_per_sentence: 14.7
-  %sentences_per_paragraph: 3.6
-  %paragraphs_per_minute: 4.4
+  %pages: 5.6
+  %reading_minutes: 6.7
+  %words_per_sentence: 13.8
+  %sentences_per_paragraph: 3.5
+  %paragraphs_per_minute: 4.8
 }
 
 ~"flow"{
-  room_words: "449 163 83 686 135"
+  room_words: "463 163 83 686 135"
   room_shape: "▆▃▂█▂"
-  %sentence_spread: 9.8
+  %sentence_spread: 9.6
   %longest_sentence: 43
   %spoken_share: 0.02
   lane_pace: "3 4 3 4 2"
-  %leg_cobbles: 366
+  %leg_cobbles: 369
   %chars_per_cobble: 22
-  caption_load: "21 23 25 21 20"
+  caption_load: "20 18 24 30 19"
   %caption_strain: 0
 }
 

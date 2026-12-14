@@ -26,7 +26,7 @@ export function initHudRenderer({
   scene, skyFor, drawGroundFor, drawRoadside, boardHour, placesOn, shelvesOn, voiceOn,
   conductor, throwFrom, sighted, traceTrajectory, poised,
   cobbles, progress, recipeIdNow, mawAhead, fmtPts,
-  jumpLift, inHang, longK, viewScale, landQuality, practiceLine = () => ''
+  jumpLift, hopTiming, catchPlan, laneThreat, LOW, WIDE, inHang, longK, viewScale, landQuality, practiceLine = () => ''
 }) {
   let skyTop = 'rgb(243, 237, 225)';
   let warpCanvas = null;
@@ -990,51 +990,97 @@ export function initHudRenderer({
     ctx.restore();
   }
 
-  function drawHopGauge() {
-    const ctx = getCtx();
+  // Keep the cue inside the outside lanes, with its own contrast in every scene.
+  function cue(ctx, x, y, text, color, share) {
+    ctx.font = 'bold 10px ui-monospace, monospace';
+    const width = Math.ceil(ctx.measureText(text).width) + 14;
+    const left = clamp(Math.round(x - width / 2), 3, W - width - 3);
+    ctx.fillStyle = '#201e2b';
+    ctx.beginPath();
+    ctx.roundRect(left, y, width, share == null ? 17 : 22, 6);
+    ctx.fill();
+    ctx.fillStyle = color;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, left + width / 2, y + 9);
+    if (share != null) {
+      ctx.fillStyle = '#625f70';
+      ctx.fillRect(left + 6, y + 16, width - 12, 3);
+      ctx.fillStyle = color;
+      ctx.fillRect(left + 6, y + 16, (width - 12) * clamp(share, 0, 1), 3);
+    }
+  }
+
+  function drawBalance(ctx, run) {
+    const x = run.x;
+    const y = run.y - jumpLift();
+    // Show the same opportunity the next step will actually receive.
+    const plan = catchPlan(run, LANES);
+    if (!run.spill && (plan.dir || run.wobble >= 0.34)) {
+      const side = plan.dir;
+      const cx = clamp(x + (side || (x < W / 2 ? 1 : -1)) * 63, 32, W - 32);
+      const cy = y - 18;
+      const label = !side ? 'REST' : plan.quick ? '2×' : 'CATCH';
+      const ink = plan.quick ? '#ffe282' : side ? '#a9ffdf' : '#fff4e5';
+      ctx.save();
+      ctx.fillStyle = '#201e2b';
+      ctx.beginPath();
+      ctx.roundRect(cx - 29, cy - 15, 58, 30, 7);
+      ctx.fill();
+      ctx.font = 'bold 11px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = ink;
+      ctx.fillText(side < 0 ? '← ' + label : side > 0 ? label + ' →' : label, cx, cy - 4);
+      ctx.fillStyle = '#625f70';
+      ctx.fillRect(cx - 22, cy + 6, 44, 4);
+      ctx.fillStyle = run.wobble > 0.75 ? '#ff937c' : ink;
+      ctx.fillRect(cx - 22, cy + 6, 44 * clamp(run.wobble, 0, 1), 4);
+      ctx.restore();
+    }
+  }
+
+  function drawMovement() {
     const run = getRun();
-    const colors = getColors();
-    const TUNE = getTune();
     if (!run || getState() !== 'running') return;
-    const windowFull = TUNE.hop_window * (run.carrier.id === 'clerk' ? 1.4 : 1);
-    const windowLeft = run.jumpT <= 0 && run.lastHopGood ? Math.max(0, windowFull - (run.t - (run.lastLand ?? -9))) : 0;
-    if (!(run.jumpT > 0 || windowLeft > 0 || run.hopWant)) return;
-    const lift = jumpLift();
-    const max = TUNE.hop_lift * (1 + 2 * TUNE.hop_chain);
-    const x = run.x + 26;
-    const base = run.y + 14;
-    const h = 44;
-    const at = (v) => base - (v / max) * h;
-    const hanging = inHang();
+    const ctx = getCtx();
+    drawBalance(ctx, run);
+    if (run.teeter) return;
     ctx.save();
-    ctx.globalAlpha = 0.9;
-    ctx.strokeStyle = mix(colors.ink, colors.paper, 0.45);
-    ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(x, base); ctx.lineTo(x, base - h); ctx.stroke();
-    ctx.fillStyle = hanging || run.highHop ? '#f2c14e' : colors.accent;
-    ctx.fillRect(x - 2, at(lift), 4, Math.max(0, base - at(lift)));
-    ctx.font = '700 7px "JetBrainsMono", ui-monospace, monospace';
-    ctx.textAlign = 'left';
-    [[9, 'LOW ⤒'], [TUNE.hop_lift * (1 + 2 * TUNE.hop_chain) * 0.92, 'HIGH ⤒⤒']].forEach(([v, label]) => {
-      ctx.fillStyle = lift >= v ? '#2c8b86' : mix(colors.ink, colors.paper, 0.4);
-      ctx.fillRect(x - 4, at(v), 8, 1);
-      ctx.fillText(label, x + 6, at(v) + 2.5);
-    });
-    if (hanging) {
-      ctx.fillStyle = '#a8782a';
-      ctx.fillText('HANG', x + 6, at(lift) - 4);
-    } else if (run.hopWant) {
-      ctx.fillStyle = colors.accent;
-      ctx.fillText('AGAIN', x + 6, base - 4);
+    if (run.target) {
+      const x = laneX(run.target.lane);
+      const y = rowY(run.target.row);
+      ctx.beginPath();
+      for (const side of [-1, 1]) {
+        ctx.moveTo(x + side * 14, y - 7);
+        ctx.lineTo(x + side * 22, y);
+        ctx.lineTo(x + side * 14, y + 7);
+      }
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = '#201e2b';
+      ctx.stroke();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#87fff0';
+      ctx.stroke();
     }
-    if (windowLeft > 0 && run.jumpT <= 0) {
-      ctx.fillStyle = colors.accent;
-      ctx.fillRect(x - 2, base + 4, 18 * (windowLeft / windowFull), 2);
+    let near;
+    for (const thing of run.things) {
+      if ((!near || thing.y > near.y) && laneThreat(thing)) near = thing;
     }
-    const chain = run.hopChain || 0;
-    for (let i = 0; i < 3; i += 1) {
-      ctx.fillStyle = i < chain ? (chain >= 2 ? '#f2c14e' : colors.accent) : mix(colors.ink, colors.paper, 0.75);
-      ctx.beginPath(); ctx.arc(x + i * 6, base + 12, 1.6, 0, Math.PI * 2); ctx.fill();
+    if (near) {
+      const wide = WIDE.has(near.kind);
+      cue(ctx, wide ? laneX(run.lane) : near.x, near.y - 39, LOW.has(near.kind) ? 'LOW' : 'TALL', '#ffb397');
+      if (wide && near.gap >= 0 && near.gap < LANES) cue(ctx, laneX(near.gap), near.y - 9, 'GAP', '#87fff0');
+    }
+    const y = run.y + 54;
+    if (run.hopWant) cue(ctx, run.x, y, 'HOP QUEUED', '#87fff0');
+    else if (run.jumpT > 0) {
+      const label = run.highHop ? 'HIGH HOP' : inHang() ? 'HANG' : 'HOP';
+      cue(ctx, run.x, y, label, '#ffe282', jumpLift() / (getTune().hop_lift * (run.hopPower || 1)));
+    } else if (run.lastHopGood) {
+      const { left, full } = hopTiming();
+      if (left > 0) cue(ctx, run.x, y, run.hopChain >= 1 ? 'HIGH NEXT' : 'CHAIN', '#ffe282', left / full);
     }
     ctx.restore();
   }
@@ -1065,14 +1111,17 @@ export function initHudRenderer({
       ctx.restore();
     });
     run.pops.forEach((p) => {
-      const settle = Math.exp(-p.t * 9) * Math.cos(p.t * 26);
-      const s = p.size * (1 + 0.55 * settle);
+      const still = reduced?.matches || record.view.zen;
+      const settle = still ? 0 : Math.exp(-p.t * 9) * Math.cos(p.t * 26);
       ctx.save();
+      ctx.font = '900 15px Georgia, serif';
+      const width = ctx.measureText(p.text).width + 10;
+      const s = Math.min((W - 16) / width, p.size * (1 + 0.55 * settle));
+      const inset = width * s / 2 + 6;
       ctx.globalAlpha = Math.max(0, Math.min(1, (1.1 - p.t) * 2.2));
-      ctx.translate(p.x, p.y - p.t * 26);
+      ctx.translate(clamp(p.x, inset, W - inset), p.y - (still ? 0 : p.t * 26));
       ctx.rotate(p.spin * (1 - Math.min(1, p.t * 3)));
       ctx.scale(s, s);
-      ctx.font = '900 15px Georgia, serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.lineJoin = 'round';
@@ -1104,7 +1153,7 @@ export function initHudRenderer({
     drawCarrierTune,
     warpLongView,
     drawMiniBanner,
-    drawHopGauge,
+    drawMovement,
     drawWhimsy
   };
 }

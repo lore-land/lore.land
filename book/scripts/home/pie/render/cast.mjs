@@ -482,7 +482,9 @@ export function initCastRenderer({
       ctx.fillStyle = ctx.strokeStyle;
     }
     const spilled = run?.spill;
-    const tilt = run && !spilled ? Math.sin(run.phase) * run.wobble * 0.38 + (run.dir || 0) * run.wobble * 0.12 : 0;
+    // The low rim always points toward the lean, even at the top of a bob.
+    const sway = !run || reduced?.matches ? 0 : Math.sin(run.phase) * 0.055;
+    const tilt = run && !spilled ? run.wobble * (Math.tanh(run.tiltDir * 3) * 0.42 + sway) : 0;
     const px = x + pose.plateCounter;
     const py = y - 18 + pose.bobY;
     const isShort = isShortArm(who);
@@ -917,13 +919,15 @@ export function initCastRenderer({
     const placed = [];
     run.tags.forEach((tag) => {
       const half = ctx.measureText(tag.text).width / 2 + 3;
+      const inset = Math.min(W / 2, half + (tag.trope ? 12 : 2));
+      const tx = clamp(tag.x, inset, W - inset);
       let y = tag.y - (reduced?.matches || tag.trope ? 0 : tag.t * 20);
       for (let tries = 0; tries < 6; tries += 1) {
-        const hit = placed.find((p) => Math.abs(p.y - y) < 12 && p.x - p.half < tag.x + half && tag.x - half < p.x + p.half);
+        const hit = placed.find((p) => Math.abs(p.y - y) < 12 && p.x - p.half < tx + half && tx - half < p.x + p.half);
         if (!hit) break;
         y = hit.y - 13;
       }
-      placed.push({ x: tag.x, y, half });
+      placed.push({ x: tx, y, half });
       ctx.save();
       const alpha = tag.trope
         ? (tag.t < 0.18 ? tag.t / 0.18 : tag.t > 1.35 ? Math.max(0, 1 - (tag.t - 1.35) / 0.55) : 1)
@@ -940,21 +944,21 @@ export function initCastRenderer({
         ctx.strokeStyle = 'rgba(228, 185, 108, 0.9)';
         ctx.lineWidth = 1.1;
         ctx.beginPath();
-        ctx.roundRect(tag.x - width / 2, y - 14, width, 20, 10);
+        ctx.roundRect(tx - width / 2, y - 14, width, 20, 10);
         ctx.fill();
         ctx.stroke();
         ctx.fillStyle = '#e4b96c';
         ctx.beginPath();
-        ctx.arc(tag.x - width / 2 + 9, y - 4, 2.3, 0, Math.PI * 2);
+        ctx.arc(tx - width / 2 + 9, y - 4, 2.3, 0, Math.PI * 2);
         ctx.fill();
         ctx.fillStyle = '#fff4da';
-        ctx.fillText(tag.text, tag.x + 4, y, width - 20);
+        ctx.fillText(tag.text, tx + 4, y, width - 20);
       } else {
         ctx.lineJoin = 'round';
         ctx.lineWidth = 3;
         ctx.strokeStyle = colors.paper;
-        ctx.strokeText(tag.text, tag.x, y);
-        ctx.fillText(tag.text, tag.x, y);
+        ctx.strokeText(tag.text, tx, y, W - 10);
+        ctx.fillText(tag.text, tx, y, W - 10);
       }
       ctx.restore();
     });

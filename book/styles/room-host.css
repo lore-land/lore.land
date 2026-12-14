@@ -1,0 +1,108 @@
+/* A consistent dark field keeps the lettering legible across book bindings. */
+.room-launch:not([hidden]), dialog.room-host[open] {
+  color-scheme: dark;
+  color: #fff6de;
+  background: #152e33;
+  border: 1px solid #e7be75;
+  box-shadow: 0 12px 48px #07151d66;
+  font: 600 1rem/1.4 system-ui, sans-serif;
+  text-align: start;
+}
+.room-launch:not([hidden]) {
+  position: fixed;
+  z-index: 1200;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  right: max(1rem, env(safe-area-inset-right));
+  padding: .65rem 1rem;
+  border-radius: 2rem;
+  cursor: pointer;
+}
+.room-host::backdrop { background: #051618e6; }
+dialog.room-host[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(64rem, 94vw);
+  max-width: none;
+  max-height: 92vh;
+  max-height: 92dvh;
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  padding: clamp(1rem, 3vw, 2.6rem);
+  border-radius: 1.2rem;
+  background: radial-gradient(ellipse at top left, #24494a, #11272f 75%);
+}
+.room-host :is(header, footer) {
+  display: flex;
+  position: static;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  color: #f9d695;
+  font: 600 .95rem/1.5 system-ui, sans-serif;
+}
+.room-host header { justify-content: space-between; }
+.room-host header span { flex: 1 1 12rem; }
+.room-host h2 {
+  color: #fff6de;
+  font: 400 clamp(1.9rem, 4.6vw, 3.8rem)/1.08 Georgia, serif;
+  margin: .55em 0;
+  letter-spacing: -.02em;
+  outline: none;
+}
+.room-host .room-prose {
+  color: #fff6de;
+  max-width: 52ch;
+  font: 400 clamp(1.35rem, 2.55vw, 2.1rem)/1.48 Georgia, serif;
+  margin: .75em 0;
+}
+.room-host footer { margin-top: 1.4rem; }
+.room-host button, .room-host input, .room-host textarea {
+  font: inherit;
+  color: #fff6de;
+  border: 1px solid #97b2ac;
+  background: #10252c;
+  border-radius: .6rem;
+  padding: .65rem .95rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+.room-host button:hover:not(:disabled) { background: #305154; border-color: #ffd07b; }
+.room-host button:disabled { opacity: .55; cursor: default; }
+.room-host :is(button, input, textarea):focus-visible, .room-launch:focus-visible {
+  outline: 3px solid #ffda82;
+  outline-offset: 3px;
+}
+.room-host .room-options { display: grid; gap: .8rem; }
+.room-host .room-options button {
+  display: flex;
+  align-items: center;
+  gap: clamp(.7rem, 2vw, 1.6rem);
+  text-align: left;
+  min-width: 0;
+  padding: clamp(.8rem, 2vw, 1.2rem);
+}
+.room-host .room-options b {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffda92;
+  color: #13272e;
+  font: 700 clamp(1.3rem, 2.6vw, 2rem)/1 system-ui, sans-serif;
+  width: 1.8em;
+  aspect-ratio: 1;
+  flex: none;
+}
+.room-host .room-options strong { font: 600 clamp(1.25rem, 2.8vw, 2rem)/1.2 system-ui, sans-serif; }
+.room-host .room-options small { display: block; color: #c0dcd3; font: 400 clamp(1rem, 1.8vw, 1.25rem)/1.35 system-ui, sans-serif; margin-top: .25em; }
+.room-host label { display: block; margin-block: .7rem; color: #f9d695; }
+.room-host :is(input, textarea) { display: block; width: 100%; box-sizing: border-box; margin-top: .3rem; cursor: text; }
+@media print { .room-launch, dialog.room-host { display: none !important; } }
+/* Collection receipts can enter the top layer after the reading dialog. */
+body:has(.room-host[open]) .settled { visibility: hidden; }

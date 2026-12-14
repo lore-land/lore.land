@@ -136,7 +136,7 @@
           "a carpenter's door-rule and two fogged brace-boxes stacked on the central clerk's stool",
           "outside all four shutters, one sunny courtyard where a porter, a clown, Boof, and the plain-line figure carrying a broom cross at once"
         ],
-        "hint": "a partitioned wooden judging booth with four small masking windows looking onto one courtyard; four separate cropped glimpses (a floating hat, a pie rim, a dog's tail, a broom) while the plain-line ink figure strolls cleanly behind the whole wall"
+        "hint": "four squares of noon light on a dark pine floor, one corner of a sandwich just visible under a partition, a black dog pressing a brass latch, four startled faces at different heights"
       },
       "content": [
         {
@@ -230,15 +230,19 @@
         },
         {
           "type": "paragraph",
-          "text": "“Stall One says the yard is unsafe for anyone tall,” he called softly through the slats. “Stall Two says no cleaning is happening. Stall Three says nobody is in the yard at all, and Stall Four says a dog holds quorum alone.”"
+          "text": "“Let me get this down,” he called. “Too dangerous for tall people. Nobody cleaning. Nobody here at all. And the dog can hold the meeting by herself.”"
         },
         {
           "type": "paragraph",
-          "text": "“Then stamp all four!” Judge Two snapped back. “Each window is sworn true to its own frame!”"
+          "text": "“Stamp all four!” cried Judge Two. “I saw what I saw.”"
         },
         {
           "type": "paragraph",
-          "text": "“If I stamp all four,” the clerk murmured, lowering his arm without touching the ink pad, “nobody can carry a pie across these stones before midnight without breaking three opposite bylaws at once.” He set the brass stamp gently down beside the fogged brace-boxes and waited."
+          "text": "“Then I’ll need a ruling from the dog.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "The clerk lowered the stamp. Under the door he slid the corner of his lunch."
         }
       ]
     },
@@ -257,12 +261,16 @@
       "content": [
         {
           "type": "paragraph",
-          "text": "Hearing the squeak of four furious quills and smelling four flavours of municipal panic through the cracks, Boof trotted round the side step of the gallery, slipped inside the open back door past the relieved clerk, and leaned her sturdy dark shoulder cleanly against the latch between Stall Two and Stall Three.",
+          "text": "Boof came in the back way. She ate the corner. The clerk had the sense to hold the rest of his lunch up against the latch between the two middle stalls.",
           "lean": "boon"
         },
         {
           "type": "paragraph",
-          "text": "The pine divider folded back on its brass bolt, throwing both masking shutters wide at once. Instantly the light from Window Two crossed the light from Window Three, laying sharp criss-cross shadows straight across the scattered scorecards and knitting the broken yard back into one sunlit space."
+          "text": "Boof put her shoulder to it."
+        },
+        {
+          "type": "paragraph",
+          "text": "Click. Both shutters flew wide. Two blades of sunlight crossed on the floor. Four people who had spent all morning sitting a hand’s breadth apart saw one another for the first time."
         },
         {
           "type": "paragraph",
@@ -371,7 +379,7 @@
       }
     ],
     "hooks": [
-      "Four contradictory municipal fines were issued in the same ten seconds from the booth; show all four judges the single errand that caused them before the baker's cart is impounded.",
+      "Four judges look through four little windows made with their hands. One player crosses the room doing a perfectly ordinary job. Each judge gives an order that makes sense from their window. The clerk has one lunch and must get the player safely back again.",
       "One of the four masking shutters has jammed shut with fresh paint, leaving three judges arguing over a corner nobody can see.",
       "A pair of brace-boxes left on the booth stool has begun projecting shadows of what happened in the courtyard last winter."
     ],

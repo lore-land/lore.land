@@ -1,4 +1,5 @@
 // scripts/script.mjs
+import { initRoomHost } from './modules/room-host.mjs';
 import { withCacheContext } from './modules/cache-context.mjs?v=2026_12_04.I';
 import { createLoadLifecycle } from './modules/load-lifecycle.mjs?v=2026_12_04.I';
 import { renderChapterBody, renderChapterCoda, padChapterNumber } from './modules/chapter-render.mjs?v=2026_12_04.I';
@@ -82,6 +83,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   registerCustomElements();
 
   const { root, announce, destroy: destroyBootstrap } = bootstrapExperience();
+  initRoomHost();
   let destroySwUpdate = null;
   registerStoryServiceWorker({
     root,

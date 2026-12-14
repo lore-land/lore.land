@@ -714,7 +714,6 @@ export function initPieDraw({
     if (!run || getState() !== 'running' || record.view.zen) return;
     const ctx = getCtx();
     const colors = getColors();
-    const calm = reduced?.matches;
     const x = run.x;
     const y = run.y - (run.jumpT > 0 ? jumpLift() : 0);
     ctx.save();
@@ -749,29 +748,6 @@ export function initPieDraw({
     ctx.beginPath();
     ctx.ellipse(x, run.y + 15, 14, 4, 0, 0, Math.PI * 2);
     ctx.fill();
-    // The catch: step toward the lean.
-    if (run.wobble >= 0.24 && Math.abs(run.tiltDir || 0) >= 0.3 && !run.spill) {
-      const side = Math.sign(run.tiltDir);
-      const pulse = calm ? 1 : 0.9 + Math.sin(run.t * 9) * 0.1;
-      const cx = clamp(x + side * 50, 24, W - 24);
-      const cy = y - 18;
-      ctx.globalAlpha = pulse;
-      ctx.fillStyle = '#123b39';
-      ctx.beginPath();
-      ctx.roundRect(cx - 22, cy - 10, 44, 31, 6);
-      ctx.fill();
-      ctx.strokeStyle = '#a9dfcb';
-      ctx.lineWidth = 2.4;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(cx - side * 3, cy - 6); ctx.lineTo(cx + side * 3, cy); ctx.lineTo(cx - side * 3, cy + 6);
-      ctx.moveTo(cx - side * 9, cy - 6); ctx.lineTo(cx - side * 3, cy); ctx.lineTo(cx - side * 9, cy + 6);
-      ctx.stroke();
-      ctx.font = '700 7px "JetBrainsMono", ui-monospace, monospace';
-      ctx.fillStyle = '#effcf3';
-      ctx.fillText('CATCH', cx - side * 3, cy + 13);
-      ctx.globalAlpha = 1;
-    }
     // A combo: its pips, and the time left to keep it going.
     if (run.combo >= 1 && run.comboT > 0) {
       const n = Math.min(run.combo, 6);

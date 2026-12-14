@@ -303,6 +303,12 @@ export function initPieSetup({
       motifCues: setting('motifCues'),
       songSpace: setting('songSpace'),
       mix: setting('mix'),
+      master: setting('master'),
+      score: setting('score'),
+      effects: setting('effects'),
+      signals: setting('signals'),
+      ambience: setting('ambience'),
+      focus: setting('focus'),
       ear: setting('ear'),
       hopSound: setting('hopSound'),
       styleVoicing: styleNow.voicing,
@@ -491,10 +497,11 @@ export function initPieSetup({
     const plainRow = setting('arrows') === 'row' && placeNow() === 'under';
     const wideEnough = window.matchMedia('(min-width: 62rem)').matches;
     if (['buttons', 'buttonsSwap'].includes(key) && !plainRow) return 'Only with the arrows in a row, under the screen.';
-    if (['storyMotion', 'storyLine', 'flowSize'].includes(key) && !storyOn) return 'Only while the story is shown.';
+    if (['storyMotion', 'storyLine'].includes(key) && !storyOn) return 'Only while the story is shown.';
     if (key === 'panelsAt' && setting('panels') === 'auto') return 'The panels are arranged for this screen.';
     if (key === 'panelsAt' && !wideEnough) return 'Only on a wide window.';
     if (key === 'wide' && !wideEnough) return 'Only on a wide window.';
+    if (key === 'playlist' && setting('music') !== 'songs') return 'Choose Songs under Music.';
     if (key === 'swipeUp' && !coarseQuery.matches) return 'Only on a touch screen.';
     if (key === 'share' && !filling()) return 'Only when the lanes fill a full screen (⛶, with Fill chosen above).';
     return '';
@@ -653,9 +660,12 @@ export function initPieSetup({
     lastTerm = key;
     writeRecord(record);
     applySetup();
-    if (record.sound && ['wap', 'steps', 'hopSound', 'cues', 'feel', 'swing', 'voicing', 'motifCues', 'songSpace', 'mix'].includes(key)) {
+    if (record.sound && ['wap', 'steps', 'hopSound', 'cues', 'feel', 'swing', 'voicing', 'motifCues', 'songSpace', 'mix', 'master', 'score', 'effects', 'signals', 'focus'].includes(key)) {
       try {
         primeAudio();
+        if (key === 'score' && value) feelSample(setting('feel'));
+        if ((key === 'effects' || key === 'master') && value) playTone('catch');
+        if ((key === 'signals' || key === 'focus') && setting('signals') && setting('cues') !== 'off') laneWarning(0, 0.7);
         if (key === 'wap') wapSound(1, 0, 0);
         if (key === 'feel') feelSample(value);
         if (key === 'steps') { playTone('step', -1); setTimeout(() => playTone('step', 1), 180); }
@@ -933,34 +943,38 @@ export function initPieSetup({
       rhythm.append(measure, effects);
       updateRhythm();
       parts.push(rhythm);
-      const motifText = Array.isArray(lv.motif) && lv.motif.length ? lv.motif.join(' ') : '0 4 7';
-      const progNow = run ? progress() : 0;
-      const arcMove = progNow < 0.25 ? 'I · Opening' : progNow < 0.55 ? 'II · Rising' : progNow < 0.82 ? 'III · Bridge' : 'IV · Turnaround';
-      const stateTag = run?.motifState?.tension
-        ? `tension ${run.motifState.tension}`
-        : (run?.jazzPocketT || 0) > 0
-          ? 'pocket open'
-          : setting('feel') === 'jazz'
-            ? (run?.wobble >= 0.58 ? 'altered b9' : run?.wobble >= 0.22 ? 'enclosure' : '6/9 poise')
-            : 'at rest';
-      const readout = nodeOf('div', 'pie-setup-motif-readout');
-      const auditionBtn = nodeOf('button', 'pie-setup-audition-btn', '▶ Hear it');
-      auditionBtn.type = 'button';
-      auditionBtn.title = 'Hear this chapter’s four-movement progression in the active feel';
-      auditionBtn.addEventListener('click', () => {
-        try { primeAudio(); auditionChapterProgression(setting('feel'), { chapter: ch, level: lv, swing, tempo }); } catch { /* silent fallback */ }
-      });
-      rhythmHead.append(auditionBtn);
-      readout.append(nodeOf('span', 'pie-setup-motif-text', `Ch. ${ch} (${arcMove}) · motif [${motifText}] · ${stateTag}`));
-      parts.push(readout);
-      if (Array.isArray(lv.development) && lv.development.length) {
-        const story = nodeOf('details', 'pie-setup-exchange');
-        story.append(nodeOf('summary', '', 'How this chapter’s tune changes'));
-        story.append(nodeOf('p', '', 'In jazz, the chapter’s tune can unfold over these bars. Its notes change, but a small piece returns throughout.'));
-        const forms = nodeOf('ol', '');
-        lv.development.forEach((form) => forms.append(nodeOf('li', '', MOTIF_FORMS[form] || form)));
-        story.append(forms);
-        parts.push(story);
+      if (setting('music') === 'songs') {
+        parts.push(nodeOf('p', 'pie-setup-note', 'Songs have their own tempo. Follow the lane beat for timed moves.'));
+      } else {
+        const motifText = Array.isArray(lv.motif) && lv.motif.length ? lv.motif.join(' ') : '0 4 7';
+        const progNow = run ? progress() : 0;
+        const arcMove = progNow < 0.25 ? 'I · Opening' : progNow < 0.55 ? 'II · Rising' : progNow < 0.82 ? 'III · Bridge' : 'IV · Turnaround';
+        const stateTag = run?.motifState?.tension
+          ? `tension ${run.motifState.tension}`
+          : (run?.jazzPocketT || 0) > 0
+            ? 'pocket open'
+            : setting('feel') === 'jazz'
+              ? (run?.wobble >= 0.58 ? 'altered b9' : run?.wobble >= 0.22 ? 'enclosure' : '6/9 poise')
+              : 'at rest';
+        const readout = nodeOf('div', 'pie-setup-motif-readout');
+        const auditionBtn = nodeOf('button', 'pie-setup-audition-btn', '▶ Hear it');
+        auditionBtn.type = 'button';
+        auditionBtn.title = 'Hear this chapter’s four-movement progression in the active feel';
+        auditionBtn.addEventListener('click', () => {
+          try { primeAudio(); auditionChapterProgression(setting('feel'), { chapter: ch, level: lv, swing, tempo }); } catch { /* silent fallback */ }
+        });
+        rhythmHead.append(auditionBtn);
+        readout.append(nodeOf('span', 'pie-setup-motif-text', `Ch. ${ch} (${arcMove}) · motif [${motifText}] · ${stateTag}`));
+        parts.push(readout);
+        if (Array.isArray(lv.development) && lv.development.length) {
+          const story = nodeOf('details', 'pie-setup-exchange');
+          story.append(nodeOf('summary', '', 'How this chapter’s tune changes'));
+          story.append(nodeOf('p', '', 'In jazz, the chapter’s tune can unfold over these bars. Its notes change, but a small piece returns throughout.'));
+          const forms = nodeOf('ol', '');
+          lv.development.forEach((form) => forms.append(nodeOf('li', '', MOTIF_FORMS[form] || form)));
+          story.append(forms);
+          parts.push(story);
+        }
       }
       if (teachOn()) {
         let genre = {};
@@ -968,12 +982,22 @@ export function initPieSetup({
         parts.push(nodeOf('p', 'pie-setup-teach', leanSentence(record.view || {}, genre)));
       }
       [
+        ['Volume', ['master', 'score', 'effects', 'signals', 'ambience', 'focus']],
         ['Timing & lane light', ['feel', 'swing', 'glow']],
-        ['Harmony & space', ['music', 'themes', 'voicing', 'songSpace']],
-        ['Signals & touch', ['motifCues', 'cues', 'wap', 'steps', 'hopSound', 'mix', 'ear']]
+        ['Harmony & space', ['music', 'playlist', 'themes', 'voicing', 'songSpace']],
+        ['Signals & touch', ['motifCues', 'cues', 'wap', 'steps', 'hopSound', 'mix', 'ear', 'menuSounds']]
       ].forEach(([label, members]) => {
         const found = members.filter((key) => live.includes(key)).map((key) => rowOf.get(key));
         if (found.length) parts.push(nodeOf('p', 'pie-setup-subhead', label), ...found);
+        if (members.includes('playlist') && live.includes('playlist')) {
+          parts.push(nodeOf('p', 'pie-setup-note', 'Choose a song to repeat it across chapters and retries, or cycle through all three.'));
+        }
+        if (label === 'Volume' && found.length) {
+          const note = !record.sound ? 'Sound is off. Your levels will apply when you turn it on.'
+            : !setting('master') ? 'Overall volume is muted. Raise it to hear the other channels.'
+            : 'Lane signals include approaching objects, tilt and warnings. Sound presets keep your volumes.';
+          parts.push(nodeOf('p', 'pie-setup-note', note));
+        }
       });
       parts.push(dialFold('Fine-tune sound and lane light', 'music', updateRhythm), presets);
       const found = Object.keys(foundRhythms()).map((rid) => levelData.rhythms[rid]?.name).filter(Boolean);
@@ -1134,6 +1158,10 @@ export function initPieSetup({
       tropes: () => tabs.tropesBody(followTrope), trials: () => tabs.trialsBody(),
       music: () => musicBody(section.keys), touch: () => touchBody(section.keys), reading: () => readingBody(section.keys),
       board: () => boardBody(section.keys), cast: () => castBody(section.keys),
+      cards: () => [
+        nodeOf('p', 'pie-setup-note', 'Pause to reread the last 12 passages and 12 events, even with the narrator hidden. On pause keeps only urgent notices in play.'),
+        ...listed(section.keys)
+      ],
       challenge: () => [challengeDays(), ...listed(section.keys)],
       practice: () => [...tabs.practiceBody((id) => setChoice('drill', id)), nodeOf('p', 'pie-setup-subhead', 'How practice works'), ...listed(section.keys)]
     }[section.id] || (() => listed(section.keys)))();

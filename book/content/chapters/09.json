@@ -148,12 +148,12 @@
           "nine jazz-geese crossing the dusk in a loose wedge, honking in uneven time",
           "a few finger-long signal-skinks basking on the warm slates"
         ],
-        "hint": "rooftop vantage at deep blue dusk; a jester arranging eight glowing gold shards in a crescent on dark slates while a working dog watches, one egg-sized gap left in the shape"
+        "hint": "ridge of blue-black slates at violet dusk, a fool and a dog listening to a broom striking the roof from below, eight curved brass shards ringing in a gold crescent, an empty oval in the felt, a wedge of nine geese overhead"
       },
       "content": [
         {
           "type": "paragraph",
-          "text": "The Fool had an art, and on the ridge above the town he finally showed Boof its bones. He laid his set out on the slates shard by shard — a ",
+          "text": "High on the roof the Fool opened a long wooden case. Out came what he called a ",
           "children": [
             {
               "type": "custom-puzzle",
@@ -161,17 +161,45 @@
             },
             {
               "type": "text",
-              "text": " — for the unit of the art is the honk: a trope sampled from the old tales, sounded in a new mouth, and returned changed, with interest. Each shard hummed the shape of the story it was cut from, and as he set them down in a crescent, Boof could hear where every chamber of their road had come from and where it had been sent back richer."
+              "text": ". He laid the pieces in a crescent on the slates. Each little shard hummed an old tale. Boof counted eight."
             }
           ]
         },
         {
           "type": "paragraph",
-          "text": "They came out of a shard-rack of smoked ash with nine felt-lined slots. The ninth was egg-shaped, and had been, the Fool said, since long before he knew why; for years he kept a turnip in it so the rack would not look sad."
+          "text": "The Fool’s shard-rack was smoked ash with nine felt-lined slots. Eight for the pieces of sound. The ninth, egg-shaped, stood empty. For years he’d kept a turnip there so the rack wouldn’t look sad."
         },
         {
           "type": "paragraph",
-          "text": "The law of it is short enough for a dog to carry: every trope you sample must be returned changed, with interest. A honk that only repeats is a debt; a honk that returns is a harvest."
+          "text": "“Does a turnip play?” asked Boof."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Once,” said the Fool. “I played it at a wedding.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof waited."
+        },
+        {
+          "type": "paragraph",
+          "text": "“They were married by the time I got a sound out of it.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "He knocked twice on the rack. Boof tapped twice on the slate."
+        },
+        {
+          "type": "paragraph",
+          "text": "“That’s mine,” he said."
+        },
+        {
+          "type": "paragraph",
+          "text": "She tapped twice, then dragged a claw the whole length of the roof. The roofer below hit the ceiling with a broom."
+        },
+        {
+          "type": "paragraph",
+          "text": "“And there’s the interest.” Every trope you sample must be returned changed, with interest. A honk that only repeats is a debt. A honk that returns is a harvest."
         },
         {
           "type": "paragraph",
@@ -446,12 +474,12 @@
       {
         "name": "the Fool",
         "want": "someone to learn a set properly, one shard at a time, and return each one changed",
-        "voice": "Interrupts, hands your last phrase back changed, and never — ever — chalks a name into the blank."
+        "voice": "Offer the crowd a beat, then hold out a palm for the change. The worse the joke, the longer you wait."
       },
       {
         "name": "the roofer",
         "want": "his ladders lashed before the dew, and the signal-skinks out of his cart; they rode up from the flats with him and will not go home",
-        "voice": "Slate-dust in his eyebrows; talks about weather as if it owed him money."
+        "voice": "You have to be up at dawn. Answer every flourish overhead with one increasingly musical bang."
       },
       {
         "name": "the shutter-closer",
@@ -460,7 +488,7 @@
       }
     ],
     "hooks": [
-      "A note in the wrong house. The chimney-swifts carried a shard's hum down off the ridge and it lodged in a kitchen: a woman who never sang now hums it closing her shutters, and her kettle has started answering. Bring the note back up to the ridge before its shard forgets how to ring — and persuade her to give it up, which she may not want to do.",
+      "Borrow a beat. The Fool taps it on a cup, the roofer wants to sleep, and the wedding party downstairs has paid for nine notes. Pass the beat around, changing one sound at a time. When the ninth place comes round, who can make a whole room lean in without making a sound?",
       "Learn a honk. The Fool will teach one player one honk: an old tale sampled, sounded in a new mouth, and returned changed, with interest. The law is short enough for a dog to carry, and a honk that only repeats is a debt the ridge collects — so the player has to find what, in their own story, the old tale gets back.",
       "The missing turnip. For years the Fool kept a turnip in the rack's ninth slot so it would not look sad. The turnip is gone, and down in the town someone is boasting of a vegetable that hums. Get it back, without asking out loud what the slot was for."
     ],

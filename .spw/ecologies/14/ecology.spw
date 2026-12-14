@@ -52,7 +52,7 @@
 }
 
 ^"stations"[
-  s01: { title: "The Wrong Quiet" .spw: "?{kitchen_door}@boof" container: "room" $material: "frost" =lean: "boon" %words: 193 %sentences: 18 %paragraphs: 6 }
+  s01: { title: "The Wrong Quiet" .spw: "?{kitchen_door}@boof" container: "room" $material: "frost" =lean: "boon" %words: 195 %sentences: 21 %paragraphs: 9 }
   s02: { title: "The frost lane" .spw: ".[frost_lane]@boof" container: "window" $material: "frost" =lean: "boon" %words: 362 %sentences: 24 %paragraphs: 6 }
   s03: { title: "The quarter turn" .spw: "=[quarter_turn]@the_berries" container: "window" $material: "berry" =lean: "boon" %words: 92 %sentences: 7 %paragraphs: 3 }
   s04: { title: "The Hat Above the Furrow" .spw: "@{warm_furrow}@boof" container: "room" $material: "steam" =lean: "boon" %words: 397 %sentences: 32 %paragraphs: 10 }
@@ -63,27 +63,27 @@
 ]
 
 %"scale"{
-  %words: 2826
-  %sentences: 209
-  %paragraphs: 66
+  %words: 2828
+  %sentences: 212
+  %paragraphs: 69
   %rooms: 8
   %pages: 10.3
   %reading_minutes: 12.3
-  %words_per_sentence: 13.5
-  %sentences_per_paragraph: 3.2
-  %paragraphs_per_minute: 5.4
+  %words_per_sentence: 13.3
+  %sentences_per_paragraph: 3.1
+  %paragraphs_per_minute: 5.6
 }
 
 ~"flow"{
-  room_words: "193 362 92 397 250 864 525 143"
+  room_words: "195 362 92 397 250 864 525 143"
   room_shape: "▃▄▂▄▃█▅▂"
   %sentence_spread: 11.1
   %longest_sentence: 73
   %spoken_share: 0.01
   lane_pace: "2 4 4 3 6"
   %leg_cobbles: 480
-  %chars_per_cobble: 30.1
-  caption_load: "31 27 42 30 20"
+  %chars_per_cobble: 30
+  caption_load: "27 28 41 33 20"
   %caption_strain: 0.06
 }
 

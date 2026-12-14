@@ -143,7 +143,7 @@
           "the road runs through an old bloom garden gone to riot: quince over the walls, blackthorn in white flower, a moss-thick sundial",
           "early bees wait, humming, at quince buds that have not opened"
         ],
-        "hint": "a bitter banker-crusted pie a few paces down a morning road, clutching a tin lockbox that leaks warm gold light; a working dog frozen mid-stride behind; the landscape subtly rearranging itself ahead of the thief; cold audit light, one warm stolen source"
+        "hint": "knee-high view through quince blossom, a woman balancing a loaf on her hip directing a lattice-crusted emperor as he shifts a cheap gilded chair out of her way, brass tacks and raw pine visible underneath, shadow of a paper crown in flight"
       },
       "content": [
         {
@@ -200,7 +200,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Karmic momentum does not refuse a grand wish. It simply pays it out the way momentum pays everything: one coincidence at a time, minimum-viable, corrections deferred. A {{coincidence-deed}} blew against his crust. A road bent to end at his feet. A distant clerk misfiled a fortune in his name. The empire arrived. It arrived mediocre.",
+          "text": "A {{coincidence-deed}} blew against his crust. A road bent to end at his feet. A distant clerk misfiled a fortune in his name. By the time he drew breath to say “my empire,” he had one.",
           "lean": "bane",
           "slots": {
             "coincidence-deed": {
@@ -217,7 +217,11 @@
         },
         {
           "type": "paragraph",
-          "text": "It arrived in pieces. The throne came first, shed at the garden gate by a players' wagon that hit a rut at the convenient moment — a stage prop, gilt over pine. The throne smelled rented: {{rented-smell}} and other people's sitting. Banners came after, lifted off a dyer's line by an obliging gust, in colors nobody had ordered. Subjects arrived halfway through errands. One still held a loaf.",
+          "text": "It arrived second-hand."
+        },
+        {
+          "type": "paragraph",
+          "text": "It arrived in pieces. The throne came first, shed at the garden gate by a players' wagon that hit a rut at the convenient moment — a stage prop, gilt over pine. The throne smelled rented: {{rented-smell}} and other people's sitting. Banners came after, lifted off a dyer's line by an obliging gust, in colors nobody had ordered. Subjects arrived halfway through errands. One still held a loaf. A man with a pen was trying to get her to sign for the honour.",
           "slots": {
             "rented-smell": {
               "clock": "hour",
@@ -233,7 +237,15 @@
         },
         {
           "type": "paragraph",
-          "text": "Boof watched the new emperor wait for the scene to feel complete. It kept arriving. It never did."
+          "text": "“Rise,” said the emperor."
+        },
+        {
+          "type": "paragraph",
+          "text": "“I was up at four,” said the woman with the loaf. “Move your chair. You’re in my path.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "He moved it. She went by. He moved it back. Six more people were waiting."
         },
         {
           "type": "paragraph",
@@ -360,7 +372,11 @@
         },
         {
           "type": "paragraph",
-          "text": "At the edge of the new court, a woman still holding her market basket asked whether she could go home. A banner brushed her shoulder. A rehearsal moth sat on the basket handle, opening and closing the rain."
+          "text": "The woman with the loaf had made it as far as the garden gate. The road had bent again. There she was at the foot of the throne, rain opening and closing on the wings of a moth on her basket."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Your Majesty,” she said. “May I go home?”"
         },
         {
           "type": "paragraph",
@@ -504,7 +520,7 @@
       }
     ],
     "hooks": [
-      "The players want their throne back by evening, but the grant keeps returning it to the garden gate one convenient rut at a time. Find the one coincidence that would let a throne go — somebody, somewhere, who honestly needs a chair.",
+      "The rented throne is due back for a play. A neighbour needs it moved to get her bread home. The actor who rented it has an entrance in three breaths. The emperor will grant any request that lets him stay seated. Start the scene by lifting one corner.",
       "A clerk far off misfiled a fortune in the emperor’s name, and the deed it belonged to blew against his crust this morning. Carry it back to the household it was meant for before the correction reaches them the slow way, one bent coincidence at a time.",
       "The beekeeper asks the party to keep the garden shut for a week — no picking, no wishing, no shortcuts — while the flowers fill. Everyone who passes through has an excellent reason to open something now."
     ],
@@ -527,7 +543,7 @@
       },
       {
         "wonder": "rehearsal-moths",
-        "use": "Catch one gently and read tomorrow’s weather off its wings, a little smudged. The smudge always falls across the hour you most need to know."
+        "use": "Tilt the wings of a rehearsal moth towards the nearest light. One player describes the patch of tomorrow’s weather that shows through. Give the moth to someone with washing out, bread to carry or a crown made of paper. How do they spend the next five minutes?"
       }
     ],
     "bracework": {
