@@ -1,3 +1,4 @@
+import { frameDeck } from '../modules/deck-filter.mjs';
 // The almanac page: what this reader has found in the chapters, where else
 // each thing lives, and a bench for combining found things into small
 // realms (the night school's game; bracework as a toy). Everything is read
@@ -301,7 +302,7 @@ async function paintProgress(data, kept) {
     wonders: 'Wonders kept, of every wonder that lives in the chapters.',
     cards: 'Cards turned, by reading or in the lanes.',
     palettes: 'Palettes begun: a chapter read to its end, carried, or its wonders kept.',
-    lore: 'Lines the pies have let slip in Exactly One Pie; each is set beside its room on the page.',
+    lore: 'Lines the pies have let slip in The Pie Game; each is set beside its room on the page.',
     met: 'People met.',
     next: next ? `The first chapter with rooms still unread: ${chapterName(next.number)}.` : 'Every room read.'
   };
@@ -414,7 +415,7 @@ function paintDeck() {
     const kept = shelf[kind];
     if (!turned.has(kind)) {
       const silhouette = portraitFor(kind, false);
-      return el('li', { className: `deck-card is-face-down type-${card.type}` },
+      return el('li', { 'data-frame': 'panel', 'data-face': 'hidden', className: `deck-card is-face-down type-${card.type}` },
         el('p', { className: 'almanac-card-kicker' }, CARD_TYPES[card.type] || card.type),
         silhouette || el('p', { className: 'deck-card-back' }, '?'),
         el('p', { className: 'deck-card-hint' }, card.chapter ? `Somewhere from ${chapterName(card.chapter)} on` : 'Only in the lanes'),
@@ -423,15 +424,16 @@ function paintDeck() {
     const where = kept?.how === 'lanes'
       ? `Met in the lanes${kept.chapter ? `, ${chapterName(kept.chapter)}` : ''}`
       : kept?.chapter ? `Met reading ${chapterName(kept.chapter)}` : 'Met in the lanes';
-    return el('li', { className: `deck-card type-${card.type}` },
+    return el('li', { 'data-frame': 'panel', 'data-face': 'turned', className: `deck-card type-${card.type}` },
       el('p', { className: 'almanac-card-kicker' }, CARD_TYPES[card.type] || card.type),
       portraitFor(kind, true),
       el('h3', {}, card.name),
       el('p', {}, card.story),
-      el('p', { className: 'deck-card-lanes' }, card.lanes),
+      el('details', { className: 'deck-card-lanes' }, el('summary', {}, 'In the lanes'), card.lanes),
       el('p', { className: 'almanac-card-first' }, `${where}${kept?.first ? ` · ${kept.first}` : ''}`),
       deckLikeness(kind));
   }));
+  frameDeck($('[data-deck]'), 'Filter the almanac deck');
 }
 
 /* Each shelf shows the studies of its sigil from the seed atlas, and links into it. */

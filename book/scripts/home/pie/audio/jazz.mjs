@@ -8,7 +8,7 @@
  */
 
 import { motifMemoryPlan } from '../../../modules/audio-model.mjs';
-import { FALLS, RAISES, LEVEL_CELLS, chapterArcPlan, foreshadowPlan, debtPc } from './harmony.mjs';
+import { FALLS, RAISES, LEVEL_CELLS, SHELF_ENTRY, chapterArcPlan, foreshadowPlan, debtPc } from './harmony.mjs';
 
 const clamp = (/** @type {number} */ v, /** @type {number} */ lo, /** @type {number} */ hi) => Math.min(hi, Math.max(lo, v));
 
@@ -30,7 +30,8 @@ export const JAZZ_STYLES = Object.freeze({
 /** @type {Readonly<Record<string, string>>} */
 export const JAZZ_LEANS = Object.freeze({
   boon: 'lydian_court', bane: 'bebop_bite', bone: 'open_quartal',
-  lag: 'poised_69', lit: 'lydian_court', unkept: 'enclosure', echoes: 'poised_69', honk: 'bebop_bite', true_aim: 'enclosure', settle: 'open_quartal', glimpse: 'lydian_court',
+  bonk: 'bebop_bite', honk: 'lydian_court',
+  lag: 'poised_69', lit: 'lydian_court', unkept: 'enclosure', echoes: 'poised_69', true_aim: 'enclosure', settle: 'open_quartal', glimpse: 'lydian_court',
   hop_clear: 'enclosure', apex: 'poised_69', mime_glass: 'altered_dominant', pierce: 'bebop_bite', shield_hold: 'open_quartal', frill_catch: 'poised_69', unkept_pass: 'enclosure', bank_score: 'altered_dominant',
   genie: 'lydian_court', clerk: 'bebop_bite', bonewap: 'open_quartal', boof: 'poised_69',
   seed: 'poised_69', hint: 'enclosure', named: 'lydian_court', turned: 'backdoor_cadence', paid: 'upper_structure',
@@ -247,11 +248,11 @@ export function jazzPhrasePlan({ progress = 0, wobble = 0, combo = 0, richness =
   const owed = foreshadow ? foreshadowPlan(foreshadow, { chapter: ch || 1, appearances: foreshadowChapters, movement: arc.movement }) : null;
   const motivated = Boolean(motivation && (JAZZ_LEANS[motivation] || customLeans.has(motivation)));
   const clock = !ch;
-  const debtBite = Boolean(owed?.turned || presence === 'bane' || (motivated && (jazzStyleFor(motivation) === 'bebop_bite' || jazzStyleFor(motivation) === 'altered_dominant')));
+  const debtBite = Boolean(owed?.turned || presence === 'bane' || presence === 'bonk' || (motivated && (jazzStyleFor(motivation) === 'bebop_bite' || jazzStyleFor(motivation) === 'altered_dominant')));
   let style = motivated
     ? jazzStyleFor(motivation)
-    : (presence === 'boon' || presence === 'bane' || presence === 'bone')
-      ? jazzStyleFor(presence)
+    : SHELF_ENTRY[presence]
+      ? jazzStyleFor(SHELF_ENTRY[presence].enters)
       : tropeStage && (JAZZ_LEANS[tropeStage] || customLeans.has(tropeStage))
         ? jazzStyleFor(tropeStage)
         : wc >= 3 && !ch

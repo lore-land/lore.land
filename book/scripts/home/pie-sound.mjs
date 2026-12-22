@@ -11,6 +11,7 @@
  */
 
 import { createSoundtrack } from './pie/audio/soundtrack.mjs';
+import { balanceCue } from './pie/audio/balance.mjs';
 import { createMixer, STEMS } from './pie/audio/mixer.mjs';
 import { acousticEffectPlan, acousticPositionPlan, motifMemoryPlan } from '../modules/audio-model.mjs';
 import { soften, takeSense } from './pie/tune/personality.mjs';
@@ -732,25 +733,33 @@ function sayRoom() {
   } catch { /* room opens all the same */ }
 }
 
-const tilt = { a: null, b: null, out: null, pan: null, level: 0, said: 0, timer: 0 };
-const TILT_FROM = 0.62;
+const tilt = { a: null, b: null, out: null, pan: null, level: 0, dir: 0, edge: false, said: 0, timer: 0 };
 
 function stopTilt() {
   if (!tilt.out) return;
   if (tilt.level > 0 && audio.currentTime - tilt.said < 3) { tilt.timer = setTimeout(stopTilt, 3000); return; }
   tilt.level = 0;
+  tilt.edge = false;
   [tilt.a, tilt.b].forEach((osc) => { try { osc.stop(); } catch { /* already still */ } });
   tilt.out.disconnect();
   tilt.out = null;
 }
 
-export function setSoundTilt(wobble = 0, dir = 0) {
+export function setSoundTilt(wobble = 0, dir = 0, edge = false) {
   try {
     if (!audio || audio.state !== 'running') return;
-    const w = clamp((wobble - TILT_FROM) / (1 - TILT_FROM), 0, 1);
+    const cue = balanceCue(wobble, dir, edge);
+    const w = cue.pressure;
     if (!w && !tilt.level) return;
     const now = audio.currentTime;
-    if (Math.abs(w - tilt.level) < 0.04 && w > 0 && now - tilt.said < 0.2) return;
+    if (dir === tilt.dir && edge === tilt.edge && Math.abs(w - tilt.level) < 0.04 && w > 0 && now - tilt.said < 0.2) return;
+    if (cue.notes.length && (!tilt.edge || tilt.dir !== dir)) {
+      ensureBus().mixer.signal();
+      const voice = kit(outlet(0, { role: 'cue', air: 0.06 }), now + 0.005, cue.pan);
+      cue.notes.forEach((semi, i) => voice.tone('sine', hz(semi), 0, 0.13, 0.045, i * 0.09, { attack: 0.006, cents: 0 }));
+    }
+    tilt.dir = dir;
+    tilt.edge = edge;
     tilt.said = now;
     if (!tilt.out) {
       const b = ensureBus().mixer.channels.signals;
@@ -776,11 +785,11 @@ export function setSoundTilt(wobble = 0, dir = 0) {
     }
     const f = hz(-5) * 2 ** ((70 * w) / 1200);
     tilt.a.frequency.setTargetAtTime(f, now, 0.12);
-    tilt.b.frequency.setTargetAtTime(f + 1.5 + 5.5 * w, now, 0.12);
+    tilt.b.frequency.setTargetAtTime(f + cue.beats, now, 0.08);
     holdAt(tilt.out.gain, now);
-    tilt.out.gain.setTargetAtTime(w ? 0.004 + 0.022 * w ** 1.5 : 0.0001, now, w > tilt.level ? 0.08 : 0.25);
-    tilt.out.gain.setTargetAtTime(0.0001, now + 0.6, 0.2);
-    tilt.pan?.pan.setTargetAtTime(clamp(dir, -1, 1) * 0.3, now, 0.15);
+    tilt.out.gain.setTargetAtTime(cue.gain, now, w > tilt.level ? 0.06 : 0.04);
+    tilt.out.gain.setTargetAtTime(0, now + 0.6, 0.2);
+    tilt.pan?.pan.setTargetAtTime(cue.pan, now, 0.035);
     tilt.level = w;
     clearTimeout(tilt.timer);
     tilt.timer = setTimeout(stopTilt, 4000);

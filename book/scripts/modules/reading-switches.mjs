@@ -33,6 +33,12 @@ const ENGAGED_AFTER = 3;
 
 export const SWITCHES = Object.freeze([
   {
+    id: 'fire-utility', attribute: 'data-switch-fire-utility', stage: 'trial', layer: 'reader', label: 'Rewrite the fire bill',
+    hint: 'On the front page, change a phrase and pass your version of Starlock’s story to another reader.',
+    effect: { on: 'The four forms share your edits.', off: 'Read all four forms in their original wording.' },
+    defaults: { returning: 'on', new: 'on' }
+  },
+  {
     id: 'return-notes', attribute: 'data-switch-return-notes', stage: 'stable', layer: 'reader', label: 'Notes on what changed',
     hint: 'When you come back after a new release, a short card says what is new.',
     effect: { on: 'Next release, a card says what changed.', off: 'No card next release; the notes still live on your desk (Scriptorium, What changed).' },

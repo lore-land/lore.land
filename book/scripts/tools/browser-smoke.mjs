@@ -78,6 +78,94 @@ async function setupAt(page, id) {
 
 /** @type {[string, (page: Page) => Promise<void>][]} */
 const SCENARIOS = [
+  ['solstice: copy a bill, change its form, then revisit a finished watch', async (page) => {
+    await page.setViewport(390, 844, { mobile: true });
+    await page.goto('/');
+    await page.waitFor("document.querySelector('.winter-forms [aria-current]')");
+    const href = await page.ev(`(() => {
+      document.querySelector('[data-open=notice]').click();
+      const buttons = document.querySelectorAll('.winter-line button');
+      buttons[0].click(); buttons[2].click();
+      document.querySelector('[data-open=rumor]').click();
+      return location.pathname + location.search + location.hash;
+    })()`);
+    await page.goto('/charm/');
+    await page.goto(href);
+    await page.waitFor("document.querySelector('#rumor:not([hidden]) [data-hearsay]')?.textContent.includes('The clerk owes the dragon one wish.')");
+    const result = await page.ev(`(() => {
+      document.querySelector('[data-open=notice]').click();
+      document.querySelector('[data-undo]').click();
+      const input = document.querySelector('.drip-loop input');
+      input.value = 'My private caption'; input.dispatchEvent(new Event('input'));
+      document.querySelector('[data-order]').click();
+      document.querySelector('[data-start]').click();
+      const link = document.querySelector('[data-watch] input').value;
+      return [document.querySelector('[data-count]').textContent, link, location.href, document.body.scrollWidth <= innerWidth];
+    })()`);
+    if (result[0] !== 'Copy 2' || !result[1].includes('watch=') || result[2].includes('private') || !result[3]) throw new Error(JSON.stringify(result));
+    await page.goto('/?watch=glommbgo.1700000000000#night-watch');
+    await page.waitFor("document.querySelectorAll('[data-watch] li').length === 8");
+    if (!await page.ev("document.querySelector('[data-watch] [role=status]').textContent.includes('Dawn')")) throw new Error('Missed dawn');
+  }],
+  ['solstice: a mantel, a shell and a shift each leave a different next move', async (page) => {
+    await page.setViewport(390, 844, { mobile: true });
+    await page.goto('/#hearth');
+    await page.waitFor("!document.querySelector('#hearth .hearth-choices').hidden");
+    const seat = await page.ev(`(() => {
+      const before = document.querySelector('#hearth').dataset.boon || '';
+      document.querySelector('[data-offer=crumb]').click();
+      const hearth = document.querySelector('#hearth');
+      return [before, hearth.dataset.boon, document.querySelector('[data-laid]').textContent, document.querySelector('[data-gift] [data-furrow]').href, location.search];
+    })()`);
+    if (seat[0] || seat[1] !== 'crumb' || !seat[2].includes('crumb') || !seat[3].includes('genre=boon:2,bone:1') || !seat[4].includes('boon=crumb')) throw new Error(JSON.stringify(seat));
+    await page.ev(`document.querySelector('[data-shift]').click()`);
+    await page.waitFor("location.hash === '#night-watch' && location.search.includes('plan=mmogozgo')");
+    if (!await page.ev("document.querySelector('[data-clause]').textContent.toLowerCase().startsWith('connect')")) throw new Error('The shift did not read as a sentence');
+    await page.goto('/#nursery');
+    await page.waitFor("document.querySelector('#nursery .nest-care:not([hidden])')");
+    const sitting = await page.ev(`(() => {
+      const open = document.querySelector('#nursery .nest-plates').hasAttribute('data-shell');
+      document.querySelectorAll('#nursery .nest-plates button')[2].click();
+      document.querySelectorAll('#nursery .nest-voices button')[0].click();
+      const name = document.querySelector('#nursery input');
+      name.value = 'Private mark';
+      name.dispatchEvent(new Event('input'));
+      return [open, document.querySelector('#nursery .nest-plates').dataset.shell, document.querySelector('#nursery [data-furrow]').textContent, location.href.includes('Private'), location.search];
+    })()`);
+    if (sitting[0] || sitting[1] !== '2' || !sitting[2].includes('frame') || sitting[3] || !sitting[4].includes('nest=20')) throw new Error(JSON.stringify(sitting));
+  }],
+  ['solstice: a chapter reads as a pocket a track might borrow', async (page) => {
+    await page.setViewport(390, 844, { mobile: true });
+    await page.goto('/#pocket-note');
+    await page.waitFor("document.querySelector('#pocket-note [data-note]').value.includes('96 beats')");
+    const card = await page.ev(`(() => {
+      const root = document.querySelector('#pocket-note');
+      root.open = true;
+      const chapter = root.querySelector('[data-chapter]');
+      const note = root.querySelector('[data-note]');
+      chapter.value = '9';
+      chapter.dispatchEvent(new Event('change'));
+      const moved = note.value.includes('112 beats') && root.querySelector('[data-summary]').textContent.includes('a fifth');
+      note.value = note.value + '\\nPrivate line';
+      note.dispatchEvent(new Event('input'));
+      chapter.value = '1';
+      chapter.dispatchEvent(new Event('change'));
+      return [moved, note.value.includes('Private line'), root.querySelector('[data-replace]').hidden, location.href.includes('Private')];
+    })()`);
+    if (!card[0] || !card[1] || card[2] || card[3]) throw new Error(JSON.stringify(card));
+  }],
+  ['both decks: filtering preserves face-down cards on a narrow shelf', async (page) => {
+    await page.setViewport(375, 800, { mobile: true });
+    for (const route of ['/almanac/#cards', '/pie/#pie-deck']) {
+      await page.goto(route);
+      await page.waitFor("document.querySelector('[data-deck-filter]')");
+      const sizes = await page.ev(`['turned','hidden','all'].map(value => {
+        document.querySelector('[data-deck-filter] button[value='+value+']').click();
+        return [...document.querySelectorAll('[data-face]')].filter(el => el.getClientRects().length).length;
+      })`);
+      if (!sizes[2] || sizes[0] + sizes[1] !== sizes[2]) throw new Error(route + ' ' + sizes);
+    }
+  }],
   ['host mode opens a shared reading, shows choices and turns off across pages', async (page) => {
     await seed(page, {});
     await page.setViewport(390, 820, { mobile: true });
@@ -955,6 +1043,18 @@ const SCENARIOS = [
     })()`);
     if (forms.length !== 8 || forms[0] !== 'The original phrase' || !forms[7].includes('guiding note')) throw new Error(`chapter tune did not explain its development: ${JSON.stringify(forms)}`);
   }],
+  ['setup menu names what the open chapter is for', async (page) => {
+    await page.setViewport(390, 800, { mobile: true });
+    await page.goto('/pie/');
+    await page.waitFor(`document.querySelector('[data-pie-setup-toggle]')`);
+    await page.ev(`document.querySelector('[data-pie-setup-toggle]').click()`);
+    await page.waitFor(`document.querySelector('.pie-setup-chapter-says')?.textContent.includes('sit')`);
+    const said = await page.ev(`(() => {
+      document.querySelector('.pie-setup-chapter[data-chapter=room]').click();
+      return document.querySelector('.pie-setup-chapter-says').textContent;
+    })()`);
+    if (!said.includes('looks and sounds')) throw new Error(said);
+  }],
   ['sounds are chosen by ear and written on the board line: a feel, a WAP, a step and a warning', async (page) => {
     await page.setViewport(1200, 900);
     await seed(page, { 'lore.pie.v1': { ...PLAYER, sound: true } });
@@ -1433,6 +1533,19 @@ const SCENARIOS = [
     // Tipped again while the edge is cooling: it spills at once.
     await page.ev(`(() => { const r = __pieTest.run; r.hurtT = 0; r.wobble = 1.05; })()`);
     await page.waitFor(`__pieTest.state !== 'running'`, { timeoutMs: 3000 });
+    // Tapping the correct half above the carrier must catch, even when a tap normally throws.
+    await begin();
+    const tapped = await page.ev(`(() => {
+      const canvas = document.querySelector('[data-pie-game] canvas');
+      const box = canvas.getBoundingClientRect();
+      const r = __pieTest.run;
+      const count = r.slices.length;
+      for (const name of ['pointerdown','pointerup']) canvas.dispatchEvent(new PointerEvent(name, {
+        pointerType: 'touch', clientX: box.left + box.width * .85, clientY: box.top + box.height * .25, bubbles: true
+      }));
+      return !r.teeter && r.lane === 3 && r.edgeCool > 0 && r.slices.length === count;
+    })()`);
+    if (!tapped) throw new Error('a touch at the edge missed the catch or threw a slice');
     // A step the wrong way at the edge spills it.
     await begin();
     await page.ev(`(() => { __pieTest.run.moveT = 1; document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true })); })()`);
@@ -1787,12 +1900,12 @@ const SCENARIOS = [
         const pages = await caches.open('lore-pages-v1');
         const kept = (title) => new Response('<title>' + title + ' · Lore.Land</title>', { headers: { 'content-type': 'text/html' } });
         await pages.put('/book/chapter/01/', kept('The Maps That Look Away'));
-        await pages.put('/pie/', kept('Exactly One Pie'));
+        await pages.put('/pie/', kept('The Pie Game'));
       })()`);
       await page.goto('/book/pwa/offline.html');
       await page.waitFor(`!document.getElementById('rooms').hidden`);
       const shelf = await page.ev(`({ chapters: document.getElementById('shelf').textContent, rooms: document.getElementById('rooms').textContent })`);
-      if (!shelf.chapters.includes('The Maps That Look Away') || !shelf.rooms.includes('Exactly One Pie')) throw new Error(`the offline shelf missed a kept page: ${JSON.stringify(shelf)}`);
+      if (!shelf.chapters.includes('The Maps That Look Away') || !shelf.rooms.includes('The Pie Game')) throw new Error(`the offline shelf missed a kept page: ${JSON.stringify(shelf)}`);
     } finally {
       await page.ev(`(async () => { for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); for (const k of await caches.keys()) await caches.delete(k); })()`);
     }

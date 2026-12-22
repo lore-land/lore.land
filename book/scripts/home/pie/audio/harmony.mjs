@@ -346,6 +346,18 @@ export const FIELD_PITCH_SEMITONES = Object.freeze({
 /** Generator-2 doubling walk through GF(13)*: chromatic order 0..11. */
 export const FIELD_DOUBLING_WALK = Object.freeze([1, 2, 4, 8, 3, 6, 12, 11, 9, 5, 10, 7]);
 
+/** How a shelf enters the harmony. Bonk uses bane's semitone and honk uses
+ * boon's colour. Neither is a key of its own.
+ * @type {Readonly<Record<string, { enters: string, semi: number }>>}
+ */
+export const SHELF_ENTRY = Object.freeze({
+  boon: Object.freeze({ enters: 'boon', semi: 2 }),
+  bane: Object.freeze({ enters: 'bane', semi: 1 }),
+  bone: Object.freeze({ enters: 'bone', semi: 7 }),
+  bonk: Object.freeze({ enters: 'bane', semi: 1 }),
+  honk: Object.freeze({ enters: 'boon', semi: 2 })
+});
+
 /** Cosets of the cube roots of unity {1, 3, 9} — four augmented triads (boon, bane, bone). */
 export const FIELD_TRIADS = Object.freeze([
   Object.freeze([1, 3, 9]),
@@ -478,6 +490,7 @@ export function harmonicBridgePlan(chapter = 1) {
     rootHz,
     pulseBpm,
     field,
+    shelfEntry: SHELF_ENTRY,
     commaCents: Number((1200 * Math.log2(commaRatio)).toFixed(2)),
     convergents: Object.freeze([
       { label: '1/2', ratio: 2 ** (1 / 2), cents: 600 },

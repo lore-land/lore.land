@@ -1232,9 +1232,18 @@ export function initPieSetup({
       });
       chapters.append(b);
     });
+    const chapterSays = nodeOf('p', 'pie-setup-chapter-says');
+    chapterSays.setAttribute('aria-live', 'polite');
     const paintTabs = (chapterId) => {
-      chapters.querySelectorAll('[data-chapter]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.chapter === chapterId ? 'true' : 'false'));
-      tabsRow.setAttribute('aria-label', `${SETUP_CHAPTERS.find(([cid]) => cid === chapterId)?.[1] || 'Setup'}: sections`);
+      const chapter = SETUP_CHAPTERS.find(([cid]) => cid === chapterId);
+      chapterSays.textContent = chapter?.[2] || '';
+      chapters.querySelectorAll('[data-chapter]').forEach((b) => {
+        const on = b.dataset.chapter === chapterId;
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        const changed = b.classList.contains('is-custom') ? ' Something in it is changed.' : '';
+        b.setAttribute('aria-label', `${b.textContent}: ${b.title}.${changed}`);
+      });
+      tabsRow.setAttribute('aria-label', `${chapter?.[1] || 'Setup'}: sections`);
       tabsRow.replaceChildren(...SECTIONS.filter((section) => section.chapter === chapterId).map((section) => {
         const t = nodeOf('button', 'pie-setup-tab');
         t.type = 'button';
@@ -1366,7 +1375,7 @@ export function initPieSetup({
     handle.addEventListener('pointerup', letGo);
     handle.addEventListener('pointercancel', letGo);
     const nav = nodeOf('div', 'pie-setup-nav');
-    nav.append(chapters, tabsRow);
+    nav.append(chapters, chapterSays, tabsRow);
     let genreNow = {};
     try { genreNow = JSON.parse(localStorage.getItem('lore.nook.v1') || 'null')?.genre || {}; } catch { genreNow = {}; }
     const narrative = narrativeBoardSummary({

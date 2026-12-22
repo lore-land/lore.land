@@ -1,3 +1,4 @@
+import { frameDeck } from '../../../modules/deck-filter.mjs';
 /**
  * pie/ui/cards.mjs — sprite legend previews, pie lore shelf, almanac/QA cards,
  * live card reveal queue, Ask mode inspection & canvas tags, and start card modes
@@ -432,6 +433,7 @@ export function initPieCards({
         const reveal = compact ? null : readTropeStage(trope);
         if (!reveal) return [p];
         const stage = nodeOf('div', 'pie-trope-stage');
+        stage.dataset.frame = 'nook';
         const steps = nodeOf('ol', 'pie-trope-steps');
         steps.setAttribute('aria-label', 'Trope development');
         tropeStages.forEach((name, i) => {
@@ -693,8 +695,9 @@ export function initPieCards({
     if (lede) lede.textContent = `${turned} of ${kinds.length} cards turned${qaAll ? ' · QA view: every card face-up' : ''}. ${record.qa.length ? `${record.qa.length} QA note${record.qa.length === 1 ? '' : 's'} kept in this browser.` : ''}`;
     if (!body) return;
     const grid = nodeOf('ul', 'pie-deck-grid');
-    kinds.forEach((kind) => {
+    kinds.sort((a, b) => Number(isTurned(b)) - Number(isTurned(a))).forEach((kind) => {
       const li = nodeOf('li', 'pie-deck-slot');
+      li.dataset.face = qaAll || isTurned(kind) ? 'turned' : 'hidden';
       if (qaAll || isTurned(kind)) li.append(renderCard(kind, { compact: true }));
       else {
         const back = nodeOf('div', `pie-cardback type-${CARDS[kind].type}`);
@@ -707,7 +710,9 @@ export function initPieCards({
     copyAll.type = 'button';
     const status = nodeOf('p', 'pie-deck-status');
     copyAll.addEventListener('click', () => copyText(record.qa.length ? record.qa.map((n) => qaNote(n.kind, n.feel, n.moment)).join('\n\n') : '# no QA notes yet', status));
-    body.replaceChildren(grid, nodeOf('p', 'pie-deck-actions'), status);
+    const previous = body.querySelector('[data-deck-filter]');
+    body.replaceChildren(...(previous ? [previous] : []), grid, nodeOf('p', 'pie-deck-actions'), status);
+    frameDeck(grid, 'Filter the game deck');
     body.querySelector('.pie-deck-actions').append(copyAll);
   }
 

@@ -346,6 +346,7 @@ export function initSetupTabs({
       const named = !staged || reach.index >= 2;
       const li = nodeOf('li', '');
       const fold = nodeOf('details', `pie-setup-trope${crossed ? '' : ' is-unmet'}${followed === trope.id ? ' is-followed' : ''}`);
+      fold.dataset.frame = 'panel';
       fold.dataset.trope = trope.id;
       fold.open = followed === trope.id;
       const head = nodeOf('summary', '');
@@ -359,6 +360,7 @@ export function initSetupTabs({
       dots.setAttribute('aria-label', `Reached: ${reach.stage}`);
       dots.title = `Reached: ${reach.stage}`;
       STAGES.forEach((_, i) => dots.append(nodeOf('i', i <= reach.index && crossed ? 'is-reached' : '')));
+      dots.append(nodeOf('small', '', crossed ? reach.stage : 'Unmet'));
       head.append(nodeOf('span', 'pie-setup-trope-sigil', trope.sigil || '·'), name, dots);
       const body = nodeOf('div', 'pie-setup-trope-body');
       if (named) body.append(nodeOf('p', '', trope.statement));
@@ -376,6 +378,7 @@ export function initSetupTabs({
         body.append(kinds);
       }
       const foot = nodeOf('div', 'pie-setup-trope-foot');
+      foot.dataset.frame = 'nook';
       const canFollow = (trope.faces?.lanes?.kinds || []).some((kind) => !kind.startsWith('carrier-'));
       if (canFollow) {
         const follow = nodeOf('button', 'pie-setup-follow', followed === trope.id ? 'Following' : 'Follow it');

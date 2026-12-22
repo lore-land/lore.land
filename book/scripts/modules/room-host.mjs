@@ -197,7 +197,10 @@ export function initRoomHost() {
     }
     const field = document.getElementById('boofs-map');
     const bounds = field?.getBoundingClientRect();
-    if (field && bounds.top < innerHeight * 0.65 && bounds.bottom > innerHeight * 0.35) {
+    // A host can reopen the poll before the long home page finishes
+    // scrolling to the map. Prefer its real trails as soon as they exist.
+    if (field && (location.hash === '#boofs-map' ||
+      (bounds.top < innerHeight * 0.65 && bounds.bottom > innerHeight * 0.35))) {
       const paths = [...field.querySelectorAll('.boof-map-walk')].slice(0, 3);
       if (paths.length) {
         const walks = paths.map(path => ({

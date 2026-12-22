@@ -47,7 +47,7 @@
   ],
   "shortcuts": [
     {
-      "name": "Exactly One Pie: carry the book",
+      "name": "The Pie Game: carry the book",
       "short_name": "Play",
       "url": "/pie/?source=pwa-shortcut",
       "description": "The small game that carries the whole book, chapter by chapter.",
@@ -144,7 +144,7 @@
       "sizes": "1400x736",
       "type": "image/webp",
       "form_factor": "wide",
-      "label": "Exactly One Pie: the book flows past the cabinet, the side of the lane and the caption beside it."
+      "label": "The Pie Game: the book flows past the cabinet, the side of the lane and the caption beside it."
     },
     {
       "src": "/book/pwa/screenshots/reader-wide.webp",

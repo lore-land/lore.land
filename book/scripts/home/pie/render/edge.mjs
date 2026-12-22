@@ -95,7 +95,7 @@ export function drawEdge(ctx, run, { colors, mix, W, H, board, reduced, maxTeete
   ctx.lineWidth = 3;
   ctx.strokeStyle = colors.paper;
   const labelX = Math.max(68, Math.min(W - 68, run.x));
-  const label = side > 0 ? 'STEP RIGHT →' : '← STEP LEFT';
+  const label = side > 0 ? 'STEP/TAP RIGHT →' : '← STEP/TAP LEFT';
   ctx.strokeText(label, labelX, run.y - 66);
   ctx.fillStyle = mix(colors.hearth, colors.ink, 0.35);
   ctx.fillText(label, labelX, run.y - 66);

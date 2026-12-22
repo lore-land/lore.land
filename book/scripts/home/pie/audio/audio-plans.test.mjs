@@ -2,8 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-import { colourPlan, LEVEL_CELLS, harmonicBridgePlan, chapterArcPlan, chapterCadencePlan, FIELD_PITCH_SEMITONES, FIELD_DOUBLING_WALK, FIELD_TRIADS, FIELD_QUARTETS, fieldChapterPlan, callAnswerTimingPlan } from './harmony.mjs';
+import { colourPlan, LEVEL_CELLS, harmonicBridgePlan, chapterArcPlan, chapterCadencePlan, FIELD_PITCH_SEMITONES, FIELD_DOUBLING_WALK, FIELD_TRIADS, FIELD_QUARTETS, SHELF_ENTRY, fieldChapterPlan, callAnswerTimingPlan } from './harmony.mjs';
 import { jazzStyleFor, registerJazzStyle, registerJazzLean, jazzPhrasePlan, compVoicingPlan, walkingBassPlan } from './jazz.mjs';
+import { pitchName, pocketNote } from './pocket-note.mjs';
 import { composePhraseVariation, themeFlourishPlan, characterArcPlan, temporalThemePlan, tropeChallengePlan, piApproximationPlan, characterCounterpointPlan, chapterIncipitPlan, callbackCuePlan, responseGrammarPlan, companionAcousticPlan, carrierRhythmSignature, rainCheckPlan } from './story-plans.mjs';
 import { setSoundConfig, setSoundFeel, setSoundPlace } from '../../pie-sound.mjs';
 import { roomPlan, shelfColorParams, stingPlan, ambiencePlan, materialPlan } from './scored-plans.mjs';
@@ -21,6 +22,43 @@ test('harmonicBridgePlan maps chapters onto the mod-13 ring and Pythagorean comm
   assert.equal(ch14.octaveTwin, 1);
   assert.ok(ch1.commaCents > 23 && ch1.commaCents < 24);
   assert.match(ch1.earSpell, /^\^ear\{/);
+  assert.equal(ch1.shelfEntry.bonk.semi, SHELF_ENTRY.bane.semi);
+  assert.equal(ch1.shelfEntry.honk.semi, SHELF_ENTRY.boon.semi);
+  assert.equal(ch1.shelfEntry.bonk.enters, 'bane');
+  assert.equal(ch1.shelfEntry.honk.enters, 'boon');
+  assert.equal(ch1.shelfEntry.bone.semi, 7);
+});
+
+test('a pocket note borrows the pulse and the nearest note, and leaves the bar grid out', () => {
+  assert.equal(pitchName(293.66), 'D');
+  assert.equal(pitchName(392), 'G');
+  const bone = pocketNote({ chapter: 1, shelf: 'bone' });
+  assert.match(bone.note, /Chapter 01/);
+  assert.match(bone.note, /96 beats in a minute, near D/);
+  assert.match(bone.note, /Bone keeps a fifth/);
+  assert.match(bone.note, /marimba/);
+  assert.match(bone.note, /Opening, then rising/);
+  assert.match(bone.note, /Nothing brought in/);
+  assert.doesNotMatch(bone.note, /Suno|\[Verse\]|\[Chorus\]|BPM/);
+  const sung = pocketNote({ chapter: 9, shelf: 'honk', lines: 'Private line' });
+  assert.match(sung.note, /112 beats in a minute, near G/);
+  assert.match(sung.note, /answers late/);
+  assert.match(sung.note, /Private line/);
+  assert.match(sung.note, /not part of the tune/);
+  assert.match(pocketNote({ chapter: 7, shelf: 'boon' }).note, /The cell swings/);
+  assert.match(pocketNote({ chapter: 99, shelf: 'nope' }).note, /96 beats in a minute/);
+  assert.match(pocketNote({ chapter: 99, shelf: 'nope' }).note, /Bone keeps a fifth/);
+});
+
+test('bonk and honk enter bane and boon instead of keeping styles of their own', () => {
+  assert.equal(jazzStyleFor('bonk'), jazzStyleFor('bane'));
+  assert.equal(jazzStyleFor('honk'), jazzStyleFor('boon'));
+  const room = { chapter: 3, progress: 0.3, richness: 0.4 };
+  assert.equal(jazzPhrasePlan({ ...room, presence: 'bonk' }).style, 'bebop_bite');
+  assert.equal(jazzPhrasePlan({ ...room, presence: 'honk' }).style, 'lydian_court');
+  assert.equal(jazzPhrasePlan({ ...room, presence: 'bone' }).style, 'open_quartal');
+  assert.equal(jazzPhrasePlan({ chapter: 15, progress: 0.3, presence: 'bonk' }).style, 'bebop_bite');
+  assert.equal(jazzPhrasePlan({ chapter: 15, progress: 0.3, presence: 'honk' }).style, 'lydian_court');
 });
 
 test('custom jazz style and lean registries resolve through jazzPhrasePlan without mutating defaults', () => {

@@ -5,8 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="text-scale" content="scale">
-  <title>Lore.Land — Wonder, Pies, and a Warm Furrow</title>
-  <meta name="description" content="Two complete books of thirteen chambers to read slowly, alone or aloud: a working dog, a warm egg with a wish inside, and a hat that rests on nothing.">
+  <title>Lore.Land — The Fire Utility</title>
+  <meta name="description" content="Starlock, the town, ordered a dragon. Starlock, the person, ordered a pie. Read a solstice tale, rewrite the bill and pass it on.">
   <meta name="theme-color" content="#f3ede1">
   <meta name="author" content="Spwashi">
   <link rel="canonical" href="https://lore.land/">
@@ -16,18 +16,18 @@
   <link rel="apple-touch-icon" href="/book/pwa/icons/apple-touch-icon.png">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Lore.Land — A Living Serial">
+  <meta property="og:title" content="Lore.Land — The Fire Utility">
   <meta property="og:description"
-    content="Lore.Land spans two complete books of thirteen chambers. In Book One a working dog digs a warm egg out of a frozen field and carries the wish inside it. Book Two begins on a Thursday the whole week forgot and walks thirteen chambers to the Feast of the Uneven Slice.">
+    content="Starlock, the town, ordered a dragon. Starlock, the person, ordered a pie. Read a solstice tale, rewrite the bill and pass it on.">
   <meta property="og:url" content="https://lore.land/">
   <meta property="og:image" content="https://lore.land/book/images/covers/lore-land-cover-v2-og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="628">
   <meta property="og:image:alt" content="LORE . LAND in gold capitals over a dark teal lake at night; a bare sapling stands on a small island beneath a gold seed-bud sigil.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Lore.Land — A Living Serial">
+  <meta name="twitter:title" content="Lore.Land — The Fire Utility">
   <meta name="twitter:description"
-    content="Lore.Land spans two complete books of thirteen chambers. In Book One a working dog digs a warm egg out of a frozen field and carries the wish inside it. Book Two begins on a Thursday the whole week forgot and walks thirteen chambers to the Feast of the Uneven Slice.">
+    content="Starlock, the town, ordered a dragon. Starlock, the person, ordered a pie. Read a solstice tale, rewrite the bill and pass it on.">
   <meta name="twitter:image" content="https://lore.land/book/images/covers/lore-land-cover-v2-og.jpg">
 
   <script type="application/ld+json">
@@ -105,32 +105,333 @@
   <script defer type="module" src="/book/scripts/home/readable.mjs?v=2026_09_27.C"></script>
   <script defer type="module" src="/book/scripts/modules/featured.mjs?v=2026_11_09.I"></script>
   <script defer type="module" src="/book/scripts/modules/panel-art.mjs?v=2026_12_04.I"></script>
+  <link rel="stylesheet" href="/book/styles/home/solstice.css?v=2026_12_04.I">
+  <script type="module" src="/book/scripts/home/solstice.mjs?v=2026_12_04.I"></script>
 </head>
 
 <body data-surface="monument" data-climate="dawn" data-theme="paper" data-wonder="rich" data-lighting="raking">
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <header class="hub-topbar">
-      <a class="hub-mark" href="/" aria-current="page">Lore.Land</a>
-      <nav class="hub-nav" aria-label="Primary">
-        <a href="/book/chapter/01/">Read</a>
-        <a href="#chambers">Chapters</a>
-        <a href="/pie/">Play</a>
-        <a href="/almanac/">Almanac</a>
-        <a href="/scriptorium/">Scriptorium</a>
-        <a href="/folios/">Folios</a>
-        <a href="/zine/">Broadside</a>
-        <a href="/world/civic-magic.html">The world</a>
-      </nav>
-      <a class="bindery-mark" href="#bindery" title="How your copy is bound"><span class="bindery-mark-lede">Bound in</span> <span class="bindery-mark-words">rag</span></a>
+  <header class="hub-topbar winter-bar">
+    <a class="hub-mark" href="/" aria-current="page">
+      <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor">
+        <circle cx="24" cy="24" r="15.5"/><circle cx="24" cy="24" r="19" stroke-dasharray="1 4"/>
+        <path d="M24 1 27 18 40 8 30 21 47 24 30 27 40 40 27 30 24 47 21 30 8 40 18 27 1 24 18 21 8 8 21 18Z" fill="currentColor"/>
+        <path d="m24 15 4 9-4 9-4-9Z" fill="#0b2036"/>
+      </svg>Lore.Land
+    </a>
+    <nav class="hub-nav" aria-label="Primary">
+      <a href="#books">The Books</a>
+      <a href="/almanac/">Almanac</a>
+      <a href="/scriptorium/">Scriptorium</a>
+      <a href="#nursery">Dragon Eggs</a>
+      <a href="#night-watch">Night Shift</a>
+    </nav>
+    <a class="winter-pie" href="/pie/">
+      <svg viewBox="0 0 32 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 17q12 3 24 0l-3 7q-9 2-18 0Zm0 0q-4-2 1-4 11-8 22 0 5 2 1 4M9 15l3-3m2 4 3-5m2 5 3-4M12 7c3-3-3-3 0-6m6 6c3-3-3-3 0-6"/>
+      </svg>The Pie Game
+    </a>
   </header>
+  <main id="main-content">
+    <section class="solstice" data-region="threshold" aria-labelledby="hub-title">
+      <img src="/book/images/home/starlock-solstice.webp" width="1859" height="846" fetchpriority="high"
+        alt="Above Starlock’s snowy rooftops, a horned dragon lights a street brazier for a clerk in a red cloak.">
+      <div class="solstice-copy">
+        <p class="winter-kicker"><span aria-hidden="true">✦</span> Winter solstice edition</p>
+        <h1 id="hub-title">The Fire<br> <em>Utility</em></h1>
+        <p>Starlock, the town, had ordered a dragon.<br>Starlock, the person, had ordered a pie.</p>
+        <div class="winter-actions">
+          <a href="#tale" data-open="tale">Read the tale <span aria-hidden="true">→</span></a>
+          <a href="#hearth">Join the hearth</a>
+        </div>
+      </div>
+    </section>
 
-  <div class="hub-shell">
-    <main id="main-content" class="hub-main">
-      <section class="hub-hero" data-region="threshold" data-climate="dawn" aria-labelledby="hub-title">
+    <section id="starlock" aria-label="The Fire Utility in four forms">
+      <nav class="winter-forms" aria-label="Choose a form of the story">
+        <a href="#tale" data-open="tale">
+          <svg viewBox="0 0 64 58" aria-hidden="true">
+            <path d="M32 19Q23 10 6 12l-2 33q17-2 28 5 14-7 28-5l-2-33q-16-2-26 7Z" fill="#d8b47a"/>
+            <path d="M32 17Q24 8 9 8L8 41q14-1 24 7 10-8 24-7L55 8q-16 1-23 9Z" fill="#fff3ce"/>
+            <path d="M32 17v31M13 15q9 0 14 5m-14 0q9 0 14 5m-14 0q9 0 14 5m-14 0q9 0 14 5m10-15q6-5 14-5M37 25q6-5 14-5M37 30q6-5 14-5M37 35q6-5 14-5"/>
+            <path d="M39 14v18l3-5 3 2V11Z" fill="#af462c"/>
+          </svg>
+          <span>The Tale<small>Read the story</small></span>
+        </a>
+        <a href="#notice" data-open="notice">
+          <svg viewBox="0 0 64 58" aria-hidden="true">
+            <path d="M14 9q0-4 6-4h33q8 0 6 10H48L43 47q0 6-7 6H9q-7 0-5-10h6Z" fill="#f7dc9d"/>
+            <path d="M53 5q-5 0-5 10M10 43h22q-2 10 5 10M21 14h19M20 19h19M19 24h16M18 29h11M17 34h17"/>
+            <path d="m42 38-6 16 6-3 3 5 2-14 7 12 1-6 5 1-9-14" fill="#a83e27"/>
+            <circle cx="46" cy="34" r="10" fill="#bd492d"/><circle cx="46" cy="34" r="7"/><path d="m46 29 1 4 4 1-4 1-1 4-1-4-4-1 4-1Z" fill="#ffce75"/>
+          </svg>
+          <span>The Notice<small>Rewrite the bill</small></span>
+        </a>
+        <a href="#rumor" data-open="rumor">
+          <svg viewBox="0 0 64 58" aria-hidden="true">
+            <path d="M5 49Q25 11 55 4q3 7-2 15l-9 4 6-1-9 10-11 2 6 2q-11 9-26 9Z" fill="#84a9a3"/>
+            <path d="M4 54Q23 30 49 11M35 24l5-11m-13 19 6-14m-14 22 4-13m12-3 11-3M27 32l12-4M19 40l11-3"/>
+            <path d="M30 47q21-12 25-6c3 5-16 7-13 10q3 3 17-1"/>
+          </svg>
+          <span>The Rumor<small>Pass it along</small></span>
+        </a>
+        <a href="#table" data-open="table">
+          <svg viewBox="0 0 64 58" aria-hidden="true">
+            <path d="m30 3 25 12 5 24-24 16L7 44 4 19Z" fill="#e5bf7d"/>
+            <path d="M30 3 19 34 4 19l40-2L30 3m14 14 11-2M44 17l-8 38-17-21 25-17 16 22-24 16M19 34 7 44m12-10 41 5" fill="#f6dda9"/>
+            <path d="m44 17-8 38 24-16Z" fill="#c18147"/><path d="M19 34l25-17 16 22Z" fill="#fff0cb"/>
+            <path d="m39 27 2-1v6m-5 0q3-6-1-5t-1 5h3" stroke-width="1.4"/>
+          </svg>
+          <span>The Table<small>Play a part</small></span>
+        </a>
+      </nav>
+      <div class="winter-pages">
+        <article id="tale">
+          <h2>The wrong Starlock</h2>
+          <p>By four on the shortest day, the bread had frozen to the inside of the bakery window. Someone had drawn a little door in the frost around each loaf.</p>
+          <p>The clerk knocked. Starlock opened up in one sock.</p>
+          <p>“You’ll want a fork,” said the clerk.</p>
+          <p>“Oh, good.”</p>
+          <p>“To get the old coals out.”</p>
+          <p>Behind the clerk, a dragon was trying to sit down in a street with houses on both sides.</p>
+          <p>The council had promised the dragon lobby a public hearth on every corner. In return, luck and prosperity. The luckwrights, who’d been doing luck for years with a ladder and a bucket, were due to meet at five. The clerk had orders to get the notice up by dark.</p>
+          <p>“My parent’s on the council,” said Starlock. “You want the other Starlock.”</p>
+          <p>“I’ve been all round it,” said the clerk. “Yours is the only door with the name on.”</p>
+          <p>The dragon sneezed. Across the street, thirty little doors swung open and the bread fell out. The clerk unrolled the bill.</p>
+          <blockquote data-bill>Starlock owes the dragon one pie.</blockquote>
+          <p data-reckoning>Starlock turned the paper over. There was room on the back for eight thousand signatures.</p>
+          <p data-payment>The dragon cut the pie into one slice for every lit window and kept the tin for cold feet.</p>
+          <p>At five the luckwrights came round with their ladder. By six they’d got the dragon’s tail out of the belfry. At seven somebody finally asked the dragon what it charged.</p>
+          <p>“For the fire? Nothing. Who’s paying the night shift?”</p>
+          <p>All down the hill, one by one, the people who’d been tending the fires took off their gloves and put their names on the back.</p>
+          <p>One last name came up through the pipes, a knock for each letter. The clerk counted eight.</p>
+          <p>“Gwobbles,” he wrote.</p>
+          <p>From under the street came eight more knocks.</p>
+          <a href="#notice" data-open="notice">See what the clerk posted →</a> · <a href="#night-watch">Work the night shift</a>
+        </article>
+        <article id="notice">
+          <h2>Starlock Fire Utility</h2>
+          <p>By order of the council, for keeping the public hearths alight from dusk until dawn on the longest night of the year.</p>
+          <div class="winter-edit" hidden>
+            <p>Change one underlined phrase. Each change makes a new copy.</p>
+            <p class="winter-line"><button type="button">Starlock</button> owes <button type="button">the dragon</button> <button type="button">one pie</button>.</p>
+            <div class="winter-history"><button type="button" data-undo>↶ Undo</button><span data-count></span><button type="button" data-reset>Original bill</button></div>
+            <details hidden><summary>Earlier copies</summary><ol></ol></details>
+          </div>
+          <blockquote data-bill>Starlock owes the dragon one pie.</blockquote>
+          <p data-receipt>The dragon signed with a hot claw. The signature went through the next six copies.</p>
+          <a href="#rumor" data-open="rumor">Hear what got around →</a>
+        </article>
+        <article id="rumor">
+          <h2>By the time it reached the bakery</h2>
+          <p data-hearsay>“Starlock owes the dragon one pie.”</p>
+          <p data-embellishment>“Which Starlock?” “Both. That’s how they get you.”</p>
+          <p data-exaggeration>“And I heard it’s a pie the size of the town. They’re greasing the city walls.”</p>
+          <a href="#table" data-open="table">Take a seat at the table →</a>
+        </article>
+        <article id="table">
+          <h2>Five minutes to dark</h2>
+          <p>One of you is the clerk with a hammer. Another is a luckwright standing in front of the last bare patch of wall. Read this aloud.</p>
+          <blockquote data-bill>Starlock owes the dragon one pie.</blockquote>
+          <p data-question>Play Starlock. How do you sign for a town without signing for yourself?</p>
+          <p>Give the hammer to whoever worked through the night. They can change one phrase before the clerk drives the nail. Pass the new bill to the next person and ask who comes knocking at dawn.</p>
+          <a href="#notice" data-open="notice">Make the next copy →</a>
+        </article>
+        <div class="winter-pass" hidden>
+          <button type="button" data-copy>Copy this version’s link</button>
+          <span role="status"></span>
+          <a href="/pie/" data-play></a>
+        </div>
+        <section id="hearth" aria-labelledby="hearth-name">
+          <img src="/book/images/home/first-slice.webp" width="1672" height="941" loading="lazy"
+            alt="A slice of cherry and raspberry pie by the fire. Vanilla ice cream has just begun to run down the crust.">
+          <div class="hearth-place">
+            <p class="hearth-sign">✦ &nbsp; spwashi’s Boonhonk hearth &nbsp; ✦</p>
+            <h2 id="hearth-name" tabindex="-1">We saved you the first slice.</h2>
+            <div data-arrival>
+              <p>The year starts when the last person sits.</p>
+              <p>Set something on the mantel.</p>
+              <div class="hearth-choices" hidden>
+                <button type="button" data-offer="wrench">A wrench</button>
+                <button type="button" data-offer="letter">A sealed letter</button>
+                <button type="button" data-offer="crumb">One crumb</button>
+              </div>
+              <p data-toast>Lay it on the mantel and sit.</p>
+            </div>
+            <div data-gift hidden>
+              <p data-laid></p>
+              <p data-turn></p>
+              <p data-wish></p>
+              <p data-changed></p>
+              <a data-open="notice" href="#notice" data-bill-side hidden>One phrase on the bill</a>
+              <a data-furrow hidden href="/book/chapter/01/#the-warm-furrow">Follow it into the furrow</a>
+              <button type="button" data-shift hidden>See it downstairs</button>
+              <button type="button" data-give>Pass this seat</button>
+              <button type="button" data-again>Another guest</button>
+              <div role="status"></div>
+            </div>
+            <button type="button" data-chime hidden>Ring the New Year bell</button>
+          </div>
+        </section>
+        <section class="night-watch" id="night-watch" aria-labelledby="watch-name">
+          <h3 id="watch-name">Night Shift in Boonhonk</h3>
+          <figure class="cistern" data-frame="plate">
+            <img loading="lazy" src="/book/images/home/three-winters.webp" width="1681" height="936" alt="Grey opens his fingers over a wrench on wet stone. A kitten in a sweater watches the drip run off the weary Keeper’s ear into a bowl.">
+            <figcaption>Grey Gwobbles &amp; the Keeper of the Drip</figcaption>
+          </figure>
+          <div class="winters">
+            <p>“Have you been standing here all winter?”</p>
+            <p>“Three winters,” the creature yawned.</p>
+            <p>Grey put down his wrench.</p>
+            <p>“Does anyone know you’re doing this?”</p>
+          </div>
+          <p>The kitten put a paw in the bowl. The bell in the hooded figure’s kitchen rang for the first time in three winters.</p>
+          <details class="drip-remix">
+            <summary>Imagine the Keeper’s first hour off</summary>
+            <figure class="drip" data-frame="plate">
+              <img loading="lazy" src="/book/images/home/grey-on-watch.webp" width="1682" height="935" alt="Grey Gwobbles rests his chin on one hand. A ginger kitten reaches for a golden drop above a tiny sleeping mushroom in a thimble.">
+              <figcaption>Grey counts the drips. The kitten counts the ones that get away.</figcaption>
+            </figure>
+            <div class="drip-loop" hidden>
+              <label>What caught your eye?
+                <select data-gaze>
+                  <option value="pipe">Grey’s wrench</option>
+                  <option value="cat">The kitten</option>
+                  <option value="keeper">The sleeping Keeper</option>
+                  <option value="gold">The gold drop</option>
+                </select>
+              </label>
+              <p data-prompt></p>
+              <label>Write the next caption <input type="text" maxlength="96" autocomplete="off" placeholder="What did you notice?"></label>
+              <small>Your words stay on this device. Save the picture to pass it on.</small>
+              <button type="button" data-picture>Save captioned picture</button>
+              <button type="button" data-order>Try this work order</button>
+              <p role="status"></p>
+            </div>
+          </details>
+          <p>Green Gwobbles came to fix the leak. Eight feet below it, somebody had hung a towel.</p>
+          <p>“That’s our radiator,” said a voice under the grate.</p>
+          <p>Grey held a saucer to the pipe. The dragon let out a long breath and the saucer misted over. A bead of gold rolled down to the rim. A root came out of the wall to drink it.</p>
+          <details class="watch-plan">
+            <summary>Take the night shift</summary>
+            <p>Is Gwobbles a surname, a species, a trade, or what happens after enough time underground? Eight people signed the work order. Nobody filled in that box.</p>
+            <p>Start with three golden drops. Warm five homes upstairs, keep the cellar warm through all four dragon breaths and leave one drop for the morning.</p>
+            <p>The dragon breathes after every second turn. The leak is how heat gets downstairs. A blocked pipe stops the breath. If a worker runs short, the turn still passes.</p>
+            <p data-paper-watch>Try it on paper. Green spends a drop to heat a home. Blue gathers a drop from the air. Grey can lay a return pipe for one drop. Night seals the leak, collecting a drop with each breath. Can you close the leak without losing the cellar?</p>
+            <div data-watch hidden>
+              <h4>Eight turns until dawn</h4>
+              <p data-challenge>Can you keep the cellar warm by changing just one turn?</p>
+              <p data-clause></p>
+              <div class="watch-orders" role="group" aria-label="Choose a turn"></div>
+              <p data-selected></p>
+              <div class="watch-crew" role="group" aria-label="Assign a Gwobbles"></div>
+              <div class="watch-score"></div>
+              <p role="status"></p>
+              <p data-worker-note></p>
+              <button type="button" data-retry>Restore the first schedule</button>
+              <details><summary>Follow the drops, turn by turn</summary><ol></ol></details>
+              <p>Run one turn every 30 seconds. Keep the link to return later. Reopening it counts the turns that passed while you were away.</p>
+              <button type="button" data-start>Start this watch</button>
+              <label><span data-link-name>Share this schedule</span><input type="url" readonly></label>
+            </div>
+          </details>
+          <p class="winter-source">On <a href="https://spwashi.com/play/rpg-wednesday/">RPG Wednesday</a>, bring a creature to the table. For Dragon Day on Twitter, draw the mark your dragon leaves on a door after everyone inside has eaten. What would a stranger think it meant?</p>
+        </section>
+        <section id="nursery" aria-labelledby="nursery-name">
+          <p class="nest-kicker">Dragon Day &nbsp; ✦ &nbsp; A field guide from Starlock</p>
+          <h2 id="nursery-name">What did the dragon eat?</h2>
+          <p>For six weeks before laying, the dragon came to the bakery for the sweepings. She picked out every grain of river chalk and left the buns. On the forty-third morning the baker found a nest in the cold oven.</p>
+          <p>“She’s brought us luck,” said the mayor.</p>
+          <p>“She’s come for the quiet,” said the baker. He took the clapper out of the doorbell.</p>
+          <p>The nursery book gives three accounts of that winter. In all three, the parent sleeps with one ear to the brick. When a small tapping answers her heart, she opens a wing and lets the children warm their hands.</p>
+          <div class="nest-plates">
+            <img src="/book/images/home/dragon-clutches.webp" width="1800" height="600" loading="lazy"
+              alt="Three dragon egg studies. Branches of pearl on chalk, a braid in a golden husk and a spiral of gold pinholes on red." />
+            <div role="group" aria-label="Choose an account of the shell" hidden>
+              <button type="button">River chalk</button>
+              <button type="button">Sweetgrass</button>
+              <button type="button">Boonberries</button>
+            </div>
+          </div>
+          <div class="nest-accounts">
+            <section>
+              <h3>The delta</h3>
+              <p>In the baker’s copy, she grinds old mussel shells to chalk in her crop. She lays down pearl in thin fans over a soft skin. Each fork braces a wider patch without adding much weight. The edge of the newest fan is still soft.</p>
+            </section>
+            <section>
+              <h3>The braid</h3>
+              <p>The reed cutters swear she ate the sweet hearts of river grass. A pair of glands under her tongue spun the leftover fibres into a sleeve. She laced it round the new egg herself. The braid slips a little farther open with every stretch inside.</p>
+            </section>
+            <section>
+              <h3>The constellation</h3>
+              <p>The children saw her tongue stained red. In their drawing the skin takes its colour from boonberries and keeps their light in the pores. A sleeping dragon spends one speck of light with each breath. At dusk her mother sings the specks back on.</p>
+            </section>
+          </div>
+          <div class="nest-care" hidden>
+            <p>Who keeps the nest tonight?</p>
+            <div class="nest-voices" role="group" aria-label="Choose a keeper">
+              <button type="button">Grey</button><button type="button">Gremalda</button><button type="button">The mother</button>
+            </div>
+            <div aria-live="polite"><p data-belief></p><p data-care></p></div>
+            <a data-furrow hidden href="/book/chapter/01/#the-warm-furrow">Read the furrow this way</a>
+            <button type="button" data-nest-link hidden>Pass this sitting</button>
+            <div role="status"></div>
+            <details>
+              <summary>Make a Dragon Day print</summary>
+              <p data-draw></p>
+              <label>Give the mark a name <input type="text" maxlength="22" autocomplete="off"></label>
+              <small>Your lettering stays on this device.</small>
+              <canvas width="1080" height="1280" role="img" aria-label="Your lettered egg print"></canvas>
+              <button type="button" data-print>Save print as PNG</button>
+              <p role="status"></p>
+            </details>
+          </div>
+          <p>On the first morning of the year the baker hangs the clapper back in the bell. The first ring belongs to whoever comes through the door, however long that takes.</p>
+          <p class="winter-source">And the egg Boof found? <a href="#furrow">Compare the tracks in the furrow →</a></p>
+        </section>
+        <details class="pocket-note" id="pocket-note">
+          <summary>Read a chapter as a pocket</summary>
+          <p>Choose a chapter and what it keeps. The line under the menus says what that does. The note is yours to edit, and a later choice will not erase it.</p>
+          <div class="pocket-menus">
+            <label>Chapter
+              <select data-chapter>
+                <option value="1">01</option><option value="2">02</option><option value="3">03</option><option value="4">04</option>
+                <option value="5">05</option><option value="6">06</option><option value="7">07</option><option value="8">08</option>
+                <option value="9">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option>
+                <option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option>
+                <option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option>
+                <option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option>
+                <option value="25">25</option><option value="26">26</option>
+              </select>
+            </label>
+            <label>What it keeps
+              <select data-shelf>
+                <option value="bone" selected>A fifth</option>
+                <option value="boon">A step up</option>
+                <option value="bane">A semitone off</option>
+                <option value="bonk">A knock</option>
+                <option value="honk">A late answer</option>
+              </select>
+            </label>
+          </div>
+          <p data-summary></p>
+          <label>The note <textarea data-note></textarea></label>
+          <p data-aside></p>
+          <button type="button" data-replace hidden>Replace the note</button>
+          <button type="button" data-copy>Copy the note</button>
+          <p role="status"></p>
+        </details>
+        <p class="winter-source">A solstice telling after <a href="https://spwashi.com/play/rpg-wednesday/#fire-utility">RPG Wednesday’s Fire Utility</a>.</p>
+      </div>
+    </section>
+
+    <div class="hub-shell">
+      <div class="hub-main">
+      <section class="hub-hero" id="books" aria-labelledby="books-title">
         <div class="hub-hero-intro hub-hero-copy">
           <p class="hub-eyebrow">Two books, complete · twenty-six chambers</p>
-          <h1 id="hub-title">A dog who follows the heat.<br>A day nobody kept.<br><em>A hat that never lands.</em></h1>
+          <h2 id="books-title">A dog who follows the heat.<br>A day nobody kept.<br><em>A hat that never lands.</em></h2>
           <div class="hub-actions">
             <a class="hub-cta hub-cta-primary" href="/book/chapter/01/">
               Read Book One
@@ -143,19 +444,34 @@
           </div>
         </div>
         <figure class="hub-hero-media" data-climate="dawn" data-material="field">
-          <img src="/book/images/home/pie-hearth.webp" width="1440" height="810"
-            alt="A berry pie with one slice missing rests beside a lantern while a trail of glowing crumbs winds into the blue fields"
-            fetchpriority="high" decoding="async">
-          <figcaption>The pie at the warm furrow · one slice gone, the crumbs still counting</figcaption>
+          <img src="/book/images/home/furrow.webp" width="1600" height="800"
+            alt="Beneath a snow-covered berry hedge, torch-ants pick their way around a dark shell among the roots."
+            loading="lazy" decoding="async">
+          <figcaption>One ant went down a shade brighter.</figcaption>
         </figure>
         <div class="hub-hero-details">
           <p class="hub-lede">
-            On the coldest morning of the year, a working dog reads her field the way she reads it every morning, by nose: torch-ants keeping their hearths along the roots, boonberries asleep under the ice with a drop of light apiece, a pond that never freezes quite dark. One furrow is too warm. In it is an egg, and in the egg a wish nobody has spent, and no map will write it down. Somewhere behind it all a prophecy is keeping count: someone is destined to spill exactly <span class="pi-mark">1pi(e)</span>, and a pie, like π, never comes out even.
+            Boof knows how a field gets through the winter. Torch-ants warm the roots. Each boonberry keeps a drop of light under its skin. A little escapes with the meltwater, enough that the miller’s pond never freezes quite dark. This morning one furrow is too warm.
           </p>
           <p class="hub-opening">
-            <a href="/book/chapter/01/">Book One</a> follows <a href="/characters/boof.html">Boof</a> and the egg through thirteen chapters, across a land where everything is keeping something else, until the wish is spent and the shell sits empty and still warm. <a href="/book/chapter/14/">Book Two</a> begins on a Thursday the whole week forgot, with a hat that rests on nothing and someone under it, drawn in a few plain lines.
+            In <a href="/book/chapter/01/">Book One</a>, <a href="/characters/boof.html">Boof</a> digs up an egg that hums. One ant tests the shell with its torch and walks away a shade brighter. <a href="/book/chapter/14/">Book Two</a> begins on a Thursday the whole week forgot, with a hat that rests on nothing and someone under it, drawn in a few plain lines.
           </p>
+          <details class="furrow-notes" id="furrow">
+            <summary>Field notes · The ants were already here</summary>
+            <p>Warm snow fell on Boof’s ears. A dragon keeper might know that trick. But Boof went twice around the hole. No nest, no tracks, no mother-scent. And the ants had fires here long before she dug.</p>
+            <details>
+              <summary>Follow the heat</summary>
+              <p>Mark the frost line with a twig. Once Boof takes the egg up the hill, which patch thaws first tomorrow, the old hollow or the ground under her sack?</p>
+              <a href="/book/chapter/11/">Check the ground where Boof sets down the sling in Chapter Eleven →</a>
+            </details>
+            <details>
+              <summary>Follow the light</summary>
+              <p>The berries turn one after another, all the way to the grove. They remember the hum coming the other way. If the roots carry it, what should happen where Boof cut the ants’ street in two?</p>
+              <a href="/book/chapter/01/#when-a-berry-remembers">Listen along the row in Chapter One →</a>
+            </details>
+          </details>
           <a class="hub-continue" href="/scriptorium/#desk">Your desk: keep your place, read offline →</a>
+          <a class="bindery-mark" href="#bindery" title="How your copy is bound"><span class="bindery-mark-lede">Bound in</span> <span class="bindery-mark-words">rag</span></a>
           <p class="hub-meta">Two books, twenty-six chapters · read in daylight, dusk or lamplight · alone, or aloud to someone</p>
           <div class="chip-row" aria-label="Quick paths">
             <a class="chip" data-material="wax" href="/book/chapter/01/">The warm egg</a>
@@ -258,7 +574,7 @@
         </figure>
         <div class="carry-copy">
           <p class="hub-eyebrow">Across all twenty-six chambers · a small game</p>
-          <h2 id="carry-title">Exactly One Pie</h2>
+          <h2 id="carry-title">The Pie Game</h2>
           <p class="hub-section-lede">Someone is destined to spill exactly one pie. Carry it, level, through the whole book: the chapters go by on either side, their wonders wait up the lanes, clowns want their share, and Mimes Against WAP would rather you didn’t. It is not always the same someone under the hat. What you do there stays at the edges of the book: the margins count it, the chapters lean, and the people remember.</p>
           <ul class="carry-doors">
             <li><a href="/pie/?chapter=1&amp;from=%2F%23carry">Carry it from Chapter One</a></li>
@@ -324,7 +640,7 @@
             </div>
           </details>
           <details class="wonder-drawer" id="curiosity-pie">
-            <summary><span class="wonder-object wonder-object-pie" aria-hidden="true"><img src="/book/images/home/curiosity-uneven-slice.webp" width="720" height="766" alt="" loading="lazy" decoding="async"></span><span><small>03 · An ending that will not end</small><strong>Count the crumbs</strong></span><span class="wonder-plus" aria-hidden="true">+</span></summary>
+            <summary><span class="wonder-object wonder-object-pie" aria-hidden="true"><img src="/book/images/home/first-slice.webp" width="1672" height="941" alt="" loading="lazy" decoding="async"></span><span><small>03 · An ending that will not end</small><strong>Count the crumbs</strong></span><span class="wonder-plus" aria-hidden="true">+</span></summary>
             <div class="wonder-secret">
               <p>One pie. One spill. One more crumb. The prophecy says one; the filling, quietly, keeps going.</p>
               <p class="wonder-whisper">The remainder is where the next story begins.</p>
@@ -481,7 +797,7 @@
           <li data-frame="card" data-material="flour">
             <p data-frame-kicker><span data-sigil aria-hidden="true">∴</span>The game</p>
             <h3>Tune the lanes</h3>
-            <p>Exactly One Pie plays like an instrument: the pace of the road, how long the edge holds, what each clown is hungry for, recipes in order, and how much the game explains, plainly or with a wink.</p>
+            <p>The Pie Game plays like an instrument: the pace of the road, how long the edge holds, what each clown is hungry for, recipes in order, and how much the game explains, plainly or with a wink.</p>
             <p class="hub-feature-try"><a data-frame-door href="/pie/">Play, then open Setup</a></p>
           </li>
         </ul>
@@ -549,7 +865,7 @@
         <a class="route-rail-card" href="/pie/?from=%2F%23routes" data-route="pie" data-material="flour">
           <span class="route-rail-index" aria-hidden="true">10</span>
           <span class="route-rail-kicker">Play</span>
-          <span class="route-rail-title">Exactly One Pie</span>
+          <span class="route-rail-title">The Pie Game</span>
           <span class="route-rail-note">Carry the book, level, and spill it once.</span>
         </a>
       </nav>
@@ -584,12 +900,15 @@
               <li><a href="/folios/">Folios · pages under glass, liquid until they season</a></li>
           <li><a href="/scriptorium/#patron-seals">Marks stay marked · how anything paid for would show</a></li>
           <li><a href="/zine/">Boonberry Broadside · a zine you fold from one sheet</a></li>
-          <li><a href="/pie/">Exactly One Pie · the prophecy, carried through the book</a></li>
+          <li><a href="/pie/">The Pie Game · the prophecy, carried through the book</a></li>
           <li><a href="/seeds/2026-02-28/">Visual seed archive</a></li>
           <li><a href="https://spwashi.com/town/" rel="noopener noreferrer">Town Atlas</a></li>
         </ul>
       </section>
-    </main>
+      </div>
+    </div>
+  </main>
+  <div class="hub-shell">
 
     <footer class="hub-footer">
       <p>

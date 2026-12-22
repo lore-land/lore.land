@@ -102,7 +102,7 @@ function featureInApp() {
   row.className = 'app-feature';
   row.setAttribute('aria-label', 'In the app');
   [
-    ['/pie/', '/book/pwa/icons/shortcut-pie.png', 'Exactly One Pie', 'Carry the book, chapter by chapter.'],
+    ['/pie/', '/book/pwa/icons/shortcut-pie.png', 'The Pie Game', 'Carry the book, chapter by chapter.'],
     ['/seeds/2026-02-28/', '/book/pwa/icons/shortcut-atlas.png', 'The seed atlas', 'What the book was grown from.']
   ].forEach(([href, icon, title, line]) => {
     const a = document.createElement('a');
@@ -574,7 +574,7 @@ function initArtifactCircuit() {
   };
 }
 
-/* Exactly One Pie, between stones: a door from where the reader stopped, and their own furthest carry. */
+/* The Pie Game, between stones: a door from where the reader stopped, and their own furthest carry. */
 function initCarryBand() {
   const band = document.getElementById('carry');
   if (!band) return;

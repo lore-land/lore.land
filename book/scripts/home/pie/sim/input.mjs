@@ -89,9 +89,18 @@ export function initPieInput({
   const stepAlong = () => TUNE.swipe_along;
 
   const onPointerDown = (event) => {
+    if (event.button > 0) return;
     const state = getState();
     const run = getRun();
     const at = toGame(event);
+    // Decide on press. A drag begun before the warning cannot answer it,
+    // and lifting after a rescue must never throw the pie.
+    if (state === 'running' && run?.teeter) {
+      press = null;
+      const box = canvas.getBoundingClientRect();
+      step(event.clientX < box.left + box.width / 2 ? -1 : 1);
+      return;
+    }
     const nearPie = state === 'running' && run && Math.hypot(at.x - run.x, at.y - (run.y - 24)) < 34;
     press = { x: event.clientX, y: event.clientY, id: event.pointerId, at, ox: at.x, oy: at.y, fromPie: nearPie, steps: 0, aimed: false, t0: performance.now() };
     if (state === 'running') { try { canvas.setPointerCapture?.(event.pointerId); } catch { /* cannot hold */ } }
@@ -102,6 +111,7 @@ export function initPieInput({
     const run = getRun();
     if (!press || press.id !== event.pointerId || state !== 'running' || !run) return false;
     const at = toGame(event);
+    if (run.teeter) { press = null; return true; }
     if (press.fromPie) {
       const from = throwFrom();
       if (Math.hypot(at.x - from.x, at.y - from.y) > 14 && at.y < from.y) {
@@ -170,7 +180,7 @@ export function initPieInput({
       start();
       return;
     }
-    if (state !== 'running') return;
+    if (state !== 'running' || run.teeter) return;
     if (isAsking() && Math.hypot(dx, dy) < 26 && inspect(toGame(event))) return;
     if (done.fromPie) {
       if (done.aimed) throwSlice(run.aim.a);

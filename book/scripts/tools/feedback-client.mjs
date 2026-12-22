@@ -25,7 +25,7 @@ export const KINDS = Object.freeze(['appreciation', 'question', 'confusing', 'mi
 
 /** The rooms of the site a reader may write from without a chapter in hand. */
 const HUBS = Object.freeze([
-  ['Exactly One Pie', '/pie/'],
+  ['The Pie Game', '/pie/'],
   ['Almanac', '/almanac/'],
   ['Scriptorium', '/scriptorium/'],
   ['Folios', '/folios/'],

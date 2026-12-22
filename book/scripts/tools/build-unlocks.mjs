@@ -36,7 +36,7 @@ function page({ title, description, canonical, main }) {
   <link rel="apple-touch-icon" href="/book/pwa/icons/apple-touch-icon.png">
   <link rel="author" href="https://spwashi.com/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="${esc(title)} · Exactly One Pie">
+  <meta property="og:title" content="${esc(title)} · The Pie Game">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${canonical}">
   <meta property="og:image" content="${OG}">
@@ -45,7 +45,7 @@ function page({ title, description, canonical, main }) {
   <meta property="og:image:alt" content="LORE . LAND in gold capitals over a dark teal lake at night; a bare sapling stands on a small island beneath a gold seed-bud sigil.">
   <meta property="og:site_name" content="Lore.Land">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${esc(title)} · Exactly One Pie">
+  <meta name="twitter:title" content="${esc(title)} · The Pie Game">
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${OG}">
   <link rel="preload" href="/book/fonts/jetbrains-mono/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -112,7 +112,7 @@ mkdirSync(OUT, { recursive: true });
 
 list.forEach((m) => {
   const main = `      <section class="hub-hero unlock-hero" aria-labelledby="unlock-title">
-        <p class="hub-eyebrow">Exactly One Pie · an unlock</p>
+        <p class="hub-eyebrow">The Pie Game · an unlock</p>
         <h1 id="unlock-title">${esc(m.name)}</h1>
         <p class="hub-lede">${esc(m.says)}</p>
         <p class="unlock-actions"><a class="unlock-try" href="/pie/?try=${m.page}">Try it for a visit</a> <a href="${esc(m.where || '/pie/')}">Where it lives in the game</a></p>
@@ -136,14 +136,14 @@ ${standingBlock(m)}
         <ul class="unlock-others">
           ${others(m)}
         </ul>
-        <p><a href="/pie/unlocks/">Every unlock</a> · <a href="/pie/">Play Exactly One Pie</a></p>
+        <p><a href="/pie/unlocks/">Every unlock</a> · <a href="/pie/">Play The Pie Game</a></p>
       </section>`;
   mkdirSync(resolve(OUT, m.page), { recursive: true });
   writeFileSync(resolve(OUT, m.page, 'index.html'), page({ title: m.name, description: `${m.says} ${unlockWords(m, measures)}.`, canonical: `https://lore.land/pie/unlocks/${m.page}/`, main }));
 });
 
 const index = `      <section class="hub-hero unlock-hero" aria-labelledby="unlock-title">
-        <p class="hub-eyebrow">Exactly One Pie · unlocks</p>
+        <p class="hub-eyebrow">The Pie Game · unlocks</p>
         <h1 id="unlock-title">What the game unlocks</h1>
         <p class="hub-lede">A few mechanics, each one sentence long. They unlock by weight: rooms read, wonders kept, cards turned, rhythms found and carries finished each count toward them, reading most of all. Any of them can be tried for a visit from its page, and nothing anyone has is ever taken away.</p>
       </section>
@@ -159,9 +159,9 @@ ${list.map((m) => `          <li class="unlock-card" data-unlock="${m.id}">
             <p class="unlock-meter" aria-hidden="true"><span data-unlock-meter></span></p>
           </li>`).join('\n')}
         </ul>
-        <p><a href="/pie/">Play Exactly One Pie</a> · the mechanics are written in <a href="/.spw/runtime/mechanics.spw"><code>mechanics.spw</code></a></p>
+        <p><a href="/pie/">Play The Pie Game</a> · the mechanics are written in <a href="/.spw/runtime/mechanics.spw"><code>mechanics.spw</code></a></p>
       </section>`;
-writeFileSync(resolve(OUT, 'index.html'), page({ title: 'Unlocks', description: 'The mechanics Exactly One Pie unlocks by weight: each one sentence, each with a page, each tried for a visit from a link.', canonical: 'https://lore.land/pie/unlocks/', main: index }));
+writeFileSync(resolve(OUT, 'index.html'), page({ title: 'Unlocks', description: 'The mechanics The Pie Game unlocks by weight: each one sentence, each with a page, each tried for a visit from a link.', canonical: 'https://lore.land/pie/unlocks/', main: index }));
 
 // The sitemap's unlocks block, between its markers.
 const SITEMAP = resolve(ROOT, 'sitemap.xml');

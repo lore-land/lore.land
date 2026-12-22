@@ -37,7 +37,7 @@
  * @returns {string}
  */
 export function formatBoardReadout(snap) {
-  if (!snap) return 'Exactly One Pie is ready to begin.';
+  if (!snap) return 'The Pie Game is ready to begin.';
   if (snap.state === 'title') return `Ready on Chapter ${snap.chapter}. Press Enter or Space to start carrying.`;
   if (snap.state === 'paused') return `Paused on Chapter ${snap.chapter}, lane ${snap.lane + 1} of ${snap.lanes}, tilt ${Math.round(snap.wobble * 100)} percent.`;
   if (snap.state === 'over') return `Carry finished at Chapter ${snap.chapter}, ${snap.cobbles} cobbles, ${snap.waps} WAPs.`;

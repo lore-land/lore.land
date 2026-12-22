@@ -1,5 +1,5 @@
 /**
- * pie-segues.mjs — the doors between the story and Exactly One Pie (PLAN.E L28).
+ * pie-segues.mjs — the doors between the story and The Pie Game (PLAN.E L28).
  *
  * Every level of the game is a place the story has already been. Where a
  * chapter reaches that place, a door at the end of the section offers to
@@ -147,7 +147,7 @@ export function initPieSegues({ chapterData } = {}) {
     const door = el('a', {
       className: `pie-door${held ? ' is-held' : ''}`,
       href: gameHref(segue, here),
-      title: `Exactly One Pie, from ${segue.place}${held ? ' · held by Mimes Against WAP' : ''}`
+      title: `The Pie Game, from ${segue.place}${held ? ' · held by Mimes Against WAP' : ''}`
     },
       el('span', { className: 'pie-door-sigil', 'aria-hidden': 'true' }, '◎'),
       ` ▶ Play: ${segue.door.charAt(0).toLowerCase()}${segue.door.slice(1)}${held ? ' · held by the mimes — win it back' : ''}`);

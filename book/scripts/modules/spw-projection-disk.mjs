@@ -645,7 +645,7 @@ export function initProjectionDisk(mount) {
     switch (node.kind) {
       case 'room':
         read(node.href, `Read it: ${chapterName(node.chapter)}, room ${node.n} →`);
-        out.push({ text: 'In Exactly One Pie a room can be cast.', href: PIE_HREF, link: 'To the lanes →' });
+        out.push({ text: 'In The Pie Game a room can be cast.', href: PIE_HREF, link: 'To the lanes →' });
         out.push({ text: `${capital(keeperWords(node.reading?.who || 'the_book'))} keeps it: the @ after its name is whose eyes it is seen through.` });
         break;
       case 'chapter':
@@ -657,13 +657,13 @@ export function initProjectionDisk(mount) {
         const room = first && graph.nodes.get(first.to);
         read(room?.href, `Where it is first met: ${room?.title || chapterName(node.chapter)} →`);
         read(node.href, 'Its page in the almanac →');
-        out.push({ text: 'Kept, it gives a gift in Exactly One Pie.', href: PIE_HREF, link: 'To the lanes →' });
+        out.push({ text: 'Kept, it gives a gift in The Pie Game.', href: PIE_HREF, link: 'To the lanes →' });
         if (node.characters?.length) out.push({ text: `With ${node.characters.map((c) => CHARACTERS[c]?.name || c).join(', ')}.` });
         break;
       }
       case 'character':
         read(node.href, isFound(node) ? `Meet ${titleOf(node)} →` : 'Where to meet them →');
-        out.push({ text: 'Their card turns in Exactly One Pie.', href: PIE_HREF, link: 'To the lanes →' });
+        out.push({ text: 'Their card turns in The Pie Game.', href: PIE_HREF, link: 'To the lanes →' });
         break;
       case 'palette':
         read('/almanac/#keepsakes', 'On the almanac’s shelf →');
@@ -674,7 +674,7 @@ export function initProjectionDisk(mount) {
         break;
       case 'lore':
         if (node.ground?.chapter) read(node.href, `Read where it is about: ${chapterName(node.ground.chapter)} →`);
-        out.push({ text: `${node.who} lets it slip ${node.when}, in Exactly One Pie.`, href: PIE_HREF, link: 'To the lanes →' });
+        out.push({ text: `${node.who} lets it slip ${node.when}, in The Pie Game.`, href: PIE_HREF, link: 'To the lanes →' });
         break;
       case 'egg':
         read(node.href, `Where it is first carried: ${chapterName(node.chapter)} →`);
@@ -686,7 +686,7 @@ export function initProjectionDisk(mount) {
         break;
       case 'sound':
         read(node.href, 'Its sidecar →');
-        out.push({ text: 'Heard in Exactly One Pie, when the moment comes.', href: PIE_HREF, link: 'To the lanes →' });
+        out.push({ text: 'Heard in The Pie Game, when the moment comes.', href: PIE_HREF, link: 'To the lanes →' });
         break;
       case 'icon':
         read(node.href, 'The icon →');

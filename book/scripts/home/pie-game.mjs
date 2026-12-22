@@ -3962,7 +3962,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     if (!met('edge')) {
       record.met.push('edge');
       writeRecord(record);
-      say('At the edge: the pie teeters. Step toward the way it leans to catch it.');
+      say(`Catch it! Step ${run.tiltDir > 0 ? 'right' : 'left'} or tap that half of the board.`);
     } else say(`At the edge. Step ${run.tiltDir > 0 ? 'right' : 'left'}.`);
     return false;
   }
@@ -4610,7 +4610,9 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     }
     setSoundMood({ muffled: state === 'running' && run.lag > 0, thin: state === 'running' && mawAhead() });
     // The tilt, heard (with the music on): past poise the pie drifts out of tune on the side it leans to.
-    setSoundTilt(state === 'running' && record.sound && setting('music') !== 'quiet' ? run.wobble : 0, run.tiltDir);
+    if (state === 'running' && record.sound && setting('music') !== 'quiet') {
+      setSoundTilt(run.wobble, catchPlan(run, LANES).dir, Boolean(run.teeter));
+    } else setSoundTilt(0);
     if (run.dimFlash) {
       run.dimFlash.t += dt;
       if (run.dimFlash.t > 2.6) run.dimFlash = null;

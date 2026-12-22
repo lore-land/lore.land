@@ -148,7 +148,7 @@ export const SPELLBOOK = Object.freeze([
   { op: '~', example: '~[resume]', does: 'Pick up where you left off.' },
   { op: '@', example: '@05', does: 'Open a chapter. @[chapter/05]{section} opens a chamber.' },
   { op: '@', example: '@[folios]', does: 'Step over to the folio wall: pages under glass, seasoning.' },
-  { op: '@', example: '@[pie]', does: 'Exactly One Pie: carry it up the lanes of Bonk City and try not to spill it.' },
+  { op: '@', example: '@[pie]', does: 'The Pie Game: carry it up the lanes of Bonk City and try not to spill it.' },
   { op: '?', example: '?[next]', does: 'Ask when the next chapter lands. Also ?[new], ?[shelf].' },
   { op: '?', example: '?[find]{berries remember}', does: 'Search the whole book. Plain words work too.' },
   { op: '?', example: '?[sightings]', does: 'The figure under the hat: what you have noticed, and his drawing so far.' },

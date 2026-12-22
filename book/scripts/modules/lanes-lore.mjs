@@ -1,5 +1,5 @@
 /**
- * lanes-lore.mjs — what the pies let slip in Exactly One Pie, back in the room it is about.
+ * lanes-lore.mjs — what the pies let slip in The Pie Game, back in the room it is about.
  *
  * The game and the book feed each other. A line Mr. BoonWAP or Mr. BaneWAP lets slip in the lanes
  * (pie-lore.json, heard lines kept in lore.pie.v1) is grounded in a chapter, often in one room: here
@@ -65,7 +65,7 @@ export function initLanesLore({ chapterData } = {}) {
       if (!badge) { badge = el('a', 'room-cast'); head.append(badge); }
       badge.href = '/pie/';
       badge.textContent = `cast in the lanes · ${cast.verb}`;
-      badge.title = `This room's verb, done in Exactly One Pie while the room passed (${cast.at || 'kept'})`;
+      badge.title = `This room's verb, done in The Pie Game while the room passed (${cast.at || 'kept'})`;
     });
   };
 
@@ -87,7 +87,7 @@ export function initLanesLore({ chapterData } = {}) {
         const quote = el('blockquote', 'lanes-lore-line', line.line);
         const cap = el('figcaption', 'lanes-lore-cap');
         cap.append(`${SPEAKERS[line.speaker] || 'A pie'}, heard in the lanes · `);
-        const a = el('a', '', 'Exactly One Pie →');
+        const a = el('a', '', 'The Pie Game →');
         a.href = `/pie/?from=${encodeURIComponent(`${location.pathname}#${line.ground?.anchor || ''}`)}`;
         cap.append(a);
         note.append(art, quote, cap);

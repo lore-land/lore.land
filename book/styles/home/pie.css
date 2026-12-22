@@ -1829,7 +1829,7 @@ body[data-surface='monument'] .pie-main {
 
 .pie-deck-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
   gap: 0.7rem;
   margin: 1rem 0 0;
   padding: 0;
@@ -7066,6 +7066,12 @@ html.pie-settling .pie-voyage {
   color: var(--hub-panel);
 }
 
+.pie-setup-chapter-says {
+  margin: 0.35rem 0.35rem 0.1rem;
+  color: var(--hub-ink);
+  font: italic 0.84rem/1.35 var(--font-family-body, Georgia, serif);
+}
+
 .pie-setup-chapter:focus-visible {
   outline: 2px solid var(--hub-gold);
   outline-offset: 1px;
@@ -7574,6 +7580,8 @@ html.pie-settling .pie-voyage {
 }
 
 .pie-setup-trope {
+  --frame-pad: 0px;
+  overflow-wrap: anywhere;
   border: 1px solid var(--hub-line);
   border-radius: 0.55rem;
   background: color-mix(in srgb, var(--hub-paper) 55%, var(--hub-panel));
@@ -7626,8 +7634,16 @@ html.pie-settling .pie-voyage {
   color: var(--hub-muted);
 }
 
+.pie-setup-trope-reach small {
+  grid-column: 1 / -1;
+  text-align: center;
+  font: .78rem/1.35 var(--font-family-body, Georgia, serif);
+  color: var(--hub-muted);
+}
 .pie-setup-trope-reach {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(5, .5rem);
+  justify-items: center;
   gap: 0.16rem;
 }
 
@@ -7683,6 +7699,7 @@ html.pie-settling .pie-voyage {
 }
 
 .pie-setup-trope-foot a {
+  padding-block: .5rem;
   font: 0.7rem var(--font-family-heading, monospace);
 }
 
