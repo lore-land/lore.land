@@ -12,6 +12,7 @@
 
 import { CRAFTS, RUNGS, perksOf, standingOf, dareFor } from '../sim/crafts.mjs';
 import { SEQUENCES, orderWords } from '../sim/sequences.mjs';
+import { tropeCut } from '../../../modules/chapter-cuts.mjs';
 
 /**
  * @typedef {{
@@ -364,6 +365,8 @@ export function initSetupTabs({
       head.append(nodeOf('span', 'pie-setup-trope-sigil', trope.sigil || '·'), name, dots);
       const body = nodeOf('div', 'pie-setup-trope-body');
       if (named) body.append(nodeOf('p', '', trope.statement));
+      const cut = named && tropeCut(trope.id);
+      if (cut) body.append(cut);
       const lanes = nodeOf('p', '');
       lanes.append(nodeOf('b', '', 'In the lanes '), named ? trope.faces?.lanes?.says || '' : 'Carry the pie past it, or read to it, and it says more.');
       body.append(lanes);

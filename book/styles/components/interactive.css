@@ -1290,3 +1290,19 @@ html[data-js-ready='true'] body::after {
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-gold, #c4922e) 20%, transparent);
   transition: outline-color 0.25s ease, box-shadow 0.25s ease;
 }
+
+/* A joke shared by the chapter margin and the game's open trope card. */
+:is(.chapter-trope-detail, .pie-setup-trope-body) a.trope-cut {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .85em;
+  align-items: center;
+  padding: .75em 0;
+  border-block: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  color: inherit;
+  text-decoration: none;
+  font: italic 1.05em/1.45 Georgia, serif;
+}
+a.trope-cut img { flex: 0 1 10rem; width: min(100%,10rem); height: auto; border-radius: .2rem; }
+a.trope-cut span { flex: 1 1 14rem; }
+a.trope-cut small { display: block; font-style: normal; margin-top: .4em; text-decoration: underline; text-underline-offset: .2em; }

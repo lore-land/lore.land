@@ -10,6 +10,7 @@ import { CANON_REFUSALS } from '../../schema/book-types.mjs';
 import { parse as parseSpw, hydrateSnippet, readLine, slotHash } from '../vendor/spw-seed.mjs';
 import { parseProseSpw, readProjectionTemplates } from '../modules/spw-ast.mjs';
 import { createMiniDocument } from './mini-dom.mjs';
+import { cuts, cutPath } from '../modules/chapter-cuts.mjs';
 
 const TOOL_DIR = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(TOOL_DIR, '../../..');
@@ -288,7 +289,8 @@ const contents = serial.books.map((book) => {
     `        ${ol}`,
     ...list.map((c) => {
       const nn = padChapterNumber(c.chapterNumber);
-      return `          <li><a href="/book/chapter/${nn}/"><span class="hub-ch-num">${nn}</span><span class="hub-ch-thumb"><img src="/book/images/thumbs/${nn}.webp" width="384" height="216" alt="" loading="lazy" decoding="async"></span><span class="hub-ch-title">${escText(c.title)}</span><span class="hub-ch-log">${escText(c.hub || c.logline || '')}</span></a></li>`;
+      const cut = cuts[c.chapterNumber];
+      return `          <li><a href="/book/chapter/${nn}/"><span class="hub-ch-num">${nn}</span><span class="hub-ch-thumb"><img src="${cutPath(c.chapterNumber)}" width="${cut ? 544 : 384}" height="${cut ? 306 : 216}" alt="${escapeAttribute(cut?.[0])}" loading="lazy" decoding="async"></span><span class="hub-ch-title">${escText(c.title)}</span><span class="hub-ch-log">${escText(c.hub || c.logline || '')}</span></a></li>`;
     }),
     '        </ol>'
   ].join('\n');

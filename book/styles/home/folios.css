@@ -289,3 +289,54 @@ html:is([data-theme='night'], [data-theme='slate']) .folio-wall {
   font-size: 0.72rem;
   color: var(--hub-ink);
 }
+
+/* A fixed relationship between the old print, the cutout and the ink. */
+#cutouts { margin-block: 1.5rem 3rem; scroll-margin-top: 5rem; }
+#cutouts h2 { font: clamp(2rem,4vw,3.2rem)/1.1 Georgia,serif; margin: .25em 0 .5em; color: inherit; }
+#cutouts [hidden] { display: none; }
+.cut-threads, .cut-pages, .cut-wipe { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+#cutouts button {
+  padding: .6em .85em;
+  border: 1px solid var(--hub-line);
+  border-radius: .3em;
+  font: 1rem/1.25 Georgia,serif;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+#cutouts button:hover { text-decoration: underline; text-underline-offset: .2em; }
+#cutouts button[aria-pressed=true], #cutouts [data-next] { background: #163e41; color: #fff7df; }
+.cut-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.25rem,3vw,3.5rem);
+  margin-block: 1rem;
+  padding: clamp(1rem,3vw,2.8rem);
+  border: 1px solid #a79d87;
+  background: linear-gradient(#26728718 1px, transparent 1px) 0 0/18px 18px,
+    linear-gradient(90deg,#26728718 1px,transparent 1px) 0 0/18px 18px,#fcf3df;
+  color: #172c35;
+}
+.cut-layers {
+  position: relative;
+  aspect-ratio: 16/9;
+  outline: 5px solid #fffaf2;
+  box-shadow: 0 .5rem 1.15rem #4121293b;
+  transform: rotate(-1deg);
+}
+.cut-layers img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.cut-layers [data-witness] { object-fit: contain; background: #272021; }
+#cutouts [data-call] { background: #893819; color: #fff7df; border-color: #893819; }
+.cut-wipe { margin-top: 1.25rem; gap: 1rem; font: italic 1rem Georgia,serif; }
+.cut-wipe input { flex: 1; width: 5rem; min-height: 2rem; accent-color: #a33a23; cursor: ew-resize; }
+.cut-caption [data-count] { margin: 0; font: 600 .86rem/1.45 var(--font-family-mono, monospace); color: #96331a; }
+.cut-caption [data-line] { font: clamp(1.35rem,2.1vw,2rem)/1.24 Georgia,serif; margin-block: .55em .65em; text-wrap: pretty; }
+#cutouts .cut-caption a { color: #14474a; text-underline-offset: .2em; }
+.cut-pages { margin-top: 1.3rem; }
+#cutouts .cut-pages button { border-color: #163e41; }
+.cut-credit { font-size: .94rem; line-height: 1.6; }
+@media (max-width: 46rem) {
+  .cut-sheet { grid-template-columns: minmax(0,1fr); }
+  #cutouts button { font-size: .92rem; padding: .62em .65em; }
+}

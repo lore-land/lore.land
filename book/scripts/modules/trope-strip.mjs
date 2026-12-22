@@ -11,6 +11,7 @@ import { STAGES, revealStage, stageSpw, tropeSignals, noteCrossing, loadRhymes, 
 import { tropeEmblemSVG } from './panel-art.mjs?v=2026_12_04.I';
 import { leanScores } from './valence-lens.mjs?v=2026_09_27.A';
 import { renderSpell } from './spw-spell.mjs?v=2026_12_04.I';
+import { tropeCut } from './chapter-cuts.mjs';
 
 const TROPES_URL = '/book/content/world/tropes.json';
 const STAGE_SIGIL = Object.freeze({ seed: '~', hint: '?', named: '#', turned: '&', paid: '^' });
@@ -100,6 +101,7 @@ export function initTropeStrip({ chapterData, root = document } = {}) {
         : null;
       detailNode = el('div', { className: 'chapter-trope-detail', 'data-stage': detail.shown.stage },
         el('p', { className: 'chapter-trope-words', text: detail.shown.words }),
+        detail.shown.index >= 2 ? tropeCut(detail.t.id) : null,
         ladder,
         trailNode,
         trackNode,

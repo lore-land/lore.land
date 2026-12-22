@@ -1234,6 +1234,63 @@ const SCENARIOS = [
     const { exceptions } = page.problems();
     if (exceptions.length) throw new Error(`the dressed, lit board threw: ${JSON.stringify(exceptions).slice(0, 300)}`);
   }],
+  ['the teal counter keeps the ink figure and the selected picture together', async (page) => {
+    await page.setViewport(320, 800, { mobile: true });
+    await page.goto('/#carry');
+    await page.waitFor(`document.querySelector('#slice-1')?.checked`);
+    const frames = await page.ev(`(() => {
+      const counter = document.querySelector('.carry-figure');
+      const visible = selector => getComputedStyle(counter.querySelector(selector)).display !== 'none';
+      return [1, 2, 3, 4].every(i => {
+        counter.querySelector('label[for=slice-' + i + ']').click();
+        return visible('#slice-line-' + i) && visible('.carry-side') === (i === 2)
+          && visible('.carry-slice') === (i === 4) && visible('.carry-hat')
+          && counter.getBoundingClientRect().right <= innerWidth;
+      });
+    })()`);
+    if (!frames) throw new Error('the picture lost its ink or slipped past the counter');
+    await page.waitFor(`document.querySelector('#slice-line-4 img')?.naturalWidth > 0`);
+  }],
+  ['chapter cutouts switch coats, lift the paint and call a witness', async (page) => {
+    await page.setViewport(390, 844, { mobile: true });
+    await page.goto('/#chambers');
+    await page.waitFor(`document.querySelector('[data-coat=jokes]')?.parentElement.hidden === false`);
+    const coats = await page.ev(`(() => {
+      const link = document.querySelector('.hub-chapter-list a[href="/book/chapter/18/"]');
+      const log = link.querySelector('.hub-ch-log');
+      const img = link.querySelector('img');
+      const summary = log.textContent;
+      document.querySelector('[data-coat=jokes]').click();
+      const joke = log.textContent.includes('detective');
+      document.querySelector('[data-coat=plates]').click();
+      const original = img.src.endsWith('/thumbs/18.webp') && log.textContent === summary;
+      document.querySelector('[data-coat=story]').click();
+      return joke && original && img.src.endsWith('/cutouts/18.webp') && log.textContent === summary;
+    })()`);
+    if (!coats) throw new Error('the chapter picture and caption did not switch together');
+    await page.goto('/folios/?cut=18#cutouts');
+    await page.waitFor(`document.querySelector('#cutouts [data-over]')?.src.endsWith('/18.webp')`);
+    const called = await page.ev(`(() => {
+      const slider = document.querySelector('.cut-wipe input');
+      slider.value = '100';
+      slider.dispatchEvent(new Event('input'));
+      if (slider.getAttribute('aria-valuetext') !== 'Original plate') return false;
+      document.querySelector('#cutouts [data-call]').click();
+      return location.search === '?cut=18&witness=1';
+    })()`);
+    if (!called) throw new Error('the witness did not take the stand');
+    await page.goto('/folios/?cut=18&witness=1#cutouts');
+    await page.waitFor(`document.querySelector('#cutouts [data-witness]')?.naturalWidth > 0`);
+    const returned = await page.ev(`(() => {
+      const cut = selector => document.querySelector('#cutouts ' + selector);
+      if (cut('[data-witness]').hidden || !cut('[data-witness]').src.endsWith('/shoe.webp')) return false;
+      cut('[data-call]').click();
+      if (cut('[data-over]').hidden || !cut('[data-line]').textContent.includes('detective')) return false;
+      cut('[data-next]').click();
+      return location.search === '?cut=19' && cut('[data-read]').pathname === '/book/chapter/19/';
+    })()`);
+    if (!returned) throw new Error('the witness lost the reader’s place');
+  }],
   ['the trope track groups the threads still to cross', async (page) => {
     await seed(page, { 'lore.pie.v1': PLAYER });
     await page.goto('/pie/');
@@ -1246,6 +1303,7 @@ const SCENARIOS = [
       const details = summary.parentElement;
       const closed = !details.open;
       details.open = true;
+      if (!details.querySelector('.trope-cut[href^="/folios/?cut="] img')) throw new Error('a named trope has no path to its cutout');
       return { closed, count: details.querySelectorAll('.pie-setup-trope').length, text: summary.textContent };
     })()`);
     if (!result.closed || result.count < 1 || !result.text.includes(String(result.count))) throw new Error(`the unexplored threads did not have their own fold: ${JSON.stringify(result)}`);

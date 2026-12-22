@@ -683,12 +683,7 @@ body[data-surface='monument'] .route-rail[data-region='routes'] .route-rail-card
   }
 }
 
-/* ─── Exactly One Pie, between stones ─────────────────────────────
- * The figure as the game draws him — one circle, one rectangle, four
- * lines, two dots, in the page's own ink — with the hat a breath above
- * his head and the pie level in both hands. Doors start the carry where
- * the book is: the beginning, Book Two, or the long table where the next
- * stone is set. A returning carrier sees their own furthest carry. */
+/* The teal counter. Four stills and one drawing, read with the arrow keys. */
 body[data-surface='monument'] .carry-band {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -706,17 +701,81 @@ body[data-surface='monument'] .carry-band {
 
 body[data-surface='monument'] .carry-figure {
   justify-self: center;
-  width: min(9rem, 40vw);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .4rem;
+  width: min(100%, 21rem);
+  min-width: 0;
+  border: 0;
+  padding: 0;
   margin: 0;
   color: var(--hub-ink);
 }
-
-body[data-surface='monument'] .carry-figure svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
+.carry-figure legend {
+  font: 600 .74rem/1.4 var(--font-family-mono, monospace);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  padding: 0 0 .6rem;
 }
+.carry-figure input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+.carry-figure label {
+  grid-row: 2;
+  display: grid;
+  align-items: end;
+  cursor: pointer;
+  background: #071d1d;
+  font: 600 .8rem/1 monospace;
+  color: #fff6de;
+  text-shadow: 0 1px 3px #000;
+}
+.carry-figure label img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 3rem;
+  object-fit: cover;
+  object-position: center 68%;
+  opacity: .68;
+}
+.carry-figure label::before {
+  grid-area: 1 / 1;
+  content: attr(data-frame);
+  padding: .4rem;
+  z-index: 1;
+}
+.carry-figure input:checked + label { outline: 2px solid var(--hub-gold); outline-offset: 1px; }
+.carry-figure label:hover img, .carry-figure input:checked + label img { opacity: 1; }
+.carry-figure input:focus-visible + label { outline: 3px solid var(--hub-ink); outline-offset: 2px; }
+.carry-shot, .carry-figure svg { grid-area: 1 / 1 / 2 / -1; width: 100%; }
+.carry-shot { display: none; }
+.carry-figure input:checked + label + .carry-shot { display: block; }
+.carry-shot img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; border-radius: .25rem; }
+.carry-shot p {
+  font: italic 1.15rem/1.35 Georgia,serif;
+  min-height: 2.7em;
+  margin: .6rem 0 .2rem;
+}
+.carry-figure svg {
+  align-self: start;
+  color: #fff2ce;
+  pointer-events: none;
+  z-index: 1;
+}
+.carry-ink { transform: translate(188px, 227px); }
+.carry-side, .carry-slice { display: none; }
+.carry-figure:has(#slice-2:checked) .carry-ink { transform: translate(153px, 259px); }
+.carry-figure:has(#slice-2:checked) .carry-front,
+.carry-figure:has(#slice-4:checked) .carry-arms { display: none; }
+.carry-figure:has(#slice-2:checked) .carry-side,
+.carry-figure:has(#slice-4:checked) .carry-slice { display: block; }
+.carry-figure:has(#slice-3:checked) .carry-ink { transform: translate(202px, 250px); }
+.carry-figure:has(#slice-4:checked) .carry-ink { transform: translate(68px, 285px); }
+.carry-figure:has(#slice-4:checked) .carry-eyes { transform: translateX(6px); }
 
 body[data-surface='monument'] .carry-hat {
   animation: carry-hat 4.2s ease-in-out infinite;
@@ -793,7 +852,7 @@ body[data-surface='monument'] .carry-record:empty {
 
 @media (min-width: 44rem) {
   body[data-surface='monument'] .carry-band {
-    grid-template-columns: minmax(7rem, 10rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, min(42%, 21rem)) minmax(0, 1fr);
   }
   body[data-surface='monument'] .carry-figure {
     width: 100%;

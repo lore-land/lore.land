@@ -47,11 +47,12 @@
   <link rel="stylesheet" href="/book/styles/core/reset.css?v=2026_11_16.B&ctx=canon:baseline">
   <link rel="stylesheet" href="/book/styles/core/typography.css?v=2026_11_09.H&ctx=home:scene">
   <link rel="stylesheet" href="/book/styles/home/hub.css?v=2026_12_04.I&ctx=home:hub">
-  <link rel="stylesheet" href="/book/styles/components/interactive.css?v=2026_11_13.B&ctx=canon:baseline">
+  <link rel="stylesheet" href="/book/styles/components/interactive.css?v=2026_12_04.I&ctx=canon:baseline">
   <link rel="stylesheet" href="/book/styles/home/atmosphere.css?v=2026_11_09.L&ctx=home:atmosphere">
-  <link rel="stylesheet" href="/book/styles/home/folios.css?v=2026_12_03.A&ctx=folios:wall">
+  <link rel="stylesheet" href="/book/styles/home/folios.css?v=2026_12_04.I&ctx=folios:wall">
   <script defer type="module" src="/book/scripts/home/app.mjs?v=2026_12_04.I"></script>
   <script defer type="module" src="/book/scripts/modules/folio-wall.mjs?v=2026_12_03.A"></script>
+  <script type="module" src="/book/scripts/home/cutout-wall.mjs"></script>
   <link rel="stylesheet" href="/book/styles/home/worktable.css?v=2026_11_07.C">
   <script defer type="module" src="/book/scripts/home/worktable.mjs?v=2026_11_07.D"></script>
   <script defer type="module" src="/book/scripts/modules/featured.mjs?v=2026_11_09.I"></script>
@@ -82,6 +83,36 @@
           the old when the story changes, and the older lines stay legible underneath. A folio is not read the day it
           is glassed: it seasons, liquid, until a stone day passes — the 13th or the 26th — and then it goes clear.
         </p>
+      </section>
+      <section id="cutouts" aria-labelledby="cutouts-title">
+        <p class="hub-eyebrow">The second coat · 26 chapter cutouts</p>
+        <h2 id="cutouts-title">Five running jokes</h2>
+        <div class="cut-threads" role="group" aria-label="Choose a running joke" hidden></div>
+        <div class="cut-sheet">
+          <div>
+            <div class="cut-layers">
+              <img data-under src="/book/images/thumbs/15.webp" alt="" width="384" height="216">
+              <img data-witness hidden alt="">
+              <img data-over src="/book/images/cutouts/15.webp" alt="A red footprint crosses stamps of an eye, a parcel and a door." width="544" height="306">
+            </div>
+            <label class="cut-wipe" hidden>Lift the paint
+              <input type="range" min="0" max="100" value="0" aria-label="Lift the paint to see the original chapter plate">
+            </label>
+          </div>
+          <div class="cut-caption">
+            <div aria-live="polite" aria-atomic="true">
+              <p data-count>The other shoe · 1 of 5</p>
+              <p data-line>Three witnesses. Three stories. The detective stamped all three with his left foot.</p>
+            </div>
+            <a data-read href="/book/chapter/15/">Read Chapter 15 →</a>
+            <div class="cut-pages" hidden>
+              <button type="button" data-call>Call a witness</button>
+              <button type="button" data-back>← Previous</button>
+              <button type="button" data-next>Next cutout →</button>
+            </div>
+          </div>
+        </div>
+        <p class="cut-credit">A second coat on the chapter pictures, after the laminated folios at spwashi.com. From the stack &nbsp;<a data-source href="https://spwashi.com/design/folios/october-2026/#folio-1020-06">Headline honk in clown downtown ↗</a></p>
       </section>
       <aside class="featured" data-featured="folios" aria-label="Featured"></aside>
 
