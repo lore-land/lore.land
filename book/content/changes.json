@@ -2,6 +2,14 @@
   "note": "Reader-facing release notes for returning readers (modules/reading-switches.mjs). Newest first. Plain words, no internals.",
   "releases": [
     {
+      "release": "2026_12_25.B",
+      "date": "2026-12-25",
+      "notes": [
+        "Somebody left thirteen biscuits by the hearth for Santa. Two have gone, and the plate goes when he does.",
+        "In Starlock you can see the oven the dragon lined, and until the New Year her egg has a hat. All three accounts agree about the hat."
+      ]
+    },
+    {
       "release": "2026_12_25.A",
       "date": "2026-12-25",
       "notes": [

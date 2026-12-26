@@ -46,12 +46,12 @@ export function boonFor(key) {
   return BOONS[key];
 }
 
-/** Whoever is visiting (modules/guests.mjs) has the settle until they go. */
+/** Whoever is visiting (modules/guests.mjs) has the settle until they go, and what was left out for them goes too. */
 function seatGuest(root) {
   if (!guestHere('santa')) return;
-  const seat = document.createElement('p');
-  seat.className = 'hearth-guest';
-  seat.innerHTML = `${portraitSVG('santa', { size: 76, mood: 'glad' })}<span>Santa has the settle until the New Year, with his boots off. Nobody has asked him for anything yet. <a href="/pie/?carrier=santa">Hand him a pie</a></span>`;
+  const seat = document.createElement('div');
+  seat.innerHTML = `<p class="hearth-guest">${portraitSVG('santa', { size: 76, mood: 'glad' })}<span>Santa has the settle until the New Year, with his boots off. Nobody has asked him for anything yet. <a href="/pie/?carrier=santa">Hand him a pie</a></span></p>
+    <p class="hearth-guest hearth-plate"><span>Somebody left thirteen biscuits out for him, and stayed up on the stairs to see. There are eleven now. One of them is him, and he is saving that one.</span><img src="/book/images/home/santas-plate.webp" width="480" height="480" loading="lazy" decoding="async" alt="Eleven iced biscuits on a glass plate: stars, a tree, some gingerbread people and one small Santa."></p>`;
   root.querySelector('[data-chime]').before(seat);
   window.addEventListener('lore:new-year', () => seat.remove(), { once: true });
 }

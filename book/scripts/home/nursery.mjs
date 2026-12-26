@@ -1,3 +1,5 @@
+import { guestHere } from '../modules/guests.mjs';
+
 // Each telling keeps one shell and one witness. Personal lettering only
 // enters the local print. A guest can change either reading independently.
 const keepers = [
@@ -68,11 +70,28 @@ function letterPrint(canvas, sheet, shell, keeper, name) {
   canvas.setAttribute('aria-label', name + ' · ' + marks[shell][0] + ' lettering · ' + keepers[keeper][0]);
 }
 
+/** While Santa is about (modules/guests.mjs) the egg has a hat, one picture to an account and in their order. */
+function dressNest(root) {
+  if (!guestHere('santa')) return;
+  const hats = document.createElement('figure');
+  hats.className = 'nest-hats';
+  hats.dataset.frame = 'plate';
+  hats.innerHTML = [
+    'A shell of overlapping mussel pearl in a red hat with a long white fringe.',
+    'A shell of small gold husks in a tall red hat that has begun to fall over.',
+    'A shell lit red and amber from inside, in a red hat. It is standing on two thin legs.'
+  ].map((alt, i) => `<img src="/book/images/home/egg-hat-${i + 1}.webp" width="480" height="664" loading="lazy" decoding="async" alt="${alt}">`).join('')
+    + '<figcaption>Until the New Year the egg has a hat. All three accounts agree about the hat. Only the children’s gives it legs.</figcaption>';
+  root.querySelector('.nest-accounts').after(hats);
+  window.addEventListener('lore:new-year', () => hats.remove(), { once: true });
+}
+
 export function bindNursery(root) {
+  dressNest(root);
   const shells = [...root.querySelectorAll('.nest-plates button')];
   const accounts = [...root.querySelectorAll('.nest-accounts section')];
   const voices = [...root.querySelectorAll('.nest-voices button')];
-  const sheet = root.querySelector('img');
+  const sheet = root.querySelector('.nest-plates img');
   const details = root.querySelector('details');
   const canvas = root.querySelector('canvas');
   const input = root.querySelector('input');

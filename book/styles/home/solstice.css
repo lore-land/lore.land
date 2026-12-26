@@ -282,6 +282,8 @@ body .solstice #hub-title em { color: var(--winter-gold); font-weight: 400; lett
 #hearth .hearth-guest { display: grid; grid-template-columns: auto minmax(0, 34ch); gap: .9em; justify-content: center; align-items: center; margin: 1em auto 0; text-align: start; }
 #hearth .hearth-guest svg { display: block; border-radius: 50%; }
 #hearth .hearth-guest a { padding: 0; text-decoration: underline; text-underline-offset: .2em; }
+#hearth .hearth-plate { grid-template-columns: minmax(0, 26ch) auto; }
+#hearth .hearth-plate img { width: clamp(6rem, 25vw, 8.5rem); border-radius: 50%; }
 #hearth [data-chime] { display: block; margin: .65em auto 0; color: var(--winter-gold); font-style: italic; }
 #hearth input { width: 100%; font: inherit; }
 #hearth [role=status] { font-size: 1rem; margin-top: .65em; }
@@ -314,6 +316,13 @@ body[data-surface='monument'] #books .hub-hero-media img { height: auto; aspect-
 #nursery [role=group] button:is(:focus-visible,:hover) { text-decoration: underline; }
 #nursery button[aria-pressed=true] { background: var(--winter-ink); color: var(--winter-gold); }
 .nest-accounts h3 { font: italic 1.65em var(--winter-serif); color: inherit; margin: .65em 0 0; }
+.nest-hats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .4em; margin: 1.5em 0; }
+.nest-hats img { display: block; width: 100%; height: auto; }
+.nest-hats figcaption { grid-column: 1 / -1; text-align: center; font-style: italic; text-wrap: balance; padding: .3em .3em .2em; }
+/* An account chosen above: its hat stays lit, the other two step back. */
+#nursery:has(.nest-plates[data-shell="0"]) .nest-hats img:not(:nth-of-type(1)),
+#nursery:has(.nest-plates[data-shell="1"]) .nest-hats img:not(:nth-of-type(2)),
+#nursery:has(.nest-plates[data-shell="2"]) .nest-hats img:not(:nth-of-type(3)) { opacity: .4; }
 .nest-care details { padding: 1em; margin-block: .85em; border: 1px solid var(--hub-line); font-size: 1.05rem; }
 .nest-care summary { color: var(--hub-accent-deep); }
 .nest-care [data-belief] { font-style: italic; }

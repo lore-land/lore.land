@@ -132,9 +132,10 @@ const SCENARIOS = [
       const name = document.querySelector('#nursery input');
       name.value = 'Private mark';
       name.dispatchEvent(new Event('input'));
-      return [open, document.querySelector('#nursery .nest-plates').dataset.shell, document.querySelector('#nursery [data-furrow]').textContent, location.href.includes('Private'), location.search];
+      return [open, document.querySelector('#nursery .nest-plates').dataset.shell, document.querySelector('#nursery [data-furrow]').textContent, location.href.includes('Private'), location.search, document.querySelector('#nursery .nest-plates img').alt, document.querySelector('#nursery .cistern img').alt];
     })()`);
     if (sitting[0] || sitting[1] !== '2' || !sitting[2].includes('frame') || sitting[3] || !sitting[4].includes('nest=20')) throw new Error(JSON.stringify(sitting));
+    if (!sitting[5].includes('berry-red') || !sitting[6].includes('oven')) throw new Error(`the choice of shell changed the wrong picture: ${JSON.stringify(sitting)}`);
   }],
   ['solstice: a chapter reads as a pocket a track might borrow', async (page) => {
     await page.setViewport(390, 844, { mobile: true });
@@ -1975,12 +1976,12 @@ const SCENARIOS = [
     await seed(page, {});
     await page.beforeLoad(CLOCK_AT(new Date(2027, 0, 1).getTime() - 11000));
     await page.goto('/');
-    await page.waitFor(`document.querySelector('.hearth-guest') && Number(document.querySelector('.midnight')?.dataset.lit) > 1`, { timeoutMs: 10000 });
+    await page.waitFor(`document.querySelector('.hearth-guest') && document.querySelector('.hearth-plate') && document.querySelectorAll('.nest-hats img').length === 3 && Number(document.querySelector('.midnight')?.dataset.lit) > 1`, { timeoutMs: 10000 });
     const before = await page.ev(`({ lit: document.querySelectorAll('.midnight-lamp.is-lit').length, turned: document.querySelector('.midnight').classList.contains('is-turned'), left: new Date(2027, 0, 1) - Date.now(), clicks: getComputedStyle(document.querySelector('.midnight')).pointerEvents })`);
     if (before.left > 0 && (before.turned || before.lit > 12)) throw new Error(`the year turned early: ${JSON.stringify(before)}`);
     if (before.clicks !== 'none') throw new Error('the lamps take clicks from the page');
     await page.waitFor(`document.querySelector('.midnight.is-turned')`, { timeoutMs: 12000 });
-    const after = await page.ev(`({ late: Date.now() - new Date(2027, 0, 1), lit: document.querySelectorAll('.midnight-lamp.is-lit').length, said: document.querySelector('.midnight-said').textContent, guest: Boolean(document.querySelector('.hearth-guest')) })`);
+    const after = await page.ev(`({ late: Date.now() - new Date(2027, 0, 1), lit: document.querySelectorAll('.midnight-lamp.is-lit').length, said: document.querySelector('.midnight-said').textContent, guest: Boolean(document.querySelector('.hearth-guest, .hearth-plate, .nest-hats')) })`);
     if (after.late < 0 || after.late > 900 || after.lit !== 13) throw new Error(`the stroke was not on the stroke: ${JSON.stringify(after)}`);
     if (!after.said.includes('2027') || after.guest) throw new Error(`the New Year left something of the old one: ${JSON.stringify(after)}`);
     await page.waitFor(`!document.querySelector('.midnight')`, { timeoutMs: 13000 });

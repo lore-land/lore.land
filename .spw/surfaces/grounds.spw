@@ -20,6 +20,7 @@
   by_place: "field loam, gate husk paper, lanes lit roots, plaza glazed tile, court raw silk, table lattice crust, scullery nacre, belfry cast wings, canal wet scales, bakehouse honeycomb. Resin and lenses are laid nowhere; they are only chosen"
   underfoot: "each ground helps one thing and costs another by about a tenth: steps, settling, knocks, or slices. Setup can keep the look and leave out the feel"
   beneath_the_marks: "every tile is brought to the board's own paper with a small swing, so a lane line or a word never has to compete with it"
+  twelve_is_full: "four things can be helped and three others can pay for each, which makes twelve trades, and every one is taken. A thirteenth material would have to feel like one of these, so it can only replace one"
   as_a_lining: ~"../../book/scripts/modules/endpapers.mjs"
 }
 
