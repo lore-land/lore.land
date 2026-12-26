@@ -251,6 +251,18 @@
           "text": "The next bundle — sent as a jar of orchard jam — arrived wrapped around a careful inventory of lamp-wicks and two yards of blue chalk. Nothing had been stolen; downstairs, every parcel simply became the honest description of what another neighbour was packing at the same moment."
         },
         {
+          "type": "figure",
+          "inset": true,
+          "img": {
+            "src": "/book/images/rooms/22-honest-descriptions.webp",
+            "alt": "Five parcels in a row on dark plum: an envelope, a tied cloth bundle, an opened wrapping, a record sleeve and a ribboned box. A dotted line rises from each to a shape above it: a sun, a kite, a ripple, a curl of smoke, a burst of dots.",
+            "loading": "lazy",
+            "width": 1400,
+            "height": 471
+          },
+          "figcaption": "Five bundles, and what somebody else was packing."
+        },
+        {
           "type": "paragraph",
           "text": "“Supper!” cried the Fool. He spread a pink slip on the floor, tucked a second one under his chin and offered the porter a description of a spoon."
         },

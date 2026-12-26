@@ -275,6 +275,18 @@
           "lean": "boon"
         },
         {
+          "type": "figure",
+          "inset": true,
+          "img": {
+            "src": "/book/images/rooms/10-longest-arcs.webp",
+            "alt": "Three thin stems lie sideways on black. Each leaves as one line and ends in many, with a small bud at every tip.",
+            "loading": "lazy",
+            "width": 1400,
+            "height": 471
+          },
+          "figcaption": "A small turn, and a long way on."
+        },
+        {
           "type": "paragraph",
           "text": "Then BoneWAP tapped again and asked the other question — what if the whole river were forced round a throne? The load-beetles went off along the tie-beam like rain starting on a roof, ridge to sill. The corrections would come downstream, roof by roof. Boof shook the ringing from her ears. It stayed in the wood.",
           "lean": "bane"

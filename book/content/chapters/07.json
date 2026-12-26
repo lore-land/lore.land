@@ -164,6 +164,18 @@
           }
         },
         {
+          "type": "figure",
+          "inset": true,
+          "img": {
+            "src": "/book/images/rooms/07-market-by-its-shadow.webp",
+            "alt": "A market counter with jars glowing amber at one end, ice and mushrooms at the other and a pair of scales between. Below the counter everything is violet and dim.",
+            "loading": "lazy",
+            "width": 1400,
+            "height": 600
+          },
+          "figcaption": "The market, and the dark half of it."
+        },
+        {
           "type": "paragraph",
           "text": "The great market stone stood at the center of the square, its granite top worn smooth and dished by centuries of pressing palms. Boof had come to do the one thing the council could not do for her and BaneWAP could not undo: bind herself, in public, to the wish. For an oath here was understood exactly as the Genie had taught her to understand keys — it was a ",
           "children": [

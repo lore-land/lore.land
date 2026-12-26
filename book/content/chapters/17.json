@@ -389,6 +389,18 @@
           "text": "“For whatever walks up the steps next,” the junior clerk said calmly, and slid the slip across the oak to the miller. “Try asking your rye question again on Tuesday. We’ll wait for the wind before we stamp it.”"
         },
         {
+          "type": "figure",
+          "inset": true,
+          "img": {
+            "src": "/book/images/rooms/17-a-third-box.webp",
+            "alt": "A green box, a red bowl, a folded card and an orange ring stand in a row on a shelf. All four are empty.",
+            "loading": "lazy",
+            "width": 1400,
+            "height": 600
+          },
+          "figcaption": "Four kinds of room for it."
+        },
+        {
           "type": "paragraph",
           "text": "The miller pocketed the fresh slip with a nod, tapped his stick twice on the black tile, and walked out humming. Inside the pavilion, four trays still stood half an inch ajar, and one empty pigeonhole stayed exactly full enough to hold what had not been asked yet."
         }

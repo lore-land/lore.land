@@ -181,6 +181,18 @@
           ]
         },
         {
+          "type": "figure",
+          "inset": true,
+          "img": {
+            "src": "/book/images/rooms/08-what-it-kept.webp",
+            "alt": "A bare tree stands at the edge of still water. Its reflection is covered in gold leaves.",
+            "loading": "lazy",
+            "width": 960,
+            "height": 825
+          },
+          "figcaption": "What stood over it, and what it kept."
+        },
+        {
           "type": "paragraph",
           "text": "A face said into deep water is not stolen; it is folded, and it stays the property of whoever wore it. The well kept the faces the way good ground keeps rain: patiently, and without letting anyone else spend them."
         },

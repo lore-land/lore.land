@@ -1,8 +1,8 @@
 // scripts/script.mjs
 import { initRoomHost } from './modules/room-host.mjs';
-import { withCacheContext } from './modules/cache-context.mjs?v=2026_12_04.I';
+import { withCacheContext } from './modules/cache-context.mjs?v=2026_12_25.A';
 import { createLoadLifecycle } from './modules/load-lifecycle.mjs?v=2026_12_04.I';
-import { renderChapterBody, renderChapterCoda, padChapterNumber } from './modules/chapter-render.mjs?v=2026_12_04.I';
+import { renderChapterBody, renderChapterCoda, padChapterNumber } from './modules/chapter-render.mjs?v=2026_12_25.A';
 import { TOTAL_CHAPTERS } from './modules/book-extent.mjs';
 import {
   bootstrapExperience,
@@ -16,7 +16,7 @@ import {
 } from './modules/experience-core.mjs?v=2026_08_27.A';
 import { initChapterProgression } from './modules/chapter-progression.mjs?v=2026_02_28.I';
 import { initEbookNavigation } from './modules/ebook-navigation.mjs?v=2026_12_04.I';
-import { initReadingScale, initReadingGestures } from './modules/reading-gestures.mjs?v=2026_12_04.I';
+import { initReadingScale, initReadingGestures } from './modules/reading-gestures.mjs?v=2026_12_25.A';
 import { initPinchPacking } from './modules/viewport-packing.mjs?v=2026_09_16.A';
 import { deriveChapterLinks } from './modules/chapter-links.mjs?v=2026_11_10.A';
 import { withSiteBase } from './modules/spw-routing.mjs?v=2026_03_02.A';
@@ -40,34 +40,34 @@ import {
   initPointerCraft
 } from './modules/interaction-surface.mjs?v=2026_12_03.A';
 import { initProductionFlow } from './modules/production-flow.mjs?v=2026_08_27.A';
-import { initAlmanac } from './modules/almanac.mjs?v=2026_12_04.I';
-import { initLiving } from './modules/living.mjs?v=2026_12_04.I';
-import { initTellings } from './modules/tellings.mjs?v=2026_12_04.I';
-import { initStoryDirections } from './modules/story-directions.mjs?v=2026_12_04.I';
-import { initPieSegues } from './modules/pie-segues.mjs?v=2026_12_04.I';
-import { initPieProjection } from './modules/pie-projection.mjs?v=2026_12_04.I';
-import { initWayThrough } from './modules/way-through.mjs?v=2026_12_04.I';
-import { initDrawnPlaces } from './modules/drawn-places.mjs?v=2026_12_04.I';
+import { initAlmanac } from './modules/almanac.mjs?v=2026_12_25.A';
+import { initLiving } from './modules/living.mjs?v=2026_12_25.A';
+import { initTellings } from './modules/tellings.mjs?v=2026_12_25.A';
+import { initStoryDirections } from './modules/story-directions.mjs?v=2026_12_25.A';
+import { initPieSegues } from './modules/pie-segues.mjs?v=2026_12_25.A';
+import { initPieProjection } from './modules/pie-projection.mjs?v=2026_12_25.A';
+import { initWayThrough } from './modules/way-through.mjs?v=2026_12_25.A';
+import { initDrawnPlaces } from './modules/drawn-places.mjs?v=2026_12_25.A';
 import { initMaterialPaths } from './modules/material-paths.mjs?v=2026_12_03.A';
-import { bindSiteResonance, syncDerivedSparks } from './modules/intrinsic-rewards.mjs?v=2026_12_04.I';
-import { initProjectionSpell } from './modules/projection.mjs?v=2026_12_04.I';
-import { initBeginAgain } from './modules/begin-again.mjs?v=2026_12_04.I';
-import { initCollection } from './modules/collection.mjs?v=2026_12_04.I';
-import { initChapterInventory } from './modules/chapter-inventory.mjs?v=2026_12_04.I';
-import { initLanesLore } from './modules/lanes-lore.mjs?v=2026_12_04.I';
-import { initBracework } from './modules/bracework.mjs?v=2026_12_04.I';
-import { initSceneLight } from './modules/scene-light.mjs?v=2026_12_04.I';
+import { bindSiteResonance, syncDerivedSparks } from './modules/intrinsic-rewards.mjs?v=2026_12_25.A';
+import { initProjectionSpell } from './modules/projection.mjs?v=2026_12_25.A';
+import { initBeginAgain } from './modules/begin-again.mjs?v=2026_12_25.A';
+import { initCollection } from './modules/collection.mjs?v=2026_12_25.A';
+import { initChapterInventory } from './modules/chapter-inventory.mjs?v=2026_12_25.A';
+import { initLanesLore } from './modules/lanes-lore.mjs?v=2026_12_25.A';
+import { initBracework } from './modules/bracework.mjs?v=2026_12_25.A';
+import { initSceneLight } from './modules/scene-light.mjs?v=2026_12_25.A';
 import { initLineShare } from './modules/line-share.mjs?v=2026_09_26.A';
 import { initRoomShare } from './modules/room-share.mjs?v=2026_12_03.A';
-import { initReadingNook } from './modules/reading-nook.mjs?v=2026_12_04.I';
-import { initReadingSwitches } from './modules/reading-switches.mjs?v=2026_12_04.I';
+import { initReadingNook } from './modules/reading-nook.mjs?v=2026_12_25.A';
+import { initReadingSwitches } from './modules/reading-switches.mjs?v=2026_12_25.A';
 import { initLabels } from './modules/labels.mjs?v=2026_12_04.I';
 import { initResonanceLayer } from './modules/resonance-layer.mjs?v=2026_12_03.A';
-import { initLensControl } from './modules/lens-control.mjs?v=2026_12_04.I';
-import { initXrayReading } from './modules/xray-reading.mjs?v=2026_12_04.I';
+import { initLensControl } from './modules/lens-control.mjs?v=2026_12_25.A';
+import { initXrayReading } from './modules/xray-reading.mjs?v=2026_12_25.A';
 import { initConstellation } from './modules/constellation.mjs?v=2026_11_08.J';
-import { initSettled } from './modules/settled.mjs?v=2026_12_04.I';
-import { initRooms } from './modules/rooms.mjs?v=2026_12_04.I';
+import { initSettled } from './modules/settled.mjs?v=2026_12_25.A';
+import { initRooms } from './modules/rooms.mjs?v=2026_12_25.A';
 import { setupNavigation, setupSpwHypertextRoutes, setupPrimaryAction } from './chapter/routes.mjs';
 import { setupMotifDiscovery, mountChapterSigil } from './chapter/motifs.mjs';
 import {
@@ -259,7 +259,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           import('./modules/language-exploration.mjs?v=2026_11_08.N'),
           import('./modules/sightings.mjs?v=2026_11_05.B'),
           import('./modules/references.mjs?v=2026_12_03.A'),
-          import('./modules/trope-strip.mjs?v=2026_12_04.I'),
+          import('./modules/trope-strip.mjs?v=2026_12_25.A'),
           import('./modules/glyph-discovery.mjs?v=2026_03_02.A'),
           import('./modules/chamber-seed.mjs'),
           import('./modules/margin-notes.mjs')
@@ -479,3 +479,11 @@ function populateContent(data) {
 
   persistReadingResume(data);
 }
+
+// The turn of the year (modules/midnight.mjs): fetched only in the last week of one, or when ?midnight asks to see it.
+if (new Date(new Date().getFullYear() + 1, 0, 1).getTime() - Date.now() < 7 * 86400000 || /[?&]midnight\b/.test(window.location.search)) {
+  import('./modules/midnight.mjs').then((m) => m.keepMidnight()).catch(() => { /* the year turns regardless */ });
+}
+
+// The copy's lining (modules/endpapers.mjs), when the binder has been asked for one.
+import('./modules/endpapers.mjs').then((m) => m.line(m.readLining())).catch(() => { /* unlined */ });

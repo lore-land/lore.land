@@ -3,7 +3,7 @@
  * Extracted from pie-game.mjs so story pacing, road typography, and character reactions live in one readable place.
  */
 import { raised } from './pie/sim/record.mjs';
-import { CAPTION, captionsOf, captionSeconds, barQuantizeSeconds, skipAhead } from './pie-pacing.mjs?v=2026_12_04.I';
+import { CAPTION, captionsOf, captionSeconds, barQuantizeSeconds, skipAhead } from './pie-pacing.mjs?v=2026_12_25.A';
 
 /**
  * Initialize the story-in-the-lanes controller.

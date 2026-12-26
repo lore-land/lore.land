@@ -94,6 +94,28 @@
   joinery: ~"./joinery.spw#a_gift_two_ways"
 }
 
+^"guests"{
+  premise: "The maker, 2026-12-25: Santa is a character until the New Year"
+  santa: "a carrier, a card in the cast, and a seat by the hearth, until the last moment of 31 December by the reader's own clock. His sack drops nothing, and he brings the parcels with him"
+  weight: "He has been left a great many pies, and this is the first he has been asked to carry"
+  no_line: "He is described and never quoted; no line of his has been chosen"
+  ends_by_itself: "one date in modules/guests.mjs. A carry he is on at the stroke is finished by somebody else, the pie still level"
+  next_year: "`gone` names the year, so he stays away until somebody writes a new one"
+}
+
+^"the_stroke"{
+  premise: "The maker, 2026-12-25: a visual event at exactly midnight, and still being thought about. This is a first version"
+  what: "thirteen lamps, one lit each second, the last on the stroke. One string goes round them five at a time, the last figure of the year turns, light comes up the page, and Santa's cap goes up and away. Ten seconds, no sound, no clicks taken"
+  beside_a_carry: "in the game it is a small ring in a corner"
+  still: "with less motion asked for, the lamps, the string and the year change and nothing moves"
+  look: "?midnight on the entrance, a chapter, or the game"
+  built: ~"../../book/scripts/modules/midnight.mjs"
+  ?open: [
+    "Is it one night a year, or something smaller every night?"
+    "Does anything stay behind for a reader who was there?"
+  ]
+}
+
 ^"upstream"{
   trial: "The workbench holds what a label on a brace pair means as a trial (wonder_trial_pair_label); this is one use of the mirrored close proved in play: a check that a line arrived whole"
   ask: "A pair label the parser reads would let the seal be read by the same reader that reads the line; until then the label and its mirror are members"

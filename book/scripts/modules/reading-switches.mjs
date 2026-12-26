@@ -19,11 +19,11 @@
  * the offline shelf starts on, because installing is consent to keep the book.
  */
 
-import { settle } from './settled.mjs?v=2026_12_04.I';
-import { visitSwitches, dropSwitch, readStory } from './story-directions.mjs?v=2026_12_04.I';
+import { settle } from './settled.mjs?v=2026_12_25.A';
+import { visitSwitches, dropSwitch, readStory } from './story-directions.mjs?v=2026_12_25.A';
 import { chapterPath } from './chapter-links.mjs?v=2026_11_10.A';
 import { TOTAL_CHAPTERS } from './book-extent.mjs';
-import { activeBias, setBias, castHouseRegister, initBiasFromURL } from './spw-bias.mjs?v=2026_12_04.I';
+import { activeBias, setBias, castHouseRegister, initBiasFromURL } from './spw-bias.mjs?v=2026_12_25.A';
 
 const SWITCHES_KEY = 'lore.switches.v1';
 const SEEN_RELEASE_KEY = 'lore.release.seen';
@@ -241,6 +241,18 @@ export const SWITCHES = Object.freeze([
     hint: 'Paragraphs you are not reading dim a little.',
     effect: { on: 'Paragraphs you are not reading dim a little.', off: 'Every paragraph at full strength.' }, region: 'main.chapter',
     defaults: { returning: 'off', new: 'off' }
+  },
+  {
+    id: 'folio-front', attribute: 'data-switch-folio-front', stage: 'trial', layer: 'trial', label: 'A folio out in front',
+    hint: 'On the folio wall and beside the pie game, one of the maker\u2019s laminated folios stands in front, and says why: the chapter you were last in, something you did in the lanes, or its turn.',
+    effect: { on: 'One folio stands in front, and says why.', off: 'The folios hang in their usual order.' },
+    defaults: { returning: 'off', new: 'on' }
+  },
+  {
+    id: 'plates-inside', attribute: 'data-switch-plates-inside', stage: 'trial', layer: 'trial', label: 'Pictures inside the chapters',
+    hint: 'Each chapter has a picture where the words have just described one. Off, every page is words.',
+    effect: { on: 'A picture stands where the words have just described one.', off: 'Every page is words again.' }, region: 'main.chapter',
+    defaults: { returning: 'off', new: 'on' }
   },
   {
     id: 'paragraph-numbers', attribute: 'data-switch-paragraph-numbers', stage: 'trial', layer: 'trial', label: 'Numbered paragraphs',
@@ -501,7 +513,7 @@ export function keepChapters(onKept) {
     new URL('/folios/', window.location.origin).href,
     new URL('/characters/', window.location.origin).href
   );
-  assets.push(new URL('/book/scripts/vendor/spw-seed.mjs?v=2026_12_04.I', window.location.origin).href);
+  assets.push(new URL('/book/scripts/vendor/spw-seed.mjs?v=2026_12_25.A', window.location.origin).href);
   controller.postMessage({ type: 'KEEP_CHAPTERS', urls, assets });
   return () => navigator.serviceWorker.removeEventListener('message', onMessage);
 }

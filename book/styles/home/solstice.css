@@ -279,6 +279,9 @@ body .solstice #hub-title em { color: var(--winter-gold); font-weight: 400; lett
 #hearth :is(button, a):is([data-offer],[data-give],[data-shift],[data-bill-side],[data-furrow]) { border: 1px solid #f6c272aa; border-radius: .35em; text-decoration: none; margin: .15em; display: inline-block; }
 #hearth :is(button, a):is([data-offer],[data-give],[data-shift],[data-bill-side],[data-furrow]):hover { background: var(--winter-gold); color: var(--winter-ink); }
 #hearth button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+#hearth .hearth-guest { display: grid; grid-template-columns: auto minmax(0, 34ch); gap: .9em; justify-content: center; align-items: center; margin: 1em auto 0; text-align: start; }
+#hearth .hearth-guest svg { display: block; border-radius: 50%; }
+#hearth .hearth-guest a { padding: 0; text-decoration: underline; text-underline-offset: .2em; }
 #hearth [data-chime] { display: block; margin: .65em auto 0; color: var(--winter-gold); font-style: italic; }
 #hearth input { width: 100%; font: inherit; }
 #hearth [role=status] { font-size: 1rem; margin-top: .65em; }

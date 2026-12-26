@@ -1,0 +1,50 @@
+# Grounds — what the land is laid with, and the parcels that cross it
+# Built, 2026-12-25. Every word here was written for the maker to change; the pictures are the maker's own renders.
+#>lore_land_surfaces_grounds
+#:surface #!description
+#:operation #!prime
+#:fixity #!experimental
+#:layer #!semantics
+
+~<rationale>{
+  "A place is felt first in the feet. One table of twelve materials says what a road looks like, what it does to a carried pie, and what a copy of the book can be lined with, so a reader who meets nacre in the scullery knows it again inside the cover"
+}
+
+^"rule"{
+  pictures: "a ground can be rendered; the figure in plain lines never is. One circle, one rectangle, four lines, two dots, always ink"
+  source: "the maker's rule, and the maker's Midjourney renders, chosen and cut by hand into tiles that repeat without a seam"
+  one_table: ~"../../book/scripts/modules/grounds.mjs"
+}
+
+^"laid"{
+  by_place: "field loam, gate husk paper, lanes lit roots, plaza glazed tile, court raw silk, table lattice crust, scullery nacre, belfry cast wings, canal wet scales, bakehouse honeycomb. Resin and lenses are laid nowhere; they are only chosen"
+  underfoot: "each ground helps one thing and costs another by about a tenth: steps, settling, knocks, or slices. Setup can keep the look and leave out the feel"
+  beneath_the_marks: "every tile is brought to the board's own paper with a small swing, so a lane line or a word never has to compete with it"
+  as_a_lining: ~"../../book/scripts/modules/endpapers.mjs"
+}
+
+^"parcels"{
+  premise: "Chapter 22: every parcel is the honest description of what another neighbour was packing. Here are thirteen, one ring, each label true of exactly one other"
+  carried: "one lies in the lanes each chapter. Under the arm it makes a step tip the pie more, and knocks loosen its string. At the next doorstep it is opened"
+  tied: "the reader puts a label with the parcel it describes. A wrong guess costs nothing. Thirteen ties close the ring, five along each time"
+  built: ~"../../book/scripts/home/pie/story/parcels.mjs"
+}
+
+^"in_the_chapters"{
+  "One picture stands in each chapter, straight after the paragraph that describes it. A reader who was here before sees them only by asking (plates-inside)"
+  "A picture three times as wide as it is tall is a long one. On a phone it stands taller and is followed from end to end as the page goes by; with less motion asked for, the whole of it shows"
+  "A caption narrates. It never says a line for somebody, and it never explains the egg or draws the figure"
+}
+
+^"on_the_shelves"{
+  "Pictures everyone sees: five Almanac shelves, Make one on the folio wall, Civic magic, the found textures, and the book standing up out of itself on the list of chapters (book/images/shelves)"
+  "Each unlock has a picture of what it is like, on its page and its card (book/images/unlocks, build-unlocks.mjs PLATES)"
+  "The list of every chapter shows each picture from inside the chapters, cut small (npm run assets:brand -- --small)"
+  "A page that opens on words names its scene (data-current-scene). Without one, hub.css lays the sun photograph under them"
+}
+
+?open[
+  "Are these the right materials for the ten places"
+  "Does the last picture, the street wrapped like parcels, belong to a place in the book"
+  "Should a parcel ever be somebody's, and then whose"
+]

@@ -66,6 +66,12 @@ Loaded when working on the home page or *Exactly One Pie* (`pie-game.mjs`, `pie-
 - `flows.mjs` `initFlows` — the chapter’s words going by and its wonders beside them (`paintFlows`, `markWonder`, `marked`), the now panel (`paintNow`, `leanWhyText`), `tickFlows`, and what a pie says next (`speak`); `flowProse` and the flow measure’s getter and setter for Setup.
 - `workbench.mjs` — Spw power-up bench, scrubbable tuning desk, universal `pasteSpell` router, thumbs pad, view/show/bias/points panels, fullscreen manager, asset manifest sheet.
 
+### Grounds, parcels, folios, guests
+- `modules/grounds.mjs` — the one table of twelve materials: the road (`render/grounds.mjs`, brought to the board's paper so marks stay readable), its feel (`sim/footing.mjs`, about a tenth either way, read by `sim/challenge.mjs`), and a copy's lining (`modules/endpapers.mjs`, chosen in `bindery.mjs`). Rows `boardGround`, `groundShow`, `footing`.
+- `story/parcels.mjs` (the ring of thirteen, pure), `sim/parcels-run.mjs` (on the road), `ui/parcel-shelf.mjs` (labels put right). Row `parcels`.
+- `sim/folios-run.mjs` — a mime at the press, once a chapter, with a piece from `content/world/worktable.json`. `modules/folio-reasons.mjs` picks which, there and on the folio wall. A new piece needs `because`, `out` and `paint`. Row `folios`.
+- `modules/guests.mjs` — somebody here for some days: carrier, cast card and portrait from one entry, gone by date. Read the company through `carriersNow()` and a character through `characterOf()`, never `CARRIERS` alone.
+
 ### `pie/tune/`, `pie/story/`, `pie/menu/`
 - `pie/story/level-sheet.mjs` — `^chapter[n]` binds the score and road to one chapter. The game and ecology generator consume the same data. `book:check` checks the typed frame and fields against the Workbench AST. Author one `#>level_n` anchor per chapter so the ecology can cite its score.
 - `pie/tune/scene.mjs` & `personality.mjs` — scene physics vectors and carrier voice plans (with `.test.mjs` suites).

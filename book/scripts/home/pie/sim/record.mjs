@@ -3,6 +3,9 @@
  * persistence, discovery aggregation, and CSS-to-canvas palette utilities
  * for Exactly One Pie.
  */
+import { readShelf } from '../story/parcels.mjs';
+import { readFolios } from '../../../modules/folio-reasons.mjs';
+
 
 export const KEY = 'lore.pie.v1';
 export const W = 360;
@@ -40,7 +43,7 @@ export const readStore = (key) => {
 export const NEWCOMER = Object.freeze({
   swipeUp: 'hop', panels: 'auto', cardPace: 'breath', music: 'groove', themes: 'themes', cues: 'shaped',
   boardEdge: 'dressed', boardTrack: 'ring', boardSill: 'named', wildlife: 'about',
-  garden: 'on', dares: 'on', practice: 'grows', sideways: 'full', tastes: 'own', recipes: 'order', sill: 'ask', bubbles: 'few', explains: 'along', voice: 'wry', menuSounds: 'soft'
+  garden: 'on', dares: 'on', practice: 'grows', sideways: 'full', tastes: 'own', recipes: 'order', sill: 'ask', bubbles: 'few', parcels: 'carry', folios: 'press', boardGround: 'place', footing: 'felt', explains: 'along', voice: 'wry', menuSounds: 'soft'
 });
 /* Kept by their own rules below, not by the table: a size may be any pinch, the story's place is two keys. */
 const BY_HAND = new Set(['size', 'flowSize', 'storyAt', 'hand']);
@@ -127,6 +130,10 @@ export function readRecord({ TEXTURES, ALLOWED }) {
       reactions: counts(parsed.reactions),
       // Practice by craft (crafts.mjs), and the dare kept on each chapter, by its id.
       crafts: counts(parsed.crafts),
+      // Parcels opened and labels tied (pie/story/parcels.mjs); folios warmed on the road (modules/folio-reasons.mjs).
+      parcels: readShelf(parsed.parcels),
+      folios: readFolios(parsed.folios),
+      folioLast: typeof parsed.folioLast === 'string' && readFolios(parsed.folios)[parsed.folioLast] ? parsed.folioLast : '',
       // What the guide has explained, and how often (pie/tune/guide.mjs); Ledger › Yours can begin it again.
       guide: counts(parsed.guide),
       dares: Object.fromEntries(Object.entries(obj(parsed.dares)).filter(([n, id]) => /^\d{1,2}$/.test(n) && typeof id === 'string' && /^[a-z_]{1,40}$/.test(id))),
@@ -137,7 +144,7 @@ export function readRecord({ TEXTURES, ALLOWED }) {
     return {
       best: 0, runs: 0, waps: 0, bestWaps: 0, causes: {}, carriers: {},
       perfects: 0, satisfied: 0, shared: 0, sweetened: 0, foils: 0, reached: 0, wasted: 0, eggs: 0, kept: 0,
-      lore: [], met: [], cards: [], qa: [], crafts: {}, dares: {},
+      lore: [], met: [], cards: [], qa: [], crafts: {}, dares: {}, parcels: readShelf(null), folios: {}, folioLast: '',
       view: { seat: 'new', story: true, zen: false, hand: 'right', show: 'off', swipeUp: 'hop', panels: 'auto', wide: 'window', cardPace: 'breath', cues: 'shaped' },
       sound: true
     };

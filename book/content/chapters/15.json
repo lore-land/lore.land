@@ -382,6 +382,18 @@
           "lean": "bane"
         },
         {
+          "type": "figure",
+          "inset": true,
+          "img": {
+            "src": "/book/images/rooms/15-sender-none.webp",
+            "alt": "A parcel wrapped in husk and tied with twine. The label has nothing on it.",
+            "loading": "lazy",
+            "width": 1024,
+            "height": 720
+          },
+          "figcaption": "Sender: none. Contents: see label."
+        },
+        {
           "type": "paragraph",
           "text": "The carpenter came at midnight to look at the lintel, because the porter swore the hat had never touched it, and yet there was a mark on the stone: a curved line, faint as a fingernail's, exactly where something had very nearly touched. She ran her thumb along it and frowned."
         },

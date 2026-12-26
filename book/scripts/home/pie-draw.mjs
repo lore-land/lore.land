@@ -5,6 +5,7 @@
 import { GIFT_ART } from './pie-live.mjs?v=2026_11_13.A';
 import { HAGGLE_BEATS } from './pie-finds.mjs?v=2026_11_13.B';
 import { moodOfHeart } from './pie/sim/heart.mjs';
+import { createGrounds } from './pie/render/grounds.mjs';
 
 /**
  * Initialize canvas drawing helpers for Exactly One Pie.
@@ -12,8 +13,9 @@ import { moodOfHeart } from './pie/sim/heart.mjs';
  */
 export function initPieDraw({
   getCtx, W, LANES, LANE_W, getBoard, record, reduced, getColors, mix, clamp,
-  getRun, getState, jumpLift, poiseNeed, poised, groundGrain = () => 1
+  getRun, getState, jumpLift, poiseNeed, poised, groundGrain = () => 1, groundLaid = () => null
 }) {
+  const grounds = createGrounds();
   /* A place's light: the paper, tinted. Between places, one crosses into the next. */
   const skyFor = (s) => {
     const colors = getColors();
@@ -47,7 +49,10 @@ export function initPieDraw({
     // Ground texture (the scenes domain's ground_grain dial): below 1 the paving fades toward bare paper, above it the
     // lines darken. 1 is the ground as drawn.
     const grain = clamp(Number(groundGrain()) || 1, 0.3, 1.6);
-    ctx.globalAlpha = alpha * Math.min(1, 0.25 + grain * 0.75);
+    // Laid with a material (pie/render/grounds.mjs), the drawn lines stand back and let it show.
+    const laid = groundLaid(sceneId);
+    const under = laid && grounds.has(laid.id);
+    ctx.globalAlpha = alpha * Math.min(1, 0.25 + grain * 0.75) * (under ? 0.6 : 1);
     const stroke = mix(colors.muted, colors.paper, clamp(0.84 - (grain - 1) * 0.4, 0.55, 0.95));
     ctx.strokeStyle = stroke;
     ctx.lineWidth = 1;
@@ -280,6 +285,7 @@ export function initPieDraw({
       }
     }
     ctx.restore();
+    if (laid) grounds.lay(ctx, laid.id, { x: 0, y: board.y0, w: W, h: board.h, scroll, alpha, strength: laid.strength });
   };
 
   /* ─── The roadside (⚙ Setup › The board › Roadside: dressed) ───

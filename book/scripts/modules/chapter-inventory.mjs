@@ -22,13 +22,13 @@
  * Additive: collapsed at the chapter's end, nothing anyone had is moved.
  */
 
-import { renderSpell } from './spw-spell.mjs?v=2026_12_04.I';
+import { renderSpell } from './spw-spell.mjs?v=2026_12_25.A';
 import { readRoom, roomSentence } from './room-signature.mjs?v=2026_11_08.W';
-import { roomsRead } from './rooms.mjs?v=2026_12_04.I';
-import { readAlmanac } from './almanac.mjs?v=2026_12_04.I';
-import { CHARACTERS, portraitSVG } from './characters.mjs?v=2026_12_04.G';
-import { cardsTurned, readPaletteState, layersOf, LAYERS, LAYER_WAYS } from './collection.mjs?v=2026_12_04.I';
-import { spellText, glossFor } from './chapter-spell.mjs?v=2026_12_04.I';
+import { roomsRead } from './rooms.mjs?v=2026_12_25.A';
+import { readAlmanac } from './almanac.mjs?v=2026_12_25.A';
+import { CHARACTERS, portraitSVG } from './characters.mjs?v=2026_12_25.A';
+import { cardsTurned, readPaletteState, layersOf, LAYERS, LAYER_WAYS } from './collection.mjs?v=2026_12_25.A';
+import { spellText, glossFor } from './chapter-spell.mjs?v=2026_12_25.A';
 
 const PROGRESS_KEY = 'lore.chapter.progress.v1';
 
@@ -240,7 +240,7 @@ export function initChapterInventory({ chapterData } = {}) {
     if (!likeness) {
       likeness = false;
       try {
-        const mod = await import('./likeness.mjs?v=2026_12_04.G');
+        const mod = await import('./likeness.mjs?v=2026_12_25.A');
         await mod.loadLikeness();
         likeness = mod;
       } catch { return; }

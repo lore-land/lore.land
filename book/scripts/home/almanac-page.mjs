@@ -3,16 +3,16 @@ import { frameDeck } from '../modules/deck-filter.mjs';
 // each thing lives, and a bench for combining found things into small
 // realms (the night school's game; bracework as a toy). Everything is read
 // from this browser's own shelf; nothing is sent anywhere.
-import { loadAlmanac, readAlmanac, collectWonder } from '../modules/almanac.mjs?v=2026_12_04.I';
+import { loadAlmanac, readAlmanac, collectWonder } from '../modules/almanac.mjs?v=2026_12_25.A';
 import { KINDS, KIND_ORDER, MOTIONS, kindBadgeNode, kindLines } from '../modules/kinds.mjs?v=2026_11_09.G';
 import { SIGHTINGS, readSightings, sightingsFigure } from '../modules/sightings.mjs?v=2026_11_05.B';
-import { loadPalettes, reconcile, readPaletteState, layersOf, paletteTokens, paletteExtraction, readCards, cardsTurned, allCards, LAYERS, LAYER_WAYS } from '../modules/collection.mjs?v=2026_12_04.I';
+import { loadPalettes, reconcile, readPaletteState, layersOf, paletteTokens, paletteExtraction, readCards, cardsTurned, allCards, LAYERS, LAYER_WAYS } from '../modules/collection.mjs?v=2026_12_25.A';
 import { CARD_TYPES } from './pie-cards.mjs?v=2026_12_04.F';
-import { CHARACTERS, portraitSVG, hasMet } from '../modules/characters.mjs?v=2026_12_04.G';
-import { renderSpell } from '../modules/spw-spell.mjs?v=2026_12_04.I';
-import { loadLikeness, likenessItem, likenessMark, findSimilar, dressAsset, atlasStrip, describeLikeness } from '../modules/likeness.mjs?v=2026_12_04.G';
+import { CHARACTERS, portraitSVG, hasMet } from '../modules/characters.mjs?v=2026_12_25.A';
+import { renderSpell } from '../modules/spw-spell.mjs?v=2026_12_25.A';
+import { loadLikeness, likenessItem, likenessMark, findSimilar, dressAsset, atlasStrip, describeLikeness } from '../modules/likeness.mjs?v=2026_12_25.A';
 import { wonderLine, explainThing, shelfLine, readShelfLine, compareShelves, sealedByWorkbench, benchCanon, wordOf, SHELF_LABEL, mirrored, markHoles, sayLinesIn } from '../modules/kept-lines.mjs?v=2026_11_13.B';
-import { noteSpark, syncDerivedSparks, bindSiteResonance } from '../modules/intrinsic-rewards.mjs?v=2026_12_04.I';
+import { noteSpark, syncDerivedSparks, bindSiteResonance } from '../modules/intrinsic-rewards.mjs?v=2026_12_25.A';
 
 import { initShelf } from './almanac-shelf.mjs';
 import { TOTAL_CHAPTERS } from '../modules/book-extent.mjs';
@@ -117,7 +117,7 @@ const linesOn = (() => {
 /* The workbench (vendor/spw-seed.mjs), loaded only when a line is on the page: it says each line in the names of
  * its parts, for whoever reads by ear, and reads a given line's seal for itself. */
 let seedPromise = null;
-const loadSeed = () => { seedPromise = seedPromise || import('../vendor/spw-seed.mjs?v=2026_12_04.I').catch(() => null); return seedPromise; };
+const loadSeed = () => { seedPromise = seedPromise || import('../vendor/spw-seed.mjs?v=2026_12_25.A').catch(() => null); return seedPromise; };
 function sayLines(root = document) {
   if (!linesOn) return;
   loadSeed().then((m) => sayLinesIn(root, m?.spokenLine)).catch(() => {});

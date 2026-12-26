@@ -234,6 +234,18 @@
           "text": "The move was crisp, loud, and completely irreversible. In two breaths the belfry stopped being a room with air in it and became a slow white lantern. Every shaft of low sun slanting through the slatted louvres turned solid enough to hang a coat on."
         },
         {
+          "type": "figure",
+          "inset": true,
+          "img": {
+            "src": "/book/images/rooms/18-four-o-clock.webp",
+            "alt": "Low gold sunlight falls in one slanting band across a wall, with soft shadows through it.",
+            "loading": "lazy",
+            "width": 1400,
+            "height": 785
+          },
+          "figcaption": "Late sun, nearly solid."
+        },
+        {
           "type": "paragraph",
           "text": "Woken early from the high tie-beams, a dozen rehearsal moths tumbled out into the luminous haze, spinning tipsy loops with tomorrow’s weather blurred pale across their wings. Overhead, one brass load-bell gave a single quiet ping, not from weight, only from sheer surprise."
         },

@@ -2,7 +2,7 @@ import { bindPocket } from './pie/audio/pocket-note.mjs';
 import { bindNursery } from './nursery.mjs';
 import { bindHearth } from './hearth.mjs';
 import { bindWatch } from './watch-board.mjs';
-import { readSwitches } from '../modules/reading-switches.mjs?v=2026_12_04.I';
+import { readSwitches } from '../modules/reading-switches.mjs?v=2026_12_25.A';
 import { MAX_COPIES, ORIGINAL, readCopies, telling, turnPhrase } from './fire-bill.mjs';
 
 const pages = document.querySelector('#starlock');

@@ -10,6 +10,8 @@
 
 import { BODIES, drawCreature } from './fauna.mjs';
 import { raised } from '../sim/record.mjs';
+import { drawBrush, drawParcel, drawPressedPage } from './parcels.mjs';
+import { parcelById } from '../story/parcels.mjs';
 import { INGREDIENTS } from '../sim/sequences.mjs';
 import { tasteOfRecipe } from '../sim/tastes.mjs';
 
@@ -362,6 +364,7 @@ export function initThingsRenderer({
         ctx.beginPath(); ctx.arc(x + 11, y - 16 + nodShift, 3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.restore();
       }
+      if (thing.paints && !thing.wapped) drawBrush(ctx, thing, { t: run.t, reduced: reduced?.matches });
       if (thing.former?.bakes) {
         ctx.fillStyle = 'rgba(255, 252, 244, 0.95)';
         ctx.strokeStyle = 'rgba(40, 40, 46, 0.5)';
@@ -410,6 +413,7 @@ export function initThingsRenderer({
         return;
       }
       if (thing.wapped) ctx.globalAlpha = Math.max(0, 1 - thing.wapT * 1.2);
+      if (thing.folio) { drawPressedPage(ctx, thing, { t: run.t, near: (y + 20) / Math.max(1, run.y - 40), reduced: reduced?.matches }); return; }
       const shimmer = reduced?.matches ? 0.5 : 0.5 + Math.sin(run.t * 3 + thing.born) * 0.5;
       ctx.fillStyle = `rgba(214, 228, 240, ${0.18 + shimmer * 0.1})`;
       ctx.strokeStyle = `rgba(150, 175, 200, ${0.55 + shimmer * 0.3})`;
@@ -1234,6 +1238,19 @@ export function initThingsRenderer({
           }
         }
       }
+    },
+    // The chapter's parcel (pie/sim/parcels-run.mjs), on the road; taken, it goes to the carrier's side.
+    parcel(ctx, thing, { run, colors }) {
+      const wrap = parcelById(thing.parcel)?.wrap;
+      if (!wrap || thing.wapped) return;
+      const bob = reduced?.matches ? 0 : Math.sin((run?.t || 0) * 2.6 + thing.born) * 1.4;
+      ctx.strokeStyle = colors.gold;
+      ctx.lineWidth = 1.6;
+      ctx.globalAlpha = 0.75;
+      ctx.beginPath(); ctx.ellipse(thing.x, thing.y + 13, 19, 5, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.globalAlpha = 1;
+      ctx.translate(thing.x, thing.y + bob);
+      drawParcel(ctx, wrap);
     },
     // A sill's answer (pie/sim/sill.mjs): a paper medallion with an ingredient's mark, waiting in its lane.
     answer(ctx, thing, { run, colors }) {

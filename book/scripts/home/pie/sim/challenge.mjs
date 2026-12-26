@@ -13,6 +13,7 @@
  * Recovery at rest and recovery on the move are separate so a pause matters.
  */
 import { handsOf } from './heart.mjs';
+import { LEVEL } from './footing.mjs';
 
 /** The dials Setup shows for the challenge, with the value each takes when not chosen. */
 export const DIALS = Object.freeze({
@@ -57,9 +58,9 @@ export function presetOf(view = {}) {
 /**
  * The numbers a carry runs on now.
  * @param {Record<string, unknown>} view the saved Setup choices
- * @param {{ heart?: number, drillBusy?: number }} [now] the carrier's heart; a drill's own busyness (crafts.mjs)
+ * @param {{ heart?: number, drillBusy?: number, footing?: import('./footing.mjs').Footing }} [now] the carrier's heart; a drill's own busyness (crafts.mjs); what the road is like underfoot (footing.mjs)
  */
-export function challengeOf(view = {}, { heart = 0.5, drillBusy = 1 } = {}) {
+export function challengeOf(view = {}, { heart = 0.5, drillBusy = 1, footing = LEVEL } = {}) {
   const d = dialsOf(view);
   const road = ROAD[/** @type {keyof typeof ROAD} */ (d.road)] || ROAD.written;
   const settling = Number(d.settling) || 1;
@@ -70,10 +71,12 @@ export function challengeOf(view = {}, { heart = 0.5, drillBusy = 1 } = {}) {
     /** The road's busyness: base × mult × drill, plus add. */
     road: { mult: road.mult * drillBusy, add: road.add, most: road.most },
     clowns: CLOWNS[/** @type {keyof typeof CLOWNS} */ (d.clowns)] ?? 1,
-    knock: Number(d.knocks) || 1,
-    settle: settling * hands.settle,
+    knock: (Number(d.knocks) || 1) * footing.knock,
+    settle: settling * hands.settle * footing.settle,
+    /** How fast the next slice is ready, as a multiple. */
+    ready: footing.ready,
     movingRecovery: settling > 1 ? 1 : settling === 1 ? 0.35 : settling >= 0.8 ? 0.15 : 0,
-    jostle: hands.jostle * (1 + (1 - settling) * 0.5),
+    jostle: hands.jostle * (1 + (1 - settling) * 0.5) * footing.jostle,
     edge: { holds: edge.holds, time: hands.teeter * edge.time, cool: edge.cool },
     motive: d.motive === 'song' ? 'song' : 'carry'
   };

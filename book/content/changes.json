@@ -2,6 +2,20 @@
   "note": "Reader-facing release notes for returning readers (modules/reading-switches.mjs). Newest first. Plain words, no internals.",
   "releases": [
     {
+      "release": "2026_12_25.A",
+      "date": "2026-12-25",
+      "notes": [
+        "Santa is here until the New Year: a seat by the hearth, a card in the cast, and a pair of hands in The Pie Game. His sack drops nothing.",
+        "At midnight on New Year’s Eve, by your own clock, thirteen lamps are lit and the year turns on whatever page you have open. Add ?midnight to an address to see it early.",
+        "The Pie Game’s roads can be laid with the land’s own materials, and each is a little different underfoot. Setup has the looks and the feel apart. Your road stays as you had it until you choose.",
+        "There can be a parcel in the lanes each chapter. Carry it to the next doorstep and it is opened. Its label describes what is in somebody else’s. Setup, The company.",
+        "Mimes have taken up the folio press. Pass one with a warm pie and the page sets clear. On the folio wall, every folio now says why the land keeps it near, and one can stand out in front.",
+        "The binder can line your copy with loam, nacre, honeycomb and nine others, and every chapter has a picture where the words have just described one. If you were here before, ask for them in the drawer.",
+        "The Almanac’s shelves, the folio wall, Civic magic and the game’s unlocks have new pictures of what they are about. The list of every chapter has one for each.",
+        "On a slow connection, a tap on the game before it is ready is kept and answered."
+      ]
+    },
+    {
       "release": "2026_12_04.I",
       "date": "2026-12-04",
       "notes": [

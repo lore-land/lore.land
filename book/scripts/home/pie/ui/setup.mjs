@@ -101,7 +101,7 @@ const miniBlocks = (blocks, w = 100, h = 56) => `<svg viewBox="0 0 ${w} ${h}" ar
 export function initPieSetup({
   root, record, W, H, LANES, clamp, nodeOf,
   SETUP, SETUP_GROUPS, SETUP_CHAPTERS, HOLDS, HEIGHTS_DEFAULTS, TUNING_DOMAINS, TUNING_KEY,
-  CARRIERS, carrierStats, CHARACTERS, MODELS, portraitSVG, hasMet,
+  CARRIERS, carriersNow, characterOf, carrierStats, CHARACTERS, MODELS, portraitSVG, hasMet,
   RECIPES, readRecipeDiscoveries, recipeLedger, getRecipeChapter,
   STAGES, getTropes, tropeStage, tropeRevealOn, drawSprite, SPRITE_KINDS,
   loadSwitches, refreshSwitches, getState, passing, boardHourSays, chapterWords, setStill, refreshColors, sceneOf, totalChapters,
@@ -142,7 +142,7 @@ export function initPieSetup({
   const tabs = initSetupTabs({
     record, nodeOf, setting, say, cabinetVoyage,
     repaint: () => { paintSetup(); requestAnimationFrame(placeSetup); },
-    CARRIERS, carrierStats, CHARACTERS, MODELS, portraitSVG, hasMet,
+    CARRIERS, carriersNow, characterOf, carrierStats, CHARACTERS, MODELS, portraitSVG, hasMet,
     STAGES, RECIPES, readRecipeDiscoveries, recipeLedger, getRecipeChapter,
     getTropes, tropeStage, tropeRevealOn, drawSprite, SPRITE_KINDS,
     loadSwitches, refreshSwitches, getRun, getState, passing, boardHourSays, chapterWords,
@@ -498,6 +498,7 @@ export function initPieSetup({
     const wideEnough = window.matchMedia('(min-width: 62rem)').matches;
     if (['buttons', 'buttonsSwap'].includes(key) && !plainRow) return 'Only with the arrows in a row, under the screen.';
     if (['storyMotion', 'storyLine'].includes(key) && !storyOn) return 'Only while the story is shown.';
+    if (key === 'groundShow' && setting('boardGround') === 'drawn') return 'Choose a ground above.';
     if (key === 'panelsAt' && setting('panels') === 'auto') return 'The panels are arranged for this screen.';
     if (key === 'panelsAt' && !wideEnough) return 'Only on a wide window.';
     if (key === 'wide' && !wideEnough) return 'Only on a wide window.';
@@ -1031,9 +1032,11 @@ export function initPieSetup({
       nodeOf('p', 'pie-setup-subhead', 'Palette'),
       tabs.inkCards((id) => setChoice('boardInk', id)),
       ...(isCustomized('boardInk') ? [nodeOf('p', 'pie-setup-teach', teachLine('boardInk', setting('boardInk')))] : []),
+      nodeOf('p', 'pie-setup-subhead', 'Ground'),
+      tabs.groundCards((id) => setChoice('boardGround', id)),
       nodeOf('p', 'pie-setup-subhead', 'Along the story'),
       tabs.hourLine(),
-      ...listed(keys.filter((key) => key !== 'boardInk')),
+      ...listed(keys.filter((key) => !['boardInk', 'boardGround'].includes(key))),
       dialFold('Fine-tune the board’s drawing', 'board')
     ];
     const castBody = (keys) => [

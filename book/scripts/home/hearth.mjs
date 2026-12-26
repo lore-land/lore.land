@@ -2,6 +2,9 @@
 // comes after something is on the mantel, when the guest is between
 // deciding and judging. A letter is not a work order.
 
+import { guestHere } from '../modules/guests.mjs';
+import { portraitSVG } from '../modules/characters.mjs?v=2026_12_25.A';
+
 /** @typedef {{ laid: string, turn: string, wish: string, changed: string, force: string, genre: string, plan?: string, shift?: string, furrow?: string }} Boon */
 
 /** @type {Record<string, Boon>} */
@@ -43,7 +46,18 @@ export function boonFor(key) {
   return BOONS[key];
 }
 
+/** Whoever is visiting (modules/guests.mjs) has the settle until they go. */
+function seatGuest(root) {
+  if (!guestHere('santa')) return;
+  const seat = document.createElement('p');
+  seat.className = 'hearth-guest';
+  seat.innerHTML = `${portraitSVG('santa', { size: 76, mood: 'glad' })}<span>Santa has the settle until the New Year, with his boots off. Nobody has asked him for anything yet. <a href="/pie/?carrier=santa">Hand him a pie</a></span>`;
+  root.querySelector('[data-chime]').before(seat);
+  window.addEventListener('lore:new-year', () => seat.remove(), { once: true });
+}
+
 export function bindHearth(root) {
+  seatGuest(root);
   const heading = root.querySelector('h2');
   const welcome = heading.textContent;
   const arrival = root.querySelector('[data-arrival]');

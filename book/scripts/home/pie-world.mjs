@@ -11,6 +11,8 @@
  * card, an icon. This catalogue is not a derived file, so the game imports
  * it before the first frame.
  */
+import { guestHere } from '../modules/guests.mjs';
+
 
 /* `acoustic` is how a scene is heard (pie-sound.mjs roomPlan, ambiencePlan): the ground underfoot (grass or cobble),
  * its room (how long the tail is in seconds, the first reflections as [seconds, gain against the tail], and damp:
@@ -186,6 +188,14 @@ export const CARRIERS = Object.freeze([
   { id: 'washer', name: 'the washer-up from behind the curtain', weight: 1.8, step: 0.11, wobble: 0.14, hurried: 0.24, settle: 0.62, width: 24, says: 'Cold spring water, dry towels, and stoneware hands.',
     knack: { id: 'steady_stack', name: 'Steady stack', says: 'Puddles wipe clean with no slip tilt, and every satisfied WAP steadies the plate twice as smoothly.' } }
 ]);
+/* Who is under the hat only while they are visiting (modules/guests.mjs says until when). */
+export const GUEST_CARRIERS = Object.freeze([
+  { id: 'santa', name: 'Santa, who is here until the New Year', weight: 4, step: 0.12, wobble: 0.13, hurried: 0.2, settle: 0.58, width: 28,
+    says: 'He has been left a great many pies. This is the first he has been asked to carry. He has brought his own hat; the other one hovers above it and is being very polite.',
+    knack: { id: 'sack', name: 'The sack', says: 'A parcel he is carrying cannot be knocked loose, and there is one every chapter.' } }
+]);
+/** Everyone the hat could settle on now. */
+export const carriersNow = (now = Date.now()) => [...CARRIERS, ...GUEST_CARRIERS.filter((c) => guestHere(c.id, now))];
 /* A carrier's model, as a reader would weigh it: steady (settles a tilt), quick (between steps), calm
  * (wobbles less at a knock), unhurried (wobbles less when hurried). Each 0..1 across the five. */
 export const carrierStats = (c) => {
@@ -197,9 +207,9 @@ export const carrierStats = (c) => {
     ['Unhurried', span(0.42 - c.hurried, 0, 0.21)]
   ];
 };
-export const carrierById = (id) => CARRIERS.find((carrier) => carrier.id === id) || CARRIERS[0];
+export const carrierById = (id) => carriersNow().find((carrier) => carrier.id === id) || CARRIERS[0];
 export function drawCarrierLot(not = null) {
-  const pool = CARRIERS.filter((carrier) => carrier.id !== not);
+  const pool = carriersNow().filter((carrier) => carrier.id !== not);
   let roll = Math.random() * pool.reduce((sum, carrier) => sum + carrier.weight, 0);
   for (const carrier of pool) {
     roll -= carrier.weight;

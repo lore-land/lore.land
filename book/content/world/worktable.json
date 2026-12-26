@@ -1,5 +1,5 @@
 {
-  "note": "The maker's laminated folios that stand near lore.land (book/scripts/home/worktable.mjs). They live at spwashi.com, where they were made: lore.land points at them and never copies or reprices them (spwashi.com .spw/surfaces/folio-archive.spw — lore.land is a second source for new pieces, never the origin of the archive). Hand-chosen from spwashi.com public/data/folio-days.json; ids are the archive's source ids. 'asks' is the folio's own question where the archive gives one; 'near' is where in lore.land it stands, loosely — a folio is not an episode. Pieces whose title or image names the figure under the hat are left on the maker's side.",
+  "note": "The maker's laminated folios that stand near lore.land (book/scripts/home/worktable.mjs). They live at spwashi.com, where they were made: lore.land points at them and never copies or reprices them (spwashi.com .spw/surfaces/folio-archive.spw — lore.land is a second source for new pieces, never the origin of the archive). Hand-chosen from spwashi.com public/data/folio-days.json; ids are the archive's source ids. 'asks' is the folio's own question where the archive gives one; 'near' is where in lore.land it stands, loosely — a folio is not an episode. Pieces whose title or image names the figure under the hat are left on the maker's side. 'because' says why lore.land shows this one; 'out' is what brings it to the front (folio-reasons.mjs): chapters a reader has just been in, days of the year (MM-DD), or a deed in the lanes; 'paint' is three of its own colours, for a mime to paint with in the lanes. The reasons are lore.land's, not the archive's.",
   "source": "https://spwashi.com/design/folios/",
   "pieces": [
     {
@@ -14,7 +14,19 @@
       "near": {
         "href": "/book/chapter/14/#the-hat-above-the-furrow",
         "label": "the hat above the furrow, Chapter Fourteen"
-      }
+      },
+      "because": "Fourteen has a hat that will not land. This is somebody at a desk, trying it on.",
+      "out": {
+        "chapters": [
+          14,
+          15
+        ]
+      },
+      "paint": [
+        "#3f86a0",
+        "#b5653a",
+        "#efd9a0"
+      ]
     },
     {
       "id": "folio-2026-09-26-03",
@@ -28,7 +40,19 @@
       "near": {
         "href": "/book/chapter/01/",
         "label": "Chapter One, where the berries remember"
-      }
+      },
+      "because": "The blue square is the pool. The brown shape beside it has come a long way to look into it, which is most of Chapter One.",
+      "out": {
+        "chapters": [
+          1,
+          2
+        ]
+      },
+      "paint": [
+        "#c9b8cf",
+        "#3f7fa8",
+        "#7f8f78"
+      ]
     },
     {
       "id": "folio-2026-10-20-06",
@@ -42,7 +66,20 @@
       "near": {
         "href": "/pie/",
         "label": "The Pie Game, where clowns love WAP"
-      }
+      },
+      "because": "The game has clowns in it because this page had a town for them first.",
+      "out": {
+        "chapters": [
+          16,
+          26
+        ],
+        "deed": "clowns"
+      },
+      "paint": [
+        "#8d8a55",
+        "#9fc0c0",
+        "#c4b6c8"
+      ]
     },
     {
       "id": "folio-2026-09-27-15",
@@ -56,7 +93,21 @@
       "near": {
         "href": "/pie/",
         "label": "The Pie Game, and Book Two: Wonder About Pi(e)"
-      }
+      },
+      "because": "The words are pressed so faintly that you have to tilt it, like a pie you are worried about.",
+      "out": {
+        "chapters": [
+          23
+        ],
+        "days": [
+          "03-14"
+        ]
+      },
+      "paint": [
+        "#dba0c4",
+        "#b79ac6",
+        "#4f9f97"
+      ]
     },
     {
       "id": "folio-2026-09-27-16",
@@ -70,7 +121,18 @@
       "near": {
         "href": "/book/chapter/15/",
         "label": "the three records, Chapter Fifteen"
-      }
+      },
+      "because": "Three boxes on a legal pad, and Fifteen keeps three records. The pad came first.",
+      "out": {
+        "chapters": [
+          15
+        ]
+      },
+      "paint": [
+        "#f0e79a",
+        "#4a3a5c",
+        "#c26a6a"
+      ]
     },
     {
       "id": "folio-2026-10-17-03",
@@ -84,7 +146,19 @@
       "near": {
         "href": "/book/chapter/06/",
         "label": "Bonk City in the rain, Chapter Six"
-      }
+      },
+      "because": "Bonk City does its thinking in the rain. This is the rain, thinking back.",
+      "out": {
+        "chapters": [
+          6,
+          7
+        ]
+      },
+      "paint": [
+        "#a9dcc4",
+        "#ef6fa4",
+        "#e8cf57"
+      ]
     },
     {
       "id": "folio-2026-09-27-22",
@@ -98,7 +172,19 @@
       "near": {
         "href": "/book/chapter/01/",
         "label": "Read as Boon, Bane or Bone, under any chapter’s title"
-      }
+      },
+      "because": "Three signs hang from one tree. Every chapter can be read under any of them, and this is where they were hung.",
+      "out": {
+        "chapters": [
+          1,
+          10
+        ]
+      },
+      "paint": [
+        "#8a5f9e",
+        "#c0407f",
+        "#5d8fa8"
+      ]
     },
     {
       "id": "folio-2026-09-27-19",
@@ -112,7 +198,20 @@
       "near": {
         "href": "/#chambers",
         "label": "the contents, every room of the land"
-      }
+      },
+      "because": "It is a map with four rooms and one bone. The land has more rooms now. The bone is still where it was.",
+      "out": {
+        "chapters": [
+          3,
+          4,
+          9
+        ]
+      },
+      "paint": [
+        "#1f5a5e",
+        "#7fc4c0",
+        "#c0703a"
+      ]
     },
     {
       "id": "folio-2026-09-26-24",
@@ -126,7 +225,19 @@
       "near": {
         "href": "/book/chapter/12/",
         "label": "the ninth honk"
-      }
+      },
+      "because": "Instructions for a honk, with a wiring diagram. Twelve does it in nine goes, and does not mention the wiring.",
+      "out": {
+        "chapters": [
+          11,
+          12
+        ]
+      },
+      "paint": [
+        "#d2c2dc",
+        "#f0dc9a",
+        "#6c5a7c"
+      ]
     },
     {
       "id": "folio-2026-09-27-03",
@@ -140,7 +251,19 @@
       "near": {
         "href": "/book/chapter/13/",
         "label": "the road out, Chapter Thirteen"
-      }
+      },
+      "because": "The arrow has gone through so many rings that it no longer says which way it was going. Thirteen ends on the same road.",
+      "out": {
+        "chapters": [
+          13,
+          21
+        ]
+      },
+      "paint": [
+        "#8f78a8",
+        "#d9a8cc",
+        "#7a2f3f"
+      ]
     },
     {
       "id": "folio-2026-09-26-26",
@@ -154,7 +277,128 @@
       "near": {
         "href": "/zine/",
         "label": "the Broadside you can fold"
-      }
+      },
+      "because": "This is the plan for the site you are on, made in pencil, before there was one. Some of it is still to do.",
+      "out": {
+        "chapters": [
+          22
+        ]
+      },
+      "paint": [
+        "#d79ab8",
+        "#9fc6d6",
+        "#8a4f74"
+      ]
+    },
+    {
+      "id": "folio-2026-09-26-30",
+      "title": "Mimes Against WAP, blue wash",
+      "href": "https://spwashi.com/design/folios/#folio-30",
+      "thumb": "https://spwashi.com/public/images/assets/folios/folio-mimes-against-wap-blue-wash-thumb.webp",
+      "width": 256,
+      "height": 199,
+      "alt": "A blue-grey wash nearly covering an earlier page, Mimes Against WAP and a spiral still visible beneath",
+      "asks": null,
+      "near": {
+        "href": "/book/chapter/11/",
+        "label": "the blank placard, Chapter Eleven"
+      },
+      "because": "Somebody painted over the whole page and left one title showing through, faintly. It is the only thing here a mime could have made.",
+      "out": {
+        "chapters": [
+          11,
+          17,
+          18
+        ],
+        "deed": "glass"
+      },
+      "paint": [
+        "#6f93b0",
+        "#8fb0c8",
+        "#4f7390"
+      ]
+    },
+    {
+      "id": "folio-2026-10-20-02",
+      "title": "We need better plating",
+      "href": "https://spwashi.com/design/folios/october-2026/#folio-1020-02",
+      "thumb": "https://spwashi.com/public/images/assets/folios/folio-we-need-better-plating-thumb.webp",
+      "width": 202,
+      "height": 256,
+      "alt": "Laminated folio, lilac and grey-teal paint: a striped plate tagged SPOON, # PLATE, # AMPED and PERCH, a fish-shaped plate saying WE NEED BETTER PLATING, a HMM bubble with an asterisk and a question mark, and a striped hammock",
+      "asks": "what would better plating look like for a perch?",
+      "near": {
+        "href": "/pie/",
+        "label": "The Pie Game, where the plate is the problem"
+      },
+      "because": "It was written about a fish. It is the whole difficulty of the game.",
+      "out": {
+        "chapters": [
+          19,
+          24
+        ],
+        "deed": "spilled"
+      },
+      "paint": [
+        "#c3aed0",
+        "#8fa6a8",
+        "#5b4a66"
+      ]
+    },
+    {
+      "id": "folio-2026-10-20-11",
+      "title": "What kind of cake",
+      "href": "https://spwashi.com/design/folios/october-2026/#folio-1020-11",
+      "thumb": "https://spwashi.com/public/images/assets/folios/folio-what-kind-of-cake-tiles-thumb.webp",
+      "width": 202,
+      "height": 256,
+      "alt": "Laminated folio, grey-lilac wash over a grid of drawn square tiles: faces, a towel roll, a ? in a yellow frame, a hand by WOW, and upside-down tiles asking WHAT KIND OF CAKE ? WHO MADE IT. ? beside HTML",
+      "asks": "what kind of cake, and who made it?",
+      "near": {
+        "href": "/pie/",
+        "label": "The Pie Game, where nobody has asked for cake"
+      },
+      "because": "It asks what kind of cake, and who made it. In this town.",
+      "out": {
+        "chapters": [
+          16,
+          25
+        ],
+        "deed": "pie"
+      },
+      "paint": [
+        "#e8a08c",
+        "#a8a8b4",
+        "#e0b040"
+      ]
+    },
+    {
+      "id": "folio-2026-10-20-12",
+      "title": "Character seed to Lore Land",
+      "href": "https://spwashi.com/design/folios/october-2026/#folio-1020-12",
+      "thumb": "https://spwashi.com/public/images/assets/folios/folio-character-seed-lore-land-thumb.webp",
+      "width": 256,
+      "height": 201,
+      "alt": "Laminated folio, plum wash framing white: Boon BANE bone.com, Character seed and Episode Card feed a striped arrow into LorE LAND with a candle for the L, beside a Character seed stack of # and * rows and a drawn cloud",
+      "asks": "what grows from a character seed in lore land?",
+      "near": {
+        "href": "/characters/",
+        "label": "everyone in the book"
+      },
+      "because": "A seed goes in on the left and a land comes out on the right. Everyone on the characters page came through that arrow.",
+      "out": {
+        "chapters": [
+          5,
+          8,
+          20
+        ],
+        "deed": "guest"
+      },
+      "paint": [
+        "#6a3a5c",
+        "#f4eef2",
+        "#3f4a72"
+      ]
     }
   ]
 }

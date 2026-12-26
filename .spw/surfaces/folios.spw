@@ -114,6 +114,22 @@
   ]
 }
 
+~mimes_at_the_press{
+  .source: "the maker, 2026-12-25: mimes painting and making laminated folios, and reasons for a particular folio to be featured on the site and in the game"
+  #status: "built as a trial; the staging and every reason are proposed wording"
+  premise: "A mime's pane is glass nobody can see, and a folio is a page under glass. So a mime paints the page and holds its pane in front, and the pane wants warmth to set"
+  in_the_lanes: "once a chapter, a page in a real folio's own colours. Pass in the next lane with a warm pie and it sets clear; pass further off and it sets cloudy, as cold glass does; break the pane and the page gets away"
+  not_the_piece: "the mime presses a page of the land's. The laminated folio is the maker's, made and kept at spwashi.com, and the caption leads there"
+  a_reason_each: "book/content/world/worktable.json `because`: why the land keeps this piece near, in a line"
+  out_in_front: ["you set it clear in the lanes" "today is its day" "you were last in its chapter" "something you did in the lanes" "its turn"]
+  resonance: "spwashi.com brings out one folio a day, by the calendar, with its question. The same pages come out here for something the reader did. One asks when; the other asks why you"
+  modules: ["book/scripts/modules/folio-reasons.mjs" "book/scripts/home/pie/sim/folios-run.mjs"]
+  ?open: [
+    "Do mimes press for the folio house, for themselves, or for whoever walks past?"
+    "Are these the reasons, piece by piece?"
+  ]
+}
+
 ~not_yet_built{
   desk_spell: "*[folio]{scan} — add a folio to your shelf from the Scriptorium desk (a proposal; the desk has no upload surface yet)"
   gallery: "readers' folios on the folio wall; the wall itself is built (/folios/, book/scripts/modules/folio-wall.mjs) and shows only the maker's so far"

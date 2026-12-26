@@ -180,6 +180,18 @@
           "text": "The lock’s oak gates answered to two stubborn charters. The upper leaf belonged to Boon.land’s commons and opened for nothing; the lower leaf had been bolted with brass rail-pins by the toll guild, who expected every gallon to declare its errand before it passed."
         },
         {
+          "type": "figure",
+          "inset": true,
+          "img": {
+            "src": "/book/images/rooms/20-two-charters.webp",
+            "alt": "A canal lock between two houses, one brick red and one teal, with a low bridge over the water.",
+            "loading": "lazy",
+            "width": 1400,
+            "height": 600
+          },
+          "figcaption": "Two charters, one lock."
+        },
+        {
           "type": "paragraph",
           "text": "Try to crank both sluices at once and the currents fought each other into a standstill froth. Along the muddy bank, ink-herons stood so motionless watching the stalemate that their reflections had dried matte black onto the wet clay.",
           "lean": "bone"

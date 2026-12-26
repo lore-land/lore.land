@@ -42,6 +42,7 @@ import { parseWay, waySpell } from '../modules/way-through.mjs';
 import { parseSpell, projectionSpell } from '../modules/projection.mjs';
 import { wayForks, readFork, readForkSmall, forkLine, forkProblems } from '../modules/forks.mjs';
 import { CHARACTERS, REASONS, WEIGHT } from '../modules/characters.mjs';
+import { insetPicture } from '../modules/chapter-render.mjs';
 import { readMechanics } from '../modules/unlocks.mjs';
 import { CLIENT, clientProblems } from './feedback-client.mjs';
 import { wiredProblems } from './trope-wiring.mjs';
@@ -147,6 +148,13 @@ for (const file of files) {
     (section.content || []).forEach((item, j) => {
       const here = `${at}.${j + 1}`;
       if (!CONTENT_TYPES.includes(item.type)) error(here, `unknown content type ${item.type}`);
+      if (item.type === 'figure') {
+        // A picture among the words: marked as one (it waits on plates-inside), described, captioned, and sized so nothing moves when it lands.
+        if (item.inset !== true) error(here, 'a figure inside a section needs inset: true');
+        if (!item.img?.src || !existsSync(resolve(ROOT, `.${item.img.src}`))) error(here, `no picture at ${item.img?.src}`);
+        if (!item.img?.alt || !item.figcaption) error(here, 'a figure inside a section needs alt text and a figcaption');
+        if (!(item.img?.width > 0 && item.img?.height > 0)) error(here, 'a figure inside a section needs its width and height');
+      }
       if (item.type === 'paragraph') {
         if (typeof item.text !== 'string') error(here, 'paragraph without text');
         if (item.lean && !LEANS.includes(item.lean)) error(here, `lean must be ${LEANS.join(' | ')}`);
@@ -864,6 +872,24 @@ try {
     }
   }
   await checkSpwWhole('book/images/og/index.spw');
+  // The list of every chapter shows each chapter's inside picture, cut small.
+  for (let n = 1; n <= chapters.length; n += 1) {
+    const small = `book/images/rooms/small/${pad(n)}.webp`;
+    if (insetPicture(await read(`book/content/chapters/${pad(n)}.json`)) && !existsSync(resolve(ROOT, small))) error('small pictures', `missing ${small} (npm run assets:brand -- --small)`);
+  }
+  // Every sheet, script and picture a page asks for is there: a missing one is a 404 on each visit, and nothing else says so.
+  const pages = [];
+  for (const entry of await readdir(ROOT, { withFileTypes: true })) {
+    if (/^(?:\.|node_modules$|dist$)/.test(entry.name)) continue;
+    if (entry.isDirectory()) pages.push(...(await readdir(resolve(ROOT, entry.name), { recursive: true })).map((file) => `${entry.name}/${file}`));
+    else pages.push(entry.name);
+  }
+  for (const file of pages.filter((name) => name.endsWith('.html'))) {
+    const html = (await readFile(resolve(ROOT, file), 'utf8')).replace(/<script type="application\/json"[\s\S]*?<\/script>|<!--[\s\S]*?-->/g, '');
+    for (const [, path] of html.matchAll(/<(?:link|script|img|source)\b[^>]*?\s(?:href|src)="(\/[^"?#/][^"?#]*\.(?:css|m?js|webp|png|jpe?g|svg|woff2))/g)) {
+      if (!existsSync(resolve(ROOT, `.${path}`))) error(file, `asks for ${path}, which is not there`);
+    }
+  }
   let icons = 0;
   for (const [name, scale] of ICON_SCALES) {
     const at = `icon ${name}`;

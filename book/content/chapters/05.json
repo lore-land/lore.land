@@ -177,6 +177,18 @@
           "lean": "boon"
         },
         {
+          "type": "figure",
+          "inset": true,
+          "img": {
+            "src": "/book/images/rooms/05-keeping-pitch.webp",
+            "alt": "Thin lines of light run side by side through the dark, like a stave, with small bright points along them.",
+            "loading": "lazy",
+            "width": 1400,
+            "height": 471
+          },
+          "figcaption": "Down in the dark of it, keeping pitch."
+        },
+        {
           "type": "paragraph",
           "text": "Two slips hung over the desk, pinned with silver bodkins, and both of them were pulling. One was the boon-claim: the wish belongs to whoever found it, and through her to everyone. The other had arrived at first light in Mr. BaneWAP's crust-brown envelope, sealed twice and smelling faintly of sour pastry: the wish is a thing, and things belong to whoever can hold them longest.",
           "lean": "bane"

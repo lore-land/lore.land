@@ -786,6 +786,8 @@ body[data-surface='monument'] .pie-main {
 .pie-toast-art:empty { display: none; }
 .pie-caption.has-art .pie-toast-art { float: left; margin: 0.1rem 0.75rem 0.2rem 0; line-height: 0; }
 .pie-toast-art svg { width: clamp(5.5rem, 28%, 7.5rem); height: auto; border-radius: 0.5rem; box-shadow: 0 2px 6px rgba(40, 30, 20, 0.12); }
+/* A parcel opened, or a folio pressed: the picture itself, whole. */
+.pie-toast-art img { display: block; width: auto; height: auto; max-width: clamp(6.5rem, 34vw, 12rem); max-height: 7.5rem; border-radius: 0.4rem; box-shadow: 0 2px 8px rgba(40, 30, 20, 0.22); }
 .pie-caption[data-voice='guide'] {
   border-left-color: var(--hub-gold);
   background:
@@ -794,7 +796,7 @@ body[data-surface='monument'] .pie-main {
 }
 .pie-caption[data-voice='guide'] .pie-toast-title::before { content: '\2726\00a0'; color: var(--hub-gold); }
 @media (prefers-reduced-motion: no-preference) {
-  .pie-caption.has-art.is-in .pie-toast-art svg { animation: pie-pane-in 420ms cubic-bezier(.2, .8, .3, 1.2); }
+  .pie-caption.has-art.is-in .pie-toast-art :is(svg, img) { animation: pie-pane-in 420ms cubic-bezier(.2, .8, .3, 1.2); }
   @keyframes pie-pane-in { from { transform: translateY(4px) scale(0.96); opacity: 0; } to { transform: none; opacity: 1; } }
 }
 
@@ -5085,6 +5087,12 @@ html.pie-settling .pie-voyage {
   visibility: hidden;
 }
 
+/* Tapped before the game had arrived: kept, and it shows that it is. */
+[data-pie-game] button[aria-busy='true'] {
+  cursor: progress;
+  opacity: 0.65;
+}
+
 /* The rhythms found, under the music in ⚙ Setup. */
 .pie-setup-rhythms {
   grid-column: 1 / -1;
@@ -7317,6 +7325,13 @@ html.pie-settling .pie-voyage {
 .pie-setup-ink small {
   font: 0.72rem/1.3 var(--font-family-body, Georgia, serif);
   color: var(--hub-muted);
+}
+
+.pie-setup-ground-tile {
+  display: block;
+  aspect-ratio: 1.8;
+  border-radius: 0.3rem;
+  background: repeating-linear-gradient(90deg, transparent 0 18%, var(--hub-line) 18% 19%), var(--hub-paper-deep);
 }
 
 .pie-setup-hour {

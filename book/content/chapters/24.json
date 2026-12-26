@@ -207,6 +207,18 @@
         {
           "type": "paragraph",
           "text": "Judge Three saw nothing but a sweeping broom moving steadily past a door-rule propped against the kerb, and declared: AUTONOMOUS MAINTENANCE — NO CITIZENS PRESENT. Judge Four saw Boof’s black tail wag once beside two fogged brace-boxes and wrote: ONE DESTINED DOG HOLDING QUORUM ALONE. Scorecards slid furiously under every partition until the floor looked like a snowdrift."
+        },
+        {
+          "type": "figure",
+          "inset": true,
+          "img": {
+            "src": "/book/images/rooms/24-several-windows.webp",
+            "alt": "A wall of small rounded windows in teal, rose and green. Each bends the light its own way.",
+            "loading": "lazy",
+            "width": 1024,
+            "height": 620
+          },
+          "figcaption": "One afternoon, in several opinions."
         }
       ]
     },

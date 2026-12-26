@@ -17,6 +17,21 @@ const RELEASE = readFileSync(resolve(ROOT, 'book/scripts/modules/cache-context.m
 const OUT = resolve(ROOT, 'pie/unlocks');
 const OG = 'https://lore.land/book/images/covers/lore-land-cover-v2-og.jpg';
 
+/* A picture of what each mechanic is like, one for its page and its card: width, height, and what is in it. */
+const PLATES = {
+  'two-registers': [1200, 600, 'Sheets of green, blue and rose paper lie over one another with light behind them. Where two cross there is a colour neither has alone.'],
+  groove: [1024, 683, 'A stack of small teal and red loudspeakers made of cut paper, with paper petals opening on both sides of it.'],
+  'in-the-pocket': [960, 320, 'An engraving of waves coming in at even distances, each a little taller than the one before.'],
+  'sympathetic-strings': [1200, 600, 'Small clear lamps hang along one thread in the dark, each with a spark where it joins.'],
+  'parallel-glass': [1200, 750, 'A glass bell and two glass cups on black. The light through them has come apart into colours.'],
+  'recipe-ledger': [900, 900, 'Sixteen folded doughs in rows on purple cloth, no two folded alike.'],
+  index: [900, 900, 'Nine small compartments, each with something in it that makes a sound: a gourd, a shell, a tuning fork, a bell under glass, a drum.']
+};
+const plate = (id, { className, loading = '' }) => {
+  const [w, h, alt] = PLATES[id] || [];
+  return w ? `<figure class="${className}"><img src="/book/images/unlocks/${id}.webp" width="${w}" height="${h}" alt="${esc(alt)}"${loading ? ` loading="${loading}"` : ''} decoding="async"></figure>` : '';
+};
+
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const v = (path) => `${path}?v=${RELEASE}`;
 
@@ -112,10 +127,13 @@ mkdirSync(OUT, { recursive: true });
 
 list.forEach((m) => {
   const main = `      <section class="hub-hero unlock-hero" aria-labelledby="unlock-title">
-        <p class="hub-eyebrow">The Pie Game · an unlock</p>
-        <h1 id="unlock-title">${esc(m.name)}</h1>
-        <p class="hub-lede">${esc(m.says)}</p>
-        <p class="unlock-actions"><a class="unlock-try" href="/pie/?try=${m.page}">Try it for a visit</a> <a href="${esc(m.where || '/pie/')}">Where it lives in the game</a></p>
+        <div class="hub-hero-copy">
+          <p class="hub-eyebrow">The Pie Game · an unlock</p>
+          <h1 id="unlock-title">${esc(m.name)}</h1>
+          <p class="hub-lede">${esc(m.says)}</p>
+          <p class="unlock-actions"><a class="unlock-try" href="/pie/?try=${m.page}">Try it for a visit</a> <a href="${esc(m.where || '/pie/')}">Where it lives in the game</a></p>
+        </div>
+        ${plate(m.page, { className: 'hub-hero-media unlock-plate' })}
       </section>
 
       <section class="unlock-section" aria-labelledby="how-title">
@@ -143,15 +161,19 @@ ${standingBlock(m)}
 });
 
 const index = `      <section class="hub-hero unlock-hero" aria-labelledby="unlock-title">
-        <p class="hub-eyebrow">The Pie Game · unlocks</p>
-        <h1 id="unlock-title">What the game unlocks</h1>
-        <p class="hub-lede">A few mechanics, each one sentence long. They unlock by weight: rooms read, wonders kept, cards turned, rhythms found and carries finished each count toward them, reading most of all. Any of them can be tried for a visit from its page, and nothing anyone has is ever taken away.</p>
+        <div class="hub-hero-copy">
+          <p class="hub-eyebrow">The Pie Game · unlocks</p>
+          <h1 id="unlock-title">What the game unlocks</h1>
+          <p class="hub-lede">A few mechanics, each one sentence long. They unlock by weight: rooms read, wonders kept, cards turned, rhythms found and carries finished each count toward them, reading most of all. Any of them can be tried for a visit from its page, and nothing anyone has is ever taken away.</p>
+        </div>
+        ${plate('index', { className: 'hub-hero-media unlock-plate' })}
       </section>
 
       <section class="unlock-section" aria-labelledby="list-title">
         <h2 id="list-title" class="sr-only">The unlocks</h2>
         <ul class="unlock-cards">
 ${list.map((m) => `          <li class="unlock-card" data-unlock="${m.id}">
+            ${plate(m.page, { className: 'unlock-card-plate', loading: 'lazy' })}
             <h3><a href="/pie/unlocks/${m.page}/">${esc(m.name)}</a></h3>
             <p>${esc(m.says)}</p>
             <p class="unlock-how">${esc(unlockWords(m, measures))}.</p>

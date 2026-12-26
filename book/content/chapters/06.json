@@ -210,6 +210,18 @@
           }
         },
         {
+          "type": "figure",
+          "inset": true,
+          "img": {
+            "src": "/book/images/rooms/06-dent-lanterns.webp",
+            "alt": "Six glass lanterns with copper caps hang on ropes in a dark room. Bright creases of green and amber light run all through the glass.",
+            "loading": "lazy",
+            "width": 1344,
+            "height": 896
+          },
+          "figcaption": "Dent-lanterns, off duty."
+        },
+        {
           "type": "paragraph",
           "text": "Every one of them turned its faceted face toward the warm egg in her sling, casting its heat across the cobbles while owning not a single ember of the flame."
         },

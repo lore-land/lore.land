@@ -10,9 +10,23 @@ body[data-surface='monument'] .unlocks-main {
   --unlock-panel: var(--hub-panel, #fffaf2);
 }
 
-/* The hero reads top to bottom: there is no picture beside it to make room for. */
-body[data-surface='monument'] .unlock-hero {
+/* The picture beside the words keeps its own shape: some are long, some are square. */
+body[data-surface='monument'] .unlock-hero .unlock-plate img {
+  aspect-ratio: auto;
+  max-height: 26rem;
+}
+
+body[data-surface='monument'] .unlock-card-plate {
+  margin: -1rem -1.1rem 0.9rem;
+}
+
+body[data-surface='monument'] .unlock-card-plate img {
   display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 2;
+  object-fit: cover;
+  border-radius: 0.55rem 0.55rem 0 0;
 }
 
 body[data-surface='monument'] .unlock-hero .hub-lede {

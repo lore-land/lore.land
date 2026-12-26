@@ -29,7 +29,7 @@
  *   .gesture-hint  first-run hint (touch only)
  */
 
-import { settle } from './settled.mjs?v=2026_12_04.I';
+import { settle } from './settled.mjs?v=2026_12_25.A';
 
 const SCALE_KEY = 'lore.reader.scale.v1';
 const HINT_KEY = 'lore.reader.gesture-hint.v1';

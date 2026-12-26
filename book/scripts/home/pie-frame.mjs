@@ -21,6 +21,8 @@
  */
 
 import { HOUR_MODES } from './pie/render/hour.mjs';
+import { GROUNDS } from '../modules/grounds.mjs';
+import { GUESTS, guestsHere } from '../modules/guests.mjs';
 
 /** @typedef {string | number | boolean} Choice */
 /** @typedef {import('./pie/render/hour.mjs').HourMode} HourMode */
@@ -176,13 +178,16 @@ export const SETUP = Object.freeze([
   // The board itself: its palette, its hour, and what the road wears as the book goes by.
   ['boardInk', 'Palette', [['cover', 'As the cover'], ['dawn', 'Dawn field'], ['vellum', 'Press vellum'], ['lantern', 'Lantern night'], ['baize', 'Scullery baize'], ['ember', 'Hearth ember'], ['frost', 'Salt frost'], ['ink', 'Plain ink']], 'cover'],
   ['boardHour', 'Hour', HOUR_CHOICES, 'place'],
+  // What the road is laid with (modules/grounds.mjs), and how plainly it shows; what it is like underfoot is the day's.
+  ['boardGround', 'Ground', [['drawn', 'As drawn'], ['place', 'As the place lays it'], ...Object.entries(GROUNDS).map(([id, g]) => /** @type {[string, string]} */ ([id, g.name]))], 'drawn'],
+  ['groundShow', 'Ground strength', [[0.6, 'Faint'], [1, 'Clear'], [1.5, 'Bold']], 1],
   ['boardEdge', 'Roadside', [['plain', 'Plain'], ['ruled', 'Ruled'], ['dressed', 'Dressed by place'], ['lush', 'Full margin']], 'plain'],
   ['boardTrack', 'Chapter track', [['line', 'Whole book'], ['ring', 'This thirteen']], 'line'],
   ['boardSill', 'Sills', [['rule', 'A rule'], ['named', 'Named']], 'rule'],
   ['wildlife', 'Wildlife', [['none', 'Only wonders'], ['about', 'About'], ['teeming', 'Teeming']], 'none'],
   ['motion', 'Motion', [['full', 'As drawn'], ['still', 'Still']], 'full'],
   // The company on the road: who is under the hat, and how crowded the way is.
-  ['carrier', 'Under the hat', [['lot', 'By lot'], ['figure', 'The figure'], ['porter', 'Porter'], ['clerk', 'Clerk'], ['genie', 'Genie'], ['clown', 'Clown'], ['washer', 'Washer-up']], 'lot'],
+  ['carrier', 'Under the hat', [['lot', 'By lot'], ['figure', 'The figure'], ['porter', 'Porter'], ['clerk', 'Clerk'], ['genie', 'Genie'], ['clown', 'Clown'], ['washer', 'Washer-up'], ...guestsHere().map((id) => /** @type {[string, string]} */ ([id, GUESTS[id].name]))], 'lot'],
   ['hat', 'The hat', [['moves', 'May move on'], ['stays', 'Stays put'], ['turns', 'Every chapter']], 'moves'],
   ['garden', 'The garden', [['off', 'Off'], ['on', 'Ants plant']], 'off'],
   // A clown's appetite in two dimensions (pie/sim/tastes.mjs): how many slices, and with tastes, what kind.
@@ -193,6 +198,9 @@ export const SETUP = Object.freeze([
   ['sill', 'At the sill', [['quiet', 'Nothing asked'], ['ask', 'A question']], 'quiet'],
   // Speech, thought and action bubbles over the road's characters and animals (pie/render/bubbles.mjs).
   ['bubbles', 'Bubbles', [['off', 'None'], ['few', 'A few']], 'off'],
+  // One parcel a chapter, for the next doorstep (pie/story/parcels.mjs), and mimes at the folio press (pie/sim/folios-run.mjs).
+  ['parcels', 'Parcels', [['off', 'None'], ['carry', 'One a chapter']], 'off'],
+  ['folios', 'Folio presses', [['off', 'None'], ['press', 'Mimes at work']], 'off'],
   // The game explaining itself (pie/tune/guide.mjs): how often, and in what voice.
   ['explains', 'Explanations', [['quiet', 'Never'], ['once', 'Once each'], ['along', 'Along the way']], 'once'],
   ['voice', 'Its voice', [['plain', 'Plainly'], ['wry', 'With a wink']], 'plain'],
@@ -204,6 +212,8 @@ export const SETUP = Object.freeze([
   ['knocks', 'Knocks', [[0.75, 'Soft'], [1, 'As written'], [1.25, 'Hard']], 1],
   ['settling', 'Settling', [[1.25, 'Steady'], [1, 'As written'], [0.8, 'Restless'], [0.4, 'Precarious']], 1],
   ['edge', 'The edge', [['long', 'Generous'], ['written', 'As written'], ['brief', 'Brief'], ['off', 'None']], 'written'],
+  // What the road is laid with, felt (pie/sim/footing.mjs): every ground gives one thing and takes one.
+  ['footing', 'Underfoot', [['looks', 'Looks only'], ['felt', 'Felt']], 'looks'],
   ['motive', 'Kept score of', [['carry', 'How far'], ['song', 'In time']], 'carry'],
   // Practice: what the road asks of you, and what it bends toward.
   ['dares', 'Dares', [['off', 'Off'], ['on', 'One a chapter']], 'off'],
@@ -220,10 +230,10 @@ export const SETUP_GROUPS = Object.freeze([
   ['story', 'Where the story runs', 'book', ['storyAt', 'storyIn', 'storyMotion', 'storyLine']],
   ['reading', 'How it reads', 'story', ['flowSize', 'flowFace', 'flowLead', 'flowMeasure', 'flowInk', 'flowMark', 'captionSize', 'captionHold']],
   ['cards', 'Cards and captions', 'cards', ['cardPace', 'caption', 'narration', 'explains', 'voice']],
-  ['board', 'The board', 'panels', ['boardInk', 'boardHour', 'boardEdge', 'wildlife', 'boardTrack', 'boardSill', 'motion']],
+  ['board', 'The board', 'panels', ['boardInk', 'boardHour', 'boardGround', 'groundShow', 'boardEdge', 'wildlife', 'boardTrack', 'boardSill', 'motion']],
   ['music', 'Music and rhythm', 'sound', ['music', 'playlist', 'themes', 'glow', 'feel', 'swing', 'voicing', 'motifCues', 'songSpace', 'master', 'score', 'effects', 'signals', 'ambience', 'focus', 'mix', 'ear', 'cues', 'wap', 'steps', 'hopSound', 'menuSounds']],
-  ['cast', 'The company', 'hands', ['carrier', 'hat', 'garden', 'tastes', 'recipes', 'sill', 'bubbles']],
-  ['challenge', 'The day', 'day', ['pace', 'road', 'clowns', 'knocks', 'settling', 'edge', 'motive']],
+  ['cast', 'The company', 'hands', ['carrier', 'hat', 'garden', 'tastes', 'recipes', 'sill', 'bubbles', 'parcels', 'folios']],
+  ['challenge', 'The day', 'day', ['pace', 'road', 'clowns', 'knocks', 'settling', 'edge', 'footing', 'motive']],
   ['practice', 'Practice', 'play', ['dares', 'drill', 'practice']]
 ]);
 

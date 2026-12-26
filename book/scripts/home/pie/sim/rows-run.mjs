@@ -11,7 +11,7 @@
 /** @param {Record<string, any>} deps */
 export function initRowsRun(deps) {
   const {
-    allowed, anthillsOn, challenge, CHAPTER_SCENE, clamp, drillWeight, formerLife, getGarden,
+    allowed, anthillsOn, challenge, CHAPTER_SCENE, clamp, drillWeight, formerLife, getGarden, getFolios = () => null, getParcels = () => null,
     getPractice, getRecord, getRun, getTUNE, gossipFrom, guide, inKind, LANE_W,
     laneFor, LANES, laneX, legTension, loafLift, markWonder, mimeGrudge, mimeInstead,
     mimesOn, passing, pick, progress, rand, recipeAvailableInChapter, roomThing, ROWS,
@@ -57,6 +57,7 @@ export function initRowsRun(deps) {
       case 'stone': thing.w = 30; thing.h = 24; break;
       case 'hole': thing.w = 34; thing.h = 18; break;
       case 'mime': thing.w = 24; thing.h = 34; break;
+      case 'parcel': thing.w = 28; thing.h = 24; thing.fatal = false; break;   // for the next doorstep (parcels-run.mjs)
       case 'mimewall': thing.w = 40; thing.h = 40; break;
       case 'pane': thing.w = 34; thing.h = 30; break;
       case 'frost': thing.w = 50; thing.h = 20; thing.fatal = false; break;
@@ -119,6 +120,8 @@ export function initRowsRun(deps) {
       getRun().rows += 1;
       return;
     }
+    // A mime at the folio press takes a row to itself (folios-run.mjs): the way through is beside it.
+    if (getFolios()?.takesRow({ at: progress(), calm, makeThing, safe: getRun().safe })) { getRun().tally.mawSeen = true; getRun().rows += 1; return; }
     const most = getRun().rows < 4 ? 1 : d < 0.3 ? 1 : d < 0.65 ? 2 : road.most;
     const count = calm ? 0 : 1 + Math.floor(Math.random() * most);
     const open = lanes.filter((lane) => lane !== getRun().safe).sort(() => Math.random() - 0.5);
@@ -188,6 +191,8 @@ export function initRowsRun(deps) {
     getGarden()?.inRow({ free, calm, weight: follows('pollen'), makeThing, place: (chance) => (getRun().supply.due('pollen', chance) ? goodLane('pollen') : null) });
     // The room passing leans the lanes its way (and, near its end, toward the next room's way).
     if (!calm) { const roomish = roomThing(free.filter((lane) => !getRun().things.some((t) => t.y < 0 && t.lane === lane))); if (roomish) getRun().things.push(roomish); }
+    // The chapter's parcel, once (parcels-run.mjs).
+    getParcels()?.inRow({ at: progress(), makeThing, lane: spareLane });
     // This chapter's wonders, in the order the leg reaches them. Ones already in your almanac wait a little longer.
     if (getRun().wonderQueue.length && progress() >= getRun().wonderQueue[0].at) {
       const wonder = makeThing('wonder', spareLane());

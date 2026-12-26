@@ -373,6 +373,18 @@
           "text": "A ripple of clinking cups ran from the bakery cobbles all the way out to the misty bank. Ida sang the long line they’d made up at school. “An uneven slice lets the ring turn onward without resetting.” She made the last word last three bars. By the end even the carpenter had found a part."
         },
         {
+          "type": "figure",
+          "inset": true,
+          "img": {
+            "src": "/book/images/rooms/26-the-ring-goes-on.webp",
+            "alt": "A great green and gold spiral, like a shell cut open, each chamber a little larger than the last.",
+            "loading": "lazy",
+            "width": 1344,
+            "height": 896
+          },
+          "figcaption": "The ring, going on."
+        },
+        {
           "type": "paragraph",
           "text": "High above the river mist, the winter moon silvered the rim of every saucer. On the roofs, for the third time in living memory, all seven weathercocks agreed, and every paper stayed where it was put. Old towpath stories said a quiet door to Boon.land waited up in that white dust whenever a town grew too tidy. Tonight, nobody needed to climb for it.",
           "lean": "boon"

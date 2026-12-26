@@ -314,6 +314,18 @@
           "text": "Ida joined a fourth above her; Noor took the fifth; Clem and the Kettle twins fell in an octave down, breathing together without counting bars. Inside the steady sound, the trembling stopped. Every wooden ruler and brass point glided calmly to the exact pin at the center of the circle, while three remainder-moths lifted off the chalk ledge and traced wide, unclosing spirals around the lamp."
         },
         {
+          "type": "figure",
+          "inset": true,
+          "img": {
+            "src": "/book/images/rooms/23-an-a-held.webp",
+            "alt": "Coloured sand settled into a square of nested waves round a pale eight-petalled centre.",
+            "loading": "lazy",
+            "width": 1024,
+            "height": 760
+          },
+          "figcaption": "What an A looks like, if you hold it long enough."
+        },
+        {
           "type": "paragraph",
           "text": "The figure did not hum — plain lines have no throat — yet he set his shorter right arm cleanly beside Ida’s elbow, steadying the twine while she chalked the neatest arc of the evening.",
           "lean": "boon"

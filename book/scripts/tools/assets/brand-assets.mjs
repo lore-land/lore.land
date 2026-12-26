@@ -5,6 +5,7 @@
  *   node book/scripts/tools/assets/brand-assets.mjs --og       only chapter share cards
  *   node book/scripts/tools/assets/brand-assets.mjs --og --chapters=14,15   only those cards
  *   node book/scripts/tools/assets/brand-assets.mjs --icons    only favicon and PWA icon records
+ *   node book/scripts/tools/assets/brand-assets.mjs --small    only the small chapter pictures (takes --chapters too)
  *
  * Chapter cards (book/images/og/chapter-NN.jpg, 1200×630): the chapter's own
  * plate (book/images/NN.png) under a leaf-dark veil, set in the cover type —
@@ -12,6 +13,9 @@
  * (book/pwa/icons/): committed renders of the gold bud on green, as
  * "any" (192, 512), "maskable" (512, sigil inside the safe zone) and an
  * Apple touch icon (180).
+ *
+ * Small pictures (book/images/rooms/small/NN.webp, 288×192): the picture inside each chapter, cut down for the
+ * list of every chapter (book/timeline.html). A long picture is cut from the end it leads to.
  *
  * Authoring-time tool, not part of `npm run build`: needs ImageMagick
  * (`magick`), `rsvg-convert` and a Georgia face (macOS ships one). Outputs
@@ -28,7 +32,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, rmSync
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chapterOrdinal } from '../../modules/chapter-render.mjs';
+import { chapterOrdinal, insetPicture, isLongPicture } from '../../modules/chapter-render.mjs';
 import { CARD_MUTATIONS, ICON_MUTATIONS, mutationEdges, spwQuote } from '../../modules/asset-sidecar.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..');
@@ -36,6 +40,7 @@ const CHAPTERS = join(ROOT, 'book/content/chapters');
 const REFERENCES = join(ROOT, 'book/content/world/references.json');
 const OG_DIR = join(ROOT, 'book/images/og');
 const ICON_DIR = join(ROOT, 'book/pwa/icons');
+const SMALL_DIR = join(ROOT, 'book/images/rooms/small');
 
 const FIELD = '#2F483A';
 const EDGE = '#1F2213';
@@ -250,6 +255,21 @@ function buildCards(work, onlyChapters = null) {
   writeCardSidecars(onlyChapters);
 }
 
+/** The picture inside each chapter, cut small for the list of every chapter. A chapter without one is passed over. */
+function buildSmall(onlyChapters = null) {
+  mkdirSync(SMALL_DIR, { recursive: true });
+  for (const file of readdirSync(CHAPTERS).filter((name) => /^\d\d\.json$/.test(name)).sort()) {
+    const slug = file.slice(0, 2);
+    if (onlyChapters && !onlyChapters.includes(Number(slug))) continue;
+    const picture = insetPicture(JSON.parse(readFileSync(join(CHAPTERS, file), 'utf8')));
+    if (!picture) continue;
+    const out = join(SMALL_DIR, `${slug}.webp`);
+    magick([join(ROOT, picture.src), '-resize', '288x192^', '-gravity', isLongPicture(picture) ? 'east' : 'center',
+      '-extent', '288x192', '-strip', '-quality', '76', out]);
+    console.log(`small: ${out.replace(`${ROOT}/`, '')}`);
+  }
+}
+
 const chapterArg = process.argv.find((arg) => arg.startsWith('--chapters='));
 const onlyChapters = chapterArg ? chapterArg.slice('--chapters='.length).split(',').map(Number).filter(Boolean) : null;
 const only = process.argv.slice(2).filter((arg) => !arg.startsWith('--chapters='));
@@ -263,6 +283,7 @@ if (only.includes('--sidecars')) {
   try {
     if (!only.length || only.includes('--icons')) buildIcons();
     if (!only.length || only.includes('--og')) buildCards(work, onlyChapters);
+    if (!only.length || only.includes('--small')) buildSmall(onlyChapters);
   } finally {
     rmSync(work, { recursive: true, force: true });
   }

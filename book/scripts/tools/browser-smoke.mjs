@@ -50,6 +50,8 @@ async function carryOn(page, at) {
   await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
   await page.waitFor(`window.__pieTest.state === 'running' && window.__pieTest.run`);
 }
+/** The page's own clock, started at a moment and running on from it. @param {number} at */
+const CLOCK_AT = (at) => `(() => { const Real = window.__RealDate || Date; window.__RealDate = Real; const off = ${at} - Real.now(); window.Date = class extends Real { constructor(...a) { if (a.length) super(...a); else super(Real.now() + off); } static now() { return Real.now() + off; } }; })()`;
 /** Clear the road near the pie and set a season's place straight ahead of it. */
 const PLACE_AHEAD = `(() => { const r = window.__pieTest.run; r.things = r.things.filter((t) => t.y < 0); r.things.push({ kind: 'place', x: r.x, home: r.x, lane: r.lane, y: r.y - 70, w: 34, h: 20, fatal: false, born: r.t, faint: r.season?.mode !== 'open' }); })()`;
 
@@ -1968,6 +1970,127 @@ const SCENARIOS = [
       await page.ev(`(async () => { for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); for (const k of await caches.keys()) await caches.delete(k); })()`);
     }
   }],
+  ['midnight: the lamps are lit up to the stroke, the year turns on it, and Santa goes with it', async (page) => {
+    // The real thing, not ?midnight: the page's clock is moved to eleven seconds before the reader's own New Year.
+    await seed(page, {});
+    await page.beforeLoad(CLOCK_AT(new Date(2027, 0, 1).getTime() - 11000));
+    await page.goto('/');
+    await page.waitFor(`document.querySelector('.hearth-guest') && Number(document.querySelector('.midnight')?.dataset.lit) > 1`, { timeoutMs: 10000 });
+    const before = await page.ev(`({ lit: document.querySelectorAll('.midnight-lamp.is-lit').length, turned: document.querySelector('.midnight').classList.contains('is-turned'), left: new Date(2027, 0, 1) - Date.now(), clicks: getComputedStyle(document.querySelector('.midnight')).pointerEvents })`);
+    if (before.left > 0 && (before.turned || before.lit > 12)) throw new Error(`the year turned early: ${JSON.stringify(before)}`);
+    if (before.clicks !== 'none') throw new Error('the lamps take clicks from the page');
+    await page.waitFor(`document.querySelector('.midnight.is-turned')`, { timeoutMs: 12000 });
+    const after = await page.ev(`({ late: Date.now() - new Date(2027, 0, 1), lit: document.querySelectorAll('.midnight-lamp.is-lit').length, said: document.querySelector('.midnight-said').textContent, guest: Boolean(document.querySelector('.hearth-guest')) })`);
+    if (after.late < 0 || after.late > 900 || after.lit !== 13) throw new Error(`the stroke was not on the stroke: ${JSON.stringify(after)}`);
+    if (!after.said.includes('2027') || after.guest) throw new Error(`the New Year left something of the old one: ${JSON.stringify(after)}`);
+    await page.waitFor(`!document.querySelector('.midnight')`, { timeoutMs: 13000 });
+  }],
+  ['Santa is in the cast and among the carriers until the New Year, and in neither after it', async (page) => {
+    await seed(page, { 'lore.pie.v1': { ...PLAYER, view: { ...PLAYER.view, carrier: 'santa' } } });
+    const look = async () => {
+      await page.goto('/characters/');
+      await page.waitFor(`document.querySelectorAll('#cast-grid > *').length > 10`);
+      const cast = await page.ev(`document.getElementById('cast-grid').textContent.includes('Santa')`);
+      await page.goto('/pie/?chapter=1');
+      await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-card-action]')`);
+      await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
+      await page.waitFor(`window.__pieTest.run?.carrier`);
+      return { cast, carrier: await page.ev(`window.__pieTest.run.carrier.id`) };
+    };
+    await page.beforeLoad(CLOCK_AT(new Date(2026, 11, 31, 12).getTime()));
+    const here = await look();
+    if (!here.cast || here.carrier !== 'santa') throw new Error(`Santa was not about on the last day of the year: ${JSON.stringify(here)}`);
+    await page.beforeLoad(CLOCK_AT(new Date(2027, 0, 1, 9).getTime()));
+    const gone = await look();
+    if (gone.cast || gone.carrier === 'santa') throw new Error(`Santa stayed past the New Year: ${JSON.stringify(gone)}`);
+  }],
+  ['parcels: one taken in the lanes is opened at the next doorstep, and its label can be put on the right parcel', async (page) => {
+    await seed(page, { 'lore.pie.v1': { ...PLAYER, view: { ...PLAYER.view, parcels: 'carry', folios: 'off' }, parcels: { kept: { washing: 1 }, tied: [] } } });
+    await carryOn(page, '2026-12-20T12:00:00');
+    await page.ev(`(() => { const r = __pieTest.run; r.things = r.things.filter((t) => t.y < 0); const p = __pieTest.makeThing('parcel', r.lane); p.parcel = 'jars'; p.y = r.y - 40; r.things.push(p); })()`);
+    await page.waitFor(`__pieTest.run.parcel?.id === 'jars'`);
+    await page.ev(`__pieTest.enterChapter(2)`);
+    await page.waitFor(`JSON.parse(localStorage.getItem('lore.pie.v1')).parcels?.kept?.jars`);
+    if (await page.ev(`Boolean(__pieTest.run.parcel)`)) throw new Error('a delivered parcel is still under the arm');
+    // Its label is true of exactly one other parcel; the wrong one costs nothing.
+    await page.goto('/pie/');
+    await page.waitFor(`document.querySelector('[data-pie-parcels-body] [data-label=jars]')`);
+    const shelf = await page.ev(`({ kept: document.querySelectorAll('.parcel:not(.is-shut)').length, words: document.querySelector('.parcel-count').textContent })`);
+    if (shelf.kept !== 2 || !shelf.words.startsWith('2 of 13')) throw new Error(`the shelf did not keep what was delivered: ${JSON.stringify(shelf)}`);
+  }],
+  ['folios: a pie carried past a mime’s pane sets the page clear, and that folio stands in front on the wall with its reason', async (page) => {
+    await seed(page, { 'lore.pie.v1': { ...PLAYER, view: { ...PLAYER.view, parcels: 'off', folios: 'press' } }, 'lore.switches.v1': { cohort: 'returning', choices: { 'folio-front': 'on' }, tried: [], resolved: { 'folio-front': 'on' } } });
+    await carryOn(page, '2026-12-20T12:00:00');
+    const id = await page.ev(`(async () => { const piece = (await (await fetch('/book/content/world/worktable.json')).json()).pieces[2]; const r = __pieTest.run; r.things = r.things.filter((t) => t.y < 0); const lane = r.lane > 0 ? r.lane - 1 : r.lane + 1; const pane = __pieTest.makeThing('mimewall', lane); pane.folio = piece; pane.y = r.y - 30; r.things.push(pane); return piece.id; })()`);
+    await page.waitFor(`JSON.parse(localStorage.getItem('lore.pie.v1')).folios?.[${JSON.stringify(id)}] === 'clear'`);
+    await page.goto('/folios/');
+    await page.waitFor(`document.querySelector('#worktable .worktable-card')`);
+    const wall = await page.ev(`(() => { const c = document.querySelector('#worktable .worktable-card'); return { id: c.dataset.folio, front: c.classList.contains('is-front'), why: c.querySelector('.worktable-why')?.textContent || '', set: c.querySelector('.worktable-set')?.textContent || '', each: [...document.querySelectorAll('#worktable .worktable-card')].every((x) => x.querySelector('.worktable-because')) }; })()`);
+    if (wall.id !== id || !wall.front || wall.why.length < 12 || !wall.set.includes('clear') || !wall.each) throw new Error(`the wall does not say why: ${JSON.stringify(wall)}`);
+  }],
+  ['a copy lined at the binder’s is lined in the chapters, and pictures among the words come only when asked for', async (page) => {
+    await seed(page, { 'lore.switches.v1': { cohort: 'returning', choices: {}, tried: [], resolved: {} } });
+    await page.goto('/');
+    await page.waitFor(`document.querySelector('.bindery-phrase[data-choice=lining]')?.dataset.told`);
+    await page.ev(`document.querySelector('.bindery-phrase[data-choice=lining]').click()`);
+    const lining = await page.ev(`document.querySelector('.endpapers')?.dataset.lining`);
+    if (!lining) throw new Error('the binder’s sentence lined nothing');
+    await page.goto('/book/chapter/06/');
+    await page.waitFor(`document.querySelector('.endpapers')?.dataset.lining === ${JSON.stringify(lining)} && document.documentElement.dataset.switchesReady`);
+    const shown = `getComputedStyle(document.querySelector('.chapter-figure--inset')).display !== 'none'`;
+    if (await page.ev(shown)) throw new Error('a returning reader’s page changed under them');
+    await seed(page, { 'lore.switches.v1': { cohort: 'returning', choices: { 'plates-inside': 'on' }, tried: [], resolved: {} } });
+    await page.goto('/book/chapter/06/');
+    await page.waitFor(`document.documentElement.dataset.switchPlatesInside === 'on'`);
+    if (!(await page.ev(shown))) throw new Error('the picture asked for did not come');
+  }],
+  ['pages that open on words lay no photograph under them, and their pictures arrive', async (page) => {
+    for (const [route, picture] of [['/world/civic-magic.html', '.hub-hero-media img'], ['/world/boonberry-commons.html', '.hub-hero-media img'],
+      ['/book/timeline.html', '.timeline-row img'], ['/pie/unlocks/', '.unlock-card-plate img'],
+      ['/almanac/', '#antiques .almanac-plate img'], ['/folios/', '.folio-how-plate img'], ['/topics/', ''], ['/zine/', ''], ['/characters/boof.html', '']]) {
+      await page.goto(route);
+      await page.waitFor(`document.readyState === 'complete'`);
+      if (await page.ev(`getComputedStyle(document.body).backgroundImage.includes('celestial_sun')`)) throw new Error(`${route} has the sun photograph under its words: name its scene on the body`);
+      if (!picture) continue;
+      await page.ev(`document.querySelector(${JSON.stringify(picture)}).scrollIntoView({ block: 'center', behavior: 'instant' })`);
+      await page.waitFor(`document.querySelector(${JSON.stringify(picture)}).naturalWidth > 0`);
+    }
+  }],
+  ['a long picture on a phone is followed from one end to the other, and stays whole when less motion is asked for', async (page) => {
+    await page.setViewport(390, 800, { mobile: true });
+    await seed(page, { 'lore.switches.v1': { cohort: 'new', choices: { 'plates-inside': 'on' }, tried: [], resolved: {} } });
+    await page.goto('/book/chapter/25/');
+    await page.waitFor(`document.documentElement.dataset.switchPlatesInside === 'on'`);
+    /** @param {string} block */
+    const at = (block) => page.ev(`(async () => {
+      const img = document.querySelector('.chapter-figure--long img');
+      img.scrollIntoView({ block: ${JSON.stringify(block)}, behavior: 'instant' });
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      return { x: parseFloat(getComputedStyle(img).objectPosition), tall: img.clientHeight };
+    })()`);
+    const low = await at('end');
+    const high = await at('start');
+    if (low.tall < 140) throw new Error(`the picture is a ribbon ${low.tall}px tall`);
+    if (!(low.x < 15 && high.x > 85)) throw new Error(`it is not followed end to end: ${JSON.stringify({ low, high })}`);
+    await page.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    const still = await at('center');
+    if (still.x !== 50 || still.tall > 90) throw new Error(`with less motion the whole of it does not show: ${JSON.stringify(still)}`);
+  }],
+  ['the list of every chapter has its menu on a phone', async (page) => {
+    await page.setViewport(390, 800, { mobile: true });
+    await page.goto('/book/timeline.html');
+    await page.waitFor(`document.querySelector('.hub-menu-toggle')`);
+    await page.ev(`document.querySelector('.hub-menu-toggle').click()`);
+    await page.waitFor(`getComputedStyle(document.querySelector('.hub-nav')).display !== 'none'`);
+  }],
+  ['a tap on the game before it has arrived is kept, and answered when it does', async (page) => {
+    // Tapped the moment each button is parsed, long before any module has run.
+    await page.beforeLoad(`new MutationObserver((_, seen) => { const b = document.querySelector('[data-pie-setup-toggle]'); if (b && window.pieEarlyTap) { seen.disconnect(); b.click(); window.tapped = b.getAttribute('aria-busy'); } }).observe(document, { childList: true, subtree: true });`);
+    await page.goto('/pie/');
+    if (await page.ev('window.tapped') !== 'true') throw new Error('the early tap was not marked as kept');
+    await page.waitFor(`document.querySelector('.pie-setup-chapter-says')?.textContent.includes('sit')`);
+    if (await page.ev(`Boolean(document.querySelector('[data-pie-game] [aria-busy]') || window.pieEarlyTap)`)) throw new Error('the tap was answered and still shows as waiting');
+  }],
   ['editor: the sticker & profile card studio renders, stamps stickers, and writes Spw invites', async (page) => {
     await page.goto('/editor/');
     await page.waitFor(`Boolean(document.querySelector('svg.editor-canvas-svg [data-sticker-id]'))`, { timeoutMs: 8000 });
@@ -2001,6 +2124,8 @@ failures = await withHarness({
     let page = null;
     try {
       page = await harness.open();
+      // Each scenario starts as a first visit: what the one before it kept must not decide whether this one passes.
+      await page.send('Storage.clearDataForOrigin', { origin: harness.baseUrl, storageTypes: 'local_storage' });
       await run(page);
       const { exceptions } = page.problems();
       if (exceptions.length) throw new Error(`uncaught: ${exceptions[0].split('\n')[0]}`);

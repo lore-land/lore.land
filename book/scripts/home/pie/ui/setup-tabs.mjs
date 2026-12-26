@@ -12,6 +12,8 @@
 
 import { CRAFTS, RUNGS, perksOf, standingOf, dareFor } from '../sim/crafts.mjs';
 import { SEQUENCES, orderWords } from '../sim/sequences.mjs';
+import { GUESTS } from '../../../modules/guests.mjs';
+import { GROUNDS, groundFor, swatchStyle } from '../../../modules/grounds.mjs';
 import { tropeCut } from '../../../modules/chapter-cuts.mjs';
 
 /**
@@ -53,6 +55,8 @@ import { tropeCut } from '../../../modules/chapter-cuts.mjs';
  *   repaint: () => void,
  *   say: (text: string) => void,
  *   CARRIERS: readonly CarrierCard[],
+ *   carriersNow?: () => readonly CarrierCard[],
+ *   characterOf?: (id: string) => any,
  *   carrierStats: (carrier: CarrierCard) => ReadonlyArray<readonly [string, number]>,
  *   CHARACTERS: Readonly<Record<string, CharacterCard>>,
  *   MODELS: Readonly<Record<string, CharacterModel>>,
@@ -84,6 +88,7 @@ import { tropeCut } from '../../../modules/chapter-cuts.mjs';
  *   specimen: () => HTMLElement,
  *   inkCards: (onPick: (id: string) => void) => HTMLElement,
  *   hourLine: () => HTMLElement,
+ *   groundCards: (onPick: (id: string) => void) => HTMLElement,
  *   castBody: (onGive: (id: string) => void) => HTMLElement,
  *   othersBody: () => HTMLElement,
  *   tropesBody: (onFollow: (id: string, name: string) => void) => HTMLElement[],
@@ -142,7 +147,7 @@ export const LIVE_DIALS = Object.freeze({
  */
 export function initSetupTabs({
   record, nodeOf, setting, repaint, say,
-  CARRIERS, carrierStats, CHARACTERS, MODELS, portraitSVG, hasMet,
+  CARRIERS, carriersNow = () => CARRIERS, characterOf = (id) => CHARACTERS[id], carrierStats, CHARACTERS, MODELS, portraitSVG, hasMet,
   STAGES, RECIPES, readRecipeDiscoveries, recipeLedger, getRecipeChapter,
   getTropes, tropeStage, tropeRevealOn, drawSprite, SPRITE_KINDS,
   loadSwitches, refreshSwitches,
@@ -168,6 +173,34 @@ export function initSetupTabs({
       cap
     );
     return box;
+  };
+
+  /* ─── What the road is laid with: the drawn road, the place's own, or one ground all through ─── */
+  /** @param {(id: string) => void} onPick */
+  const groundCards = (onPick) => {
+    const list = nodeOf('div', 'pie-setup-inks pie-setup-grounds');
+    list.setAttribute('role', 'group');
+    list.setAttribute('aria-label', 'Ground');
+    const run = /** @type {{ sceneId?: string } | null} */ (getRun());
+    const here = groundFor('place', run?.sceneId || 'field');
+    const cards = [
+      ['drawn', 'As drawn', 'Line and wash.', ''],
+      ['place', 'As the place lays it', here ? `${GROUNDS[here].name}, just here.` : 'Each its own.', here],
+      ...Object.entries(GROUNDS).map(([id, g]) => [id, g.name, setting('footing') === 'felt' ? g.foot : g.says, id])
+    ];
+    cards.forEach(([id, name, says, tile]) => {
+      const b = nodeOf('button', 'pie-setup-ink pie-setup-ground');
+      b.type = 'button';
+      b.dataset.key = 'boardGround';
+      b.dataset.value = id;
+      b.setAttribute('aria-pressed', setting('boardGround') === id ? 'true' : 'false');
+      const art = nodeOf('span', 'pie-setup-ground-tile');
+      if (tile) art.style.cssText = swatchStyle(tile);
+      b.append(art, nodeOf('b', '', name), nodeOf('small', '', says));
+      b.addEventListener('click', () => onPick(id));
+      list.append(b);
+    });
+    return list;
   };
 
   /* ─── The board: palettes as cards painted in themselves, and the hour said ─── */
@@ -215,17 +248,17 @@ export function initSetupTabs({
     lotGive.setAttribute('aria-pressed', chosen === 'lot' ? 'true' : 'false');
     lotGive.addEventListener('click', () => onGive('lot'));
     const lotFoot = nodeOf('span', 'pie-setup-carrier-foot');
-    lotFoot.append(nodeOf('span', 'pie-setup-carrier-seen', `${Object.keys(record.carriers || {}).length} of ${CARRIERS.length} have carried for you`), lotGive);
+    lotFoot.append(nodeOf('span', 'pie-setup-carrier-seen', `${carriersNow().filter((c) => record.carriers?.[c.id]).length} of ${carriersNow().length} have carried for you`), lotGive);
     lot.append(lotFace, nodeOf('b', '', 'By lot'), nodeOf('p', 'pie-setup-carrier-says', 'Nobody has said who. The hat has an opinion, and weighs the figure in plain lines heaviest.'), lotFoot);
     list.append(lot);
-    CARRIERS.forEach((carrier) => {
+    carriersNow().forEach((carrier) => {
       const carried = Number(record.carriers?.[carrier.id]) || 0;
       // Met: carried for this reader, or their card turned in the deck or the book.
       const met = carried > 0 || hasMet(carrier.id) || (record.cards || []).includes(`carrier-${carrier.id}`);
       const card = nodeOf('div', `pie-setup-carrier${chosen === carrier.id ? ' is-chosen' : ''}${met ? '' : ' is-unmet'}`);
       const face = nodeOf('span', 'pie-setup-carrier-face');
       face.innerHTML = portraitSVG(carrier.id, { size: 64, met, mood: chosen === carrier.id ? 'glad' : 'calm' });
-      const name = CHARACTERS[carrier.id]?.name || carrier.name;
+      const name = characterOf(carrier.id)?.name || carrier.name;
       const stats = nodeOf('ul', 'pie-setup-stats');
       stats.setAttribute('aria-label', `How ${name} carries`);
       carrierStats(carrier).forEach(([label, value]) => {
@@ -243,12 +276,12 @@ export function initSetupTabs({
       give.setAttribute('aria-pressed', chosen === carrier.id ? 'true' : 'false');
       give.addEventListener('click', () => onGive(carrier.id));
       const foot = nodeOf('span', 'pie-setup-carrier-foot');
-      const first = CHARACTERS[carrier.id]?.first;
+      const first = characterOf(carrier.id)?.first;
       foot.append(nodeOf('span', 'pie-setup-carrier-seen', carried ? `carried ${carried} time${carried === 1 ? '' : 's'}` : met ? 'met, not yet carried' : `not met yet${first ? ` · first in Chapter ${first}` : ''}`), give);
       card.append(
         face,
         nodeOf('b', '', met ? name : 'Someone the hat has not found yet'),
-        nodeOf('p', 'pie-setup-carrier-says', met ? (MODELS[carrier.id]?.temperament || carrier.says || '') : 'Give them the hat, or let it find them, and they are drawn in.'),
+        nodeOf('p', 'pie-setup-carrier-says', met ? (MODELS[carrier.id]?.temperament || GUESTS[carrier.id]?.line || carrier.says || '') : 'Give them the hat, or let it find them, and they are drawn in.'),
         // Unmet, only the knack's name: what it does is theirs to show.
         nodeOf('p', 'pie-setup-carrier-knack', met ? `${carrier.knack.name}: ${carrier.knack.says}` : `Knack: ${carrier.knack.name.toLowerCase()}.`),
         stats,
@@ -256,7 +289,7 @@ export function initSetupTabs({
       );
       const canon = met ? canonOfCarrier(carrier.id) : null;
       if (canon) card.append(canon);
-      const theirs = met ? CHARACTERS[carrier.id]?.href : undefined;
+      const theirs = met ? characterOf(carrier.id)?.href : undefined;
       if (theirs) {
         const page = nodeOf('a', 'pie-setup-carrier-page', 'Who they are ›');
         page.href = theirs;
@@ -557,10 +590,10 @@ export function initSetupTabs({
       : 'Practice is counted. Set it to grow below, and the third and fourth rungs lend the carry a little of each teacher’s knack.');
     const carried = /** @type {{ carrier?: { id?: string } } | null} */ (getRun());
     const carrierId = getState() !== 'title' ? carried?.carrier?.id : String(setting('carrier'));
-    const carrier = CARRIERS.find((c) => c.id === carrierId);
+    const carrier = carriersNow().find((c) => c.id === carrierId);
     const known = carrier && (getState() !== 'title' || hasMet(carrier.id) || (record.carriers?.[carrier.id] || 0) > 0 || (record.cards || []).includes(`carrier-${carrier.id}`));
     const perspective = known && carrier
-      ? `${CHARACTERS[carrier.id]?.name || carrier.name} carries this way: ${MODELS[carrier.id]?.temperament || carrier.says || carrier.knack.says}`
+      ? `${characterOf(carrier.id)?.name || carrier.name} carries this way: ${MODELS[carrier.id]?.temperament || carrier.says || carrier.knack.says}`
       : 'The carrier brings a way of seeing the road as well as a knack. Give someone the hat, or let it choose.';
     return [
       nodeOf('p', 'pie-setup-subhead', 'Crafts'),
@@ -587,5 +620,5 @@ export function initSetupTabs({
     cabinetVoyage.style.setProperty('--caption-scale', String(setting('captionSize')));
   };
 
-  return { specimen, inkCards, hourLine, castBody, othersBody, tropesBody, trialsBody, applyLook, canonFor, practiceBody };
+  return { specimen, inkCards, groundCards, hourLine, castBody, othersBody, tropesBody, trialsBody, applyLook, canonFor, practiceBody };
 }

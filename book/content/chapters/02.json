@@ -177,6 +177,18 @@
           }
         },
         {
+          "type": "figure",
+          "inset": true,
+          "img": {
+            "src": "/book/images/rooms/02-rings-between-trunks.webp",
+            "alt": "Uneven gold-edged rings widen from one dark point across pale green stone.",
+            "loading": "lazy",
+            "width": 1024,
+            "height": 700
+          },
+          "figcaption": "One hum, out and back."
+        },
+        {
           "type": "paragraph",
           "text": "Boof listened until she could pick the returns apart. One came from the hollow cedar, low and round; another thinned among the birches; a third seemed to start behind her teeth. She closed her mouth. It came again."
         },

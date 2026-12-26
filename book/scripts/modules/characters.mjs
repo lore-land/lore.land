@@ -13,6 +13,8 @@
  * Boof works for the land. Children are never portraits.
  */
 
+import { GUESTS, guestHere } from './guests.mjs';
+
 export const CHARACTERS = Object.freeze({
   boof: {
     name: 'Boof', card: 'boof', first: 1, href: '/characters/boof.html',
@@ -288,7 +290,7 @@ const MOOD_MARKS = Object.freeze({
 });
 
 export const identitySpell = (id) => {
-  const c = CHARACTERS[id];
+  const c = characterOf(id);
   if (!c) return '';
   return `@${id}{ .type[character] ${c.first ? `.first[chapter_${c.first}]` : '.first[the_lanes]'} $${c.material} #name["${c.name.replace(/"/g, "'")}"] }`;
 };
@@ -297,6 +299,9 @@ export const identitySpell = (id) => {
  * their calm one. The figure in plain lines has no mien: two dots stay two dots. */
 let currentMood = 'calm';
 const mien = (faces) => faces[currentMood] ?? faces.calm;
+
+/** Someone of the book, or someone visiting it (guests.mjs). @param {string} id */
+export const characterOf = (id) => CHARACTERS[id] || GUESTS[id] || null;
 
 /* ─── The drawings: vector, 100 × 100, in the plain-line language of the game ─── */
 const DRAW = Object.freeze({
@@ -448,7 +453,7 @@ const backdrop = () => `<circle cx="72" cy="30" r="17" ${f('accent')} opacity="0
  * character not met is drawn as a silhouette.
  */
 export function portraitSVG(id, { size = 96, met = true, standalone = false, mood = 'calm' } = {}) {
-  const c = CHARACTERS[id];
+  const c = characterOf(id);
   if (!c) return '';
   mode = standalone ? 'plain' : 'vars';
   palette = c.palette;
@@ -458,7 +463,7 @@ export function portraitSVG(id, { size = 96, met = true, standalone = false, moo
   const clip = standalone && typeof document === 'undefined' ? `lore-portrait-clip-${id}` : `lore-portrait-clip-${id}-${(portraitCount += 1).toString(36)}`;
   const vars = !standalone && met ? Object.entries(c.palette).map(([k, v]) => `--lp-${k}: ${v}`).join('; ') : '';
   const label = met ? c.name : `Not met yet${c.first ? `: first in Chapter ${c.first}` : ''}`;
-  const body = DRAW[id](f).replace(/\s+/g, ' ');
+  const body = (DRAW[id] || ((/** @type {any} */ g) => GUESTS[id].draw(g, s, mien)))(f).replace(/\s+/g, ' ');
   const ring = standalone ? `stroke="${c.palette.accent}"` : 'style="stroke: var(--lp-accent)"';
   const ground = standalone ? `fill="${c.palette.ground}"` : 'style="fill: var(--lp-ground)"';
   return `<svg class="lore-portrait-svg${met ? '' : ' is-unmet'}" viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="${label.replace(/"/g, '&quot;')}"${vars ? ` style="${vars}"` : ''} xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="${clip}"><circle cx="50" cy="50" r="46"/></clipPath></defs><circle cx="50" cy="50" r="47" ${ground}/><g clip-path="url(#${clip})">${backdrop()}${body}</g><circle cx="50" cy="50" r="47" fill="none" stroke-width="3" ${ring}/>${met && MOOD_MARKS[mood] ? MOOD_MARKS[mood]() : ''}${met ? '' : '<text x="50" y="58" text-anchor="middle" font-size="26" font-family="Georgia, serif" class="lore-portrait-q">?</text>'}</svg>`;
@@ -510,6 +515,7 @@ const turnedKinds = () => {
   } catch { return new Set(); }
 };
 export const hasMet = (id) => {
+  if (GUESTS[id]) return guestHere(id);   // a guest introduces themselves
   const c = CHARACTERS[id];
   return Boolean(c) && turnedKinds().has(c.card);
 };
@@ -523,7 +529,7 @@ if (typeof window !== 'undefined' && window.customElements && !window.customElem
       this.innerHTML = portraitSVG(id, { size, met, mood: this.getAttribute('mood') || 'calm' });
       this.classList.add('lore-portrait');
       this.classList.toggle('is-unmet', !met);
-      if (!this.title) this.title = met ? CHARACTERS[id]?.name || '' : `Not met yet${CHARACTERS[id]?.first ? `: first in Chapter ${CHARACTERS[id].first}` : ''}`;
+      if (!this.title) this.title = met ? characterOf(id)?.name || '' : `Not met yet${CHARACTERS[id]?.first ? `: first in Chapter ${CHARACTERS[id].first}` : ''}`;
     }
   });
 }

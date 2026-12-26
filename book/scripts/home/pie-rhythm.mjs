@@ -18,7 +18,7 @@
  * Found rhythms are kept in this browser (lore.pie.rhythms.v1) and play under later carries (Setup: Music).
  */
 
-export { loadLevels, readLevels, LEVELS_URL, castId, legTerms, meetsOf, paceAt, BEATS } from './pie/story/level-sheet.mjs?v=2026_12_04.I';
+export { loadLevels, readLevels, LEVELS_URL, castId, legTerms, meetsOf, paceAt, BEATS } from './pie/story/level-sheet.mjs?v=2026_12_25.A';
 
 export const STORE = 'lore.pie.rhythms.v1';
 export const WINDOW = 0.075;

@@ -178,6 +178,18 @@
           "type": "paragraph",
           "text": "Steam curled into the brickwork faster than the high iron vents could pull it away. Warm hearth-drift dusted the rafters, smelling like summer remembered through a winter coat. Every pan sat one degree short of readiness. Each held its heat in trust for the hour ahead.",
           "lean": "boon"
+        },
+        {
+          "type": "figure",
+          "inset": true,
+          "img": {
+            "src": "/book/images/rooms/25-one-degree-short.webp",
+            "alt": "Pans and a tall jar stand on small flames along a dark green kitchen, among grain, bones and greens. One ribbon of steam runs from the first to the last.",
+            "loading": "lazy",
+            "width": 1400,
+            "height": 233
+          },
+          "figcaption": "Every pan, one degree short."
         }
       ]
     },

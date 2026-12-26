@@ -172,6 +172,18 @@
           "lean": "boon"
         },
         {
+          "type": "figure",
+          "inset": true,
+          "img": {
+            "src": "/book/images/rooms/04-crosswind-loom.webp",
+            "alt": "Blue woven cloth, teal at one edge and gold at the other, with loose coloured threads crossing it and knotted where they meet.",
+            "loading": "lazy",
+            "width": 1400,
+            "height": 600
+          },
+          "figcaption": "The council’s tablecloth, an inch at a time."
+        },
+        {
           "type": "paragraph",
           "text": "Cut into the slab's edge, at nose height, was the hill's first law: &[boon, bane]{table}. The founders had chiselled it in bracework before the first argument, the way a joiner writes a joint before she saws, so it could be leaned on and checked while tempers were cool. Two sides in one frame, merged without whitening either. One table round the lot, like a room you agree to stay in.",
           "lean": "bone"

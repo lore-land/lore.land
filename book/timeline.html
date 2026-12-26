@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-cache-release="2026_12_04.I" data-cache-context="timeline" data-theme="paper">
+<html lang="en" data-cache-release="2026_12_25.A" data-cache-context="timeline" data-theme="paper">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,19 +11,23 @@
   <link rel="icon" href="/book/pwa/icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/book/pwa/icons/apple-touch-icon.png">
   <link rel="preload" href="/book/fonts/jetbrains-mono/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/book/styles/core/fonts.css?v=2026_12_04.I&ctx=canon:fonts">
-  <link rel="stylesheet" href="/book/styles/core/layers.css?v=2026_12_04.I&ctx=canon:baseline">
-  <link rel="stylesheet" href="/book/styles/core/tokens.css?v=2026_12_04.I&ctx=canon:baseline">
-  <link rel="stylesheet" href="/book/styles/core/themes.css?v=2026_12_04.I&ctx=canon:baseline">
-  <link rel="stylesheet" href="/book/styles/core/reset.css?v=2026_12_04.I&ctx=canon:baseline">
-  <link rel="stylesheet" href="/book/styles/core/typography.css?v=2026_12_04.I&ctx=home:scene">
-  <link rel="stylesheet" href="/book/styles/home/hub.css?v=2026_12_04.I&ctx=home:hub">
+  <link rel="stylesheet" href="/book/styles/core/fonts.css?v=2026_12_25.A&ctx=canon:fonts">
+  <link rel="stylesheet" href="/book/styles/core/layers.css?v=2026_12_25.A&ctx=canon:baseline">
+  <link rel="stylesheet" href="/book/styles/core/tokens.css?v=2026_12_25.A&ctx=canon:baseline">
+  <link rel="stylesheet" href="/book/styles/core/themes.css?v=2026_12_25.A&ctx=canon:baseline">
+  <link rel="stylesheet" href="/book/styles/core/reset.css?v=2026_12_25.A&ctx=canon:baseline">
+  <link rel="stylesheet" href="/book/styles/core/typography.css?v=2026_12_25.A&ctx=home:scene">
+  <link rel="stylesheet" href="/book/styles/home/hub.css?v=2026_12_25.A&ctx=home:hub">
   <style>
-    .timeline-list { padding-left: 1.6rem; }
-    .timeline-list li { margin: 0.35rem 0; max-width: 44rem; }
+    .timeline-list { padding-left: 2rem; }
+    .timeline-list li { margin: 0.7rem 0; max-width: 44rem; }
+    .timeline-row { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 0.2rem 0.9rem; align-items: start; }
+    .timeline-row > p { grid-area: 1 / 2; align-self: baseline; margin: 0; }
+    .timeline-row > img { grid-area: 1 / 1; width: 6rem; height: auto; border-radius: 0.35rem; }
     .timeline-title { font-weight: 600; }
     .timeline-in-which { color: var(--hub-muted, #5a5a5a); font-style: italic; }
   </style>
+  <script defer type="module" src="/book/scripts/home/app.mjs?v=2026_12_25.A"></script>
 </head>
 <body data-surface="monument" data-current-scene="timeline">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -43,44 +47,49 @@
     </header>
     <main id="main-content" class="hub-main">
       <section class="hub-hero" aria-labelledby="timeline-title">
-        <p class="hub-eyebrow">The book, from the first page</p>
-        <h1 id="timeline-title">Every chapter, in order</h1>
-        <p class="hub-lede">Two complete books of thirteen chambers — twenty-six chapters in all. </p>
+        <div class="hub-hero-copy">
+          <p class="hub-eyebrow">The book, from the first page</p>
+          <h1 id="timeline-title">Every chapter, in order</h1>
+          <p class="hub-lede">Two complete books of thirteen chambers — twenty-six chapters in all. </p>
+        </div>
+        <figure class="hub-hero-media">
+          <img src="/book/images/shelves/pop-up-book.webp" width="1200" height="800" alt="An old book lies open. A paper town stands up out of it, with a theatre, a bridge over a river and an oak in autumn leaf. A gold ball hangs over it on a thread." decoding="async">
+        </figure>
       </section>
       <section class="timeline-book" aria-labelledby="book-1">
         <h2 id="book-1">Book One · Boof and the Boonberry Fool</h2>
         <ol class="timeline-list" start="1">
-          <li><a href="/book/chapter/01/"><span class="timeline-title">The Maps That Look Away</span></a> <span class="timeline-in-which">in which a dog finds an egg the maps will not admit</span></li>
-          <li><a href="/book/chapter/02/"><span class="timeline-title">The Grove Answers a Beat Late</span></a> <span class="timeline-in-which">in which the grove answers a beat late, and will not swear to it</span></li>
-          <li><a href="/book/chapter/03/"><span class="timeline-title">A Discount Genie on the Salt-Whale Roads</span></a> <span class="timeline-in-which">in which two roads claim the same step</span></li>
-          <li><a href="/book/chapter/04/"><span class="timeline-title">The Largest Key Ever Cut</span></a> <span class="timeline-in-which">in which keys are filed smaller, and none of them fit</span></li>
-          <li><a href="/book/chapter/05/"><span class="timeline-title">The Crickets Who Hush at a Lie</span></a> <span class="timeline-in-which">in which two slips try to be one harvest</span></li>
-          <li><a href="/book/chapter/06/"><span class="timeline-title">Forgiven into Glass</span></a> <span class="timeline-in-which">in which glass shows a light it does not own</span></li>
-          <li><a href="/book/chapter/07/"><span class="timeline-title">The Shadow Price</span></a> <span class="timeline-in-which">in which an oath is paid in fruit</span></li>
-          <li><a href="/book/chapter/08/"><span class="timeline-title">The Well That Brings Up Faces</span></a> <span class="timeline-in-which">in which water keeps a face without stealing it</span></li>
-          <li><a href="/book/chapter/09/"><span class="timeline-title">Eight Honks and a Turnip</span></a> <span class="timeline-in-which">in which the ninth honk is missing, and warms</span></li>
-          <li><a href="/book/chapter/10/"><span class="timeline-title">Nothing Painted, Nothing Glued</span></a> <span class="timeline-in-which">in which a hall tells the truth with its weight</span></li>
-          <li><a href="/book/chapter/11/"><span class="timeline-title">The Crown Was Wasps</span></a> <span class="timeline-in-which">in which a garden blooms before its seed arrives</span></li>
-          <li><a href="/book/chapter/12/"><span class="timeline-title">One Furrow Kept Open</span></a> <span class="timeline-in-which">in which rivers meet and remember their names</span></li>
-          <li><a href="/book/chapter/13/"><span class="timeline-title">The Blank Last Line</span></a> <span class="timeline-in-which">in which the last door is shaped like a shell, and stays open</span></li>
+          <li><div class="timeline-row"><p><a href="/book/chapter/01/"><span class="timeline-title">The Maps That Look Away</span></a> <span class="timeline-in-which">in which a dog finds an egg the maps will not admit</span></p><img src="/book/images/rooms/small/01.webp" width="288" height="192" alt="" loading="lazy" decoding="async"></div></li>
+          <li><div class="timeline-row"><p><a href="/book/chapter/02/"><span class="timeline-title">The Grove Answers a Beat Late</span></a> <span class="timeline-in-which">in which the grove answers a beat late, and will not swear to it</span></p><img src="/book/images/rooms/small/02.webp" width="288" height="192" alt="" loading="lazy" decoding="async"></div></li>
+          <li><div class="timeline-row"><p><a href="/book/chapter/03/"><span class="timeline-title">A Discount Genie on the Salt-Whale Roads</span></a> <span class="timeline-in-which">in which two roads claim the same step</span></p><img src="/book/images/rooms/small/03.webp" width="288" height="192" alt="" loading="lazy" decoding="async"></div></li>
+          <li><div class="timeline-row"><p><a href="/book/chapter/04/"><span class="timeline-title">The Largest Key Ever Cut</span></a> <span class="timeline-in-which">in which keys are filed smaller, and none of them fit</span></p><img src="/book/images/rooms/small/04.webp" width="288" height="192" alt="" loading="lazy" decoding="async"></div></li>
+          <li><div class="timeline-row"><p><a href="/book/chapter/05/"><span class="timeline-title">The Crickets Who Hush at a Lie</span></a> <span class="timeline-in-which">in which two slips try to be one harvest</span></p><img src="/book/images/rooms/small/05.webp" width="288" height="192" alt="" loading="lazy" decoding="async"></div></li>
+          <li><div class="timeline-row"><p><a href="/book/chapter/06/"><span class="timeline-title">Forgiven into Glass</span></a> <span class="timeline-in-which">in which glass shows a light it does not own</span></p><img src="/book/images/rooms/small/06.webp" width="288" height="192" alt="" loading="lazy" decoding="async"></div></li>
+          <li><div class="timeline-row"><p><a href="/book/chapter/07/"><span class="timeline-title">The Shadow Price</span></a> <span class="timeline-in-which">in which an oath is paid in fruit</span></p><img src="/book/images/rooms/small/07.webp" width="288" height="192" alt="" loading="lazy" decoding="async"></div></li>
+          <li><div class="timeline-row"><p><a href="/book/chapter/08/"><span class="timeline-title">The Well That Brings Up Faces</span></a> <span class="timeline-in-which">in which water keeps a face without stealing it</span></p><img src="/book/images/rooms/small/08.webp" width="288" height="192" alt="" loading="lazy" decoding="async"></div></li>
+          <li><div class="timeline-row"><p><a href="/book/chapter/09/"><span class="timeline-title">Eight Honks and a Turnip</span></a> <span class="timeline-in-which">in which the ninth honk is missing, and warms</span></p><img src="/book/images/rooms/small/09.webp" width="288" height="192" alt="" loading="lazy" decoding="async"></div></li>
+          <li><div class="timeline-row"><p><a href="/book/chapter/10/"><span class="timeline-title">Nothing Painted, Nothing Glued</span></a> <span class="timeline-in-which">in which a hall tells the truth with its weight</span></p><img src="/book/images/rooms/small/10.webp" width="288" height="192" alt="" loading="lazy" decoding="async"></div></li>
+          <li><div class="timeline-row"><p><a href="/book/chapter/11/"><span class="timeline-title">The Crown Was Wasps</span></a> <span class="timeline-in-which">in which a garden blooms before its seed arrives</span></p><img src="/book/images/rooms/small/11.webp" width="288" height="192" alt="" loading="lazy" decoding="async"></div></li>
+          <li><div class="timeline-row"><p><a href="/book/chapter/12/"><span class="timeline-title">One Furrow Kept Open</span></a> <span class="timeline-in-which">in which rivers meet and remember their names</span></p><img src="/book/images/rooms/small/12.webp" width="288" height="192" alt="" loading="lazy" decoding="async"></div></li>
+          <li><div class="timeline-row"><p><a href="/book/chapter/13/"><span class="timeline-title">The Blank Last Line</span></a> <span class="timeline-in-which">in which the last door is shaped like a shell, and stays open</span></p><img src="/book/images/rooms/small/13.webp" width="288" height="192" alt="" loading="lazy" decoding="async"></div></li>
         </ol>
       </section>
       <section class="timeline-book" aria-labelledby="book-2">
         <h2 id="book-2">Book Two · Wonder About Pi(e)</h2>
         <ol class="timeline-list" start="14">
-          <li><a href="/book/chapter/14/"><span class="timeline-title">The Thursday Nobody Kept</span></a> <span class="timeline-in-which">in which a day goes missing from the week, and the field keeps it anyway</span></li>
-          <li><a href="/book/chapter/15/"><span class="timeline-title">Pupil, Parcel, or Door</span></a> <span class="timeline-in-which">in which one stranger is written down three ways, and all three are right</span></li>
-          <li><a href="/book/chapter/16/"><span class="timeline-title">Behind the Baize Curtain</span></a> <span class="timeline-in-which">in which Boof wears the chosen title for one supper, and the figure dries plates behind the curtain beside the unnamed washer-up</span></li>
-          <li><a href="/book/chapter/17/"><span class="timeline-title">Payable on Arrival</span></a> <span class="timeline-in-which">in which clerks file answers before anyone asks a question, and an unspent coincidence turns up as a form nobody owns</span></li>
-          <li><a href="/book/chapter/18/"><span class="timeline-title">Flour in the Bell-Tower</span></a> <span class="timeline-in-which">in which one misplaced step fills the belfry with flour, and the city’s loudest bell strikes in white silence</span></li>
-          <li><a href="/book/chapter/19/"><span class="timeline-title">The Snails Who Ate the Prices</span></a> <span class="timeline-in-which">in which glaziers chalk rising tariffs onto every pane while pane-snails slowly graze the prices back to clear glass</span></li>
-          <li><a href="/book/chapter/20/"><span class="timeline-title">Every Third Chime</span></a> <span class="timeline-in-which">in which two canal gates share a swollen sill by taking turns every third chime, while Mr. BaneWAP tastes bitter jam</span></li>
-          <li><a href="/book/chapter/21/"><span class="timeline-title">Fourteen Inches Off the Cobbles</span></a> <span class="timeline-in-which">in which the whole city is read from fourteen inches above the cobblestones, where crumbs tell what tall tables hide</span></li>
-          <li><a href="/book/chapter/22/"><span class="timeline-title">The Chute That Delivers Descriptions</span></a> <span class="timeline-in-which">in which parcels slide down a copper chute as descriptions of someone else’s bundle while receipts blow up the return duct</span></li>
-          <li><a href="/book/chapter/23/"><span class="timeline-title">Pi at the Night School</span></a> <span class="timeline-in-which">in which grown-ups gather by tallow light to measure a circle with string and dividers that refuses to close evenly</span></li>
-          <li><a href="/book/chapter/24/"><span class="timeline-title">Four Windows in One Wall</span></a> <span class="timeline-in-which">in which four masking shutters prove four opposite laws until two open at once and show the unbroken courtyard</span></li>
-          <li><a href="/book/chapter/25/"><span class="timeline-title">The Clowns Wait Politely</span></a> <span class="timeline-in-which">in which every unfinished ingredient from the season simmers under one bakehouse vault while hungry clowns wait politely outside</span></li>
-          <li><a href="/book/chapter/26/"><span class="timeline-title">The Feast of the Uneven Slice</span></a> <span class="timeline-in-which">in which Bonk City’s Great Table gathers every voice, exactly one slice spills, and the ring closes whole without resetting</span></li>
+          <li><div class="timeline-row"><p><a href="/book/chapter/14/"><span class="timeline-title">The Thursday Nobody Kept</span></a> <span class="timeline-in-which">in which a day goes missing from the week, and the field keeps it anyway</span></p><img src="/book/images/rooms/small/14.webp" width="288" height="192" alt="" loading="lazy" decoding="async"></div></li>
+          <li><div class="timeline-row"><p><a href="/book/chapter/15/"><span class="timeline-title">Pupil, Parcel, or Door</span></a> <span class="timeline-in-which">in which one stranger is written down three ways, and all three are right</span></p><img src="/book/images/rooms/small/15.webp" width="288" height="192" alt="" loading="lazy" decoding="async"></div></li>
+          <li><div class="timeline-row"><p><a href="/book/chapter/16/"><span class="timeline-title">Behind the Baize Curtain</span></a> <span class="timeline-in-which">in which Boof wears the chosen title for one supper, and the figure dries plates behind the curtain beside the unnamed washer-up</span></p><img src="/book/images/rooms/small/16.webp" width="288" height="192" alt="" loading="lazy" decoding="async"></div></li>
+          <li><div class="timeline-row"><p><a href="/book/chapter/17/"><span class="timeline-title">Payable on Arrival</span></a> <span class="timeline-in-which">in which clerks file answers before anyone asks a question, and an unspent coincidence turns up as a form nobody owns</span></p><img src="/book/images/rooms/small/17.webp" width="288" height="192" alt="" loading="lazy" decoding="async"></div></li>
+          <li><div class="timeline-row"><p><a href="/book/chapter/18/"><span class="timeline-title">Flour in the Bell-Tower</span></a> <span class="timeline-in-which">in which one misplaced step fills the belfry with flour, and the city’s loudest bell strikes in white silence</span></p><img src="/book/images/rooms/small/18.webp" width="288" height="192" alt="" loading="lazy" decoding="async"></div></li>
+          <li><div class="timeline-row"><p><a href="/book/chapter/19/"><span class="timeline-title">The Snails Who Ate the Prices</span></a> <span class="timeline-in-which">in which glaziers chalk rising tariffs onto every pane while pane-snails slowly graze the prices back to clear glass</span></p><img src="/book/images/rooms/small/19.webp" width="288" height="192" alt="" loading="lazy" decoding="async"></div></li>
+          <li><div class="timeline-row"><p><a href="/book/chapter/20/"><span class="timeline-title">Every Third Chime</span></a> <span class="timeline-in-which">in which two canal gates share a swollen sill by taking turns every third chime, while Mr. BaneWAP tastes bitter jam</span></p><img src="/book/images/rooms/small/20.webp" width="288" height="192" alt="" loading="lazy" decoding="async"></div></li>
+          <li><div class="timeline-row"><p><a href="/book/chapter/21/"><span class="timeline-title">Fourteen Inches Off the Cobbles</span></a> <span class="timeline-in-which">in which the whole city is read from fourteen inches above the cobblestones, where crumbs tell what tall tables hide</span></p><img src="/book/images/rooms/small/21.webp" width="288" height="192" alt="" loading="lazy" decoding="async"></div></li>
+          <li><div class="timeline-row"><p><a href="/book/chapter/22/"><span class="timeline-title">The Chute That Delivers Descriptions</span></a> <span class="timeline-in-which">in which parcels slide down a copper chute as descriptions of someone else’s bundle while receipts blow up the return duct</span></p><img src="/book/images/rooms/small/22.webp" width="288" height="192" alt="" loading="lazy" decoding="async"></div></li>
+          <li><div class="timeline-row"><p><a href="/book/chapter/23/"><span class="timeline-title">Pi at the Night School</span></a> <span class="timeline-in-which">in which grown-ups gather by tallow light to measure a circle with string and dividers that refuses to close evenly</span></p><img src="/book/images/rooms/small/23.webp" width="288" height="192" alt="" loading="lazy" decoding="async"></div></li>
+          <li><div class="timeline-row"><p><a href="/book/chapter/24/"><span class="timeline-title">Four Windows in One Wall</span></a> <span class="timeline-in-which">in which four masking shutters prove four opposite laws until two open at once and show the unbroken courtyard</span></p><img src="/book/images/rooms/small/24.webp" width="288" height="192" alt="" loading="lazy" decoding="async"></div></li>
+          <li><div class="timeline-row"><p><a href="/book/chapter/25/"><span class="timeline-title">The Clowns Wait Politely</span></a> <span class="timeline-in-which">in which every unfinished ingredient from the season simmers under one bakehouse vault while hungry clowns wait politely outside</span></p><img src="/book/images/rooms/small/25.webp" width="288" height="192" alt="" loading="lazy" decoding="async"></div></li>
+          <li><div class="timeline-row"><p><a href="/book/chapter/26/"><span class="timeline-title">The Feast of the Uneven Slice</span></a> <span class="timeline-in-which">in which Bonk City’s Great Table gathers every voice, exactly one slice spills, and the ring closes whole without resetting</span></p><img src="/book/images/rooms/small/26.webp" width="288" height="192" alt="" loading="lazy" decoding="async"></div></li>
         </ol>
       </section>
     </main>

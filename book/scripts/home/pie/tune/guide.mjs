@@ -81,6 +81,24 @@ export const GUIDE = Object.freeze({
     wry: 'The wall is invisible, imaginary and entirely solid. Mimes are very good at their jobs. A slice through the pane is the polite reply.',
     pane: 'mime'
   },
+  ground: {
+    title: 'What is underfoot',
+    plain: 'The road is laid with something, and it is felt: each ground gives one thing and takes one. A new chapter says which. Setup, The board, lays one ground all the way through, or none.',
+    wry: 'Somebody chose this floor. It is kinder about one thing and less kind about another, like most hosts. Each chapter says which as you come in; Setup will carpet the whole book, if asked.',
+    pane: 'ground'
+  },
+  parcel: {
+    title: 'A parcel for the next doorstep',
+    plain: 'Step into its lane to take it up. Carry it to the end of the chapter and it is opened: crust, filling, a slice ready and a steadier pie. A knock loosens the string; a second one drops it.',
+    wry: 'It is going to the next doorstep, and so are you. Arrive together and it opens. The string forgives one knock. The label is about somebody else’s parcel; that is not a mistake.',
+    pane: 'parcel'
+  },
+  folio: {
+    title: 'A mime at the press',
+    plain: 'The mime is painting a page behind its pane. Go by in the lane beside the pane, and your warm pie sets the page clear. Too far off and it sets cloudy; a slice breaks the pane and the page is gone.',
+    wry: 'The pane is imaginary, the page is not, and glass wants warmth to set. You happen to be carrying a pie. Go by close, touch nothing, and accept the nod.',
+    pane: 'folio'
+  },
   neighbour: {
     title: 'A neighbour',
     plain: 'Share a whole slice with the neighbour carrying bread home and she remembers: her bread turns up in the flour on every road after.',

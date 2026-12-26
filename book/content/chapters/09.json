@@ -325,6 +325,18 @@
           "text": "The egg fitted without a push, and the heap stopped being a heap: eight shards answered together, their separate sounds drawing into one hum. Boof felt it through her nose. Here were the places she had walked, close enough to touch, with a space for what she still carried. The Fool let her look. For once, he had nothing to add, and he chalked nothing into the blank. The slates still held the day's warmth."
         },
         {
+          "type": "figure",
+          "inset": true,
+          "img": {
+            "src": "/book/images/rooms/09-eight-places.webp",
+            "alt": "Hills made of fine glowing lines, like sound drawn on paper, run back to a far lit ridge.",
+            "loading": "lazy",
+            "width": 1024,
+            "height": 700
+          },
+          "figcaption": "Eight places, heard from one roof."
+        },
+        {
           "type": "paragraph",
           "text": "At the first note the chimney-swifts poured out of the flue in a soot-furred whirl and carried the hum down over the roofs, a little farther than it meant to go. Nothing said on the ridge stays on the ridge; the swifts see to that.",
           "lean": "boon"

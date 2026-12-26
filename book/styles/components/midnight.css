@@ -1,0 +1,70 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+ * midnight.css — the year turning (modules/midnight.mjs). Fetched only when it
+ * is about to. Takes no clicks; is gone ten seconds after the stroke.
+ * ───────────────────────────────────────────────────────────────────────────── */
+.midnight { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; overflow: clip; contain: strict; }
+.midnight-said { position: fixed; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+
+/* Night comes in round the ring, and at the stroke the light comes up from the foot of the page. */
+.midnight-sky {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 38%, rgb(18 20 44 / 0.9) 0, rgb(18 20 44 / 0.78) min(34vw, 15rem), rgb(18 20 44 / 0) min(78vw, 34rem));
+  opacity: calc(0.35 + var(--lit, 0) * 0.05);
+}
+.midnight-sky::after {
+  content: ''; position: absolute; inset: 0; opacity: 0;
+  background: linear-gradient(to top, rgb(255 206 128 / 0.75), rgb(240 140 110 / 0.35) 40%, rgb(255 236 200 / 0) 78%);
+}
+
+.midnight-ring { position: absolute; inset-inline-start: 50%; inset-block-start: 38%; width: min(78vw, 24rem); translate: -50% -50%; }
+.midnight-ring svg { display: block; width: 100%; height: auto; overflow: visible; }
+.midnight-road { fill: none; stroke: rgb(255 240 210 / 0.35); stroke-width: 0.8; stroke-dasharray: 1.5 4; }
+.midnight-glow { fill: url(#midnight-light); opacity: 0; }
+.midnight-wick { fill: #1c1e3a; stroke: #e6c98c; stroke-width: 1.1; }
+.midnight-lamp.is-lit .midnight-glow { opacity: 1; }
+.midnight-lamp.is-lit .midnight-wick { fill: #ffe6ab; stroke: #fff6dc; }
+.midnight-string { stroke: #ffd98a; stroke-width: 1.1; opacity: 0; }
+.midnight.is-turned .midnight-string { opacity: 0.95; }
+
+.midnight-year {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0;
+  color: #fff2d2; font: 700 clamp(2.4rem, 11vw, 3.9rem)/1 var(--font-family-display, Georgia, serif); font-variant-numeric: lining-nums tabular-nums;
+  text-shadow: 0 0 1.2rem rgb(18 20 44 / 0.9), 0 0 0.3rem rgb(18 20 44 / 0.9);
+}
+.midnight-turn { display: inline-grid; overflow: clip; height: 1.06em; }
+.midnight-turn b { height: 1.06em; font-weight: inherit; }
+.midnight.is-turned .midnight-turn b { translate: 0 -1.06em; }
+
+/* The cap on the top lamp goes with whoever it belongs to. */
+.midnight.is-turned .midnight-cap { opacity: 0; }
+
+.midnight-embers i {
+  position: absolute; inset-block-end: -1rem; inset-inline-start: calc(4% + var(--x) * 92%);
+  width: 0.5rem; height: 0.7rem; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 50% 65%, #fff3c8, #f6b24a 55%, #d8662c); box-shadow: 0 0 0.9rem 0.25rem rgb(246 178 74 / 0.6); opacity: 0;
+}
+
+/* Beside a carry: a small ring in the corner, and no weather. */
+.midnight.is-aside .midnight-sky, .midnight.is-aside .midnight-embers { display: none; }
+.midnight.is-aside .midnight-ring {
+  inset-inline-start: auto; inset-inline-end: max(0.6rem, env(safe-area-inset-right)); inset-block-start: max(0.6rem, env(safe-area-inset-top));
+  width: clamp(6rem, 17vw, 11rem); translate: none; border-radius: 50%; background: radial-gradient(circle, rgb(18 20 44 / 0.94) 60%, rgb(18 20 44 / 0) 71%);
+}
+.midnight.is-aside .midnight-year { font-size: clamp(1.1rem, 3.4vw, 1.9rem); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .midnight-ring, .midnight-sky { animation: midnight-in 700ms ease-out both; }
+  .midnight-sky { transition: opacity 900ms linear; }
+  .midnight-glow { transition: opacity 260ms ease-out; }
+  .midnight.is-turned .midnight-sky::after { animation: midnight-dawn 8s ease-out both; }
+  .midnight.is-turned .midnight-string line { stroke-dasharray: 1; animation: midnight-tie 900ms calc(var(--i) * 70ms) ease-out both; }
+  .midnight.is-turned .midnight-turn b { transition: translate 720ms cubic-bezier(.3, 1.5, .5, 1); }
+  .midnight.is-turned .midnight-cap { animation: midnight-off 2.2s cubic-bezier(.5, -.2, .8, .4) both; }
+  .midnight.is-turned .midnight-embers i { animation: midnight-rise calc(5.4s + var(--x) * 2.6s) calc(var(--i) * 130ms) ease-out both; }
+  .midnight.is-going { opacity: 0; transition: opacity 1.4s ease-in; }
+  @keyframes midnight-in { from { opacity: 0; } }
+  @keyframes midnight-dawn { 0% { opacity: 0; } 22% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes midnight-tie { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes midnight-off { from { translate: 0 0; rotate: 0deg; opacity: 1; } 80% { opacity: 1; } to { translate: 26px -170px; rotate: 24deg; opacity: 0; } }
+  @keyframes midnight-rise { 0% { translate: 0 0; opacity: 0; } 12% { opacity: 1; } 70% { opacity: 0.9; } 100% { translate: calc((var(--x) - 0.5) * 9rem) -104vh; opacity: 0; } }
+}

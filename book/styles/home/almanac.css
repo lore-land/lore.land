@@ -127,6 +127,33 @@ body[data-surface='monument'] .almanac-shelf-lede {
   font-family: var(--hub-display);
 }
 
+/* What a shelf is like, beside its opening lines; on a narrow screen, a band under them. */
+body[data-surface='monument'] .almanac-plate {
+  margin: 0 0 1rem;
+}
+
+body[data-surface='monument'] .almanac-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 2;
+  object-fit: cover;
+  border: 1px solid var(--hub-line);
+  border-radius: 0.5rem;
+}
+
+@media (min-width: 56rem) {
+  body[data-surface='monument'] :is(.almanac-shelf, .almanac-bench):has(> .almanac-plate) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(16rem, 30%, 22rem);
+    column-gap: clamp(1.2rem, 3vw, 2.4rem);
+  }
+  body[data-surface='monument'] :is(.almanac-shelf, .almanac-bench):has(> .almanac-plate) > * { grid-column: 1 / -1; min-width: 0; }
+  body[data-surface='monument'] :is(.almanac-shelf, .almanac-bench) > .almanac-plate { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+  body[data-surface='monument'] :is(.almanac-shelf, .almanac-bench):has(> .almanac-plate) > :is(.almanac-shelf-head, .almanac-shelf-lede) { grid-column: 1; }
+  body[data-surface='monument'] .almanac-plate img { aspect-ratio: 2 / 1; }
+}
+
 body[data-surface='monument'] .almanac-cards {
   list-style: none;
   margin: 0;

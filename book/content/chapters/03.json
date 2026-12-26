@@ -229,6 +229,18 @@
           "text": "The stopper turned. Steam rose, folded, found sleeves. Out came the Off-Season Genie, neat as a handkerchief and dressed like a clerk on his first day without a desk, smelling faintly of tea and brass polish. He looked from egg to dog to glowing sand."
         },
         {
+          "type": "figure",
+          "inset": true,
+          "img": {
+            "src": "/book/images/rooms/03-the-stopper-turned.webp",
+            "alt": "Close up inside a glass bottle, gold dust and green haze turn round a small bright centre.",
+            "loading": "lazy",
+            "width": 1280,
+            "height": 853
+          },
+          "figcaption": "Before it found sleeves."
+        },
+        {
           "type": "paragraph",
           "text": "“Two routes. One turn. Used to settle these before breakfast.” He took a pinch of salt from one road and laid it across the other. “See? Both going that way already. All you have to do is get them there on the same day.”"
         },

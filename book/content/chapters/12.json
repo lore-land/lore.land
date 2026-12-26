@@ -372,6 +372,18 @@
           "text": "The whole confluence held: berry water and chalk water, bitter pie and boon pie, hall and grove, all sharing one bed along a living seam, a membrane that shares without giving the house away. It was the council's law from the hill, &[boon, bane]{table}, written this time in water instead of pine."
         },
         {
+          "type": "figure",
+          "inset": true,
+          "img": {
+            "src": "/book/images/rooms/12-sharing-a-bed.webp",
+            "alt": "Long dark cells lie packed together, edged in copper and teal. Drops of gold light pass from one to the next.",
+            "loading": "lazy",
+            "width": 1400,
+            "height": 785
+          },
+          "figcaption": "One bed, a great many rooms."
+        },
+        {
           "type": "paragraph",
           "text": "The boatmen have a plainer name for it. “Two springs, one bed,” said the ferryman, and went back down to his boat, which carries two bailing-cans, one stained berry-dark and one chalk-white. He has never once bailed one water with the other’s can. In forty years the boat has never once gone down."
         },

@@ -176,6 +176,18 @@
           "text": "All around the rise, on the shut quince buds, the early bees were already waiting. They come a week before the blossom and hum at closed petals as if the bloom owed them. Boof had always thought it a poor way to spend a spring."
         },
         {
+          "type": "figure",
+          "inset": true,
+          "img": {
+            "src": "/book/images/rooms/11-a-week-early.webp",
+            "alt": "One long branch crosses a sunlit wall, bare for most of its length and thick with yellow blossom at the far end.",
+            "loading": "lazy",
+            "width": 1600,
+            "height": 324
+          },
+          "figcaption": "A week early, at one end."
+        },
+        {
           "type": "paragraph",
           "text": "He had been saying it for a week, to anyone who would stand still: an empire, whole, at once. That is how a baneberry foretells, and he was made of them. Say a thing that will go wrong often enough, and loudly enough, and the world begins arranging itself to have heard you. Boof had smelled it on the wheel-tracks all the way down from the pass: not the crust, the saying, cold and plum-dark and sure of itself. Nobody had stepped on it in time.",
           "lean": "bane"

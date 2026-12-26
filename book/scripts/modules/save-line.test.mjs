@@ -78,3 +78,24 @@ test('taking a saved game sets this one aside, and only replaces what the line n
   putBack(ls);
   assert.deepEqual(JSON.parse(/** @type {string} */ (ls.getItem(KEYS.record))).crafts, { poise: 31, garden: 9 });
 });
+
+test('parcels and folios go across in the line, and can be begun again on their own', async () => {
+  const { readShelf } = await import('../home/pie/story/parcels.mjs');
+  const { readFolios } = await import('./folio-reasons.mjs');
+  const made = memory({ [KEYS.record]: { best: 9, runs: 2, parcels: { kept: { jars: 2, evenings: 1 }, tied: ['jars'] }, folios: { 'folio-2026-10-17-03': 'clear', 'folio-2026-09-26-24': 'cloudy' }, folioLast: 'folio-2026-10-17-03' } });
+  const line = writeSave(made);
+  assert.match(line, /\*parcels\{ ~kept\[jars_2 evenings_1\] ~tied\[jars\] \}/);
+  const read = readSave(line);
+  assert.deepEqual(read.unknown, []);
+  assert.match(sayRead(read), /2 parcels opened, 1 label tied, 2 folios pressed/);
+  const other = memory();
+  takeSave(other, read);
+  const record = JSON.parse(other.getItem(KEYS.record) || '{}');
+  assert.deepEqual(readShelf(record.parcels), { kept: { jars: 2, evenings: 1 }, tied: ['jars'] });
+  assert.deepEqual(readFolios(record.folios), { 'folio-2026-10-17-03': 'clear', 'folio-2026-09-26-24': 'cloudy' });
+  beginAgain(other, 'parcels');
+  const left = JSON.parse(other.getItem(KEYS.record) || '{}');
+  assert.deepEqual([left.best, left.parcels, left.folios, left.folioLast], [9, undefined, undefined, undefined]);
+  putBack(other);
+  assert.equal(readShelf(JSON.parse(other.getItem(KEYS.record) || '{}').parcels).tied.length, 1);
+});

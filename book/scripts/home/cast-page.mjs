@@ -16,10 +16,11 @@ import {
   remembers,
   portraitSVG,
   identitySpell
-} from '../modules/characters.mjs?v=2026_12_04.G';
+} from '../modules/characters.mjs?v=2026_12_25.A';
+import { GUESTS, guestsHere, lastDay } from '../modules/guests.mjs';
 import { encodeSpwFragment, projectCrossHostSlot } from '../modules/spw-portable.mjs?v=2026_12_03.A';
 
-const CARRIER_IDS = new Set(['figure', 'porter', 'clerk', 'genie', 'clown', 'washer']);
+const CARRIER_IDS = new Set(['figure', 'porter', 'clerk', 'genie', 'clown', 'washer', ...Object.keys(GUESTS)]);
 const pad2 = (n) => String(n).padStart(2, '0');
 
 function readDeeds() {
@@ -66,9 +67,10 @@ function chapterLink(n) {
 }
 
 function buildCard(id, c, mood, deeds) {
-  const m = MODELS[id] || {};
-  const r = REASONS[id] || {};
-  const w = WEIGHT[id] || {};
+  const guest = GUESTS[id];
+  const m = MODELS[id] || guest?.model || {};
+  const r = REASONS[id] || guest?.reason || {};
+  const w = WEIGHT[id] || guest?.weight || {};
   const ties = ECOLOGY_TIES[id] || [];
   const memory = remembers(id, deeds);
   const isCarrier = CARRIER_IDS.has(id);
@@ -77,7 +79,7 @@ function buildCard(id, c, mood, deeds) {
   portraitWrap.innerHTML = portraitSVG(id, { size: 76, met: true, mood });
 
   const meta = el('p', { className: 'cast-card-meta' },
-    c.first ? el('span', { className: 'cast-badge' }, `First in Ch. ${pad2(c.first)}`) : el('span', { className: 'cast-badge' }, 'In the lanes'),
+    c.first ? el('span', { className: 'cast-badge' }, `First in Ch. ${pad2(c.first)}`) : el('span', { className: 'cast-badge' }, guest ? `Here until ${lastDay(id)}` : 'In the lanes'),
     el('span', { className: 'cast-badge' }, `$${c.material}`),
     isCarrier ? el('span', { className: 'cast-badge cast-badge--carrier' }, 'Playable carrier') : null
   );
@@ -177,10 +179,11 @@ function init() {
   const deeds = readDeeds();
 
   const render = () => {
-    const entries = Object.entries(CHARACTERS).filter(([id, c]) => matchesFilter(id, c, activeFilter));
+    const everyone = [...guestsHere().map((id) => [id, GUESTS[id]]), ...Object.entries(CHARACTERS)];
+    const entries = everyone.filter(([id, c]) => matchesFilter(id, c, activeFilter));
     grid.replaceChildren(...entries.map(([id, c]) => buildCard(id, c, activeMood, deeds)));
     if (countEl) {
-      countEl.textContent = `Showing ${entries.length} of ${Object.keys(CHARACTERS).length} cast members`;
+      countEl.textContent = `Showing ${entries.length} of ${everyone.length} cast members`;
     }
   };
 
@@ -206,6 +209,7 @@ function init() {
     });
   });
 
+  window.addEventListener('lore:new-year', render, { once: true });
   render();
 }
 

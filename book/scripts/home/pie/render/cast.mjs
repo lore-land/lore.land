@@ -10,8 +10,10 @@
 
 import { computeCarrierPose, drawVectorPart } from './vector-parts.mjs';
 import { recipeVisualFor } from '../sim/recipes.mjs';
+import { drawParcel, drawSanta } from './parcels.mjs';
+import { parcelById } from '../story/parcels.mjs';
 
-const CUSTOM_CARRIER_RENDERERS = new Map();
+const CUSTOM_CARRIER_RENDERERS = new Map([['santa', drawSanta]]);
 
 /**
  * Register a custom costumed carrier renderer for `drawBody`.
@@ -477,6 +479,14 @@ export function initCastRenderer({
     if (swapping) bodyOf(run.prevCarrier.id, 1 - run.swapT);
     bodyOf(who, swapping ? run.swapT : 1);
     drawFace(x, y + pose.bobY, moodOf(), who, swapping ? run.swapT : 1);
+    if (run?.parcel && !run.spill) {
+      // The chapter's parcel, under the arm the pie is not on.
+      ctx.save();
+      ctx.translate(x + 17, y - 14 + pose.bobY);
+      ctx.rotate(0.08 + (run.wobble || 0) * 0.12);
+      drawParcel(ctx, parcelById(run.parcel.id).wrap, { s: 0.72, knots: run.parcel.knots });
+      ctx.restore();
+    }
     if (who !== 'figure') {
       ctx.strokeStyle = who === 'clown' ? '#d6473e' : '#3a2a20';
       ctx.fillStyle = ctx.strokeStyle;

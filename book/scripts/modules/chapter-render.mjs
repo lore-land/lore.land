@@ -615,11 +615,22 @@ function renderParagraph(h, section, context = {}) {
   return p;
 }
 
+/** A picture at least this many times as wide as it is tall is a long one: a narrow screen follows it end to end (reading.css). */
+const LONG_PICTURE = 2.9;
+export const isLongPicture = (img) => img?.width >= img?.height * LONG_PICTURE;
+
+/** The picture standing among a chapter's words, if it has one. */
+export const insetPicture = (chapter) => (chapter.sections || [])
+  .flatMap((section) => section.content || [])
+  .find((block) => block.type === 'figure' && block.inset)?.img || null;
+
 function renderFigure(h, section) {
-  const figure = h('figure', { className: 'chapter-figure' });
+  // `inset`: a picture among a section's own paragraphs, there for a reader who asked for them (plates-inside).
+  const long = section.inset && isLongPicture(section.img);
+  const figure = h('figure', { className: `chapter-figure${section.inset ? ' chapter-figure--inset' : ''}${long ? ' chapter-figure--long' : ''}` });
   if (section.img) {
     const src = section.img.src;
-    if (/\/book\/images\//.test(src)) {
+    if (!section.inset && /\/book\/images\//.test(src)) {
       figure.dataset.visualDefault = 'colloquial';
     }
     const attrs = {

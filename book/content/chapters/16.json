@@ -395,6 +395,18 @@
           "text": "A single tallow lamp hung on a crooked hook above the sink. Its light shone dark teal across the rinse water, where stray boonberry syrup swirled before the soap took it."
         },
         {
+          "type": "figure",
+          "inset": true,
+          "img": {
+            "src": "/book/images/rooms/16-rinse-water.webp",
+            "alt": "Dark teal water swirled with rust red, pale green and flecks of gold.",
+            "loading": "lazy",
+            "width": 1024,
+            "height": 620
+          },
+          "figcaption": "Boonberry syrup, about to lose an argument with soap."
+        },
+        {
           "type": "paragraph",
           "text": "A woman with her sleeves rolled above her elbows stood at the tub. Her knuckles were red from the cold spring, and her canvas apron was dark to the waist. She worked with a quiet, unhurried rhythm—scrape, dip, rub, rinse, lift—never rushing and never stopping. Nobody in the plaza had spoken her name all afternoon. Whenever a toast went up for the bounty of the table, another tray slid under the baize beside her elbow."
         },

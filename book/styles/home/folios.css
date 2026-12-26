@@ -231,6 +231,15 @@ html:is([data-theme='night'], [data-theme='slate']) .folio-wall {
   font-size: 1rem;
 }
 
+.folio-how-plate { margin: 0; }
+.folio-how-plate img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 2; object-fit: cover; border-radius: 0.5rem; }
+@media (min-width: 56rem) {
+  .folio-how { grid-template-columns: minmax(0, 1fr) minmax(16rem, 24rem); column-gap: 1.6rem; }
+  .folio-how > :is(h2, ol) { grid-column: 1; }
+  .folio-how-plate { grid-column: 2; grid-row: 1 / span 2; }
+  .folio-how-plate img { height: 100%; aspect-ratio: auto; }
+}
+
 .folio-how ol {
   margin: 0;
   padding-left: 1.2rem;

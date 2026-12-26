@@ -355,6 +355,18 @@
         {
           "type": "paragraph",
           "text": "Out from the damp lime mortar slid the pane-snails, their translucent shells glowing faint amber in the lantern backwash. Ignoring wood and linseed putty alike, six snails climbed in unhurried silver loops straight across the tall sash. Where Toma’s thumb had left a hurried grey halo, a single pane-snail glided through without effort, eating soot, gum, and chalked tariff together until the glass stood clear as spring air."
+        },
+        {
+          "type": "figure",
+          "inset": true,
+          "img": {
+            "src": "/book/images/rooms/19-the-snails-side.webp",
+            "alt": "Square panes of thick glass, bubbled and grown over in greens, set in pale mortar.",
+            "loading": "lazy",
+            "width": 1024,
+            "height": 680
+          },
+          "figcaption": "The prices, from the snails’ side."
         }
       ]
     },

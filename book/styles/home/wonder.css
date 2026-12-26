@@ -753,8 +753,9 @@ body[data-surface='monument'] .wonder-cabinet::before {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: url('/book/images/home/wonder-wash.webp') center / 36rem repeat;
-  opacity: 0.07;
+  /* One of the land's own grounds (modules/grounds.mjs): it repeats without a seam. */
+  background: url('/book/images/grounds/nacre.webp') center / 22rem repeat;
+  opacity: 0.09;
   pointer-events: none;
 }
 

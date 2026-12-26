@@ -211,6 +211,18 @@
           "text": "On the coldest nights a crack would open in the frost. You could see a pin of fire go down a root. Then another. Then a whole street going home to supper."
         },
         {
+          "type": "figure",
+          "inset": true,
+          "img": {
+            "src": "/book/images/rooms/01-torch-streets.webp",
+            "alt": "Roots branch through dark green earth. At the joins and along the thicker ones, small warm lights are lit.",
+            "loading": "lazy",
+            "width": 1400,
+            "height": 617
+          },
+          "figcaption": "Under the frost, at about supper time."
+        },
+        {
           "type": "paragraph",
           "text": "“All home?” the children would call, flat on their bellies in the snow."
         },

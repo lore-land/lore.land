@@ -202,6 +202,18 @@
           "text": "Nobody wrote it. The land set it down itself, line by line, having at last agreed to know what had happened to it. On the drying-line along the back wall, every map that had ever refused a line stopped dripping into the trough."
         },
         {
+          "type": "figure",
+          "inset": true,
+          "img": {
+            "src": "/book/images/rooms/13-line-by-line.webp",
+            "alt": "Dark fern shapes branch through pale stone from one rust-coloured line.",
+            "loading": "lazy",
+            "width": 1400,
+            "height": 785
+          },
+          "figcaption": "Line by line."
+        },
+        {
           "type": "paragraph",
           "text": "Boof went round the room by nose. Cedar, {{archive-smell}}, iron-gall ink. Oak roof-beams cut with mortise marks, ^ where they lifted, . where they stood. Slate laid whole, without a crack, and so without hum-crickets. The quiet was its own.",
           "slots": {

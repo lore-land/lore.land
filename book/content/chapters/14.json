@@ -338,6 +338,18 @@
           "lean": "bone"
         },
         {
+          "type": "figure",
+          "inset": true,
+          "img": {
+            "src": "/book/images/rooms/14-ruled-streets.webp",
+            "alt": "Fine straight lines cross deep teal, all level, until one gold line stands square to them.",
+            "loading": "lazy",
+            "width": 1400,
+            "height": 600
+          },
+          "figcaption": "Straight, for once."
+        },
+        {
           "type": "paragraph",
           "text": "Above that place, at the height of a person's head, the hat was waiting."
         },

@@ -6,10 +6,11 @@
  * choice, and each choice is a phrase you can turn (the same gesture as the
  * book's other tellings):
  *
- *   She binds it in [rag], sets the lamp [low, at a slant], and leaves the
- *   shutters [open].
+ *   She binds it in [rag], lines it with [nothing at all], sets the lamp
+ *   [low, at a slant], and leaves the shutters [open].
  *
  *   cover     data-theme   paper (rag) · glass · salt · ember (oven clay) · slate · night (night cloth)
+ *   lining    lore.nook.v1 lining   nothing, or one of the land's twelve grounds (modules/endpapers.mjs)
  *   lamp      data-lighting  still · raking · live
  *   shutters  data-wonder    quiet · rich · deep
  *
@@ -22,7 +23,8 @@
  * chosen here.
  */
 
-import { readStory, dropStory } from '../modules/story-directions.mjs?v=2026_12_04.I';
+import { readStory, dropStory } from '../modules/story-directions.mjs?v=2026_12_25.A';
+import { LININGS, keepLining, line, readLining } from '../modules/endpapers.mjs';
 import { AUDIENCE_STORAGE_KEY, LATE_TABLE_QUESTION, resolveAudienceState, mutateHouseholdKey } from '../modules/audience-gate.mjs';
 
 export const COVERS = Object.freeze([
@@ -46,8 +48,8 @@ const SHUTTERS = Object.freeze([
   { value: 'deep', words: 'off their hinges', says: 'She lifts the shutters off their hinges. The whole land leans in.' }
 ]);
 
-const CHOICES = Object.freeze({ theme: COVERS.map((c) => ({ ...c, value: c.theme })), lighting: LAMPS, wonder: SHUTTERS });
-const LABELS = Object.freeze({ theme: 'Cover', lighting: 'Lamp', wonder: 'Shutters' });
+const CHOICES = Object.freeze({ theme: COVERS.map((c) => ({ ...c, value: c.theme })), lining: LININGS, lighting: LAMPS, wonder: SHUTTERS });
+const LABELS = Object.freeze({ theme: 'Cover', lining: 'Lining', lighting: 'Lamp', wonder: 'Shutters' });
 const NOOK_KEY = 'lore.nook.v1';
 
 export const coverForTheme = (theme) => COVERS.find((cover) => cover.theme === theme) || COVERS[0];
@@ -75,6 +77,8 @@ function bindChapters(cover) {
  * @param {{ state: {theme: string, lighting: string, wonder: string}, choose: (name: string, value: string) => void, announce?: (text: string) => void }} options
  */
 export function initBindery({ state, choose, announce } = {}) {
+  state.lining = readLining();
+  line(state.lining);
   const section = document.getElementById('bindery');
   // Every page with the top bar says what the copy is bound in; elsewhere it leads home to the binder.
   let mark = document.querySelector('.bindery-mark');
@@ -134,7 +138,11 @@ export function initBindery({ state, choose, announce } = {}) {
   const pick = (name, value, from) => {
     const option = CHOICES[name].find((entry) => entry.value === value);
     if (!option || state[name] === value) return;
-    choose(name, value);
+    if (name === 'lining') {
+      state.lining = value;
+      keepLining(value);
+      line(value);
+    } else choose(name, value);
     if (name === 'theme') {
       bindChapters(option);
       // Choosing a cover here outlasts a link's: the visit lets its binding go.

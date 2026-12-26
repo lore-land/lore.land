@@ -1332,6 +1332,54 @@ html[data-switch-reading-time="on"] main.chapter > [data-voice-shape="block"] > 
   margin-bottom: 0.4rem;
 }
 
+/* A picture where the words have just described one (reading-switches.mjs plates-inside). */
+main.chapter .chapter-figure--inset {
+  margin-block: 1.6rem;
+  border: 0;
+  background: none;
+}
+
+main.chapter .chapter-figure--inset img {
+  height: auto;
+  border-radius: 6px;
+}
+
+main.chapter .chapter-figure--inset figcaption {
+  padding: 0.5rem 0 0;
+  border: 0;
+  font: italic 0.92em/1.5 var(--font-family-body, Georgia, serif);
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: center;
+}
+
+/* A long picture on a narrow screen: shrunk whole it is a ribbon nobody can read, so it stands taller and is
+ * followed from one end to the other as the page goes by. Where a browser cannot tie it to the scroll, or less motion
+ * is asked for, the whole of it shows, small. */
+@keyframes chapter-picture-follow {
+  from { object-position: 0% 50%; }
+  to { object-position: 100% 50%; }
+}
+
+@media (max-width: 40rem) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    main.chapter .chapter-figure--long img {
+      aspect-ratio: 2 / 1;
+      object-fit: cover;
+      animation: chapter-picture-follow linear both;
+      animation-timeline: view();
+      animation-range: contain 0% contain 100%;
+    }
+  }
+}
+
+/* Off is the absence of the switch; with no scripts there is no switch, and the picture stands. */
+@media (scripting: enabled) {
+  html:not([data-switch-plates-inside="on"]) main.chapter .chapter-figure--inset {
+    display: none;
+  }
+}
+
 html[data-switch-prompts="on"] main.chapter > .plate-prompts[hidden] {
   display: grid !important; /* beats reset.css [hidden] !important */
   gap: 0.6rem;

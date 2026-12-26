@@ -10,6 +10,8 @@
  * scene-tune (field, parlour, hall, carnival, hush).
  */
 
+import { GROUNDS } from '../../../modules/grounds.mjs';
+
 /** @typedef {'boon' | 'bane' | 'bone' | 'bonk' | 'honk'} Shelf */
 /** @typedef {{ shelf: Shelf, teach: string, joke?: string, nudge?: string }} Handle */
 /** @typedef {import('../render/hour.mjs').HourMode} HourMode */
@@ -24,6 +26,15 @@ export const SHELF_GENRE = Object.freeze({
   bone: 'low magic',
   bonk: 'the knock that enters bane',
   honk: 'the echo that enters boon'
+});
+
+/* What the road is laid with: each ground says what it is, and how it is to walk on if Underfoot is felt. */
+/** @type {Record<string, Shelf>} */
+const GROUND_SHELF = { loam: 'boon', husk: 'bone', roots: 'boon', tile: 'bonk', silk: 'bane', lattice: 'honk', nacre: 'boon', wing: 'honk', scale: 'bane', comb: 'bone', resin: 'bonk', lens: 'bonk' };
+const GROUND_HANDLES = Object.freeze({
+  drawn: Object.freeze({ shelf: /** @type {Shelf} */ ('bone'), teach: 'Line and pale wash, as the lanes were first drawn.' }),
+  place: Object.freeze({ shelf: /** @type {Shelf} */ ('boon'), teach: 'Each place lays its own: loam in the field, lit roots under Bonk City, honeycomb in the bakehouse.' }),
+  ...Object.fromEntries(Object.entries(GROUNDS).map(([id, g]) => [id, Object.freeze({ shelf: GROUND_SHELF[id], teach: `${g.says} All the way through the book. ${g.foot.replace(/\.$/, '')}, if Underfoot is felt.` })]))
 });
 
 /** Every hour mode has a teaching line. A mode with no line does not type-check. @type {Readonly<Record<HourMode, Handle>>} */
@@ -218,6 +229,12 @@ export const HANDLES = Object.freeze({
     ink: { shelf: 'bone', teach: 'Black line on white. The road as the figure under the hat is drawn: plain lines, most contrast.' }
   },
   boardHour: HOUR_HANDLES,
+  boardGround: GROUND_HANDLES,
+  groundShow: {
+    0.6: { shelf: 'bone', teach: 'The ground barely shows: a grain under the lines.' },
+    1: { shelf: 'bone', teach: 'The ground shows plainly, and everything on it still reads first.' },
+    1.5: { shelf: 'honk', teach: 'The ground in full relief. Look down; somebody made that.' }
+  },
   boardEdge: {
     plain: { shelf: 'bone', teach: 'The road’s edges are bare. Nothing at the side to look at.' },
     ruled: { shelf: 'bone', teach: 'Bookbinder margin rules and quiet mile-ticks along the curb: structure without scenery.' },
@@ -270,7 +287,8 @@ export const HANDLES = Object.freeze({
     clerk: { shelf: 'bonk', teach: 'A feast clerk starts under the hat. Quick, narrow, and nervous about the paperwork.' },
     genie: { shelf: 'boon', teach: 'The Genie, off-season, starts under the hat. Settles a pie the way he settles a price.' },
     clown: { shelf: 'honk', teach: 'A clown starts under the hat. Everyone is nervous. Everything lands bigger.' },
-    washer: { shelf: 'bane', teach: 'The washer-up starts under the hat. Puddles wipe clean, and nobody thanks her.' }
+    washer: { shelf: 'bane', teach: 'The washer-up starts under the hat. Puddles wipe clean, and nobody thanks her.' },
+    santa: { shelf: 'boon', teach: 'Santa starts under the hat, until the New Year. There is a parcel every chapter, and nothing knocks it loose.' }
   },
   hat: {
     moves: { shelf: 'honk', teach: 'At a new chapter the hat may move on, about one time in two.' },
@@ -307,6 +325,14 @@ export const HANDLES = Object.freeze({
     off: { shelf: 'bone', teach: 'The road keeps its thoughts to itself.' },
     few: { shelf: 'boon', teach: 'A few bubbles over the road: what a neighbour or a beaver is thinking of, a mime miming its pane, a clown’s word once it is satisfied, and what you are holding in mind. Never more than four at once.' }
   },
+  parcels: {
+    off: { shelf: 'bone', teach: 'The parcel chute keeps its parcels.' },
+    carry: { shelf: 'boon', teach: 'One parcel lies in the lanes each chapter. Step into its lane to take it up; carry it to the next doorstep and it is opened there. Two knocks and the string gives.' }
+  },
+  folios: {
+    off: { shelf: 'bone', teach: 'The mimes keep to walls.' },
+    press: { shelf: 'honk', teach: 'Once a chapter, where there are mimes, one is painting a folio on its pane. Go by in the next lane with a warm pie and the page sets clear.' }
+  },
   tastes: {
     any: { shelf: 'bone', teach: 'A clown wants pie, any pie: how many slices is on its ticket.' },
     own: { shelf: 'boon', teach: 'A clown’s ticket says how many slices and what kind: a berry for sweet, a sprig for savoury, a fluted crust for crisp. A slice of its own kind fills half again. Bake for who is coming.' }
@@ -336,6 +362,10 @@ export const HANDLES = Object.freeze({
     written: { shelf: 'bone', teach: 'At the edge the pie teeters a moment, as long as the carrier’s heart allows; a step toward the lean catches it.' },
     brief: { shelf: 'bonk', teach: 'The edge holds only a moment, and takes a while to hold again.' },
     off: { shelf: 'bane', teach: 'No edge: tipped all the way, it spills, as it always used to.' }
+  },
+  footing: {
+    looks: { shelf: 'bone', teach: 'The ground is a picture. It carries like any other road.' },
+    felt: { shelf: 'bonk', teach: 'What the road is laid with is felt: each ground gives one thing and takes one. The place chooses it, unless you lay your own on the board.' }
   },
   motive: {
     carry: { shelf: 'bone', teach: 'The carry keeps score of how far the pie went.' },

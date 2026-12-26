@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,7 +17,7 @@ const TOOL_DIR = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(TOOL_DIR, '../../..');
 const CONTENT_DIR = resolve(ROOT, 'book/content/chapters');
 const TEMPLATE_PATH = resolve(ROOT, 'book/templates/chapter.html');
-const RELEASE = '2026_12_04.I';
+const RELEASE = '2026_12_25.A';
 const REFERENCES_PATH = resolve(ROOT, 'book/content/world/references.json');
 const SHELF_LIST_PATH = resolve(ROOT, 'book/content/world/shelf-list.json');
 const SERIAL_PATH = resolve(ROOT, 'book/content/serial.json');
@@ -186,12 +187,15 @@ await writeFile(resolve(ROOT, 'book/content/catalog.json'), `${JSON.stringify(ca
 /* Every chapter, in order (book/timeline.html): written from the catalog with every build, so the list a
  * chapter's rail, the desk and the contents send readers to is never older than the book. */
 const escHtml = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+/* Each chapter's own picture, cut small (npm run assets:brand -- --small). It repeats the line beside it, so it is silent. */
+const smallPicture = (number) => (existsSync(resolve(ROOT, `book/images/rooms/small/${padChapterNumber(number)}.webp`))
+  ? `<img src="/book/images/rooms/small/${padChapterNumber(number)}.webp" width="288" height="192" alt="" loading="lazy" decoding="async">` : '');
 const timelineBooks = catalog.books.map((book) => {
   const list = catalog.chapters.filter((c) => c.number >= book.first && (book.last == null || c.number <= book.last));
   return `      <section class="timeline-book" aria-labelledby="book-${book.number}">
         <h2 id="book-${book.number}">Book ${book.number === 1 ? 'One' : book.number === 2 ? 'Two' : book.number} · ${escHtml(book.title)}</h2>
         <ol class="timeline-list" start="${book.first}">
-${list.map((c) => `          <li><a href="${c.href}"><span class="timeline-title">${escHtml(c.title)}</span></a>${c.inWhich ? ` <span class="timeline-in-which">in which ${escHtml(c.inWhich)}</span>` : ''}</li>`).join('\n')}
+${list.map((c) => `          <li><div class="timeline-row"><p><a href="${c.href}"><span class="timeline-title">${escHtml(c.title)}</span></a>${c.inWhich ? ` <span class="timeline-in-which">in which ${escHtml(c.inWhich)}</span>` : ''}</p>${smallPicture(c.number)}</div></li>`).join('\n')}
         </ol>
       </section>`;
 }).join('\n');
@@ -217,11 +221,15 @@ await writeFile(resolve(ROOT, 'book/timeline.html'), `<!DOCTYPE html>
   <link rel="stylesheet" href="/book/styles/core/typography.css?v=${RELEASE}&ctx=home:scene">
   <link rel="stylesheet" href="/book/styles/home/hub.css?v=${RELEASE}&ctx=home:hub">
   <style>
-    .timeline-list { padding-left: 1.6rem; }
-    .timeline-list li { margin: 0.35rem 0; max-width: 44rem; }
+    .timeline-list { padding-left: 2rem; }
+    .timeline-list li { margin: 0.7rem 0; max-width: 44rem; }
+    .timeline-row { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 0.2rem 0.9rem; align-items: start; }
+    .timeline-row > p { grid-area: 1 / 2; align-self: baseline; margin: 0; }
+    .timeline-row > img { grid-area: 1 / 1; width: 6rem; height: auto; border-radius: 0.35rem; }
     .timeline-title { font-weight: 600; }
     .timeline-in-which { color: var(--hub-muted, #5a5a5a); font-style: italic; }
   </style>
+  <script defer type="module" src="/book/scripts/home/app.mjs?v=${RELEASE}"></script>
 </head>
 <body data-surface="monument" data-current-scene="timeline">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -241,9 +249,14 @@ await writeFile(resolve(ROOT, 'book/timeline.html'), `<!DOCTYPE html>
     </header>
     <main id="main-content" class="hub-main">
       <section class="hub-hero" aria-labelledby="timeline-title">
-        <p class="hub-eyebrow">The book, from the first page</p>
-        <h1 id="timeline-title">Every chapter, in order</h1>
-        <p class="hub-lede">${escHtml(catalog.cadence)} ${escHtml(nextLine)}</p>
+        <div class="hub-hero-copy">
+          <p class="hub-eyebrow">The book, from the first page</p>
+          <h1 id="timeline-title">Every chapter, in order</h1>
+          <p class="hub-lede">${escHtml(catalog.cadence)} ${escHtml(nextLine)}</p>
+        </div>
+        <figure class="hub-hero-media">
+          <img src="/book/images/shelves/pop-up-book.webp" width="1200" height="800" alt="An old book lies open. A paper town stands up out of it, with a theatre, a bridge over a river and an oak in autumn leaf. A gold ball hangs over it on a thread." decoding="async">
+        </figure>
       </section>
 ${timelineBooks}
     </main>
@@ -485,8 +498,12 @@ for (const [index, filename] of filenames.entries()) {
   const _clauseHash = slotHash(readLine(clause.text), { seed: 'lore.land' });
   if (!_clauseHash.vector.length) throw new Error(`slotHash failed for chapter ${slug}`);
 
+  // A chapter's own sheet is linked only when it has something in it: most have none, and a page should not ask for it.
+  const ownStyle = await readFile(resolve(chapterDir, 'style.css'), 'utf8').catch(() => '');
+
   const page = render(template, {
     RELEASE,
+    CHAPTER_STYLE: ownStyle.trim() ? `  <link rel="stylesheet" href="/book/chapter/${slug}/style.css?v=${RELEASE}">\n` : '',
     PAGE_TITLE: escapeAttribute(pageTitle),
     DESCRIPTION: escapeAttribute(data.description),
     LOGLINE: escapeAttribute(logline),

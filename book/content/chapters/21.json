@@ -210,6 +210,18 @@
           "text": "Between two granite setts, a column of torch-ants had built a temporary winter detour round a porter’s resting boot. Each ant carried a tiny ember no wider than a pinhead and kept the lane moving without a single whistle. Build where the land already leans, the ants’ streets said plainly — and step around the heel that has not moved yet."
         },
         {
+          "type": "figure",
+          "inset": true,
+          "img": {
+            "src": "/book/images/rooms/21-the-detour.webp",
+            "alt": "Seen from above, rows of tiny lights run along thin gold lines on dark blue, bending where something is in the way.",
+            "loading": "lazy",
+            "width": 1400,
+            "height": 785
+          },
+          "figcaption": "The detour, from above."
+        },
+        {
           "type": "paragraph",
           "text": "Every twenty yards a dropped boonberry crumb sat beside a wheel rut, bruised blue-gold against the grey stone. Boof left them where they lay. A dog who works for the land reads crumbs the way an archivist reads signposts; you do not eat the sign while you are still following the road."
         },
