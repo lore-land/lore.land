@@ -11,7 +11,9 @@
 
 /** @typedef {{ waps?: number, perfects?: number, bestCombo?: number, satisfied?: number, tasteMet?: number,
  *   recipesMade?: string[], remembered?: number, shared?: number, foils?: number, kept?: number, sweetened?: number,
- *   cleared?: number, squashed?: number, wasted?: number }} Counts */
+ *   cleared?: number, squashed?: number, wasted?: number, asked?: number, bestPie?: string, stamps?: number,
+ *   grid?: { made: number, of: number }, passes?: number, cleanPasses?: number }} Counts
+ * asked: tickets answered the way they asked; bestPie: the pie made in the most ways, by name; stamps: squares new to the grid */
 
 const n = (/** @type {unknown} */ v) => Math.max(0, Number(v) || 0);
 const times = (/** @type {number} */ k) => (k === 1 ? 'once' : k === 2 ? 'twice' : `${k} times`);
@@ -35,8 +37,20 @@ export function carryRecap(c, { voice = 'plain', names = (id) => id } = {}) {
   const made = (c.recipesMade || []).filter(Boolean);
   if (made.length) {
     const list = [...new Set(made)].map(names).join(', ');
-    lines.push([6 + made.length, wry ? `From the bowl: ${list}.` : `Baked on the way: ${list}.`]);
+    const best = c.bestPie ? (wry ? ` The one to remember was the ${c.bestPie}.` : ` The best was a ${c.bestPie}.`) : '';
+    lines.push([6 + made.length, `${wry ? `From the bowl: ${list}.` : `Baked on the way: ${list}.`}${best}`]);
   }
+  const asked = n(c.asked);
+  if (asked) lines.push([5 + asked, wry ? `${asked} ${s(asked, 'ticket', 'tickets')} answered to the letter, which clowns do notice.` : `${asked} ${s(asked, 'ticket', 'tickets')} answered exactly as asked.`]);
+  const stamps = n(c.stamps);
+  if (stamps && c.grid) lines.push([4 + stamps, wry
+    ? `${stamps} ${s(stamps, 'thing', 'things')} caught in a way you never had before: ${c.grid.made} squares of ${c.grid.of}.`
+    : `${stamps} new ${s(stamps, 'square', 'squares')} on the grid: ${c.grid.made} of ${c.grid.of}.`]);
+  const passes = n(c.passes);
+  const clean = n(c.cleanPasses);
+  if (passes) lines.push([3 + clean, wry
+    ? `The pie changed hands ${times(passes)}${clean === passes ? ' and never noticed' : clean ? `, ${times(clean)} without a tremor` : ''}.`
+    : `Handed on ${times(passes)}${clean ? `, ${clean === passes ? 'level' : `${times(clean)} level`}` : ''}.`]);
   const remembered = n(c.remembered);
   if (remembered) lines.push([7, wry ? `The sill asked; you remembered ${times(remembered)}.` : `${remembered} sill ${s(remembered, 'question', 'questions')} answered rightly.`]);
   const perfects = n(c.perfects);

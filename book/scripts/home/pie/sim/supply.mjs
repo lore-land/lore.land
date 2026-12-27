@@ -20,8 +20,10 @@
 
 /** How far the mark may move from one: a good comes between (1 - give) and (1 + give) credits after the last. */
 export const GIVE = 0.45;
+/** How far under its credit a good may be lent. */
+export const LENT = 1.25;
 
-/** @typedef {'berry' | 'boneberry' | 'baneberry' | 'pile' | 'pollen'} Good */
+/** @typedef {'berry' | 'boneberry' | 'baneberry' | 'pile' | 'pollen' | 'warm'} Good */
 
 /** Where each good would rather lie, by its distance from the way through (0 on it, 1 a step off, 2+ further). */
 const LEAN = Object.freeze({
@@ -30,7 +32,9 @@ const LEAN = Object.freeze({
   baneberry: [0.4, 1.2, 1.5],
   boneberry: [0.6, 1, 1.2],
   // Pollen is underfoot, for walking into: most often on the way through or a step off it.
-  pollen: [1.5, 1.2, 0.4]
+  pollen: [1.5, 1.2, 0.4],
+  // Something warm is for standing on: on the way through, or a step off it.
+  warm: [1.4, 1.3, 0.4]
 });
 
 /** A supply for one carry. @param {() => number} rand */
@@ -58,6 +62,17 @@ export function createSupply(rand) {
     owe(good) {
       const b = books[good];
       if (b) b.credit = Math.max(b.credit, b.mark - 1e-6);
+    },
+    /**
+     * A good lent early (arrange.mjs lays what the bowl is waiting for): paid for from its own credit, which may go a
+     * little under, so it is that much longer coming again and the carry's total stays the same. False when it has
+     * been lent as far as it will go. @param {string} good
+     */
+    lend(good) {
+      const b = (books[good] ||= { credit: rand() * 0.6, mark: markOf() });
+      if (b.credit - 1 < -LENT) return false;
+      b.credit -= 1;
+      return true;
     },
     /** For the record and tests: what each good is owed. */
     get books() { return books; }

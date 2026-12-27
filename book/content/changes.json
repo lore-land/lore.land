@@ -2,6 +2,19 @@
   "note": "Reader-facing release notes for returning readers (modules/reading-switches.mjs). Newest first. Plain words, no internals.",
   "releases": [
     {
+      "release": "2026_12_26.A",
+      "date": "2026-12-26",
+      "notes": [
+        "In The Pie Game, how you catch a thing can count. Hop over something low and the next thing you catch is tossed; step on an arrow and it is turned. A pie flies the way it was made. There are five things to catch and five ways to catch them, and Setup, Ledger keeps the squares.",
+        "When the pie tips, a berry rolls in a dish under it, a word says what did it, and footprints show where to step. The end of a carry says what tipped it most, and what to try.",
+        "You can hand the pie on. Two people wait as a chapter or a room opens; step into one’s lane and the pie is theirs. Whoever hands it over lends what they are wearing, and each garment helps with one kind of tipping.",
+        "What you catch, who is carrying and what you walk into can each have their own sound. Setup, Music and rhythm, Answers.",
+        "Anyone starting fresh gets all of this. If you have carried before, your road, your gauge, your hat and your sound are as you left them, and each of these is a choice in Setup.",
+        "Things on the road have been redrawn so they look like what they are. The one that looked like a microwave is the place the city sets by the road on a Thursday, and now you can see its cloth, its plate and its cup. Where there is no field, a cellar grate is warm underfoot.",
+        "On a phone, Play again stays in reach at the end of a carry."
+      ]
+    },
+    {
       "release": "2026_12_25.B",
       "date": "2026-12-25",
       "notes": [

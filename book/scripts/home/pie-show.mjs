@@ -28,6 +28,8 @@ const TOKEN = Object.freeze({
   vane: { ink: '#3d7a3a', glyph: '⚑', says: 'turns the needle' },
   horn: { ink: '#b0602a', glyph: '♪', says: 'starts a game' },
   furrow: { ink: '#c98a3a', glyph: '≈', says: 'warm' },
+  grate: { ink: '#c98a3a', glyph: '≈', says: 'warm' },
+  relief: { ink: '#3d7a3a', glyph: '⇄', says: 'will take the pie' },
   pile: { ink: '#b39a63', glyph: '∴', says: 'flour' },
   beaver: { ink: '#7a5a44', glyph: 'B', says: 'slow' },
   switch: { ink: '#2b5aa6', glyph: '⇄', says: 'a switch' },

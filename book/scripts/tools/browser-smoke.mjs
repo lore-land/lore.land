@@ -23,7 +23,7 @@ import { PRESETS } from '../home/pie/sim/challenge.mjs';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 /* Reaches the game's closure as the file is served. The repository carries no test hook. */
 const HOOK_AT = '  const update = (rawDt) => {';
-const HOOK = 'window.__pieTest = { flySlice, get run() { return run; }, get state() { return state; }, get board() { return board; }, actOutChain: (f) => actOutChain(f), scheme: () => scheme(), enterChapter: (...a) => enterChapter(...a), closeLeg: () => closeLeg(), knock: (t) => knock(t), setClock: (iso) => { seasonClock = () => new Date(iso); }, paste: (t) => pasteSpell(t), carrier: (id) => { run.carrier = carrierById(id); }, jump: () => jump(), laneX: (l) => laneX(l), ring: (...a) => spawnRing(...a), get levels() { return levelData; }, get tempo() { return conductor.tempo; }, allowed: (k) => allowed(k), makeThing: (kind, lane) => makeThing(kind, lane), spawnRow: () => spawnRow(), tension: () => legTension(), progress: () => progress(), bakeRecipe: (...a) => bakeRecipe(...a) };\n';
+const HOOK = 'window.__pieTest = { flySlice, get run() { return run; }, get state() { return state; }, get board() { return board; }, actOutChain: (f) => actOutChain(f), scheme: () => scheme(), enterChapter: (...a) => enterChapter(...a), closeLeg: () => closeLeg(), knock: (t) => knock(t), setClock: (iso) => { seasonClock = () => new Date(iso); }, paste: (t) => pasteSpell(t), carrier: (id) => { run.carrier = carrierById(id); }, jump: () => jump(), laneX: (l) => laneX(l), ring: (...a) => spawnRing(...a), get levels() { return levelData; }, get tempo() { return conductor.tempo; }, allowed: (k) => allowed(k), makeThing: (kind, lane) => makeThing(kind, lane), spawnRow: () => spawnRow(), tension: () => legTension(), progress: () => progress(), bakeRecipe: (...a) => bakeRecipe(...a), spill: (c) => spill(c), setting: (k) => setting(k) };\n';
 const SWITCHES = { cohort: 'returning', choices: { 'way-through': 'on', reasons: 'on' }, tried: [], resolved: { 'way-through': 'on', reasons: 'on' } };
 /* A new player's story cards stop the clock. */
 const PLAYER = { best: 1, runs: 3, view: { story: false, zen: true, focusOnPlay: false }, sound: false, met: [], cards: [] };
@@ -54,6 +54,17 @@ async function carryOn(page, at) {
 const CLOCK_AT = (at) => `(() => { const Real = window.__RealDate || Date; window.__RealDate = Real; const off = ${at} - Real.now(); window.Date = class extends Real { constructor(...a) { if (a.length) super(...a); else super(Real.now() + off); } static now() { return Real.now() + off; } }; })()`;
 /** Clear the road near the pie and set a season's place straight ahead of it. */
 const PLACE_AHEAD = `(() => { const r = window.__pieTest.run; r.things = r.things.filter((t) => t.y < 0); r.things.push({ kind: 'place', x: r.x, home: r.x, lane: r.lane, y: r.y - 70, w: 34, h: 20, fatal: false, born: r.t, faint: r.season?.mode !== 'open' }); })()`;
+
+/** The road as it is for somebody carrying for the first time (record.mjs NEWCOMER), given to a player who has carried before, so no card stops the clock. */
+const NEW_ROAD = { hat: 'ask', laid: 'arranged', caught: 'ways', tilts: 'berry', pass: 'walked', clothes: 'lent', answers: 'full' };
+/** Start a carry on that road. @param {Page} page @param {{ chapter?: number, view?: Record<string, unknown>, more?: Record<string, unknown> }} [how] */
+async function newRoad(page, { chapter = 3, view = {}, more = {} } = {}) {
+  await seed(page, { 'lore.pie.v1': { ...PLAYER, view: { ...PLAYER.view, cardPace: 'quiet', explains: 'quiet', recipes: 'order', ...NEW_ROAD, ...view }, ...more } });
+  await page.goto(`/pie/?chapter=${chapter}`);
+  await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-card-action]')`);
+  await page.ev(`document.querySelector('[data-pie-card-action]').click()`);
+  await page.waitFor(`__pieTest.state === 'running' && __pieTest.run?.leg`);
+}
 
 /**
  * Start from a known browser state.
@@ -385,6 +396,8 @@ const SCENARIOS = [
     await page.waitFor(`__pieTest.run.chapter === 3 && __pieTest.run.sill`);
     const q = await page.ev(`({ answer: __pieTest.run.sill.answer, n: __pieTest.run.things.filter((t) => t.kind === 'answer').length })`);
     if (q.n !== 3) throw new Error(`the sill set ${q.n} answers in the lanes`);
+    // Nothing else on the road while it is asked: a pigeon taking its bit of crust, or a slide into another lane, is not the sill's doing.
+    await page.ev(`(() => { const r = __pieTest.run; r.breath = 60; r.things = r.things.filter((t) => t.kind === 'answer'); })()`);
     // They come down and wait in their lanes, where a step can reach them.
     await page.waitFor(`__pieTest.run.things.filter((t) => t.kind === 'answer').every((t) => Number.isFinite(t.x) && t.y >= t.hover - 1)`, { timeoutMs: 8000 });
     if (!(await page.ev(`Boolean(__pieTest.run.sill)`))) throw new Error('the sill question passed before its answers came down');
@@ -2092,6 +2105,88 @@ const SCENARIOS = [
     await page.waitFor(`document.querySelector('.pie-setup-chapter-says')?.textContent.includes('sit')`);
     if (await page.ev(`Boolean(document.querySelector('[data-pie-game] [aria-busy]') || window.pieEarlyTap)`)) throw new Error('the tap was answered and still shows as waiting');
   }],
+  ['the new road is for somebody new: a returning player keeps the road, the gauge, the hand-over, the clothes and the sound they had', async (page) => {
+    await page.setViewport(1200, 900);
+    const at = () => page.ev(`Object.fromEntries(${JSON.stringify(Object.keys(NEW_ROAD))}.map((k) => [k, __pieTest.setting(k)]))`);
+    await seed(page, {});
+    await page.goto('/pie/');
+    await page.waitFor('window.__pieTest');
+    const first = await at();
+    if (JSON.stringify(first) !== JSON.stringify(NEW_ROAD)) throw new Error(`a first visit did not get the new road: ${JSON.stringify(first)}`);
+    await setupAt(page, 'yours');
+    const told = await page.ev(`[...document.querySelectorAll('.pie-setup-ledger [data-ledger]')].map((li) => li.dataset.ledger)`);
+    for (const key of Object.keys(NEW_ROAD)) if (told.includes(key)) throw new Error(`a first visit is told it chose ${key}`);
+    await seed(page, { 'lore.pie.v1': { best: 9, runs: 4, view: {}, sound: false, met: [], cards: [] } });
+    await page.goto('/pie/');
+    await page.waitFor('window.__pieTest');
+    const was = await at();
+    if (Object.values(was).join() !== 'moves,chance,plain,gauge,quick,own,plain') throw new Error(`a returning player was moved off what they had: ${JSON.stringify(was)}`);
+  }],
+  ['caught in a way: a hop over something low, then a boonberry, is a tossed one; its square is stamped and stays, and the ledger shows it', async (page) => {
+    await page.setViewport(1200, 900);
+    await newRoad(page);
+    await page.ev(`(() => { const T = __pieTest; const r = T.run; r.things = r.things.filter((t) => t.y < 0); r.aura = 0.6; r.filling = 0.6; const s = T.makeThing('stone', r.lane); Object.assign(s, { x: r.x, y: r.y - 64 }); r.things.push(s); T.jump(); })()`);
+    await page.waitFor(`__pieTest.run.hands?.some((h) => h.id === 'toss')`, { timeoutMs: 4000 });
+    await page.ev(`(() => { const T = __pieTest; const r = T.run; r.things = r.things.filter((t) => t.y < 0); const b = T.makeThing('berry', r.lane); Object.assign(b, { x: r.x, y: r.y }); r.things.push(b); })()`);
+    await page.waitFor(`__pieTest.run.bowl.length === 1`, { timeoutMs: 4000 });
+    const now = await page.ev(`({ hands: __pieTest.run.hands.length, pairs: Object.keys(__pieTest.run.pairs || {}), kept: JSON.parse(localStorage.getItem('lore.pie.v1')).ways })`);
+    if (now.hands !== 0 || !now.pairs.includes('berry:toss') || !now.kept?.['berry:toss']) throw new Error(`a boonberry caught after a hop was not a tossed one: ${JSON.stringify(now)}`);
+    await setupAt(page, 'kept');
+    await page.waitFor(`document.querySelector('.pie-kept-grid [data-pair="berry:toss"].is-stamped')`);
+    const grid = await page.ev(`({ cells: document.querySelectorAll('.pie-kept-grid td[data-pair]').length, stamped: document.querySelectorAll('.pie-kept-grid .is-stamped').length, says: document.querySelector('.pie-kept-grid [data-pair="berry:toss"]').textContent, garments: document.querySelectorAll('.pie-kept-clothes li').length })`);
+    if (grid.cells !== 25 || grid.stamped < 1 || !/caught 1 time/.test(grid.says) || grid.garments !== 6) throw new Error(`the ledger does not show the grid as it is kept: ${JSON.stringify(grid)}`);
+  }],
+  ['hand to hand: two people wait, a step into one\u2019s lane gives them the pie, what was worn goes with it, and the road never stops', async (page) => {
+    await page.setViewport(1200, 900);
+    await newRoad(page, { view: { carrier: 'clown', hat: 'ask' } });
+    await page.ev(`(() => { const T = __pieTest; const r = T.run; r.things = []; r.lane = 2; r.x = T.laneX(2); r.wobble = 0.1; r.moveT = 1; r.offerDue = true; T.spawnRow(); })()`);
+    const met = await page.ev(`(() => { const r = __pieTest.run; const w = r.things.filter((t) => t.kind === 'relief'); r.things = w; w.forEach((t) => { t.y = r.y - 40; }); return { from: r.carrier.id, who: w.map((t) => [t.lane, t.who.id]), t: r.t }; })()`);
+    if (met.who.length !== 2 || met.who.some((/** @type {[number, string]} */ [lane, id]) => lane === 2 || id === met.from)) throw new Error(`two others were to wait to either side: ${JSON.stringify(met)}`);
+    const [lane, id] = met.who[0];
+    await page.ev(`(async () => { for (let i = 0; i < ${Math.abs(lane - 2)}; i += 1) { document.dispatchEvent(new KeyboardEvent('keydown', { key: '${lane < 2 ? 'ArrowLeft' : 'ArrowRight'}', bubbles: true })); await new Promise((ok) => setTimeout(ok, 140)); } })()`);
+    await page.waitFor(`__pieTest.run.carrier.id === ${JSON.stringify(id)}`, { timeoutMs: 5000 });
+    await page.waitFor(`__pieTest.run.cleanPasses === 1 && !__pieTest.run.pass`, { timeoutMs: 5000 });
+    const after = await page.ev(`({ state: __pieTest.state, t: __pieTest.run.t, wobble: __pieTest.run.wobble, wear: __pieTest.run.wear, waiting: __pieTest.run.things.filter((t) => t.kind === 'relief' && t.waits !== false).length, spill: Boolean(__pieTest.run.spill) })`);
+    if (after.state !== 'running' || after.spill || !(after.t > met.t + 1)) throw new Error(`the road stopped for the pass: ${JSON.stringify({ met, after })}`);
+    if (after.wear !== (id === 'clown' ? '' : 'ruff')) throw new Error(`the clown's ruff did not go with the pie: ${JSON.stringify(after)}`);
+    if (after.waiting) throw new Error('somebody is still waiting for a pie that has been handed on');
+  }],
+  ['the end of a carry says what tipped it, and on a small phone Play again is in reach', async (page) => {
+    await page.setViewport(360, 640, { mobile: true });
+    await newRoad(page, { more: { clothes: { ruff: { worn: 1, home: 0, marks: ['flour'] } } } });
+    await page.ev(`(() => { const T = __pieTest; const r = T.run; Object.assign(r, { tips: { step: 4.1, land: 1.9, hurry: 0.8, knock: 0.7 }, recipesMade: ['set_jam', 'savoury'], bestPie: { id: 'set_jam', ways: ['toss'], name: 'tossed set jam' }, stamps: 2, passes: 1, cleanPasses: 1 }); T.spill('wobble'); })()`);
+    await page.waitFor(`__pieTest.state === 'over' && document.querySelector('[data-pie-card-action]')?.offsetParent`, { timeoutMs: 9000 });
+    const end = await page.ev(`(() => { const c = document.querySelector('.pie-card').getBoundingClientRect(); const b = document.querySelector('[data-pie-card-action]').getBoundingClientRect(); const hit = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2); return { says: document.querySelector('.pie-card').textContent, reach: b.top >= c.top - 1 && b.bottom <= c.bottom + 1, hit: Boolean(hit?.closest('[data-pie-card-action]')) }; })()`);
+    if (!/heavy landings/i.test(end.says) || !/ruff/i.test(end.says)) throw new Error(`the end card does not say what tipped it or what is cut for it: ${end.says.slice(0, 400)}`);
+    if (!end.reach || !end.hit) throw new Error(`Play again is out of reach on a small phone: ${JSON.stringify({ reach: end.reach, hit: end.hit })}`);
+  }],
+  ['the grid and the wardrobe go out on the save line, are begun again alone, and are put back', async (page) => {
+    await seed(page, { 'lore.pie.v1': { ...PLAYER, best: 41, ways: { 'berry:toss': 4, 'flour:held': 2 }, clothes: { ruff: { worn: 3, home: 1, marks: ['flour', 'bane'] } } } });
+    await page.goto('/pie/?chapter=3');
+    await setupAt(page, 'yours');
+    const line = await page.ev(`document.querySelector('.pie-setup-save-line')?.textContent || ''`);
+    if (!/berry_toss_4/.test(line) || !/ruff_3_1_flour_bane/.test(line)) throw new Error(`the line leaves out the grid or the clothes: ${line}`);
+    const whole = await page.ev(`(async () => { const seed = await import('/book/scripts/vendor/spw-seed.mjs'); const c = seed.parse(${JSON.stringify(line)}, { lexProfile: 'prose' }).completeness; return c.complete && !c.proseFallback; })()`);
+    if (!whole) throw new Error(`the line does not read whole with the parser: ${line}`);
+    const press = (/** @type {string} */ words) => page.ev(`(() => { const b = [...document.querySelectorAll('[data-pie-setup] .pie-setup-give')].find((x) => x.textContent.trim() === ${JSON.stringify(words)}); if (!b) return false; b.click(); b.click(); return true; })()`);
+    if (!(await press('Begin ways and clothes again'))) throw new Error('no way to begin the grid and the clothes again');
+    await page.waitFor(`document.readyState === 'complete' && !JSON.parse(localStorage.getItem('lore.pie.v1')).ways && localStorage.getItem('lore.pie.setaside.v1')`, { timeoutMs: 8000 });
+    const left = await page.ev(`JSON.parse(localStorage.getItem('lore.pie.v1'))`);
+    if (left.best !== 41 || left.clothes) throw new Error(`beginning the grid again took the wrong things: ${JSON.stringify(left)}`);
+    await page.waitFor(`window.__pieTest && document.querySelector('[data-pie-setup-toggle]')`);
+    await setupAt(page, 'yours');
+    if (!(await press('Put it back'))) throw new Error('nothing offered to put back');
+    await page.waitFor(`document.readyState === 'complete' && JSON.parse(localStorage.getItem('lore.pie.v1')).ways?.['berry:toss'] === 4 && JSON.parse(localStorage.getItem('lore.pie.v1')).clothes?.ruff?.home === 1`, { timeoutMs: 8000 });
+  }],
+  ['with Answers on the music leans and is still heard, and with it off again it goes straight through', async (page) => {
+    // The audition page measures at the speakers. The bed plays while the pie tips to its edge and back.
+    await page.goto('/tools/audio_synthesis/pie-sound-audition.html');
+    await page.waitFor(`typeof window.__events === 'function'`, { timeoutMs: 20000 });
+    const heard = async (/** @type {string} */ answers) => page.ev(`(async () => { window.__engines.after.setSoundConfig({ answers: ${JSON.stringify(answers)} }); const events = [{ t: 0, hook: 'setMusicBed', args: [true] }, ...Array.from({ length: 24 }, (_, i) => ({ t: 0.4 + i * 0.12, hook: 'setSoundTilt', args: [Math.sin((i / 23) * Math.PI) * 0.95, 0.9, false] })), { t: 3.6, hook: 'setMusicBed', args: [false] }]; const r = await window.__events(events); return r.level; })()`);
+    const levels = [await heard('plain'), await heard('full'), await heard('plain')];
+    if (levels.some((l) => !(l > -70))) throw new Error(`the music went silent: ${levels.map((l) => Number(l).toFixed(1)).join(', ')} dB`);
+    if (Math.max(...levels) - Math.min(...levels) > 6) throw new Error(`the music changes level with the answers: ${levels.map((l) => Number(l).toFixed(1)).join(', ')} dB`);
+  }],
   ['editor: the sticker & profile card studio renders, stamps stickers, and writes Spw invites', async (page) => {
     await page.goto('/editor/');
     await page.waitFor(`Boolean(document.querySelector('svg.editor-canvas-svg [data-sticker-id]'))`, { timeoutMs: 8000 });
@@ -2135,7 +2230,7 @@ failures = await withHarness({
       failed += 1;
       console.error(`  FAIL ${name}\n       ${error instanceof Error ? error.message : String(error)}`);
     }
-    page?.close();
+    await page?.close();
   }
   return failed;
 });

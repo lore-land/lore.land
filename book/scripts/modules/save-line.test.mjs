@@ -99,3 +99,29 @@ test('parcels and folios go across in the line, and can be begun again on their 
   putBack(other);
   assert.equal(readShelf(JSON.parse(other.getItem(KEYS.record) || '{}').parcels).tied.length, 1);
 });
+
+test('things caught in a way and clothes lent go across in the line, and can be begun again on their own', async () => {
+  const { gridOf } = await import('../home/pie/sim/ways.mjs');
+  const { readWardrobe } = await import('../home/pie/sim/clothes.mjs');
+  const ways = { 'berry:toss': 4, 'flour:time': 1, 'furrow:held': 2 };
+  const clothes = { ruff: { worn: 3, home: 1, marks: ['flour', 'bane'] }, strap: { worn: 1, home: 0, marks: [] } };
+  const made = memory({ [KEYS.record]: { best: 9, runs: 2, ways, clothes } });
+  const line = writeSave(made, { at: '2026-12-26' });
+  assert.match(line, /\*ways\{ ~kept\[berry_toss_4 flour_time_1 furrow_held_2\] \}/);
+  assert.match(line, /\*clothes\{ ~kept\[ruff_3_1_flour_bane strap_1_0\] \}/);
+  const read = readSave(line);
+  assert.deepEqual(read.unknown, []);
+  assert.match(sayRead(read), /3 things caught in a way, 2 garments lent/);
+  const other = memory({ [KEYS.record]: { runs: 1 } });
+  takeSave(other, read);
+  const record = JSON.parse(other.getItem(KEYS.record) || '{}');
+  assert.equal(gridOf(record.ways).made, 3);
+  assert.deepEqual(readWardrobe(record.clothes), clothes);
+  beginAgain(other, 'ways');
+  const left = JSON.parse(other.getItem(KEYS.record) || '{}');
+  assert.deepEqual([left.best, left.ways, left.clothes], [9, undefined, undefined]);
+  // A line somebody has written in by hand is read for what it can be, and says what it cannot.
+  const odd = readSave('^save{ *ways{ ~kept[berry_toss_2 nonsense] } *clothes{ ~kept[ruff_1_0_flour cape] } }');
+  assert.deepEqual(odd.record.ways, { 'berry:toss': 2 });
+  assert.equal(odd.unknown.length, 2);
+});

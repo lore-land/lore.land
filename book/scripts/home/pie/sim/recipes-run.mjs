@@ -6,7 +6,10 @@
  * catch into it, bakes and credits ingredients, and plays the jazz side: maneuvers, motif tension, a sung phrase and
  * the motif interpreter's tick. What it reads from the game comes in through deps: values by value, and what changes
  * or is made later (the run, the record, the colours, the setup drawer, the state) through getters or lazy calls.
+ *
+ * How a thing was caught (ways.mjs) goes into the bowl with it, and into the recipe the bowl becomes.
  */
+import { WAYS, chargesWith, nameWith } from './ways.mjs';
 
 /** @param {Record<string, any>} deps */
 export function initRecipesRun(deps) {
@@ -17,7 +20,7 @@ export function initRecipesRun(deps) {
     meanwhile, orderWords, paintSetup, panOf, phraseAfter, playBoardMotifCue, playTone, progress,
     react, RECIPE_LEDGER_THRESHOLD, recipeAvailableInChapter, recipeChapterEffectFor, RECIPES, resolveRecipeBake, richness, roomNow,
     rowY, say, SEQUENCES, setBoardHarmonicState, setting, sfx, showToast, SILL_GIFT,
-    spawnRing, TIMING, towardOf, tunedOn, unlockSaid, whole, WIDE
+    spawnRing, TIMING, towardOf, tunedOn, unlockSaid, ways, whole, WIDE
   } = deps;
 
   /* ─── Recipes involving tilt, rooms of ingredients, jazz maneuvers, and motif interpretation ─── */
@@ -74,18 +77,29 @@ export function initRecipesRun(deps) {
     if (!getRun() || !INGREDIENTS[item]) return;
     getRun().legCaught.push(item);
     getRun().bowlShownT = 1.8;
-    if (byMoments()) return;
+    // How it was caught (ways.mjs): paid for here, and kept with the bowl for the recipe it becomes.
+    const how = ways.caught(item);
+    // Its note, with Setup's Answers on (audio/answers.mjs): the last catch of a recipe leaves it to the recipe's tune.
+    const heard = (made = false) => { if (setting('answers') === 'full') sfx('bowl', { what: item, how, who: getRun().carrier.id, made }, getRun().x, getRun().y); };
+    if (byMoments()) {
+      getRun().lastHow = { how, t: getRun().t };
+      if (how.length) getRun().tags.push({ x: getRun().x, y: getRun().y - 112, t: 0, text: `${INGREDIENTS[item].mark} ${nameWith(INGREDIENTS[item].word, how).toUpperCase()}` });
+      heard();
+      return;
+    }
     guide('order');
     const was = getRun().bowl.length;
     const got = bowlAfter(getRun().bowl, item, recipeOpen);
     getRun().bowl = got.bowl;
+    const made = ways.bowled(how, got, got.made ? SEQUENCES[got.made].length : 0);
+    heard(Boolean(got.made));
     if (got.made) {
-      bakeRecipe(got.made, 3, `Made in order: ${orderWords(got.made)}.`, { exact: true });
+      bakeRecipe(got.made, 3, `Made in order: ${orderWords(got.made)}.`, { exact: true, how: made });
       return;
     }
     // Said on the road as a glance: what was caught, and what the bowl is on its way to now.
     const near = got.toward[0];
-    const word = INGREDIENTS[item].word.toUpperCase();
+    const word = nameWith(INGREDIENTS[item].word, how).toUpperCase();
     const text = near ? `${INGREDIENTS[item].mark} ${word} · ${RECIPES[near.id].short.toUpperCase()} ${near.have}/${SEQUENCES[near.id].length}` : `${INGREDIENTS[item].mark} ${word} · THE BOWL EMPTIES`;
     getRun().tags.push({ x: getRun().x, y: getRun().y - 112, t: 0, text });
     if (was && got.bowl.length <= was && !getRun().reducedSaid) {
@@ -93,16 +107,20 @@ export function initRecipesRun(deps) {
       say(`Out of order: the bowl keeps ${got.bowl.length ? marksOf(got.bowl) : 'nothing'}, what still begins a recipe.`);
     }
   }
-  function bakeRecipe(id, charges = 3, reason = '', { exact = false } = {}) {
+  function bakeRecipe(id, charges = 3, reason = '', { exact = false, how = null } = {}) {
     if (!getRun()) return false;
     const recipeChapter = tunedOn() ? getRun().chapter : 26;
     const baked = exact
       ? (recipeAvailableInChapter(id, recipeChapter) ? { id, charges } : null)
       : resolveRecipeBake({ id, prevId: recipeIdNow(), richness: richness(), charges, chapter: recipeChapter });
     if (!baked) return false;
-    getRun().recipe = { id: baked.id, charges: baked.charges, earnedAt: getRun().t };
+    // How it is made is how it flies: the ways of its catches, or, made by a moment, of the catch that moment came with.
+    const lately = getRun().lastHow && getRun().t - getRun().lastHow.t < 0.2 ? getRun().lastHow.how : [];
+    const made = how || (ways.on() ? lately : []);
+    getRun().recipe = { id: baked.id, charges: chargesWith(baked.charges, made), earnedAt: getRun().t, ways: made };
     (getRun().recipesMade ||= []).push(baked.id);
     const info = RECIPES[baked.id];
+    if (made.length > (getRun().bestPie?.ways.length || 0)) getRun().bestPie = { id: baked.id, ways: made, name: nameWith(info.short.toLowerCase(), made) };
     const discovery = keepRecipeDiscovery(baked.id, getRun().chapter);
     if (discovery.newlyDiscovered) {
       getRun().tags.push({ x: getRun().x, y: getRun().y - 126, t: 0, text: `RECIPE KEPT · ${discovery.count}/${RECIPE_LEDGER_THRESHOLD}` });
@@ -120,10 +138,11 @@ export function initRecipesRun(deps) {
       getRun().wobble = Math.max(0, getRun().wobble - (chapterEffect.wobble || 0));
       getRun().tags.push({ x: getRun().x, y: getRun().y - 92, t: 0, text: 'CHAPTER RECIPE · EXTRA GIFT' });
     }
-    getRun().tags.push({ x: getRun().x, y: getRun().y - 108, t: 0, text: `RECIPE · ${info.short.toUpperCase()}` });
+    getRun().tags.push({ x: getRun().x, y: getRun().y - 108, t: 0, text: `RECIPE · ${nameWith(info.short, made).toUpperCase()}` });
     spawnRing(getRun().x, getRun().y - 20, 32, getColors().gold, 0.5);
-    if (getRecord().sound) playTone('recipe', baked.id, panOf(getRun().x), 0);
-    if (reason || newChapterEffect) say(`${info.name}: ${[reason, newChapterEffect && chapterEffect?.says].filter(Boolean).join(' ')}`);
+    if (getRecord().sound) playTone('recipe', { id: baked.id, how: made, order: exact ? SEQUENCES[baked.id] : [], who: getRun().carrier.id }, panOf(getRun().x), 0);
+    const flies = made.map((w) => `${WAYS[w].word}, it ${WAYS[w].does}`).join('; ');
+    if (reason || newChapterEffect || flies) say(`${info.name}: ${[reason, flies && `${flies.charAt(0).toUpperCase()}${flies.slice(1)}.`, newChapterEffect && chapterEffect?.says].filter(Boolean).join(' ')}`);
     if (discovery.newlyDiscovered && getSetupOut() && !getSetupOut().hidden) paintSetup();
     return true;
   }

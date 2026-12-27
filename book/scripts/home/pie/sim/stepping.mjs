@@ -15,7 +15,7 @@ export function initStepping(deps) {
     JUMP_DUR, LANES, laneX, lean, LOW, maneuver, meanwhile, noteSpark,
     panOf, patternStep, playBoardMotifCue, rand, recipeHandlingFor, recipeIdNow, reduced, resolveMotifTension,
     richness, ROWS, say, setBoardPosition, sfx, SLIPS, spawnRing, spill,
-    start, stepAtEdge, whole, WIDE
+    start, steadyPie, stepAtEdge, tipPie, whole, WIDE
   } = deps;
 
   /* ─── Stepping: across the scene, a lane at a time ─── */
@@ -46,7 +46,7 @@ export function initStepping(deps) {
     const slid = getRun().slideT > 0 && clamp(getRun().lane + dir * 2, 0, LANES - 1) !== clamp(getRun().lane + dir, 0, LANES - 1);
     const next = clamp(getRun().lane + dir * (slid ? 2 : 1), 0, LANES - 1);
     if (next === getRun().lane) {
-      getRun().wobble = Math.min(1, getRun().wobble + 0.08); // bumping the edge of the lane jostles it a little
+      tipPie(0.08, 'bump', { cap: 1 }); // bumping the edge of the lane jostles it a little
       getRun().tiltDir = clamp(getRun().tiltDir + dir * 0.45, -1, 1);
       setBoardPosition({ lane: getRun().lane, row: getRun().row, lanes: LANES, rows: ROWS });
       sfx('bump', dir);
@@ -90,7 +90,7 @@ export function initStepping(deps) {
     if (plan.dir === dir) {
       const steep = getRun().wobble;
       const jazzCatchBonus = swung.swung ? 0.05 : 0;
-      getRun().wobble = Math.max(0, getRun().wobble - (plan.relief + jazzCatchBonus));
+      steadyPie(plan.relief + jazzCatchBonus, 'catch');
       getRun().tiltDir *= 0.25;
       getRun().steadied = Math.max(getRun().steadied, swung.swung ? 0.95 : 0.75);
       getRun().tags.push({ x: laneX(next), y: getRun().y - 84, t: 0, text: (plan.quick ? 'QUICK' : swung.swung ? 'SWUNG' : 'CATCH') + ' −' + Math.round((plan.relief + jazzCatchBonus) * 100) + '%' });
@@ -135,7 +135,7 @@ export function initStepping(deps) {
     if (waiting) return;
     const next = clamp(getRun().row + dir, 0, ROWS - 1);
     if (next === getRun().row) {
-      getRun().wobble = Math.min(1, getRun().wobble + 0.06);
+      tipPie(0.06, 'bump', { cap: 1 });
       setBoardPosition({ lane: getRun().lane, row: getRun().row, lanes: LANES, rows: ROWS });
       sfx('bump', dir);
       playBoardMotifCue({ action: 'maneuver', kind: 'bump', pan: panOf(getRun().x), lane: getRun().lane, row: getRun().row, dir });
@@ -204,7 +204,7 @@ export function initStepping(deps) {
     getRun().highHop = getRun().hopChain >= 2;
     if (getRun().hopChain) impact('hop', getRun().x, getRun().y - 74, { scale: 0.45 + getRun().hopChain * 0.25, word: getRun().highHop ? 'HIGH HOP!' : 'HOP HOP!' });
     if (!reduced?.matches) for (let i = 0; i < 6; i += 1) getRun().puffs.push({ x: getRun().x + rand(-10, 10), y: getRun().y + 14, vx: rand(-50, 50), vy: rand(-30, -5), t: 0.3 });
-    getRun().wobble = Math.min(1.2, getRun().wobble + (grazing ? 0.01 : 0.025));
+    tipPie(grazing ? 0.01 : 0.025, 'leap');
     sfx('hop', getRun().hopChain);
     spawnRing(getRun().x, getRun().y + 12, 22, getColors().ink, 0.45);
     if (!getRun().jumpSaid) {
@@ -218,24 +218,25 @@ export function initStepping(deps) {
     const hurried = getRun().t - getRun().lastStep < 0.28;
     getRun().lastStep = getRun().t;
     const taxed = (getRun().bane?.id === 'tax' ? 1.8 + getRun().dust * 0.6 : 1) * (whole() ? 1 : 1.35);
-    getRun().wobble = Math.min(1.2, getRun().wobble + (hurried ? getRun().carrier.hurried * (getPractice()?.perks().rushFactor ?? 1) : getRun().carrier.wobble) * taxed * k * (getRun().fed > 0 ? 0.6 : 1) * challenge().jostle);
+    const amount = (hurried ? getRun().carrier.hurried * (getPractice()?.perks().rushFactor ?? 1) : getRun().carrier.wobble) * taxed * k * (getRun().fed > 0 ? 0.6 : 1) * challenge().jostle;
+    tipPie(amount, hurried ? 'hurry' : getRun().bane?.id === 'tax' ? 'tax' : 'step');
     if (getRun().bane?.id === 'tax') getRun().tags.push({ x: getRun().x, y: getRun().y - 76, t: 0, text: 'TAX' });
   }
 
-  /* An involuntary step: Mr. BaneWAP's rented wind. */
-  const shove = (dir) => {
+  /* An involuntary step: Mr. BaneWAP's rented wind, or a spool underfoot. */
+  const shove = (dir, cause = 'gust') => {
     getRun().stillT = 0;
     getRun().tiltDir = clamp(getRun().tiltDir + dir * 0.65, -1, 1);
     const next = clamp(getRun().lane + dir, 0, LANES - 1);
     if (next === getRun().lane) {
-      getRun().wobble = Math.min(1.2, getRun().wobble + 0.12);
+      tipPie(0.12, cause);
       return;
     }
     getRun().from = getRun().x;
     getRun().lane = next;
     getRun().moveT = 0;
     getRun().dir = dir;
-    getRun().wobble = Math.min(1.2, getRun().wobble + 0.1);
+    tipPie(0.1, cause);
   };
 
   return { airborne, climb, flushSteps, hopTiming, hopPhase, inHang, jump, jumpLift, shove, step };

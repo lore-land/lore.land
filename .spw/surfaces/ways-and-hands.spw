@@ -1,0 +1,91 @@
+# Ways and hands — how a pie is caught, tipped, handed on, dressed and heard
+# Built, 2026-12-25. Every name and sentence it put in the game is proposed wording, for the maker to change.
+#>lore_land_surfaces_ways_and_hands
+#:surface #!description
+#:operation #!prime
+#:fixity #!experimental
+#:layer #!semantics
+
+~<rationale>{
+  "Ten things to learn, and a great many pies. Five things go in the bowl and there are five ways to catch one; how a pie is made is how it flies, who tips it is said by name, and whoever has it can hand it on. Each rule is one table that play, drawing, sound and the ledger all read, so what is learned in one place is true in the others"
+}
+
+^"rule"{
+  one_line_each: "a thing on the road is described once: what it is made of, how it stands, what it puts in the bowl, and what it lends"
+  no_numbers: "nothing new is counted on screen while carrying. There is something to hold in mind, two things at most, and an order to them"
+  never_worse: "a pie handed on is never the worse for it, a slice in the wrong way is still eaten, and a square already stamped is still worth catching"
+  one_table: ~"../../book/scripts/home/pie/sim/elements.mjs"
+}
+
+^"five_and_five"{
+  things: "flour, a boneberry, something warm, a boonberry, a baneberry pinch"
+  ways: "held, tossed, turned, slow, in time"
+  lent_by: "a hop over something low lends a toss. An arrow, a vane or a slide on frost lends a turn. A slow beaver lends its slowness. A hop at its very top is in time. A pie held still and level is held"
+  two_hands: "a way stays in the hands a few seconds, and there are two hands. It goes with the next thing caught or the next slice thrown"
+  how_it_flies: "a tossed pie leaves high, a turned one bends toward a face, a slow one is bigger and lasts, one made in time is ready again sooner, a held one flies truer"
+  variety: "the same pairing pays less each time in a carry, so a different one is worth more than a habit"
+  the_grid: "a square is stamped for good the first time a thing is caught in a way. A whole row makes that thing worth a quarter more, and a whole column keeps that way in the hands half as long again"
+  built: ~"../../book/scripts/home/pie/sim/ways.mjs"
+}
+
+^"the_road_goes_together"{
+  before: "measured on thirty seeded carries of every chapter: of the things that help another thing, one in seven had its partner in reach, and nothing low had anything worth hopping for behind it"
+  now: "the amounts are as they were. The order and the place are chosen, so a good more often follows on from what is in the bowl, and a fruit is often laid just past something low"
+  the_grate: "a warm grate, for the chapters with no furrows. It is from the book: cinnamon steam out of a bakehouse cellar grate in Chapter 19, and a wet ring the exact diameter of a ten-inch pie tin in Chapter 21"
+  the_furrow: "keeps its older drawing, a low trough with five torches in a row. A new one was tried on 2026-12-26 and the maker prefers the old"
+  built: ~"../../book/scripts/home/pie/sim/arrange.mjs"
+}
+
+^"why_it_tips"{
+  seven_families: "steps, hurried steps, throws on the move, heavy landings, slips underfoot, knocks, and Mr. BaneWAP's meddling"
+  seen: "a dish hangs under the pie with a berry in it. Each tip sends the berry up the side, a word says what did it, and footprints lie in the lane to step into. Whoever has a face looks at the berry. The figure in plain lines has two dots, and they never move"
+  heard: "the berry ticks as it rolls, and the music leans with the pie and closes in near the edge"
+  told: "a carry ends by saying what tipped it most that could be helped, and what to try"
+  built: ~"../../book/scripts/home/pie/sim/tilt.mjs"
+}
+
+^"hand_to_hand"{
+  premise: "two people, one plate, and a moment when both of them have it. The pie does not leave its place, so whoever is playing never loses it"
+  waiting: "with the hat set to You choose, two people wait as a chapter or a room opens. Step into a lane and the pie is theirs. Walk by, and nothing is lost"
+  clean: "handed over level, it settles altogether. Handed over tipping, it is caught between them and is half as tipped as it was"
+  built: ~"../../book/scripts/home/pie/sim/handoff.mjs"
+}
+
+^"what_is_lent"{
+  premise: "whoever hands the pie on lends what they are wearing, and each garment is cut for one way a pie gets tipped"
+  six: "the porter's strap for knocks, the clerk's waistcoat for hurried steps, the Genie's collar for throws on the move, the clown's ruff for landings, the washer-up's apron for slips, a length of parcel ribbon for the edge itself"
+  the_figure: "one circle, one rectangle, four lines, two dots, always ink. They are lent a thing like anyone, and it is folded over an arm. Nothing is ever drawn on them, and they pass on what they were lent, having nothing of their own"
+  home: "when a garment comes back to whoever it belongs to it is home, and it has a mark on it from the road"
+  not_these: "no shoes, and no gloves"
+  built: ~"../../book/scripts/home/pie/sim/clothes.mjs"
+}
+
+^"what_answers"{
+  what: "is a note: each of the five things has its own step of a five-note scale, so a recipe made in order is a tune"
+  how: "is an ornament: held it rings on, tossed it goes up the octave, turned it is turned, slow it takes its time, in time it is said again on the pulse"
+  who: "is an instrument: whoever has the pie plays it, and when it is handed on both play the one note they both hold"
+  struck: "a knock sounds of what was struck, and a mime is a hush"
+  kept: "a returning player hears what they always heard until they ask for this. It is in Setup under Music and rhythm, Answers"
+  heard_by: "nobody yet. The levels were measured and the notes were checked against the scale; no one has listened"
+  audition: ~"../../tools/audio_synthesis/pie-sound-audition.html"
+  built: ~"../../book/scripts/home/pie/audio/answers.mjs"
+}
+
+^"one_light"{
+  materials: "a thing says what it is made of, and its five tones, its shine and its outline come from that. One light, from the upper left, on all of them. What flies off a thing when it is struck is the same stuff"
+  the_place_by_the_road: "the place a Thursday sets was one rounded box, a round window on the left and a panel on the right with steam over it, and read as a microwave oven. It is a cloth lying corner-on, a plate, and a cup with its handle out. The empty seat at the long table is the same drawing, fainter"
+  the_antique: "an antique wonder stands under a glass bell. Its frame was a pale gold-edged box with a dial in it"
+  built: ~"../../book/scripts/home/pie/render/materials.mjs"
+}
+
+^"who_gets_it"{
+  newcomers: "somebody carrying for the first time meets all of this, a piece at a time"
+  regulars: "somebody who has carried before keeps the road, the gauge, the hand-over, the clothes and the sound they had. Each is one row in Setup. The redrawn shapes are for everybody"
+}
+
+?open[
+  "Are these the right five ways, and the right words for them"
+  "Is each garment right for the person it belongs to, and is there one that should be somebody else's"
+  "Should a pie ever be handed to somebody who is not in the company under the hat"
+  "Does the sound want to stay on for newcomers once somebody has listened to it"
+]

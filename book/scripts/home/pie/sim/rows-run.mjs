@@ -6,17 +6,23 @@
  * the garden, practice and the mimes allow, with a ditch at most once in DITCH_EVERY rows and always a way through);
  * hits() says whether a thing has reached the carrier. What it reads from the game comes in through deps: values by
  * value, and what changes or is made later (the run, the record, practice, the garden, the tuning) through getters.
+ *
+ * With Setup's Laying set to "Arranged" the goods come in an order that goes together and where a hop or an arrow
+ * leads to them (arrange.mjs); how many come is the supply's either way.
  */
+import { GRATE, orderGoods, placeOnLine, placeOver } from './arrange.mjs';
+import { lendsBy } from './elements.mjs';
+import { askFor } from './ways.mjs';
 
 /** @param {Record<string, any>} deps */
 export function initRowsRun(deps) {
   const {
-    allowed, anthillsOn, challenge, CHAPTER_SCENE, clamp, drillWeight, formerLife, getGarden, getFolios = () => null, getParcels = () => null,
+    allowed, anthillsOn, challenge, CHAPTER_SCENE, clamp, drillWeight, formerLife, getGarden, getFolios = () => null, getHandover = () => null, getParcels = () => null,
     getPractice, getRecord, getRun, getTUNE, gossipFrom, guide, inKind, LANE_W,
     laneFor, LANES, laneX, legTension, loafLift, markWonder, mimeGrudge, mimeInstead,
     mimesOn, passing, pick, progress, rand, recipeAvailableInChapter, roomThing, ROWS,
     rowY, scene, setting, tasteFor, tropeById, tunedLeg, tunedOn, visitChance,
-    W, WIDE
+    W, WIDE, LOW = new Set(), bowlWants = () => []
   } = deps;
 
   /* ─── Things in the lanes: they come in rows, and every row leaves a way through ─── */
@@ -62,6 +68,8 @@ export function initRowsRun(deps) {
       case 'pane': thing.w = 34; thing.h = 30; break;
       case 'frost': thing.w = 50; thing.h = 20; thing.fatal = false; break;
       case 'furrow': thing.w = 56; thing.h = 16; thing.fatal = false; break;
+      case 'grate': thing.w = 48; thing.h = 16; thing.fatal = false; break;   // warm underfoot, where there is no field
+      case 'relief': thing.w = 26; thing.h = 34; thing.fatal = false; break;   // someone waiting to take the pie on (handoff.mjs)
       // The land's own: they wait a moment, higher up the lanes, then go about their business.
       case 'wonder': thing.w = 28; thing.h = 28; thing.fatal = false; thing.hover = rowY(pick([1, 2, 2, 3, 3])) - 18; thing.stay = 2.8; break;
       case 'egg': thing.w = 26; thing.h = 30; thing.fatal = false; thing.hover = rowY(ROWS - 1) - 18; thing.stay = 2.2; break;
@@ -122,9 +130,15 @@ export function initRowsRun(deps) {
     }
     // A mime at the folio press takes a row to itself (folios-run.mjs): the way through is beside it.
     if (getFolios()?.takesRow({ at: progress(), calm, makeThing, safe: getRun().safe })) { getRun().tally.mawSeen = true; getRun().rows += 1; return; }
+    // Two people waiting to take the pie have a row to themselves too (pass-run.mjs).
+    if (getHandover()?.takesRow()) { getRun().rows += 1; return; }
     const most = getRun().rows < 4 ? 1 : d < 0.3 ? 1 : d < 0.65 ? 2 : road.most;
     const count = calm ? 0 : 1 + Math.floor(Math.random() * most);
-    const open = lanes.filter((lane) => lane !== getRun().safe).sort(() => Math.random() - 0.5);
+    // Arranged, a fruit laid beyond something low in the last row has its lane left clear, so the hop to it can land.
+    const arranged = setting('laid') === 'arranged';
+    const landing = arranged ? getRun().landing ?? -1 : -1;
+    getRun().landing = -1;
+    const open = lanes.filter((lane) => lane !== getRun().safe && lane !== landing).sort(() => Math.random() - 0.5);
     const blocked = new Set();
     for (const lane of open) {
       if (blocked.size >= count) break;
@@ -185,6 +199,20 @@ export function initRowsRun(deps) {
       goodsTaken.add(lane);
       return lane;
     };
+    /** Someone with an appetite, in a lane. */
+    const hungry = (lane, y) => {
+      const clown = makeThing('clown', lane);
+      clown.y = y;
+      // An appetite: one slice, or seconds, more often further into the book.
+      clown.want = Math.random() < 0.18 + d * 0.45 ? (Math.random() < d * 0.4 ? 3 : 2) : 1;
+      // And, with tastes (Setup › The company), what kind: only a kind that can be baked in this chapter.
+      if (setting('tastes') === 'own') { clown.taste = tasteFor(Math.random, (id) => !tunedOn() || recipeAvailableInChapter(id, getRun().chapter)); guide('taste'); }
+      // Now and then a way as well (ways.mjs): only one the road lends here.
+      const lent = (way) => way === 'slow' ? allowed('beaver') : way !== 'turn' || allowed('arrow') || [...kinds, ...low].some((k) => lendsBy(k, 'slice') === 'turn' || lendsBy(k, 'step') === 'turn');
+      const ask = setting('caught') === 'ways' ? askFor(Math.random, lent) : '';
+      if (ask) { clown.ask = ask; guide('ask'); }
+      getRun().things.push(clown);
+    };
     const low = (s.low || ['puddle']).filter(allowed);
     if (low.length && Math.random() < 0.14 + d * 0.12 + (s.low ? 0.12 : 0)) getRun().things.push(makeThing(pick(low), pick(free)));
     // Pollen, now and then (garden-run.mjs), with the garden on or a garden drill.
@@ -215,22 +243,33 @@ export function initRowsRun(deps) {
       egg.y -= 70;
       getRun().things.push(egg);
     }
-    // Piles of flour: a little crust underfoot, and a ramp for a thrown slice.
-    // The neighbour's bread is in the land's flour once she knows you (pie/sim/neighbour.mjs).
-    const pileLane = getRun().supply.due('pile', (0.16 + d * 0.06) * inKind('bone') * follows('pile') * loafLift(getRecord().neighbourly)) ? goodLane('pile') : null;
-    if (pileLane != null) {
-      const pile = makeThing('pile', pileLane);
-      pile.y -= 20;
-      getRun().things.push(pile);
-    }
-    // Baneberries: what Mr. BaneWAP is made of. Thicker on the ground while he is about, and where mimes are.
+    /* The goods, each as often as its chance says (supply.mjs), 0 where it cannot come.
+     * Piles of flour: a little crust underfoot, and a ramp for a thrown slice; the neighbour's bread is in the land's
+     * flour once she knows you (pie/sim/neighbour.mjs). Baneberries: what Mr. BaneWAP is made of, thicker on the
+     * ground while he is about, and where mimes are. Boonberries, the filling: more often when the filling runs low.
+     * Boneberries, savoury: rare in most places, common in Bone.land, where they were first grown. Something warm: a
+     * grate, only on an arranged road and only where the place has no furrows of its own. */
     const mimesAbout = getRun().things.some((other) => !other.wapped && (other.kind === 'mime' || other.kind === 'march'));
-    const baneLane = allowed('baneberry') && getRun().supply.due('baneberry', (0.05 + (getRun().bane ? 0.16 : 0) + (mimesAbout ? 0.14 : 0) + (getRun().baneScent > 0 ? 0.1 : 0)) * inKind('bane') * follows('baneberry')) ? goodLane('baneberry') : null;
-    if (baneLane != null) {
-      const bane = makeThing('baneberry', baneLane);
-      bane.y -= 50;
-      getRun().things.push(bane);
-    }
+    const chances = {
+      pile: (0.16 + d * 0.06) * inKind('bone') * follows('pile') * loafLift(getRecord().neighbourly),
+      baneberry: allowed('baneberry') ? (0.05 + (getRun().bane ? 0.16 : 0) + (mimesAbout ? 0.14 : 0) + (getRun().baneScent > 0 ? 0.1 : 0)) * inKind('bane') * follows('baneberry') : 0,
+      berry: (getRun().filling < 0.3 ? 0.34 : 0.2) * inKind('boon') * follows('berry'),
+      boneberry: allowed('boneberry') ? (getRun().chapter === 10 ? 0.16 : 0.05) + (getRun().aura < 0.3 && getRun().filling < 0.3 ? 0.08 : 0) : 0,
+      warm: arranged && !calm && !(s.low || []).includes('furrow') ? GRATE * follows('furrow') : 0
+    };
+    const due = Object.keys(chances).filter((good) => getRun().supply.due(good, chances[good]));
+    const laid = arranged ? orderGoods(due, { wants: bowlWants(), here: Object.keys(chances).filter((good) => chances[good] > 0), supply: getRun().supply, rand: Math.random }) : due;
+    const lows = arranged ? getRun().things.filter((t) => t.y === -44 && LOW.has(t.kind) && !WIDE.has(t.kind) && blocked.has(t.lane)) : [];
+    const RISE = { pile: 20, baneberry: 50, berry: 60, boneberry: 70, warm: 40 };
+    laid.forEach((good) => {
+      const over = good === 'berry' || good === 'boneberry' ? placeOver(lows.map((t) => t.lane), getRun().safe, getRun().speed || 150, Math.random) : null;
+      const lane = over ? over.lane : goodLane(good);
+      if (lane == null) return;
+      const thing = makeThing(good === 'warm' ? 'grate' : good, lane);
+      thing.y -= over ? over.beyond : RISE[good];
+      if (over) { thing.over = true; getRun().landing = lane; }
+      getRun().things.push(thing);
+    });
     // The torch-ants (pie-ants.mjs, the anthills trial): a hill by the road in the field and the lanes; now and then a
     // line of them rolling a boonberry home to it, or carrying a crumb and a scrap of the book to the crows.
     if (anthillsOn()) {
@@ -279,26 +318,18 @@ export function initRowsRun(deps) {
       beaver.y -= 40;
       getRun().things.push(beaver);
     }
-    // Boonberries, the filling: more often when the filling runs low.
-    const berryLane = getRun().supply.due('berry', (getRun().filling < 0.3 ? 0.34 : 0.2) * inKind('boon') * follows('berry')) ? goodLane('berry') : null;
-    if (berryLane != null) {
-      const berry = makeThing('berry', berryLane);
-      berry.y -= 60;
-      getRun().things.push(berry);
-    }
-    // Boneberries, savoury: rare in most places, common in Bone.land, where they were first grown.
-    const boneLane = allowed('boneberry') && getRun().supply.due('boneberry', (getRun().chapter === 10 ? 0.16 : 0.05) + (getRun().aura < 0.3 && getRun().filling < 0.3 ? 0.08 : 0)) ? goodLane('boneberry') : null;
-    if (boneLane != null) {
-      const bone = makeThing('boneberry', boneLane);
-      bone.y -= 70;
-      getRun().things.push(bone);
-    }
     // The land points: arrows on the track and vanes by the lanes (from Four, where the weathercocks
     // vote), and now and then a horn that starts a game.
     if (allowed('arrow') && Math.random() < (getRun().mini?.id === 'alley' ? 0.85 : 0.06)) {
       const arrow = makeThing('arrow', spareLane());
       arrow.y -= 30;
       getRun().things.push(arrow);
+      // Arranged, an arrow often has someone hungry up the lanes on the side it points.
+      const line = arranged && allowed('clown') && !getRun().mini ? placeOnLine(arrow, LANES, Math.random) : null;
+      if (line && getRun().supply.lend('clown')) {
+        arrow.angle = line.angle;
+        hungry(line.lane, arrow.y - line.beyond);
+      }
     }
     if (allowed('vane') && !getRun().mini && Math.random() < 0.035) {
       const vane = makeThing('vane', pick([0, LANES - 1]));
@@ -311,15 +342,12 @@ export function initRowsRun(deps) {
       getRun().things.push(horn);
     }
     const clowns = (getRun().boon ? 0.62 : 0.14) * (s.id === 'plaza' ? 1.4 : 1) * challenge().clowns * follows('clown');
-    if (allowed('clown') && Math.random() < clowns) {
-      const lane = pick(free);
-      const clown = makeThing('clown', lane);
-      clown.y -= 30;
-      // An appetite: one slice, or seconds, more often further into the book.
-      clown.want = Math.random() < 0.18 + d * 0.45 ? (Math.random() < d * 0.4 ? 3 : 2) : 1;
-      // And, with tastes (Setup › The company), what kind: only a kind that can be baked in this chapter.
-      if (setting('tastes') === 'own') { clown.taste = tasteFor(Math.random, (id) => !tunedOn() || recipeAvailableInChapter(id, getRun().chapter)); guide('taste'); }
-      getRun().things.push(clown);
+    if (allowed('clown') && (arranged ? getRun().supply.due('clown', clowns) : Math.random() < clowns)) {
+      // Arranged, a clown is often a lane over and up the lanes from something that bends a slice toward it.
+      const turner = arranged ? getRun().things.find((t) => t.y === -44 && (t.kind === 'post' || t.kind === 'pane')) : null;
+      const beside = turner ? free.filter((lane) => Math.abs(lane - turner.lane) === 1) : [];
+      if (beside.length && Math.random() < 0.6) hungry(pick(beside), -44 - 130);
+      else hungry(pick(free), -44 - 30);
     }
     // The neighbour, once she knows you, is by the road in other chapters too: a friend who steps aside, leaving a
     // heel of her loaf in the next lane.

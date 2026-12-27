@@ -237,6 +237,21 @@ export function computeCarrierPose({
 }
 
 /**
+ * Where a carrier looks, as an offset for both eyes: up the road when the pie is level, and at the berry when it is
+ * not, further over and further down as the pie goes. It is the state of the pie and not a flourish, so it holds with
+ * reduced motion. Canon: the figure in plain lines has two dots, and they never move.
+ *
+ * @param {{ carrierId?: string, rolled?: number, wobble?: number }} [input] rolled: where the berry is, -1 to 1
+ * @returns {{ x: number, y: number }}
+ */
+export function gazeOf({ carrierId = 'figure', rolled = 0, wobble = 0 } = {}) {
+  const wob = Math.max(0, Math.min(1, Number(wobble) || 0));
+  if (carrierId === 'figure' || wob < 0.1) return { x: 0, y: 0 };
+  const side = Math.max(-1, Math.min(1, Number(rolled) || 0));
+  return { x: Number((side * 1.7).toFixed(2)), y: Number((0.4 + wob * 0.9).toFixed(2)) };
+}
+
+/**
  * Palette-aware offscreen stamp cache (`OffscreenCanvas` with HTMLCanvasElement
  * fallback and LRU eviction) so complex static stamps (medallions, backdrops,
  * crests) can be rendered once per `(key, paletteKey, dpr)` and blitted fast.

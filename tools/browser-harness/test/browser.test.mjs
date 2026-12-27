@@ -51,11 +51,28 @@ test('problems are collected, from the first request on', { skip }, async () => 
   });
 });
 
+test('a closed page is gone, and the one still open is untouched', { skip }, async () => {
+  await withHarness({ root }, async (harness) => {
+    const stays = await harness.open('/');
+    const goes = await harness.open('/?goes');
+    const urls = async () => (await stays.send('Target.getTargets')).targetInfos.filter((/** @type {any} */ t) => t.type === 'page').map((/** @type {any} */ t) => t.url);
+    assert.ok((await urls()).some((/** @type {string} */ url) => url.endsWith('/?goes')));
+    await goes.close();
+    for (let tries = 0; tries < 20 && (await urls()).some((/** @type {string} */ url) => url.endsWith('/?goes')); tries += 1) await new Promise((resolve) => { setTimeout(resolve, 50); });
+    assert.ok(!(await urls()).some((/** @type {string} */ url) => url.endsWith('/?goes')), 'the tab stayed open');
+    assert.equal(await stays.ev('window.ready'), true);
+    await stays.close();
+  });
+});
+
 test('ev rejects when the page throws; waitFor rejects on timeout', { skip }, async () => {
   await withHarness({ root }, async (harness) => {
     const page = await harness.open('/');
     await assert.rejects(page.ev('nope.nope'), (error) => error instanceof HarnessError && error.code === 'PAGE_THROW');
-    await assert.rejects(page.waitFor('false', { timeoutMs: 200 }), (error) => error instanceof HarnessError && error.code === 'TIMEOUT');
+    await assert.rejects(page.waitFor('false', { timeoutMs: 200 }), (error) => error instanceof HarnessError && error.code === 'TIMEOUT' && !/hidden/.test(error.message));
+    const front = await harness.open('/');
+    await assert.rejects(page.waitFor('false', { timeoutMs: 200 }), (error) => error instanceof HarnessError && /the tab was hidden/.test(error.message));
+    await front.close();
     page.close();
   });
 });

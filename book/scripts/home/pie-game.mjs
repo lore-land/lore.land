@@ -181,18 +181,18 @@ import { carryFor, keepCarry, mimesHold, readCarries, carriesSummary, chapterLis
 import { collectWonder, KIND_SIGIL } from '../modules/almanac.mjs?v=2026_12_25.A';
 import { SIGHTINGS, readSightings, recordSighting } from '../modules/sightings.mjs?v=2026_11_05.B';
 import { TOTAL_CHAPTERS } from '../modules/book-extent.mjs';
-import { CARDS, CARD_TYPES } from './pie-cards.mjs?v=2026_12_04.F';
-import { turnCard as shelveCard, cardsTurned } from '../modules/collection.mjs?v=2026_12_25.A';
+import { CARDS, CARD_TYPES } from './pie-cards.mjs?v=2026_12_26.A';
+import { turnCard as shelveCard, cardsTurned } from '../modules/collection.mjs?v=2026_12_26.A';
 import { POWER_SPELLS, WORDS, powersInPlay, takePowersFromAddress, readSpells, describePower, visitSpells, setVisitSpells, powersLink, carryProvenance } from './pie-powers.mjs?v=2026_11_09.F';
 import { loadRules, readRules, writePower, loadParser, RULES_URL } from './pie-spw.mjs?v=2026_12_25.A';
 import { onSurface } from '../modules/spw-live.mjs?v=2026_12_03.A';
 import { CHARACTERS, characterOf, MODELS, REASONS, remembers, portraitSVG, hasMet, identitySpell as characterSpell } from '../modules/characters.mjs?v=2026_12_25.A';
 import { placeSVG, tropeEmblemSVG, PLACES, COLORS as PLACE_COLORS } from '../modules/panel-art.mjs?v=2026_12_25.A';
 import { renderSpell } from '../modules/spw-spell.mjs?v=2026_12_25.A';
-import { createShow, LEGEND } from './pie-show.mjs?v=2026_11_11.A';
-import { createHeights, clearance, HEIGHTS_DEFAULTS } from './pie-heights.mjs?v=2026_12_25.A';
-import { primeAudio, syncSoundtrack, uiSound, wapSound, playTone, setSoundPlace, setSoundMood, setSoundRoom, setSoundTilt, markBeat, rhythmHit, rhythmFound, chapterIncipit, chapterCadence, leitmotif, setMusicBed, landQuality, landPulse, approachCue, characterMotif, dimensionFanfare, characterTheme, mimeRest, curtainCall, setThemes, setSoundCarrier, setSoundConfig, setBoardHarmonicState, playBoardMotifCue, setBoardPosition } from './pie-sound.mjs?v=2026_12_25.A';
-import { shelfColor, chainSting, tropeMotif, cadenceVoice, foreshadowHear, setSoundScene, setAmbience, sceneMaterial, laneWarning, powerEnding, TEXTURES, setSoundTextures, setSoundFeel, feelSample, auditionChapterProgression } from './pie-sound.mjs?v=2026_12_25.A';
+import { createShow, LEGEND } from './pie-show.mjs?v=2026_12_26.A';
+import { createHeights, clearance, HEIGHTS_DEFAULTS } from './pie-heights.mjs?v=2026_12_26.A';
+import { primeAudio, syncSoundtrack, uiSound, wapSound, playTone, setSoundPlace, setSoundMood, setSoundRoom, setSoundTilt, markBeat, rhythmHit, rhythmFound, chapterIncipit, chapterCadence, leitmotif, setMusicBed, landQuality, landPulse, approachCue, characterMotif, dimensionFanfare, characterTheme, mimeRest, curtainCall, setThemes, setSoundCarrier, setSoundConfig, setBoardHarmonicState, playBoardMotifCue, setBoardPosition } from './pie-sound.mjs?v=2026_12_26.A';
+import { shelfColor, chainSting, tropeMotif, cadenceVoice, foreshadowHear, setSoundScene, setAmbience, sceneMaterial, laneWarning, powerEnding, TEXTURES, setSoundTextures, setSoundFeel, feelSample, auditionChapterProgression } from './pie-sound.mjs?v=2026_12_26.A';
 import { TUNING_DOMAINS, DOMAIN_ORDER, patternStep, loadAudioTropes, parseAudioTropes, TROPES_URL as AUDIO_TROPES_URL, parseTuningDomains, writeTuningDomains, effectiveDomain } from '../modules/pie-tuning.mjs';
 import { VALUE_DEFS, VALUE_IDS, newValueState, noteValueEvent, rankValues, valueBlessing, parallelReflection, recordChapterParallel, readChapterParallels } from '../modules/pie-values.mjs';
 import { BUILTIN_STYLES, parseCreatorStyle, formatCreatorStyle, allCreatorStyles, saveCreatorStyle, activeCreatorStyle, setActiveCreatorStyle, styleLineForProvenance } from '../modules/creator-styles.mjs';
@@ -204,7 +204,7 @@ import { loadMotifs, readMotifs, TROPES_URL as MOTIFS_URL } from './pie-tropes.m
 import { loadWay, readWay, asideNow, pairFor, takeWayFromAddress } from '../modules/way-through.mjs?v=2026_12_25.A';
 import { loadMechanics, open as unlockOpen, earn, standing, unlockWords, mechanics as unlockMechanics, UNLOCK_EVENT } from '../modules/unlocks.mjs?v=2026_12_03.A';
 import { planPanels, settlePlan, beatOf } from './pie-panels.mjs?v=2026_11_11.A';
-import { IDENTITY, frameFor, shapeOf, SETUP, SETUP_GROUPS, SETUP_CHAPTERS, HOLDS, suggestHold, holdMini, boardLine, readBoardLine, ALLOWED } from './pie-frame.mjs?v=2026_12_25.A';
+import { IDENTITY, frameFor, shapeOf, SETUP, SETUP_GROUPS, SETUP_CHAPTERS, HOLDS, suggestHold, holdMini, boardLine, readBoardLine, ALLOWED } from './pie-frame.mjs?v=2026_12_26.A';
 import { sceneVector, handleOf } from './pie/tune/scene.mjs';
 import { voicePlan, CARRIER_TUNES } from './pie/tune/personality.mjs';
 import { warmthMark, hushMark, hushToast, voiceMark } from './pie/story/eggs.mjs';
@@ -212,7 +212,7 @@ import { teachLine, handsLine, leanSentence, jokeOf, nudgeLine } from './pie/men
 import { thresholdBranch } from './pie/story/thresholds.mjs';
 import { formerLife, grudgeOf, marchWeight, mimeInstead, formerWords, BAKERY_FLOUR } from './pie-mimes.mjs?v=2026_11_11.A';
 import { vectorOf, deedsFrom, branchOdds, SCHEME_SIGNATURES, schemeChose, chainStart, chainStep, CHAINS, SHELVES } from '../modules/valence-shelves.mjs?v=2026_12_03.A';
-import { reasonFor } from './pie-reasons.mjs?v=2026_12_03.A';
+import { reasonFor } from './pie-reasons.mjs?v=2026_12_26.A';
 import { rememberLine, reread } from './pie/ui/reread.mjs';
 import { createPacer, foldedWords, narrate, captionSeconds } from './pie-pacing.mjs?v=2026_12_25.A';
 import { STAGES, revealStage, noteCrossing, tropeSignals, refrainsFor, loadRhymes } from '../modules/trope-reveal.mjs?v=2026_11_13.B';
@@ -228,13 +228,13 @@ import { initStoryLane } from './pie-story-lane.mjs?v=2026_12_25.A';
 import { initPieDraw } from './pie-draw.mjs?v=2026_12_25.A';
 import { initPieSetupUI } from './pie-setup-ui.mjs?v=2026_12_25.A';
 import { FINDS, HAGGLE_BEATS, readFind, deedOf, opens as findOpens, take as takeFind } from './pie-finds.mjs?v=2026_11_13.B';
-import { icon, iconForGlyph } from '../modules/icons.mjs?v=2026_12_04.B';
+import { icon, iconForGlyph } from '../modules/icons.mjs?v=2026_12_26.A';
 import { BIAS_EVENT, initBiasFromURL, loadRegisters, warmBiasParser, biased, setBias, readBias, activeBias, biasLayerNote, biasLink, writeBias } from '../modules/spw-bias.mjs?v=2026_12_25.A';
 import {
   BIT_COLORS, CAUSES, CARRIERS, CHAPTER_SCENE, DIMENSIONS_GAINED, EGG_ODDS, HIGH_CLEARS,
   HOP_HANG, hopCurve, INTRO, JUMP_DUR, KNOCKS, LOW, MEET, MINIS, SCENES, SCENE_WHIMSY_DEFAULTS, SCHEMES, SLIPS,
   WHIMSY_DEFAULTS, WIDE, Z, carrierById, carriersNow, carrierStats, drawCarrierLot, pad2,
-} from './pie-world.mjs?v=2026_12_25.A';
+} from './pie-world.mjs?v=2026_12_26.A';
 import {
   W, H, LANES, LANE_W, PLAYER_Y, COBBLE, PRESENCE_Y, ROWS, ROW_H, rowY,
   SLICE_COST, WASTE_COST, FLOUR_GIVES, BERRY_GIVES,
@@ -284,6 +284,16 @@ import { challengeOf } from './pie/sim/challenge.mjs';
 import { footingOf, laden } from './pie/sim/footing.mjs';
 import { GROUNDS, groundFor } from '../modules/grounds.mjs';
 import { gradeOf, phraseAfter, TIMING } from './pie/sim/timing.mjs';
+import { NOTICE, createTilt, heaviest } from './pie/sim/tilt.mjs';
+import { edgeWith, guardOf } from './pie/sim/clothes.mjs';
+import { PASS } from './pie/sim/handoff.mjs';
+import { ELEMENTS, elementOf, lendsBy } from './pie/sim/elements.mjs';
+import { materialOf } from './pie/render/materials.mjs';
+import { ASKED, WAYS, nameWith } from './pie/sim/ways.mjs';
+import { initWaysRun } from './pie/sim/ways-run.mjs';
+import { initPassRun } from './pie/sim/pass-run.mjs';
+import { wantsOf } from './pie/sim/arrange.mjs';
+import { drawDish, drawHands, drawSteps, rollBerry } from './pie/render/dish.mjs';
 import { drawSpecimenCard, SPECIMEN_HOLD } from './pie/render/specimen-card.mjs';
 import { HEART, catchPlan, heartAfter, heartDrift, edgeHolds, stepAtEdge } from './pie/sim/heart.mjs';
 import { drawEdge, drawEdgeShade } from './pie/render/edge.mjs';
@@ -1027,6 +1037,15 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     // leg's catches, for the question at its sill.
     bowl: [],
     legCaught: [],
+    // How things are caught (pie/sim/ways.mjs): what is in the hands, the bowl's own ways, and this carry's pairings.
+    hands: [],
+    bowlWays: [],
+    pairs: {},
+    // What has tipped the pie, by family (pie/sim/tilt.mjs); what was lent with it (pie/sim/clothes.mjs), and by whom.
+    tips: {},
+    tipped: null,
+    wear: '',
+    lately: [],
     baneScent: 0,
     furrowWarmth: false,
     townShares: 0,
@@ -1110,6 +1129,18 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
   const scene = () => SCENES.find((entry) => entry.id === run.sceneId) || SCENES[1];
   const poiseNeed = () => (run?.charm?.bracket === '{}' ? 0.52 : 0.65) * (practice?.perks().poiseNeed ?? 1);
   const poised = () => state === 'running' && Boolean(run && run.stillT >= poiseNeed() && run.wobble < 0.72 && run.hurtT <= 0);
+  /* Whether what is caught, tipped and struck answers in its own sound (pie/audio/answers.mjs, Setup › Sound › Answers). */
+  const answering = () => setting('answers') === 'full';
+  /* The tilt (pie/sim/tilt.mjs): everything that tips the pie says why, and what is worn eases one family of causes. */
+  const { tip: tipPie, steady: steadyPie } = createTilt({
+    getRun: () => run,
+    guard: (family) => guardOf(run?.wear || '', family),
+    onTip: (tip) => {
+      if (tip.family !== 'knock' && tip.to - tip.from >= NOTICE && answering()) sfx('tip', tip, run.x, run.y);
+      if (setting('tilts') === 'berry' && tip.to > 0.34) guide('tilt');
+    },
+    onSteady: (back) => { if (back.from - back.to >= 0.1 && answering()) sfx('steady', { ...back, dir: Math.sign(run.tiltDir || 0), who: run.carrier.id }, run.x, run.y); }
+  });
   // Each stroke noticed for the figure in plain lines steadies his hands; a kept {room} charm steadies any carrier.
   // The day a carry is (challenge.mjs): every dial of how hard it is, read in one place.
   // What the road is laid with here, and what it is like to walk on (footing.mjs), when that is felt.
@@ -1409,7 +1440,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     hill.bumped = true;
     sfx('anthill', 0, hill.x, hill.y);
     hill.liftAt = run.t;
-    run.wobble = Math.min(1.2, run.wobble + 0.12);
+    tipPie(0.12, 'anthill');
     const at = passing();
     const scrap = at ? gossipFrom(at.leg.paras, { from: at.i }) : null;
     run.gossiped = (run.gossiped || 0) + 1;
@@ -1748,6 +1779,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     if (key === roomShown) return;
     roomShown = key;
     if (run) run.roomAt = run.t;   // the beat: a room opens (the narrator and the prose come forward)
+    if (run && state === 'running') handover.atTheDoor();
     if (run && state === 'running' && (shelvesOn() || switchOn('sound-design'))) {
       run.shelfV = shelfVector();
       shelfColor(run.shelfV);   // the sound takes the shelves' colour (pie-sound.mjs; a no-op unless the lanes are scored)
@@ -1998,6 +2030,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     const latest = run.feed[run.feed.length - 1];
     if (latest && run.t - latest.t < 0.05 && !latest.placed) { latest.x = x; latest.y = y; latest.placed = true; }
     const w = whimsyFor(kind);
+    // What flies off a thing is what it is made of, in its own colours (pie/render/materials.mjs), unless a rule says otherwise.
+    const made = hurt && Object.hasOwn(ELEMENTS, kind) && !whimsyRules.sprites[kind]?.bits ? materialOf(elementOf(kind).made) : null;
     const drama = TUNE.drama * (w.drama ?? 1) * (sceneWhimsy().drama ?? 1) * scale * (run.carrier?.id === 'clown' ? 1.3 : 1);
     if (drama <= 0) return;
     const calm = reduced?.matches || record.view.zen;
@@ -2008,13 +2042,14 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     if (calm) return;
     run.punch = Math.max(run.punch || 0, Math.min(1, 0.32 * drama));
     if (drama >= 1.2) run.hitStop = Math.max(run.hitStop || 0, Math.min(0.12, 0.045 * drama));
-    const colorsOf = BIT_COLORS[w.bits];
+    const bits = made ? made.chip : w.bits;
+    const colorsOf = made ? (made.chip ? [made.light, made.body, made.shade] : null) : BIT_COLORS[bits];
     if (colorsOf) {
       const n = Math.round(Math.min(24, 7 * drama));
       for (let i = 0; i < n; i += 1) {
         const a = rand(-Math.PI, 0);
         const v = rand(80, 220) * Math.min(1.6, drama);
-        run.bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, t: 0, kind: w.bits, color: pick(colorsOf), rot: rand(0, 6), vr: rand(-12, 12) });
+        run.bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, t: 0, kind: bits, color: pick(colorsOf), rot: rand(0, 6), vr: rand(-12, 12) });
       }
       if (run.bits.length > 140) run.bits.splice(0, run.bits.length - 140);
     }
@@ -2156,8 +2191,23 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     laneX, legTension, loafLift, mimeGrudge, mimeInstead, mimesOn,
     pick, rand, recipeAvailableInChapter, roomThing, ROWS, rowY,
     scene, setting, tasteFor, tropeById, tunedLeg, tunedOn,
-    visitChance, W, WIDE, getGarden: () => garden, getParcels: () => parcels, getFolios: () => folios, getPractice: () => practice, getRecord: () => record,
+    visitChance, W, WIDE, LOW, bowlWants: () => (setting('recipes') === 'order' ? wantsOf(towardOf(run.bowl)) : []), getGarden: () => garden, getParcels: () => parcels, getFolios: () => folios, getHandover: () => handover, getPractice: () => practice, getRecord: () => record,
     getRun: () => run, getTUNE: () => TUNE, guide: (...args) => guide(...args), markWonder: (...args) => markWonder(...args), passing: (...args) => passing(...args), progress: (...args) => progress(...args)
+  });
+
+  /* ─── How a thing is caught (pie/sim/ways-run.mjs), and the pie changing hands (pie/sim/pass-run.mjs) ─── */
+  const fiveWays = initWaysRun({
+    // Held is still and level, which is more than poised: as level as a clean pass (handoff.mjs).
+    poised: () => poised() && run.wobble <= PASS.level,
+    say, setting, sfx, spawnRing, steadyPie, writeRecord,
+    getColors: () => colors, getRecord: () => record, getRun: () => run,
+    guide: (...args) => guide(...args), showToast: (...args) => showToast(...args)
+  });
+  const handover = initPassRun({
+    carriersNow, LANE_W, LANES, lean, makeThing, meanwhile, reduced, say, setting, sfx, spawnRing, writeRecord,
+    getColors: () => colors, getRecord: () => record, getRun: () => run,
+    guide: (...args) => guide(...args), showToast: (...args) => showToast(...args), turnCard: (...args) => turnCard(...args),
+    setCarrierHeard: (id) => setSoundCarrier(themesOn() ? id : '')
   });
 
   /* ─── Recipes involving tilt, rooms of ingredients, jazz maneuvers, and motif interpretation (pie/sim/recipes-run.mjs) ─── */
@@ -2168,7 +2218,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     orderWords, panOf, phraseAfter, playBoardMotifCue, playTone, react,
     RECIPE_LEDGER_THRESHOLD, recipeAvailableInChapter, recipeChapterEffectFor, RECIPES, resolveRecipeBake, roomNow,
     rowY, say, SEQUENCES, setBoardHarmonicState, setting, sfx,
-    SILL_GIFT, spawnRing, TIMING, towardOf, tunedOn, unlockSaid,
+    SILL_GIFT, spawnRing, TIMING, towardOf, tunedOn, unlockSaid, ways: fiveWays,
     WIDE, getColors: () => colors, getRecord: () => record, getRun: () => run, getSetupOut: () => setupOut, getState: () => state,
     guide: (...args) => guide(...args), laneAt: (...args) => laneAt(...args), paintSetup: (...args) => paintSetup(...args), progress: (...args) => progress(...args), richness: (...args) => richness(...args), showToast: (...args) => showToast(...args),
     whole: (...args) => whole(...args)
@@ -2181,7 +2231,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     LANES, laneX, lean, LOW, maneuver, meanwhile,
     noteSpark, panOf, patternStep, playBoardMotifCue, rand, recipeHandlingFor,
     recipeIdNow, reduced, resolveMotifTension, ROWS, say, setBoardPosition,
-    sfx, SLIPS, spawnRing, stepAtEdge, WIDE, getColors: () => colors,
+    sfx, SLIPS, spawnRing, steadyPie, stepAtEdge, tipPie, WIDE, getColors: () => colors,
     getPractice: () => practice, getRun: () => run, getState: () => state, getTUNE: () => TUNE, richness: (...args) => richness(...args), spill: (...args) => spill(...args),
     start: (...args) => start(...args), whole: (...args) => whole(...args)
   });
@@ -2240,6 +2290,13 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     });
     return best;
   };
+  /* How hard a slice bends toward the nearest face ahead of it: a blue note a little, a turned slice further and sooner. */
+  const bendTo = (shot, turned) => {
+    const [ahead, wide, pull] = turned ? [250, 92, 6.5] : [180, 62, 4.5];
+    const target = run.things.filter(aimable).filter((other) => other.y < shot.y - 14 && shot.y - other.y < ahead && Math.abs(other.x - shot.x) < wide)
+      .sort((a, b) => Math.hypot(a.x - shot.x, a.y - shot.y) - Math.hypot(b.x - shot.x, b.y - shot.y))[0];
+    return target ? clamp(target.x - shot.x, -40, 40) * pull : 0;
+  };
   /* Trace a prospective slice path, including wall banks, Bonk glass banks, bronze post curves, and flour ramps. */
   const traceTrajectory = (angle = run.aim.a) => {
     const from = throwFrom();
@@ -2251,7 +2308,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     let reach = SLICE_REACH;
     const leftHigh = airborne();
     const leftHang = Boolean(leftHigh && inHang());
-    let loft = leftHang ? 160 : leftHigh ? 85 : 0;
+    const next = fiveWays.next();
+    let loft = (leftHang ? 160 : leftHigh ? 85 : 0) + (next.includes('toss') ? 120 : 0);
     let bounces = 0;
     let curved = false;
     let ramped = false;
@@ -2262,6 +2320,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     const dt = 14 / SLICE_SPEED;
     for (let stepIdx = 0; stepIdx < 34 && reach > 0; stepIdx += 1) {
       if (run.bane?.id === 'wind') vx += run.bane.dir * 160 * dt;
+      if (next.includes('turn') && vy < 0) vx += bendTo({ x, y }, true) * dt;
       const dist = Math.hypot(vx, vy) * dt;
       x += vx * dt;
       y += vy * dt;
@@ -2296,7 +2355,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
         if (thing.kind === 'clown' || thing.kind === 'switch') {
           hit = thing;
           off = Math.abs(thing.x - x);
-          const trueLine = off < (poised() ? 10 : 7) + (practice?.perks().goldWindow || 0);
+          const trueLine = off < (poised() ? 10 : 7) + (practice?.perks().goldWindow || 0) + (next.includes('held') ? 4 : 0);
           label = trueLine && leftHang ? 'HUNG TRUE'
             : trueLine ? 'TRUE'
             : bounces > 0 ? 'BANK SHOT'
@@ -2357,7 +2416,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
           points.push({ x, y, bank: true });
           continue;
         }
-        if (['puddle', 'snail', 'berry', 'frost', 'furrow', 'egg', 'wonder', 'beaver'].includes(thing.kind)) continue;
+        if (['puddle', 'snail', 'berry', 'frost', 'furrow', 'grate', 'relief', 'egg', 'wonder', 'beaver'].includes(thing.kind)) continue;
         stopped = true;
         break;
       }
@@ -2369,7 +2428,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
   const throwSlice = (angle = null) => {
     if (state !== 'running') return;
     if (run.sliceReady < 1) {
-      run.wobble = Math.min(1.2, run.wobble + 0.04); // reaching for a slice that is not there yet
+      tipPie(0.04, 'reach'); // reaching for a slice that is not there yet
       return;
     }
     const wasPoised = poised();
@@ -2383,6 +2442,9 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     run.sliceReady = 0;
     // A poised throw is practice for the porter's craft, and with practice grown it readies the next slice sooner.
     if (wasPoised) { practice?.count('poised_throw'); run.sliceReady = practice?.perks().poisedSlice || 0; }
+    // How the pie was made is how it flies (pie/sim/ways.mjs), with whatever is in the hands.
+    const flight = fiveWays.thrown();
+    if (flight.ready) run.sliceReady = Math.max(run.sliceReady, flight.ready);
     const rich = richness();   // measured before the aura pays for it
     const activeRec = recipeIdNow();
     const drain = activeRec === 'set_jam' || activeRec === 'royal' ? SLICE_COST * 0.75 : SLICE_COST;
@@ -2395,13 +2457,14 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     const swung = maneuver('throw');
     const a = angle == null ? run.aim.a : clamp(angle, -AIM_MAX * 1.4, AIM_MAX * 1.4);
     const from = throwFrom();
-    const speedMul = recipeHandlingFor(activeRec).sliceSpeed;
-    const sizeMul = (missing ? 0.85 : 0.9 + rich * 0.6) * (activeRec === 'blistered' || activeRec === 'royal' ? 1.22 : 1);
+    const speedMul = recipeHandlingFor(activeRec).sliceSpeed * flight.speed;
+    const sizeMul = (missing ? 0.85 : 0.9 + rich * 0.6) * (activeRec === 'blistered' || activeRec === 'royal' ? 1.22 : 1) * flight.size;
     const helpBonus = (activeRec === 'set_jam' || activeRec === 'royal' ? 0.75 : 0) + (activeRec === 'royal' ? 0.25 : 0);
     const shot = (heading, echo = false) => ({
       x: from.x, y: from.y, vx: Math.sin(heading) * SLICE_SPEED * speedMul, vy: -Math.cos(heading) * SLICE_SPEED * speedMul,
       reach: SLICE_REACH + (wasPoised ? 45 : 0) + (activeRec === 'tempered' || activeRec === 'royal' ? 65 : 0),
-      bounces: 0, t: 0, bent: new Set(), ramped: new Set(), loft: 0, missing, echo, poised: wasPoised,
+      bounces: 0, t: 0, bent: new Set(), ramped: new Set(), loft: flight.loft, missing, echo, poised: wasPoised,
+      how: flight.how, turned: flight.bends, truer: flight.truer,
       recipe: activeRec, blueNote: Boolean(jazzOn() && (swung.swung || run.jazzPocketT > 0 || activeRec === 'royal')),
       pierce: activeRec === 'set_jam' || activeRec === 'royal' ? 1 : 0,
       helping: (missing ? 1 : helping(rich) + (run.tin > 0 ? 0.5 : 0)) + helpBonus,
@@ -2416,7 +2479,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     // Thrown from a hop, the slice leaves high. The hang throws it higher. The line still has to be true.
     if (airborne()) {
       const hung = inHang();
-      first.loft = hung ? 160 : 85;
+      first.loft = (hung ? 160 : 85) + flight.loft;
       first.hung = hung;
       first.aloft = true;
       run.tags.push({ x: run.x, y: run.y - 100, t: 0, text: hung ? 'FROM THE HANG' : 'JUMP THROW' });
@@ -2431,8 +2494,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
       run.throws.push(shot(Math.abs(a) < 0.08 ? 0.3 * pick([-1, 1]) : -a, true));
     }
     if (missing) run.tags.push({ x: run.x, y: run.y - 80, t: 0, text: missing === 'everything' ? 'A THIN SLICE' : `NO ${missing.toUpperCase()}` });
-    if (wasPoised || ['tempered', 'royal'].includes(activeRec)) run.wobble = Math.max(0, run.wobble - (wasPoised ? 0.05 : 0.04));
-    else run.wobble = Math.min(1.2, run.wobble + 0.06);
+    if (wasPoised || ['tempered', 'royal'].includes(activeRec)) steadyPie(wasPoised ? 0.05 : 0.04, 'throw');
+    else tipPie(0.06, 'throw');
   };
 
   /* A slice in flight meets the city. */
@@ -2440,11 +2503,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     shot.t += dt;
     if (run.bane?.id === 'wind') shot.vx += run.bane.dir * 160 * dt;   // a rented wind drifts it
     // Blue-note curve: in jazz feel during pocket poise or Sovereign Quinary, slices subtly bend toward nearby faces.
-    if (shot.blueNote && shot.vy < 0) {
-      const target = run.things.filter(aimable).filter((other) => other.y < shot.y - 14 && shot.y - other.y < 180 && Math.abs(other.x - shot.x) < 62)
-        .sort((a, b) => Math.hypot(a.x - shot.x, a.y - shot.y) - Math.hypot(b.x - shot.x, b.y - shot.y))[0];
-      if (target) shot.vx += clamp(target.x - shot.x, -40, 40) * 4.5 * dt;
-    }
+    // A turned slice (pie/sim/ways.mjs) bends further.
+    if ((shot.blueNote || shot.turned) && shot.vy < 0) shot.vx += bendTo(shot, shot.turned) * dt;
     const stepDist = Math.hypot(shot.vx, shot.vy) * dt;
     shot.x += shot.vx * dt;
     shot.y += shot.vy * dt;
@@ -2454,7 +2514,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
         x: shot.x + rand(-3, 3),
         y: shot.y + rand(-3, 3),
         r: (shot.bounces > 0 || shot.curved || shot.poised || shot.hung) ? 2.4 : 1.7,
-        gold: Boolean(shot.bounces > 0 || shot.curved || shot.ramped.size > 0 || shot.poised || shot.hung),
+        gold: Boolean(shot.bounces > 0 || shot.curved || shot.ramped.size > 0 || shot.poised || shot.hung || shot.how?.length),
         t: 0
       });
     }
@@ -2532,12 +2592,12 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
       if (thing.kind === 'clown' || thing.kind === 'switch') {
         const off = Math.abs(thing.x - shot.x);
         const pocketGrace = shot.blueNote ? 3 : 0;
-        const trueLine = off < (shot.poised ? 10 : 7) + pocketGrace;
+        const trueLine = off < (shot.poised ? 10 : 7) + pocketGrace + (shot.truer || 0);
         const closeLine = !trueLine && off < (shot.poised ? 16 : 12) + pocketGrace;
         const piled = [...shot.ramped].some((id) => id !== 'mimes');
         const craft = shot.bounces > 0 || shot.curved || piled || shot.sure;
         const perfect = trueLine || craft;
-        const manners = { trueLine, closeLine, hung: Boolean(shot.hung), poised: Boolean(shot.poised), craft, recipe: shot.recipe };
+        const manners = { trueLine, closeLine, hung: Boolean(shot.hung), poised: Boolean(shot.poised), craft, recipe: shot.recipe, how: fiveWays.flown(shot) };
         if (thing.kind === 'switch') foil(thing, perfect, manners);
         else if (shot.missing) wap(thing, 'thin', shot.missing, 1, manners);
         else wap(thing, perfect ? 'perfect' : closeLine ? 'near' : 'throw', null, shot.helping, manners);
@@ -2626,6 +2686,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
               sure: shot.sure,
               hung: shot.hung,
               aloft: shot.aloft,
+              how: shot.how,
+              truer: shot.truer,
               helping: shot.helping,
               size: (shot.size || 1) * 0.85
             });
@@ -2663,7 +2725,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
         sfx('share', slip ? { who: thing.kind, stage: slip.stage } : 0, thing.x, thing.y);
         spawnRing(thing.x, thing.y, 26, colors.gold, 0.5);
         if (thing.kind === 'clerk') {
-          run.wobble = Math.max(0, run.wobble - 0.16);
+          steadyPie(0.16, 'share');
           run.tags.push({ x: thing.x, y: thing.y - 28, t: 0, text: 'SETTLED · NO DAMAGE' });
         } else {
           run.townShares += 1;
@@ -2707,7 +2769,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
         return splat(shot, 'boxed');
       }
       if (thing.kind === 'wasps' || thing.kind === 'pigeon') return splat(shot, thing.kind === 'wasps' ? 'snatched by wasps' : 'a pigeon took it');
-      if (['puddle', 'snail', 'berry', 'frost', 'furrow', 'egg', 'wonder', 'beaver'].includes(thing.kind)) continue;   // low things: it flies over
+      if (['puddle', 'snail', 'berry', 'frost', 'furrow', 'grate', 'relief', 'egg', 'wonder', 'beaver'].includes(thing.kind)) continue;   // low things: it flies over
       if (shot.pierce > 0) {
         shot.pierce -= 1;
         thing.knocked = true;
@@ -2806,8 +2868,22 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
       run.tasteMissSaid = true;
       say(`That clown wanted ${TASTES[thing.taste].wants}. Any slice counts; its own kind counts for more.`);
     }
+    // And now and then a way as well (pie/sim/ways.mjs): it fills more when it comes as asked, and both together are
+    // the whole ticket: the next slice is ready at once, and the carrier takes heart.
+    const asked = Boolean(thing.ask && how !== 'boon' && (manners?.how || fiveWays.next()).includes(thing.ask));
+    if (asked) {
+      run.asked = (run.asked || 0) + 1;
+      if (own) {
+        run.orders = (run.orders || 0) + 1;
+        run.sliceReady = 1;
+        run.heart = Math.min(1, (run.heart ?? HEART.start) + 0.05);
+        sfx('order', { how: thing.ask, n: run.orders }, thing.x, thing.y);
+        spawnRing(thing.x, thing.y - 10, 44, colors.gold, 0.6);
+      }
+      run.tags.push({ x: thing.x, y: thing.y - 114, t: 0, text: own ? 'THE WHOLE TICKET' : `${WAYS[thing.ask].word.toUpperCase()}, AS ASKED` });
+    }
     if (!missing && size > 1) run.tags.push({ x: thing.x, y: thing.y - 86, t: 0, text: size >= 2 ? 'A FULL PIE' : 'A BIG SLICE' });
-    thing.fed = (thing.fed || 0) + portion;
+    thing.fed = (thing.fed || 0) + portion * (asked ? ASKED : 1);
     thing.fedT = 0.8;
     noteFeed({ word: perfect ? 'a perfect WAP' : how === 'boon' ? 'a WAP from Mr. BoonWAP' : 'a WAP' });
     thing.pied = true;
@@ -2821,14 +2897,14 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
       run.satisfied += 1;
       run.gladT = 1.4;
       if (run.carrier.id === 'genie') run.trueAim = Math.max(run.trueAim, 2);
-      if (run.carrier.id === 'washer') run.wobble = Math.max(0, run.wobble - 0.14);
+      if (run.carrier.id === 'washer') steadyPie(0.14, 'wap');
       const chRule = chapterRuleFor(run.chapter);
       if (chRule) {
-        if (chRule.wapCalm) run.wobble = Math.max(0, run.wobble - chRule.wapCalm);
+        if (chRule.wapCalm) steadyPie(chRule.wapCalm, 'wap');
         if (chRule.crustBonus) run.aura = Math.min(1, run.aura + chRule.crustBonus);
         if (chRule.fillingBonus) run.filling = Math.min(1, run.filling + chRule.fillingBonus);
         if (chRule.thirdChime && run.satisfied % 3 === 0) {
-          run.wobble = Math.max(0, run.wobble - 0.16);
+          steadyPie(0.16, 'wap');
           run.filling = Math.min(1, run.filling + 0.12);
           run.tags.push({ x: run.x, y: run.y - 98, t: 0, text: 'THIRD CHIME · STEADIED' });
         }
@@ -2849,7 +2925,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     run.comboT = 2.6;
     if (run.combo >= 2) {
       run.tags.push({ x: thing.x, y: thing.y - 58, t: 0, text: biased('tag.combo', `COMBO ×${run.combo}`, { what: `×${run.combo}`, seed: run.combo }) });
-      run.wobble = Math.max(0, run.wobble - 0.1 * Math.min(run.combo, 4) - (practice?.perks().comboSteady || 0));
+      steadyPie(0.1 * Math.min(run.combo, 4) + (practice?.perks().comboSteady || 0), 'combo');
       if (run.combo >= 3) run.sliceReady = 1;
       run.bestCombo = Math.max(run.bestCombo || 0, run.combo);
       if (run.combo === 3 || run.combo === 5) {
@@ -2871,17 +2947,17 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
       const m = manners || {};
       // A true line is the aim. The hang, a held poise, and a worked path each add to it. A trick on its own is still perfect.
       const extra = m.trueLine ? (m.hung ? 1 : 0) + (m.poised ? 1 : 0) + (m.craft ? 1 : 0) : 0;
-      run.wobble = Math.max(0, run.wobble - (0.3 + 0.1 * extra));
+      steadyPie(0.3 + 0.1 * extra, 'perfect');
       run.sliceReady = Math.min(1, run.sliceReady + (m.trueLine ? 0.4 : 0.15) + 0.2 * extra);
       spawnRing(thing.x, thing.y - 10, 32, '#f2c14e', 0.5);
       const word = !m.trueLine ? 'PERFECT' : m.hung ? 'HUNG TRUE' : m.poised ? 'HELD TRUE' : m.craft ? 'WORKED TRUE' : 'TRUE';
       run.tags.push({ x: thing.x, y: thing.y - 40, t: 0, text: word });
     } else if (how === 'near') {
-      run.wobble = Math.max(0, run.wobble - 0.1);
+      steadyPie(0.1, 'near');
       run.sliceReady = Math.min(1, run.sliceReady + 0.2);
       run.tags.push({ x: thing.x, y: thing.y - 40, t: 0, text: 'NEAR' });
     } else if (how === 'plate') {
-      run.wobble = Math.min(1.2, run.wobble + 0.18);
+      tipPie(0.18, 'plate');
     }
     run.bursts.push({ x: thing.x, y: thing.y - 14, t: 0, size: ((perfect ? 1.25 : 1) + Math.min(run.combo, 6) * 0.06) * (0.85 + Math.min(1, TUNE.drama) * 0.3) });
     impact(perfect ? 'perfect' : 'clown', thing.x, thing.y - 52);
@@ -2920,7 +2996,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     });
     run.nextPresence = rand(15, 22);
     if (perfect && manners?.trueLine) {
-      run.wobble = Math.max(0, run.wobble - 0.22);
+      steadyPie(0.22, 'foil');
       run.sliceReady = Math.min(1, run.sliceReady + 0.5);
       run.tags.push({ x: thing.x, y: thing.y - 40, t: 0, text: 'FOILED TRUE' });
     } else if (perfect) run.tags.push({ x: thing.x, y: thing.y - 40, t: 0, text: 'FOILED FROM AFAR' });
@@ -3261,6 +3337,15 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     else if (z >= 3) tries.push({ text: `The ${thingName} came through the air: no hop helps. Step aside before it reaches your lane.` });
     else if (cause === 'wobble') tries.push({ text: 'Too much, too soon: stand still a moment and the pie settles; when it leans, step toward the lean to catch it.' });
     else if (KNOCKS[cause]) tries.push({ text: `A ${thingName} is too tall to hop: watch its lane, and step aside early.` });
+    // What tipped it most of all that could be helped (tilt.mjs), and the garment cut for it (clothes.mjs).
+    const most = setting('tilts') === 'berry' ? heaviest(run.tips) : null;
+    if (most) {
+      const guard = handover.guardFor(most.family);
+      const said = { text: `${most.past ? 'After plain steps, what tipped it most was' : 'What tipped it most was'} ${most.name}. ${most.better}${guard ? ` ${guard.name.charAt(0).toUpperCase()}${guard.name.slice(1)} is cut for that.` : ''}` };
+      if (guard?.lent) Object.assign(said, { label: `▶ Play again in ${guard.name}`, act: () => { guard.putOn(); cardAction.click(); } });
+      // A pie that simply tipped too far has this to learn from, in place of the general word on it.
+      if (cause === 'wobble') tries[0] = said; else tries.push(said);
+    }
     const taken = run.outcomes.find((o) => o.outcome === 'won');
     if (taken) tries.push({ text: `The mimes took ${chapterWords(taken.n)}. Win it back: throw over them off a hop, or satisfy clowns faster than they march.`, label: `▶ From ${chapterWords(taken.n)}`, act: () => { chosenStartChapter = taken.n; paintCardChapters(taken.n); cardAction.click(); } });
     if (total && known < total) tries.push({ text: `You have read ${known} of ${total} rooms of ${chapterWords(n)}. Read the rest and the pie is steadier there, and the pies will say what they know of it.`, label: `Read ${chapterWords(n)} →`, href: `/book/chapter/${pad2(n)}/` });
@@ -3482,6 +3567,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     recordChapterParallel(n, { value: topVal, carrier: run.carrier.id, lean, style: run.style?.handle || creatorStyle.handle });
     if (Object.keys(readChapterParallels()).length >= 2) noteSpark('parallel_pilgrim', { chapter: n, value: topVal });
     run.outcomes.push({ n, outcome, lean });
+    handover.closeLeg();
     if (outcome === 'won') return `Mimes Against WAP take ${chapterWords(n)}: it will be harder to wonder about pie there until you win it back.`;
     if (outcome === 'back') return `${chapterWords(n)} won back from the mimes: its pie words come back.`;
     if (outcome === 'held') return `The mimes keep ${chapterWords(n)}.`;
@@ -3592,7 +3678,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     }
     if (!first && run.charm?.bracket === '<>') {
       // A kept <passage> combine from the almanac bench steadies the plate and feeds the aura at each new chapter.
-      run.wobble = Math.max(0, run.wobble - 0.18);
+      steadyPie(0.18, 'charm');
       run.aura = Math.min(1, run.aura + 0.08);
       run.filling = Math.min(1, run.filling + 0.08);
       run.tags.push({ x: run.x, y: run.y - 98, t: 0, text: 'PASSAGE CHARM · STEADIED' });
@@ -3600,16 +3686,13 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     let moved = '';
     // A guest whose last day has gone is not here to carry on (modules/guests.mjs), however the hat is set.
     const gone = GUESTS[run.carrier.id] && !guestHere(run.carrier.id) ? GUESTS[run.carrier.id].name : '';
-    if (!first && (gone || Math.random() < ({ stays: 0, turns: 1 }[setting('hat')] ?? 0.5))) {
+    if (!first && (gone || Math.random() < ({ stays: 0, turns: 1, ask: 0 }[setting('hat')] ?? 0.5))) {
       // The title floats, like the hat: at a new chapter it may settle on someone else (⚙ Setup › The company › The hat).
-      run.prevCarrier = run.carrier;
-      run.swapT = 0;
-      run.carrier = drawCarrierLot(run.carrier.id);
-      setSoundCarrier(themesOn() ? run.carrier.id : '');
-      moved = `${gone ? `It has gone midnight, and so has ${gone}, leaving the pie exactly level.` : 'The hat moved on.'} Under it now: ${run.carrier.name}.`;
+      const lent = handover.give(drawCarrierLot(run.carrier.id));
+      moved = `${gone ? `It has gone midnight, and so has ${gone}, leaving the pie exactly level.` : 'The hat moved on.'} Under it now: ${run.carrier.name}.${lent}`;
       if (gone) run.wobble = 0;
       if (!GUESTS[run.carrier.id]) turnCard(`carrier-${run.carrier.id}`);
-    }
+    } else if (!first) handover.atTheDoor();   // the hat is yours to place: two people wait past the door
     const who = first ? `Under the hat: ${run.carrier.name}.${run.carrier.says ? ` ${run.carrier.says}` : ''}${escapeOf(run.carrier.id) ? ` ${escapeOf(run.carrier.id)}` : ''}` : '';
     const held = run.tally.held ? 'The mimes hold this chapter: out-do them before it ends to win it back.' : '';
     const chRule = chapterRuleFor(n);
@@ -3651,6 +3734,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     foldedNow = [];
     pacer.startCarry(storyTime());
     setSoundCarrier(themesOn() ? run.carrier.id : '');
+    run.wear = handover.wearAtStart();
     run.intro = introMode;
     show.reset();
     roomShown = '';
@@ -3756,7 +3840,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     const recap = carryRecap({
       waps: run.waps, perfects: run.perfects, bestCombo: run.bestCombo, satisfied: run.satisfied, tasteMet: run.tasteMet,
       recipesMade: run.recipesMade, remembered: run.rememberedNow, shared: run.shared, foils: run.foils, kept: run.kept,
-      sweetened: run.sweetened, cleared: run.cleared, squashed: run.squashed, wasted: run.wasted
+      sweetened: run.sweetened, cleared: run.cleared, squashed: run.squashed, wasted: run.wasted,
+      asked: run.asked, bestPie: run.bestPie?.name, stamps: run.stamps, grid: fiveWays.grid(), passes: run.passes, cleanPasses: run.cleanPasses
     }, { voice: String(setting('voice')), names: (id) => RECIPES[id]?.name || id });
     const served = recap.all.length ? ` ${recap.all.join(' ')}` : '';
     const newLore = run.newLore || 0;
@@ -3928,7 +4013,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
       tilt *= 0.5;
       run.frill -= 1;
     }
-    run.wobble = Math.min(1.2, run.wobble + tilt);
+    tipPie(tilt, 'knock');
+    tilt *= guardOf(run.wear, 'knock');   // as it was felt: the strap takes a fifth of it
     run.stillT = 0;
     run.cleanSteps = 0;
     // A thing to one side tips the pie away from it. A ditch has no side: it tips the pie further the way it leans.
@@ -3944,7 +4030,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     lean('knocked');
     if (!callbackSaid(`knock:${thing.kind}`) && !react(`knock:${thing.kind}`)) meanwhile(characterOf(run.carrier.id) ? run.carrier.id : 'boof', characterOf(run.carrier.id) ? 'worried' : 'surprised', pick(['Oof.', 'Steady…', 'Mind it!']));
     if (thing.kind === 'mime' || thing.kind === 'mimewall' || thing.kind === 'march') tally('maw', 1, 'mime_knock');
-    sfx('knock', tilt, thing.x, thing.y);
+    sfx('knock', answering() ? { tilt, made: elementOf(thing.kind).made } : tilt, thing.x, thing.y);
     if (frilled) sfx('trick', { kind: 'frill_catch' }, thing.x, thing.y);
     impact(thing.kind, thing.x, thing.y - 26, { hurt: true });
     const lines = [`${cost.label || 'KNOCK'} · TILT +${Math.round(tilt * 100)}%`];
@@ -3952,13 +4038,15 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     if (cost.crust) { run.aura = Math.max(0, run.aura - cost.crust); lines.push('− CRUST'); }
     if (cost.filling) { run.filling = Math.max(0, run.filling - cost.filling); lines.push('− FILLING'); }
     if (cost.tax && run.bane?.id !== 'tax') lines.push('PAPERWORK');
-    if (cost.shove) shove(thing.x < run.x ? 1 : -1);
+    if (cost.shove) shove(thing.x < run.x ? 1 : -1, 'knock');
     if (cost.drop && run.row > 0) {
       // In and out again, a step further back down the lanes.
       run.fromY = run.y;
       run.row -= 1;
       run.moveYT = 0;
     }
+    // With the dish under the pie, how far it tipped is already in sight: one line says what it was and what it took.
+    if (setting('tilts') === 'berry') lines.splice(0, lines.length, [cost.label || 'KNOCK', ...lines.slice(1)].join(' · '));
     lines.forEach((text, i) => run.tags.push({ x: clamp(run.x, 60, W - 60), y: run.y - 92 - i * 14, t: 0, text, hurt: true }));
     teach(cost.crust || cost.filling ? 'take' : 'knock');
     say(`${sheltered ? 'The paper roof halves the tilt. ' : ''}Knocked by ${thing.kind === 'dividers' ? 'the pie-dividers' : thing.kind === 'banerose' ? 'a bane rose' : `a ${thing.kind}`}. The pie tilts${cost.crust ? ' and loses crust' : ''}${cost.filling ? ' and loses filling' : ''}.`);
@@ -3975,7 +4063,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     const { edge } = challenge();
     if (!edge.holds || !edgeHolds({ cool: run.edgeCool || 0 })) { spill(cause); return true; }
     // Shaken by a fall, the edge holds only part as long (pie/sim/ground.mjs).
-    const holds = edge.time * (run.shaken > 0 ? (run.shakenEdge || 1) : 1);
+    const holds = edge.time * (run.shaken > 0 ? (run.shakenEdge || 1) : 1) * edgeWith(run.wear);
     // A last-chance catch must be a fresh decision, never a queued step.
     run.queuedStep = run.queuedClimb = 0;
     run.target = null;
@@ -3997,7 +4085,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
   /* Flour: it feeds the crust and pushes the carry back in the story. It never slows the carrier. */
   const flour = (thing) => {
     thing.floured = true;
-    sfx('flour');
+    if (!answering()) sfx('flour');
     run.aura = Math.min(1, run.aura + FLOUR_GIVES);   // flour: the crust
     creditIngredient(thing, 'flour');
     catchInto('flour');
@@ -4006,7 +4094,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     run.setbacks += 1;
     run.tags.push({ x: run.x, y: run.y - 110, t: 0, text: '↶ STORY SET BACK' });
     dust(0.55);
-    run.wobble = Math.min(1.2, run.wobble + 0.05);
+    tipPie(0.05, 'flour');
     for (let i = 0; i < 16; i += 1) run.puffs.push({ x: run.x + rand(-14, 14), y: run.y - 20 + rand(-10, 10), vx: rand(-60, 60), vy: rand(-70, -10), t: 0 });
     const back = 70;
     if (cobbles() - run.legStart >= back || run.chapter === 1) {
@@ -4106,7 +4194,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     laneX, lean, loadAlmanacData, makeThing, panOf, pick,
     playTone, powerFor, powerMoments, progress, quiet, react,
     reduced, say, setAfterKeep, setting, sfx, showToast,
-    spawnRing, TUNE, voiceOn, warmthMark, whosePower, writeRecord,
+    spawnRing, tipPie, TUNE, voiceOn, warmthMark, whosePower, writeRecord,
     getColors: () => colors, getRecord: () => record, getRun: () => run, markWonder: (...args) => markWonder(...args), turnCard: (...args) => turnCard(...args)
   });
 
@@ -4135,7 +4223,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
       if (res) {
         run.strokes = res.count;
         if (res.isNew) {
-          run.wobble = Math.max(0, run.wobble - 0.18);
+          steadyPie(0.18, 'sighting');
           lean('sighting');
           run.tags.push({ x: run.x, y: run.y - 98, t: 0, text: '✦ STROKE NOTICED' });
           showToast(
@@ -4197,7 +4285,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     cadenceVoice('boon', cadenceFor('boon'));
     turnCard('boon');
     recall('boon');
-    run.wobble = Math.max(0, run.wobble - 0.25);   // a steadying word, first
+    steadyPie(0.25, 'boon');   // a steadying word, first
     run.lastPresence = 'boon';
     lean('boonwap');
     if (!met('boon')) { record.met.push('boon'); writeRecord(record); }
@@ -4516,7 +4604,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
         if (landedOn && !landedOn.kept) { keepWord(landedOn, 'marked'); lean('read'); }
         if (run.lastHopGood) {
           const grace = 0.08 + (deft ? 0.06 : 0) + (timed ? 0.06 : 0) + Math.max(0, clears - 1) * 0.04;
-          run.wobble = Math.max(0, run.wobble - grace);
+          steadyPie(grace, 'land');
           run.sliceReady = Math.min(1, run.sliceReady + 0.16 + (timed ? 0.28 : 0) + (clears >= 2 ? 0.14 : 0));
           const word = timed && run.highHop ? 'HIGH, IN TIME' : timed ? 'IN TIME' : run.highHop ? 'HIGH HOP' : clears >= 2 ? `CLEARED ×${clears}` : clears >= 1 ? 'CLEARED' : 'DEFT HOP';
           run.tags.push({ x: run.x, y: run.y - 104, t: 0, text: word });
@@ -4532,7 +4620,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
         } else {
           run.hopChain = 0;
           sfx('land');
-          run.wobble = Math.min(1.2, run.wobble + 0.05);
+          tipPie(0.05, 'land');
         }
         run.highHop = false;
         run.autoHopUsed = false;
@@ -4563,6 +4651,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     if (record.sound && state === 'running') ['unkept', 'lit', 'lag', 'glimpse', 'fed', 'warm'].forEach((key) => {
       if (run[key] > 1 && run[key] - dt <= 1) powerEnding();
     });
+    fiveWays.tick(dt);
+    if (run.tipped) { run.tipped.t += dt; if (run.tipped.t > 1.3) run.tipped = null; }
     ['lit', 'lag', 'unkept', 'warm', 'fed', 'glimpse', 'aimLock', 'landT', 'slideT', 'hurtT', 'rattled', 'shake', 'comboT', 'knockT', 'breath', 'meetCool', 'gladT', 'aimFocusT', 'jazzPocketT', 'roomPantryT', 'wonderChainT', 'baneScent', 'shaken', 'bowlShownT'].forEach((key) => { if (run[key] > 0) run[key] = Math.max(0, run[key] - dt); });
     // A sill question nobody answered passes with its answers.
     if (run.sill && !run.things.some((t) => t.kind === 'answer' && !t.wapped && t.x > -30 && t.x < W + 30 && t.y < H + 30)) {
@@ -4623,7 +4713,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
       const vane = run.things.find((t) => t.kind === 'vane' && Math.abs(t.x - run.x) < LANE_W * 1.6 && Math.abs(t.y - run.y) < 70);
       if (vane && !(run.aimLock > 0)) {
         run.aim.a += (clamp(vane.angle, -AIM_MAX, AIM_MAX) - run.aim.a) * Math.min(1, dt * 3);
-        if (!vane.said) { vane.said = true; run.tags.push({ x: vane.x, y: vane.y - 40, t: 0, text: 'THE VANE TURNS YOU' }); }
+        if (!vane.said) { vane.said = true; run.tags.push({ x: vane.x, y: vane.y - 40, t: 0, text: 'THE VANE TURNS YOU' }); fiveWays.lend(lendsBy('vane', 'pass'), { x: vane.x, y: vane.y }); }
       }
       if (run.escort) run.escort.t -= dt;
       if (run.specimen) { run.specimen.t += dt; if (run.specimen.t > SPECIMEN_HOLD) run.specimen = null; }
@@ -4957,7 +5047,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
           run.hopPower = 1 + 2 * TUNE.hop_chain;
           run.highHop = true;
           run.autoHopUsed = true;
-          run.wobble = Math.min(1.2, run.wobble + 0.08);
+          tipPie(0.08, 'autohop');
           sfx('hop', 2);
           spawnRing(run.x, run.y + 12, 22, colors.gold, 0.45);
           run.tags.push({ x: run.x, y: run.y - 46, t: 0, text: `AUTO HOP (${run.autoHopCharges} LEFT)` });
@@ -4972,20 +5062,22 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
             if (thing.rival) lean('turned');
             run.hopClears = (run.hopClears || 0) + 1;
             run.sliceReady = Math.min(1, run.sliceReady + 0.3);
-            run.wobble = Math.max(0, run.wobble - (practice?.perks().hopSteady || 0));
-            if (chapterRuleFor(run.chapter)?.doubleShutter) run.wobble = Math.max(0, run.wobble - 0.12);
+            steadyPie(practice?.perks().hopSteady || 0, 'hop');
+            if (chapterRuleFor(run.chapter)?.doubleShutter) steadyPie(0.12, 'hop');
             // In time: cleared in the hang, the flat top of the hop. A run of them is a rhythm (manual hops only).
             const inTime = !run.autoHopUsed && inHang();
             if (inTime) {
               run.inTime = (run.inTime || 0) + 1;
               run.inTimeTotal = (run.inTimeTotal || 0) + 1;
               lean('in_time');
-              run.wobble = Math.max(0, run.wobble - (practice?.perks().inTimeSteady || 0));
+              steadyPie(practice?.perks().inTimeSteady || 0, 'hop');
               run.sliceReady = Math.min(1, run.sliceReady + (practice?.perks().inTimeSlice || 0));
               sfx('deft');
               beat();
+              fiveWays.lend('time', { x: thing.x, y: thing.y });
               if (run.inTime >= 2) meanwhile('boof', 'glad', run.inTime >= 3 ? '♪ ♪' : '♪');
             }
+            fiveWays.lend(lendsBy(thing.kind, 'hop') || 'toss', { x: thing.x, y: thing.y });
             sfx('trick', { kind: 'hop_clear', clears: run.hopClears, high: Boolean(run.highHop && !LOW.has(thing.kind)), inTime, count: run.inTime || run.hopClears }, thing.x, thing.y);
             carrierSpeak('trick', thing.x, thing.y);
             run.tags.push({ x: thing.x, y: thing.y - 26, t: 0, text: inTime ? (run.inTime >= 2 ? `IN TIME ×${run.inTime}` : 'IN TIME') : run.highHop && !LOW.has(thing.kind) ? 'OVER THE TOP' : 'CLEARED' });
@@ -5003,6 +5095,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
             thing.spin = 0;
             run.aim.a = clamp(thing.angle, -AIM_MAX, AIM_MAX);
             run.aimLock = TUNE.arrow_hold * (run.carrier.id === 'porter' ? 1.5 : 1);
+            fiveWays.lend(lendsBy('arrow', 'step'), { x: thing.x, y: thing.y });
             sfx('catch');
             carrierSpeak('catch', thing.x, thing.y);
             impact('arrow', thing.x, thing.y - 24, { scale: 0.7 });
@@ -5025,6 +5118,10 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
           answerSill(thing);
           continue;
         }
+        if (thing.kind === 'relief') {
+          handover.meet(thing);
+          continue;
+        }
         if (thing.kind === 'clown') {
           if (whole()) wap(thing, 'plate', null, helping(richness()));
           else wap(thing, 'thin', run.aura < SLICE_COST && run.filling < SLICE_COST ? 'everything' : run.aura < SLICE_COST ? 'crust' : 'filling');
@@ -5045,9 +5142,9 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
           if (thing.sweetened) {
             // Sweetened at the core: feeds the filling, steadies the pie, and foretells something kind.
             run.filling = Math.min(1, run.filling + 0.22);
-            run.wobble = Math.max(0, run.wobble - 0.16);
+            steadyPie(0.16, 'sweet');
             if (run.bane) run.bane.dur = Math.max(0.4, run.bane.dur - 1.5);
-            sfx('sweet');
+            if (!answering()) sfx('sweet');
             spawnRing(thing.x, thing.y, 26, '#f2c14e', 0.45);
             run.tags.push({ x: thing.x, y: thing.y - 24, t: 0, text: 'SWEETENED · + FILLING' });
             creditIngredient(thing, 'sweet');
@@ -5076,6 +5173,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
           sfx(powerFor('beaver')?.refs?.sound || 'beaver');
           // Time a beaver lends is counted beside the dam it came from (references.json rumour-slow-dam).
           if (run.legEvents) run.legEvents.beaver_time = (run.legEvents.beaver_time || 0) + 1;
+          fiveWays.lend(lendsBy('beaver', 'step'), { seconds: run.lag, x: thing.x, y: thing.y });
           run.tags.push({ x: thing.x, y: thing.y - 28, t: 0, text: 'SLOW BEAVER · BERRIES BEHIND IT' });
           if (!run.beaverSaid) {
             run.beaverSaid = true;
@@ -5091,6 +5189,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
           if (!thing.slipped) {
             thing.slipped = true;
             run.slideT = 1.4;
+            fiveWays.lend(lendsBy('frost', 'step'), { x: thing.x, y: thing.y });
             run.tags.push({ x: thing.x, y: thing.y - 18, t: 0, text: 'FROST' });
             if (!run.frostSaid) {
               run.frostSaid = true;
@@ -5099,16 +5198,16 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
           }
           continue;
         }
-        if (thing.kind === 'furrow') {
+        if (thing.kind === 'furrow' || thing.kind === 'grate') {
           if (!thing.warmed) {
             thing.warmed = true;
             run.furrowWarmth = true;
             const tilting = run.wobble >= 0.26;
-            sfx('furrow', { tilting }, thing.x, thing.y);
+            if (!answering()) sfx('furrow', { tilting }, thing.x, thing.y);
             lean('furrow');
             run.aura = Math.min(1, run.aura + (tilting ? 0.16 : 0.12));
             run.filling = Math.min(1, run.filling + (tilting ? 0.14 : 0.08));
-            run.wobble = Math.max(0, run.wobble - (tilting ? run.wobble * 0.48 : 0.15));
+            steadyPie(tilting ? run.wobble * 0.48 : 0.15, 'warm');
             run.tags.push({ x: thing.x, y: thing.y - 18, t: 0, text: tilting ? '+ CARAMELIZED WARMTH' : '+ WARM' });
             creditIngredient(thing, 'furrow');
             catchInto('furrow');
@@ -5116,7 +5215,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
             if (mutF) bakeRecipe(mutF.id, mutF.charges, mutF.reason);
             if (!run.furrowSaid) {
               run.furrowSaid = true;
-              say('A warm furrow. Something keeps the field warm from underneath.');
+              say(thing.kind === 'grate' ? 'A warm grate. A bakehouse cellar breathes up through it.' : 'A warm furrow. Something keeps the field warm from underneath.');
             }
           }
           continue;
@@ -5149,7 +5248,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
           thing.gathered = true;
           thing.wapT = 0.7;
           thing.spin = 0;
-          sfx(powerFor('boonberry')?.refs?.sound || 'berry', run.boonberriesHeld);
+          if (!answering()) sfx(powerFor('boonberry')?.refs?.sound || 'berry', run.boonberriesHeld);
           spawnRing(thing.x, thing.y, 24, '#4d9f97', 0.45);
           applyPower(powerFor('boonberry'));
           run.boonberriesHeld += 1;
@@ -5168,7 +5267,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
           thing.eaten = true;
           thing.wapT = 0.7;
           thing.spin = 0;
-          sfx(powerFor('boneberry')?.refs?.sound || 'bone');
+          if (!answering()) sfx(powerFor('boneberry')?.refs?.sound || 'bone');
           spawnRing(thing.x, thing.y, 24, '#c9a99a', 0.45);
           applyPower(powerFor('boneberry'));
           run.berriesEaten.bone += 1;
@@ -5233,12 +5332,12 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
             thing.slipped = true;
             if (run.carrier.id === 'washer') {
               sfx('deft');
-              run.wobble = Math.max(0, run.wobble - 0.08);
+              steadyPie(0.08, 'washed');
               run.tags.push({ x: thing.x, y: thing.y - 24, t: 0, text: 'STEADY STACK · WIPED CLEAN' });
               say('Cold water underfoot: the washer-up keeps her balance.');
             } else {
               sfx('splash', 0, thing.x, thing.y);
-              run.wobble = Math.min(1.2, run.wobble + 0.36);
+              tipPie(0.36, 'puddle');
               say('A puddle. The pie slides.');
             }
           }
@@ -5312,7 +5411,9 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     // The hat: it follows the head, late, and never quite obeys gravity.
     const hat = run.hat;
     if (state !== 'spilling' && state !== 'over') {
-      const tx = run.x;
+      // While the pie is handed over, the hat goes from the one head to the other.
+      const at = run.pass?.at;
+      const tx = run.x + (at ? at.first.dx + (at.next.dx - at.first.dx) * at.hat : 0);
       const ty = run.y - 64 - jumpLift() - (reduced?.matches ? 0 : Math.sin(run.t * 1.7) * 3);
       hat.vx += (tx - hat.x) * dt * 38;
       hat.vy += (ty - hat.y) * dt * 38;
@@ -5322,7 +5423,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
       hat.y += hat.vy * dt * 10;
     }
     if (run.sceneT != null && run.sceneT < 1) run.sceneT = Math.min(1, run.sceneT + dt / (reduced?.matches ? 0.4 : 1.4));
-    if (run.swapT != null && run.swapT < 1) run.swapT = Math.min(1, run.swapT + dt / 0.6);
+    handover.tick(dt);
+    rollBerry(run, dt, Boolean(reduced?.matches));
     if (run.spill) run.spill.t += dt;
     run.bursts.forEach((burst) => { burst.t += dt; });
     run.bursts = run.bursts.filter((burst) => burst.t < 0.9);
@@ -5369,7 +5471,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
           recipeMeter.dataset.recipe = rid;
           const lbl = recipeMeter.querySelector('b');
           const charges = run.recipe?.charges > 0 && run.recipe.id === rid ? ` ×${run.recipe.charges}` : '';
-          if (lbl) lbl.textContent = `${(RECIPES[rid]?.short || 'Warm pie')}${charges}`;
+          if (lbl) lbl.textContent = `${nameWith(RECIPES[rid]?.short || 'Warm pie', charges ? run.recipe.ways || [] : [])}${charges}`;
         }
       }
     }
@@ -5447,6 +5549,10 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     groundLaid: (place) => (setting('boardGround') === 'drawn' ? null : { id: groundFor(setting('boardGround'), place), strength: Number(setting('groundShow')) || 1 })
   });
 
+  /* Where a tilt is seen (pie/render/dish.mjs, Setup › The board › A tilt shows), and the ways the next slice would go in. */
+  const tiltInDish = () => setting('tilts') === 'berry' && Boolean(run) && !run.spill && ['running', 'revealing', 'paused'].includes(state);
+  const nextWays = () => (run && fiveWays.on() ? [...fiveWays.next(), ...(poised() ? ['held'] : []), ...(airborne() ? ['toss'] : []), ...(airborne() && inHang() ? ['time'] : [])] : []);
+
   /* ─── Lane entities & medallions (pie/render/things.mjs) ─── */
   const {
     drawThing, drawWedge, setLikenessMod
@@ -5471,14 +5577,17 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     getTuningDomains: () => tuningDomains,
     cadenceLift,
     mawAhead,
-    heightMark
+    heightMark,
+    recipeIdNow,
+    tiltShown: tiltInDish,
+    waysNext: nextWays
   });
 
   /* ─── Carrier rig, pie, hat, presences & flight (pie/render/cast.mjs) ─── */
   // From Chapter 14 onward, the figure's right arm is slightly shorter, warm at the tip like a small torch.
   const shortArm = (who) => who === 'figure' && run && run.chapter >= 14;
   const {
-    drawFigure, drawPie, drawSpill, drawBoof,
+    drawFigure, drawWaiting, drawPie, drawSpill, drawBoof,
     drawBoonWAP, drawBaneWAP, drawEscorts, drawFlight, drawBursts
   } = initCastRenderer({
     getCtx: () => ctx,
@@ -5515,8 +5624,11 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
         : 0;
       return Math.max(Math.exp(-snap.phase * 7), pickup);
     },
-    isShortArm: shortArm
+    isShortArm: shortArm,
+    tiltShown: tiltInDish,
+    marksOn: (id) => record.clothes?.[id]?.marks || []
   });
+  registerThingRenderer('relief', drawWaiting);
 
   /* ─── Bubbles over the road (pie/render/bubbles.mjs, Setup › The company › Bubbles) ─── */
   function drawBubbles() {
@@ -5621,6 +5733,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     // the carrier, so a pigeon passes over the hat and a hop passes over a stone.
     const byZ = (a, b) => (Z[a.kind] ?? 2) - (Z[b.kind] ?? 2) || a.y - b.y;
     const things = run ? [...run.things].sort(byZ) : [];
+    const dish = tiltInDish() ? { plan: catchPlan(run, LANES), colors, mix, laneX, W, lift: jumpLift(), still: Boolean(reduced?.matches), rimmed: fiveWays.grid().made === fiveWays.grid().of, word: !(run.hopWant || run.jumpT > 0 || (run.lastHopGood && hopTiming().left > 0)) } : null;
+    if (dish && state === 'running') drawSteps(ctx, run, dish);
     things.filter((t) => (Z[t.kind] ?? 2) < 3).forEach(drawThing);
     drawForetold();
     drawAim();
@@ -5628,6 +5742,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     withLift('boof', 2, drawBoof);
     drawPowerRing();
     drawFigure();
+    if (dish) drawDish(ctx, run, dish);
+    if (run?.hands.length && !run.spill) drawHands(ctx, run, { colors, mix, lift: jumpLift() });
     garden?.draw(ctx);
     if (state === 'running') drawEdge(ctx, run, { colors, mix, W, H, board, reduced, maxTeeter: run?.teeter?.max || 1, edgeCoolMax: challenge().edge.cool || 9, song: challenge().motive === 'song' });
     things.filter((t) => (Z[t.kind] ?? 2) >= 3).forEach(drawThing);
@@ -5811,7 +5927,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
       if (!run || !['running', 'paused'].includes(state) || run.banePinches < 1) return 'Squash a baneberry to save a pinch first.';
       run.banePinches -= 1;
       catchInto('bane');
-      run.wobble = Math.max(0, run.wobble - 0.2);
+      steadyPie(0.2, 'pinch');
       run.steadied = Math.max(run.steadied || 0, 4);
       run.baneScent = Math.max(run.baneScent, 12);
       if (allowed('bane') && !castBars('bane')) { run.rivalCall = true; feedBane(1); }

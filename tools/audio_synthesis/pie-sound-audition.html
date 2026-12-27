@@ -139,8 +139,7 @@ const CARRY = (() => {
   return events;
 })();
 let wapCombo = 0;
-const play = (engine, { kind, param = 0, lane = 2, room = null, depth = 0, hook = null, args = [] }) => {
-  const m = ENGINES[engine];
+const play = (engine, { kind, param = 0, lane = 2, room = null, depth = 0, hook = null, args = [] }, m = ENGINES[engine]) => {
   if (hook) { if (typeof m[hook] === 'function') m[hook](...args); return; }
   if (room) { m.setSoundRoom?.(room); return; }
   if (kind === 'wap') {
@@ -229,6 +228,50 @@ const ROWS = [
   ] }
 ];
 
+/* ─── Answers (Setup › Sound › Answers; book/scripts/home/pie/audio/answers.mjs) ───
+ * Both sides of these rows are the lanes' own soundscape: before is Answers as written, after is Answers set to what,
+ * how and who. plain is what the same moments sound as with it off. */
+const FIVE_THINGS = ['flour', 'bone', 'furrow', 'berry', 'bane'];
+const PLAIN_OF = { flour: 'flour', bone: 'bone', furrow: 'furrow', berry: 'berry', bane: 'sweet' };
+const PEOPLE = ['figure', 'porter', 'clerk', 'genie', 'clown', 'washer', 'santa'];
+const RECIPES_IN_ORDER = [['set_jam', ['berry', 'berry', 'bane']], ['blistered', ['berry', 'berry', 'furrow']], ['tempered', ['flour', 'flour', 'berry']], ['savoury', ['flour', 'bone', 'bone']], ['hearth_damper', ['bone', 'flour', 'furrow']]];
+const bowls = (list, every) => list.map(({ what, how = [], who = 'figure', made }, i) => ({ t: i * every, kind: 'bowl', param: { what, how, who, made }, lane: i % 5 }));
+const plainly = (list, every) => list.map(({ what }, i) => ({ t: i * every, kind: PLAIN_OF[what], param: what === 'berry' ? i : 0, lane: i % 5 }));
+const THRICE = [...FIVE_THINGS, ...FIVE_THINGS, ...FIVE_THINGS].map((what) => ({ what }));
+const FIVE_WAYS = [[], ['held'], ['toss'], ['turn'], ['slow'], ['time'], ['toss', 'turn'], ['slow', 'time'], ['held', 'toss']].map((how) => ({ what: 'berry', how }));
+const cooked = (how, who = 'figure') => RECIPES_IN_ORDER.flatMap(([id, order], r) => [
+  ...order.map((what, i) => ({ t: r * 3 + i * 0.5, kind: 'bowl', param: { what, who, made: i === order.length - 1 }, lane: 1 + i })),
+  { t: r * 3 + (order.length - 1) * 0.5 + 0.05, kind: 'recipe', param: { id, order, how: how[r % how.length], who }, lane: 2 }
+]);
+const cookedPlain = RECIPES_IN_ORDER.flatMap(([id, order], r) => [
+  ...order.map((what, i) => ({ t: r * 3 + i * 0.5, kind: PLAIN_OF[what], param: i, lane: 1 + i })),
+  { t: r * 3 + (order.length - 1) * 0.5 + 0.05, kind: 'recipe', param: { id }, lane: 2 }
+]);
+/** The carry again, with what is caught in it going in the bowl. */
+const carryWith = (full) => {
+  const r = seeded(23);
+  return CARRY.flatMap((e) => {
+    if (e.kind === 'catch') {
+      const what = FIVE_THINGS[Math.floor(r() * 5)];
+      return full ? [{ ...e, kind: 'bowl', param: { what, how: r() < 0.5 ? [['held'], ['toss'], ['turn']][Math.floor(r() * 3)] : [], who: 'figure' } }] : [{ ...e, kind: PLAIN_OF[what] }];
+    }
+    if (e.kind === 'knock' && full) return [{ ...e, param: { tilt: 0.5, made: ['stone', 'wood', 'glass', 'brass'][Math.floor(r() * 4)] } }];
+    return [e];
+  });
+};
+const TIPS = [[0, 0.3, 1], [0.3, 0.6, 1], [0.6, 0.34, 1], [0.34, 0.02, 1], [0, 0.25, -1], [0.25, 0.7, -1], [0.7, 0.4, -1], [0.4, 0, -1]];
+ROWS.push(
+  { what: 'Answers: what is caught', how: 'flour, a boneberry, something warm, a boonberry, a baneberry pinch, three times over: each has its own note', answers: true, events: bowls(THRICE, 0.6), plain: plainly(THRICE, 0.6) },
+  { what: 'Answers: how it is caught', how: 'one boonberry plain, held, tossed, turned, slow and in time, then in two ways at once, three times', answers: true, events: bowls(FIVE_WAYS, 1.1), plain: plainly(FIVE_WAYS, 1.1) },
+  { what: 'Answers: who has it', how: 'the same boonberry, tossed, by each of the seven who carry', answers: true, events: bowls(PEOPLE.map((who) => ({ what: 'berry', how: ['toss'], who })), 1), plain: plainly(PEOPLE.map(() => ({ what: 'berry' })), 1) },
+  { what: 'Answers: a recipe is a tune', how: 'five recipes made in order, a moment apart: each says its own catches again as it is made, and the chord comes in under the last of it', answers: true, events: cooked([[], ['toss'], ['time'], ['turn'], ['slow', 'held']]), plain: cookedPlain },
+  { what: 'Answers: a berry in a dish', how: 'the pie tips one way and comes level, then the other, three times: a few small ticks, and the home note as it comes to rest', answers: true, events: [0, 1, 2].flatMap((k) => TIPS.map(([from, to, dir], i) => ({ t: k * 4.4 + i * 0.55, kind: to > from ? 'tip' : 'steady', param: { from, to, dir, who: 'figure' }, lane: 2 }))), plain: repeat('step', 24, 0.55, (i) => ({ param: i % 2 ? 1 : -1, lane: 2 })) },
+  { what: 'Answers: hand to hand', how: 'the pie goes round the company, five passes clean and one caught between them: the first says their notes, both hold one, the next goes on', answers: true, events: PEOPLE.slice(0, 6).flatMap((from, i) => { const to = PEOPLE[i + 1]; const clean = i !== 3; return [{ t: i * 2.4, kind: 'pass', param: { from, to, at: 'comes' }, lane: 2 }, { t: i * 2.4 + 0.72, kind: 'pass', param: { from, to, at: 'over', clean }, lane: 2 }]; }), plain: PEOPLE.slice(0, 6).flatMap((from, i) => [{ t: i * 2.4, kind: 'pass', param: { at: 'comes' }, lane: 2 }, { t: i * 2.4 + 0.72, kind: 'pass', param: { at: 'over' }, lane: 2 }]) },
+  { what: 'Answers: what was struck', how: 'a stone, a post, a pane, a chair, a heap of flour, a clerk, a mime (who is a hush), and round again', answers: true, events: repeat('knock', 14, 0.8, (i) => ({ param: { tilt: 0.5, made: ['stone', 'brass', 'glass', 'wood', 'flour', 'paper', 'hush'][i % 7] }, lane: i % 5 })), plain: repeat('knock', 14, 0.8, (i) => ({ param: 0.5, lane: i % 5 })) },
+  { what: 'Answers: the music leans', how: 'the bed plays while the pie tips slowly to one side, to the edge, level again, and to the other', answers: true, events: [{ t: 0, hook: 'setMusicBed', args: [true] }, ...Array.from({ length: 100 }, (_, i) => { const u = i / 100; const w = Math.abs(Math.sin(u * Math.PI * 2)) * 0.9; return { t: 1.5 + i * 0.12, hook: 'setSoundTilt', args: [w, u < 0.5 ? 0.9 : -0.9, w > 0.8] }; }), { t: 14, hook: 'setMusicBed', args: [false] }] },
+  { what: 'Answers: fifteen seconds of a carry', how: 'the carry again, with what is caught going in the bowl in one way or another, and knocks saying what was struck', answers: true, events: carryWith(true), plain: carryWith(false) }
+);
+
 /* ─── Running and reading a row ─── */
 const $ = (s) => document.querySelector(s);
 const chapterSel = $('#chapter');
@@ -250,13 +293,16 @@ let busy = false;
 async function run(row, engine, out) {
   if (busy) return;
   busy = true;
-  ENGINES[engine].primeAudio();
+  const m = row.answers ? after : ENGINES[engine];
+  if (row.answers) m.setSoundConfig({ answers: engine === 'after' ? 'full' : 'plain' });
+  const events = (engine === 'before' && row.plain) || row.events;
+  m.primeAudio();
   place();
   await new Promise((r) => setTimeout(r, 150));
   wapCombo = 0;
   Object.assign(meter, { on: true, chunks: [], peak: 0, hi: 0, all: 0 });
-  const end = Math.max(...row.events.map((e) => e.t)) + 2;
-  row.events.forEach((e) => setTimeout(() => play(engine, e), e.t * 1000));
+  const end = Math.max(...events.map((e) => e.t)) + 2;
+  events.forEach((e) => setTimeout(() => play(engine, e, m), e.t * 1000));
   await new Promise((r) => setTimeout(r, end * 1000));
   meter.on = false;
   busy = false;
@@ -298,6 +344,8 @@ window.__audition = null;
 window.__engines = ENGINES;
 /** One sound, once, through either engine (for calibrating one against the other). */
 window.__once = (engine, kind, param = 0, depth = 0) => run({ events: [{ t: 0, kind, param, lane: 2, depth }] }, engine, null);
+/** Any events at all, through the lanes' own engine as it stands (for levelling one instrument against another). */
+window.__events = (events, engine = 'after') => run({ events }, engine, null);
 window.__row = (i, engine) => run(ROWS[i], engine, rowsEl.children[i].querySelector(`[data-m="${engine}"]`));
 </script>
 </body>

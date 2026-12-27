@@ -70,7 +70,7 @@ export const KNOCKS = Object.freeze({
 });
 export const SLIPS = new Set(['puddle', 'frost', 'sack']);
 /* Low enough to jump: a hop clears them. (Berries, wonders and clowns are met in the air too.) */
-export const LOW = new Set(['banerose', 'baneberry', 'stone', 'hole', 'ditch', 'snail', 'spool', 'puddle', 'frost', 'sack', 'pile', 'furrow', 'banner', 'anthill']);
+export const LOW = new Set(['banerose', 'baneberry', 'stone', 'hole', 'ditch', 'snail', 'spool', 'puddle', 'frost', 'sack', 'pile', 'furrow', 'grate', 'banner', 'anthill']);
 export const JUMP_DUR = 0.62;
 /* The hang: the flat top of a hop. A clear there is in time. A throw from there leaves the hand high. */
 export const HOP_HANG = Object.freeze([0.36, 0.64]);
@@ -86,7 +86,7 @@ export const hopCurve = (u) => {
  * arrows: underfoot) · 1 low (a hop clears it) · 2 body (posts, glass, people: too tall, though a high
  * hop clears the lighter ones) · 3 air (pigeons, wasps: drawn over the carrier) · 4 high (the Egg). */
 export const Z = Object.freeze({
-  puddle: 0, frost: 0, hole: 0, ditch: 0, furrow: 0, pile: 0, arrow: 0, antgift: 0,
+  puddle: 0, frost: 0, hole: 0, ditch: 0, furrow: 0, grate: 0, pile: 0, arrow: 0, antgift: 0,
   sack: 1, stone: 1, snail: 1, spool: 1, banner: 1, baneberry: 1, berry: 1, boneberry: 1, beaver: 1, switch: 1, anthill: 1,
   post: 2, pane: 2, chair: 2, throne: 2, table: 2, mime: 2, mimewall: 2, march: 2, clerk: 2, bread_neighbor: 2, dividers: 2, clown: 2, vane: 2, horn: 2, wonder: 2,
   pigeon: 3, wasps: 3, egg: 4
@@ -110,6 +110,8 @@ export const MEET = Object.freeze({
   hole: ['A hole', 'Hop it, or step round. Falling in knocks and shakes you: for a few seconds the next knock is nearer a spill.'],
   frost: ['Frost', 'Blue underfoot means it slips: your next step slides a lane further.'],
   furrow: ['A warm furrow', 'Walk through it: something keeps it warm from underneath. A little crust, a little filling.'],
+  grate: ['A warm grate', 'Walk over it: a bakehouse cellar breathes up through the iron. It goes in the bowl as something warm, as a furrow does.'],
+  relief: ['Someone waiting to take the pie', 'Step into their lane and it is theirs to carry. Walk by, and the hat stays where it is.'],
   pigeon: ['A gate-pigeon', 'Knocks and pecks your crust, and takes any slice thrown past it.'],
   snail: ['A pane-snail', 'Was there first. Knocks; low enough to hop.'],
   berry: ['Boonberries', 'Walk into one to gather filling for the pie and glimpse the clear way. In a pantry room you can eat a saved berry for that room’s gift.'],

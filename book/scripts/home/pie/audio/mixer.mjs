@@ -5,7 +5,8 @@ export const STEMS = /** @type {const} */ (['score', 'effects', 'signals', 'ambi
 /** @typedef {typeof STEMS[number]} Stem */
 /** @typedef {Record<Stem, number> & {master:number, focus:string}} Levels */
 
-/** @param {BaseAudioContext} ctx @param {{input:AudioNode, air:AudioNode, song:AudioNode, master:GainNode}} sinks @param {Levels} levels */
+/** @param {BaseAudioContext} ctx @param {{input:AudioNode, air:AudioNode, song:AudioNode, master:GainNode, score?:AudioNode}} sinks @param {Levels} levels
+ * score: where the music goes on its way to the input, when something is done to it alone. */
 export function createMixer(ctx, sinks, levels) {
   /** @param {AudioNode} sink @param {number} level */
   function path(sink, level) {
@@ -17,7 +18,7 @@ export function createMixer(ctx, sinks, levels) {
   }
   /** @param {Stem} stem */
   function strip(stem) {
-    const dry = path(sinks.input, levels[stem]);
+    const dry = path(stem === 'score' ? sinks.score || sinks.input : sinks.input, levels[stem]);
     const room = path(sinks.air, levels[stem]);
     const delay = path(sinks.song, levels[stem]);
     return { input: dry.trim, air: room.trim, song: delay.trim, paths: [dry, room, delay] };

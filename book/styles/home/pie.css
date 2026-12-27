@@ -482,9 +482,10 @@ body[data-surface='monument'] .pie-main {
 .pie-card {
   position: absolute;
   inset: 9% 7%;
-  display: grid;
-  align-content: safe center;
-  justify-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  align-items: center;
   gap: 0.75rem;
   padding: 1.25rem 1.1rem;
   border: 2px solid var(--pie-film-gold);
@@ -496,11 +497,15 @@ body[data-surface='monument'] .pie-main {
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
   color: var(--pie-film-paper);
   text-align: center;
-  grid-auto-rows: max-content;
   overflow-y: auto;
   overscroll-behavior: contain;
   /* The card's words size to the card, not the window: a phone on its side has a wide window and a narrow board. */
   container-type: inline-size;
+}
+
+.pie-card > * {
+  flex: none;
+  max-width: 100%;
 }
 
 .pie-card[hidden] {
@@ -590,8 +595,8 @@ body[data-surface='monument'] .pie-main {
   padding: 0.48rem 1.2rem;
   border: 1px solid var(--pie-film-gold);
   border-radius: 999px;
-  background: rgba(217, 195, 138, 0.1);
-  box-shadow: none;
+  background: linear-gradient(rgba(217, 195, 138, 0.12), rgba(217, 195, 138, 0.12)) rgb(16, 16, 18);
+  box-shadow: 0 0 0.8rem 0.55rem rgba(14, 14, 16, 0.94);
   color: var(--pie-film-paper);
   cursor: pointer;
   font-family: var(--font-family-body, Georgia, serif);
@@ -599,9 +604,16 @@ body[data-surface='monument'] .pie-main {
   transition: background-color 180ms ease, transform 150ms ease;
 }
 
+/* A card longer than the board scrolls under its button: how to play on is always in reach. */
+.pie-card > .pie-card-action {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+}
+
 .pie-card-action:hover,
   .pie-card-action:focus-visible {
-  background: rgba(217, 195, 138, 0.24);
+  background: linear-gradient(rgba(217, 195, 138, 0.26), rgba(217, 195, 138, 0.26)) rgb(16, 16, 18);
   outline: 2px solid var(--pie-film-gold);
   outline-offset: 2px;
 }
@@ -4146,6 +4158,7 @@ html:not([data-chrome-hidden='true']) .pie-index {
 
 .pie-card > .pie-card-title { order: 0; }
 .pie-card > .pie-card-line { order: 1; }
+.pie-card > .pie-card-recap { order: 1; text-align: start; }
 .pie-card > .pie-card-next { order: 2; }
 .pie-card > .pie-card-action { order: 3; }
 .pie-card > .pie-card-modes { order: 4; }
@@ -6043,7 +6056,7 @@ html.pie-settling .pie-voyage {
 
 /* Not filled, a screen's shape still decides where the title card's action falls: lower on a tall phone. */
 .pie-voyage[data-shape='tall']:not(.is-fill) .pie-card {
-  align-content: safe end;
+  justify-content: safe end;
 }
 
 /* ─── The board as a line, and the holds (⚙ Setup › Layouts) ───────────────── */
@@ -7909,6 +7922,114 @@ html.pie-settling .pie-voyage {
 .pie-setup-craft-perks li.is-lent { color: var(--hub-ink); font-weight: 600; }
 .pie-setup-craft-perks li.is-lent::marker { content: '✦ '; color: var(--hub-gold); }
 .pie-setup-craft > .pie-setup-give { grid-column: 1 / -1; justify-self: start; }
+
+/* ─── Caught and worn (⚙ Setup › Ledger): five things, five ways, and the clothes lent on (pie/ui/kept-shelf.mjs) ─── */
+.pie-kept-grid {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0.2rem;
+  font: 0.72rem/1.25 var(--font-family-heading, monospace);
+}
+
+.pie-kept-grid thead > tr > :first-child { width: 31%; }
+
+.pie-kept-grid th {
+  padding: 0.15rem;
+  font-weight: 600;
+  color: var(--hub-muted);
+}
+
+.pie-kept-grid thead th { text-align: center; vertical-align: bottom; }
+.pie-kept-grid thead b { display: block; font-size: 1.05rem; line-height: 1.1; color: var(--hub-ink); }
+.pie-kept-grid thead span { font-size: 0.62rem; }
+
+.pie-kept-grid tbody th {
+  text-align: start;
+  color: var(--hub-ink);
+}
+
+.pie-kept-grid tbody th canvas {
+  width: 2.1rem;
+  height: 2.1rem;
+  margin-inline-end: 0.35rem;
+  vertical-align: middle;
+}
+
+.pie-kept-grid tbody td {
+  height: 2.35rem;
+  border: 1px dashed var(--hub-line);
+  border-radius: 0.35rem;
+  text-align: center;
+  font-size: 1.05rem;
+  color: color-mix(in srgb, var(--hub-muted) 60%, transparent);
+}
+
+.pie-kept-grid tbody td.is-stamped {
+  border: 1.5px solid color-mix(in srgb, var(--hub-gold) 60%, var(--hub-ink));
+  background: color-mix(in srgb, var(--hub-gold) 26%, var(--hub-panel));
+  color: var(--hub-ink);
+}
+
+/* A whole line of it: every square filled in gold, and its name underlined. */
+.pie-kept-grid tr.is-whole > td,
+.pie-kept-grid td.is-whole {
+  background: var(--hub-gold);
+  color: #241c1a;
+}
+
+.pie-kept-grid th.is-whole,
+.pie-kept-grid tr.is-whole > th {
+  color: var(--hub-ink);
+  text-decoration: underline 2px var(--hub-gold);
+  text-underline-offset: 3px;
+}
+
+@container pie-setup (max-width: 24rem) {
+  .pie-kept-grid tbody th canvas { display: block; margin: 0 0 0.1rem; }
+  .pie-kept-grid thead > tr > :first-child { width: 24%; }
+  .pie-kept-grid thead span { font-size: 0.58rem; }
+}
+
+.pie-kept-ways {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.25rem 0.7rem;
+  margin: 0.2rem 0 0.4rem;
+  font: 0.8rem/1.4 var(--font-family-body, Georgia, serif);
+}
+
+.pie-kept-ways dt { font: 700 0.72rem/1.5 var(--font-family-heading, monospace); }
+.pie-kept-ways dt b { display: inline-block; min-width: 1.1em; text-align: center; }
+.pie-kept-ways dd { margin: 0; }
+
+.pie-kept-clothes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pie-kept-clothes > li {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.3rem 0.6rem;
+  max-width: none;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--hub-line);
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--hub-paper) 55%, var(--hub-panel));
+}
+
+.pie-kept-clothes > li.is-chosen { border: 2px solid var(--hub-ink); background: color-mix(in srgb, var(--hub-gold) 18%, var(--hub-panel)); }
+.pie-kept-clothes canvas { width: 4.5rem; height: 4.5rem; }
+.pie-kept-clothes b { font: 700 0.76rem var(--font-family-heading, monospace); }
+.pie-kept-clothes p { margin: 0.1rem 0; font: 0.8rem/1.35 var(--font-family-body, Georgia, serif); }
+.pie-kept-clothes small { display: block; font: 0.76rem/1.35 var(--font-family-body, Georgia, serif); color: var(--hub-muted); }
+.pie-kept-clothes > li > .pie-setup-give { grid-column: 1 / -1; justify-self: start; }
 
 .pie-setup-dares {
   display: grid;

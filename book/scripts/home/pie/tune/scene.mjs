@@ -11,6 +11,7 @@
  */
 
 import { GROUNDS } from '../../../modules/grounds.mjs';
+import { CLOTHES, CLOTHES_IDS } from '../sim/clothes.mjs';
 
 /** @typedef {'boon' | 'bane' | 'bone' | 'bonk' | 'honk'} Shelf */
 /** @typedef {{ shelf: Shelf, teach: string, joke?: string, nudge?: string }} Handle */
@@ -35,6 +36,15 @@ const GROUND_HANDLES = Object.freeze({
   drawn: Object.freeze({ shelf: /** @type {Shelf} */ ('bone'), teach: 'Line and pale wash, as the lanes were first drawn.' }),
   place: Object.freeze({ shelf: /** @type {Shelf} */ ('boon'), teach: 'Each place lays its own: loam in the field, lit roots under Bonk City, honeycomb in the bakehouse.' }),
   ...Object.fromEntries(Object.entries(GROUNDS).map(([id, g]) => [id, Object.freeze({ shelf: GROUND_SHELF[id], teach: `${g.says} All the way through the book. ${g.foot.replace(/\.$/, '')}, if Underfoot is felt.` })]))
+});
+
+/* What each garment is worth, worn every chapter: said from the one table (pie/sim/clothes.mjs). */
+/** @type {Record<string, Shelf>} */
+const CUT_SHELF = { strap: 'bone', waistcoat: 'bonk', collar: 'boon', ruff: 'honk', apron: 'bane', ribbon: 'boon' };
+const CLOTHES_HANDLES = Object.freeze({
+  own: Object.freeze({ shelf: /** @type {Shelf} */ ('bone'), teach: 'Everyone wears what they came in.' }),
+  lent: Object.freeze({ shelf: /** @type {Shelf} */ ('honk'), teach: 'Whoever hands the pie on lends what they are wearing, and each thing guards against one kind of tilt. It comes home with a mark on it from the road.' }),
+  ...Object.fromEntries(CLOTHES_IDS.map((id) => [id, Object.freeze({ shelf: CUT_SHELF[id], teach: `${CLOTHES[id].name.charAt(0).toUpperCase()}${CLOTHES[id].name.slice(1)}, whoever is under the hat. ${CLOTHES[id].does}` })]))
 });
 
 /** Every hour mode has a teaching line. A mode with no line does not type-check. @type {Readonly<Record<HourMode, Handle>>} */
@@ -293,7 +303,29 @@ export const HANDLES = Object.freeze({
   hat: {
     moves: { shelf: 'honk', teach: 'At a new chapter the hat may move on, about one time in two.' },
     stays: { shelf: 'bone', teach: 'The hat stays where it settled, from the first chapter to the spill.' },
-    turns: { shelf: 'bonk', teach: 'Every chapter, somebody new. The title floats; so does the job.' }
+    turns: { shelf: 'bonk', teach: 'Every chapter, somebody new. The title floats; so does the job.' },
+    ask: { shelf: 'boon', teach: 'As each room opens, two people wait with their hands out. Step into a lane and the pie is theirs to carry; walk by and the hat stays where it is.' }
+  },
+  pass: {
+    quick: { shelf: 'bone', teach: 'The pie changes hands between one step and the next. Nobody sees it done.' },
+    walked: { shelf: 'boon', teach: 'The next carrier walks up beside you, both have hold of the plate, and the hat goes across. Bring it to them level and it is a clean pass, with a slice ready.' }
+  },
+  clothes: CLOTHES_HANDLES,
+  caught: {
+    plain: { shelf: 'bone', teach: 'A catch is a catch, however it was made.' },
+    ways: { shelf: 'boon', teach: 'Held, tossed, on a turn, slow or in time: a thing caught in a way gives more, and the pie it goes into flies that way. Five things, five ways. The Ledger keeps the grid.' }
+  },
+  laid: {
+    chance: { shelf: 'bone', teach: 'What comes up the road comes by chance.' },
+    arranged: { shelf: 'bonk', teach: 'What comes up the road goes together. What your bowl wants next is laid a little sooner, fruit lies just past something to hop, and a clown stands where a slice can come at it by a turn.' }
+  },
+  tilts: {
+    gauge: { shelf: 'bone', teach: 'A small plate beside the carrier says how far the pie has gone and which way to step.' },
+    berry: { shelf: 'boon', teach: 'A berry rolls in a dish under the pie. Step the way it rolls. Footprints say where to put your feet, and a word under them says what tipped it.' }
+  },
+  answers: {
+    plain: { shelf: 'bone', teach: 'Every sound as it was written.' },
+    full: { shelf: 'honk', teach: 'What you catch is a note, how you caught it is the ornament, and whoever has the pie plays it, so every recipe is a small tune. A knock sounds like what you walked into. When the pie leans, the music leans.' }
   },
   road: {
     gentle: { shelf: 'boon', teach: 'Fewer things in a row, and the way through a little wider. The book goes by at the same speed.' },

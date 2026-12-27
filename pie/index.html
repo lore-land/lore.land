@@ -54,11 +54,11 @@
   <link rel="stylesheet" href="/book/styles/components/characters-portraits.css?v=2026_11_10.B&ctx=canon:characters">
   <link rel="stylesheet" href="/book/styles/components/interactive.css?v=2026_12_25.A&ctx=canon:baseline">
   <link rel="stylesheet" href="/book/styles/home/atmosphere.css?v=2026_11_09.L&ctx=home:atmosphere">
-  <link rel="stylesheet" href="/book/styles/home/pie.css?v=2026_12_25.A&ctx=pie:game">
+  <link rel="stylesheet" href="/book/styles/home/pie.css?v=2026_12_26.A&ctx=pie:game">
   <link rel="stylesheet" href="/book/styles/home/parcels.css?v=2026_12_25.A">
   <link rel="stylesheet" href="/book/styles/home/worktable.css?v=2026_12_25.A">
   <script defer type="module" src="/book/scripts/home/worktable.mjs?v=2026_12_25.A"></script>
-  <script defer type="module" src="/book/scripts/home/app.mjs?v=2026_12_25.A"></script>
+  <script defer type="module" src="/book/scripts/home/app.mjs?v=2026_12_26.A"></script>
   <script>
     /* Settling: the voyage is laid out for this screen (pie-panels.mjs) before it is shown; the game lifts this
        once its first arrangement holds, and it lifts itself regardless after a moment. */
@@ -76,7 +76,7 @@
     document.addEventListener('click', window.pieEarlyTap.keep);
   </script>
   <noscript><style>.pie-voyage { visibility: visible !important; }</style></noscript>
-  <script defer type="module" src="/book/scripts/home/pie-game.mjs?v=2026_12_25.A"></script>
+  <script defer type="module" src="/book/scripts/home/pie-game.mjs?v=2026_12_26.A"></script>
   <script defer type="module" src="/book/scripts/modules/featured.mjs?v=2026_11_09.I"></script>
 </head>
 <body data-surface="monument" data-presence="threshold" data-current-scene="pie">
@@ -314,6 +314,7 @@
               <li><canvas data-pie-sprite="donut" width="64" height="64" aria-hidden="true"></canvas><div><strong>A donut · the Ring Tide</strong><span>Warm on the road while the tide is in, or sent as a gift. Pass through one: the filling is fed, the pie settles faster, and the next two slices fill half again as much appetite.</span></div></li>
               <li><canvas data-pie-sprite="beaver" width="64" height="64" aria-hidden="true"></canvas><div><strong>A slow beaver</strong><span>In no hurry. Steer into one and for a while the land goes at its pace, and you do not, and everything sounds a little muffled, as if heard through slow time. Boonberries it planted come up behind it.</span></div></li>
               <li><canvas data-pie-sprite="furrow" width="64" height="64" aria-hidden="true"></canvas><div><strong>A warm furrow</strong><span>In the field. Something keeps it warm from underneath: a little crust, a little filling, a little steadier.</span></div></li>
+              <li><canvas data-pie-sprite="grate" width="64" height="64" aria-hidden="true"></canvas><div><strong>A warm grate</strong><span>Where there is no field to have a furrow in, on an arranged road. A bakehouse cellar breathes up through it: walk over it for the same.</span></div></li>
               <li><canvas data-pie-sprite="egg" width="64" height="64" aria-hidden="true"></canvas><div><strong>Something warm, egg-shaped</strong><span>Now and then, at the very top of the lanes. It is not for taking. Pass close, and the pie settles faster for a while, and the next knock is forgiven.</span></div></li>
               <li><canvas data-pie-sprite="berry" width="64" height="64" aria-hidden="true"></canvas><div><strong>Boonberries · they foresee</strong><span>Teal and amber, lit from within: the filling, and a kindly foretelling. Step through them and for a moment the clear way up the lanes shows in teal, before you need it. Whether the berry showed it or you remembered it, the lane does not say.</span></div></li>
               <li><canvas data-pie-sprite="boneberry" width="64" height="64" aria-hidden="true"></canvas><div><strong>Boneberries · they feed</strong><span>Bone-white, a dusk-red blush, a faint smoke. Savoury: they taste of the place they grow (burnt ends in Bonk City, rib tips in Bone.land, falafel at the parcel gate). Grown, not raised. Crust and filling both, and for a while your steps tilt less.</span></div></li>
@@ -335,7 +336,7 @@
           </section>
           <section class="pie-legend-group tone-carrier" aria-labelledby="lg-hat">
             <h3 id="lg-hat"><span aria-hidden="true">⌒</span> Under the hat</h3>
-            <p>It is not always him. The hat settles on someone, and at a new chapter it may move on. Each carries differently, and each has a knack; their faces say how the carry is going.</p>
+            <p>It is not always him. The hat settles on someone, and at a new chapter it may move on. Each carries differently, and each has a knack; their faces say how the carry is going. With the hat set to You choose, two people wait with their hands out as each room opens, and stepping into a lane hands one of them the pie. With Clothes lent on, whoever hands it over lends what they are wearing.</p>
             <ul>
               <li><canvas data-pie-sprite="carrier-figure" width="64" height="64" aria-hidden="true"></canvas><div><strong>The figure in plain lines</strong><span>The one the hat was made for, perhaps. Knack: fine hands, the needle turns a finer notch.</span></div></li>
               <li><canvas data-pie-sprite="carrier-porter" width="64" height="64" aria-hidden="true"></canvas><div><strong>The porter</strong><span>Steady, slow, broad. Knack: long hold, an arrow holds the needle half as long again.</span></div></li>

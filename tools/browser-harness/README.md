@@ -30,7 +30,7 @@ await withHarness({ root: './public' }, async (harness) => {
   await page.goto('/');
   await page.waitFor(`document.querySelector('.ready')`);
   console.log(await page.ev('document.title'), page.problems());
-  page.close();
+  await page.close();
 });
 ```
 

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { VECTOR_PARTS, computeCarrierPose, createStampCache, drawVectorPart } from './vector-parts.mjs';
+import { VECTOR_PARTS, computeCarrierPose, createStampCache, drawVectorPart, gazeOf } from './vector-parts.mjs';
 import { SCENES, CHAPTER_SCENE, SCENE_WHIMSY_DEFAULTS } from '../../pie-world.mjs';
 import { ALLOWED, boardLine, readBoardLine } from '../../pie-frame.mjs';
 import { HANDLES } from '../tune/scene.mjs';
@@ -115,6 +115,16 @@ test('createStampCache caches surfaces with LRU eviction when OffscreenCanvas ex
     if (OriginalOffscreen === undefined) delete globalThis.OffscreenCanvas;
     else globalThis.OffscreenCanvas = OriginalOffscreen;
   }
+});
+
+test('a carrier looks at the berry as the pie goes, and the figure in plain lines never moves a dot', () => {
+  assert.deepEqual(gazeOf({ carrierId: 'porter', rolled: 0.05, wobble: 0.05 }), { x: 0, y: 0 });
+  const right = gazeOf({ carrierId: 'porter', rolled: 0.6, wobble: 0.6 });
+  const left = gazeOf({ carrierId: 'porter', rolled: -0.6, wobble: 0.6 });
+  assert.ok(right.x > 0 && left.x === -right.x && right.y > 0);
+  const steep = gazeOf({ carrierId: 'porter', rolled: 1, wobble: 1.2 });
+  assert.ok(steep.x > right.x && steep.y > right.y && steep.x <= 2 && steep.y <= 1.5);
+  for (const wobble of [0, 0.5, 1]) assert.deepEqual(gazeOf({ carrierId: 'figure', rolled: 1, wobble }), { x: 0, y: 0 });
 });
 
 test('boardEdge and boardInk customizability options have teaching lines and round-trip through ^board{}', () => {

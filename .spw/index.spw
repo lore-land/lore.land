@@ -73,6 +73,7 @@
   gossip_and_kitchens: ~"./surfaces/gossip-and-kitchens.spw"
   seasons: ~"./surfaces/seasons.spw"
   grounds: ~"./surfaces/grounds.spw"
+  ways_and_hands: ~"./surfaces/ways-and-hands.spw"
   finds: ~"./surfaces/finds.spw"
   jokes: ~"./surfaces/jokes.spw"
   classes: ~"./surfaces/classes.spw"

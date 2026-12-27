@@ -39,5 +39,11 @@ test('a carry recap leads with what stood out, at most three lines, in either vo
   const wry = carryRecap(counts, { voice: 'wry' });
   assert.notDeepEqual(wry.all, plain.all);
   assert.deepEqual(carryRecap({}).top, []);
+  // How the pies were made, the squares filled and the hands it went through (sim/ways.mjs, sim/handoff.mjs).
+  const made = carryRecap({ recipesMade: ['set_jam'], bestPie: 'slow tossed set jam in time', stamps: 2, grid: { made: 9, of: 25 }, passes: 2, cleanPasses: 1, asked: 1 }).all.join(' ');
+  assert.match(made, /The best was a slow tossed set jam in time\./);
+  assert.match(made, /2 new squares on the grid: 9 of 25\./);
+  assert.match(made, /Handed on twice, once level\./);
+  assert.match(made, /1 ticket answered exactly as asked\./);
   assert.match(carryRecap({ satisfied: 1 }).top[0], /^1 clown satisfied/);
 });

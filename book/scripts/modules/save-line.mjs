@@ -5,7 +5,8 @@
  *   ^save{ =at[2026_12_04] =release[2026_12_03_E]
  *     *carries{ %best[12] %runs[40] … }   *crafts{ %poise[12] … }   *dares{ ~kept[c6_plaza_kind …] }
  *     *almanac{ ~kept[torch-ants_1_2_8 …] }   *recipes{ ~kept[savoury_10 …] }   *met{ ~ids[…] }   *cards{ ~ids[…] }
- *     *parcels{ ~kept[jars_2 …] ~tied[jars …] }   *folios{ ~clear[…] ~cloudy[…] }   *board{ =music[full] … } }
+ *     *parcels{ ~kept[jars_2 …] ~tied[jars …] }   *folios{ ~clear[…] ~cloudy[…] }   *ways{ ~kept[berry_toss_4 …] }
+ *     *clothes{ ~kept[ruff_3_1_flour_bane …] }   *board{ =music[full] … } }
  *
  * The line is what a player carries to another browser, or keeps against a bad afternoon. It reads whole with the
  * workbench's own parser (save-line.test.mjs holds it to that), and the small reader here reads it without the
@@ -26,6 +27,7 @@ export const CARRY_COUNTS = Object.freeze(['best', 'runs', 'waps', 'bestWaps', '
 const CRAFT_IDS = Object.freeze(['poise', 'aim', 'footwork', 'garden', 'rhythm', 'kindness']);
 const ID = /^[a-z][a-z0-9-]{0,47}$/;
 const PARCEL = /^[a-z]{3,16}$/;
+const PAIR = /^[a-z]{3,12}:[a-z]{3,12}$/;
 const MAX_COUNT = 1e6;
 
 const json = (/** @type {string | null} */ text, /** @type {any} */ fallback) => { try { return JSON.parse(text || 'null') ?? fallback; } catch { return fallback; } };
@@ -65,6 +67,13 @@ export function writeSave(ls, { release = '', at = '', board = '' } = {}) {
   const pressed = (/** @type {string} */ how) => Object.entries(record.folios || {}).filter(([id, h]) => ID.test(id) && h === how).map(([id]) => word(id));
   const sets = ['clear', 'cloudy'].filter((how) => pressed(how).length).map((how) => `~${how}[${pressed(how).join(' ')}]`);
   if (sets.length) parts.push(`*folios{ ${sets.join(' ')} }`);
+  // How things were caught (pie/sim/ways.mjs): a thing, a way and how often. What was lent (clothes.mjs): a garment, how
+  // often it was carried in and came home, and the marks on it.
+  const caught = Object.entries(record.ways || {}).filter(([id, n]) => PAIR.test(id) && count(n) > 0).map(([id, n]) => `${id.replace(':', '_')}_${count(n)}`);
+  if (caught.length) parts.push(`*ways{ ~kept[${caught.join(' ')}] }`);
+  const worn = Object.entries(record.clothes || {}).filter(([id, w]) => PARCEL.test(id) && w && typeof w === 'object')
+    .map(([id, w]) => [id, count(w.worn), count(w.home), ...(Array.isArray(w.marks) ? w.marks.filter((/** @type {unknown} */ m) => typeof m === 'string' && PARCEL.test(m)) : [])].join('_'));
+  if (worn.length) parts.push(`*clothes{ ~kept[${worn.join(' ')}] }`);
   const terms = /\^board\s*\{([\s\S]*)\}/.exec(board)?.[1]?.trim();
   if (terms) parts.push(`*board{ ${terms} }`);
   return `^save{ ${parts.join(' ')} }`;
@@ -99,7 +108,7 @@ export function readSave(text, { total = 26 } = {}) {
   const outer = /^\^save\s*\{([\s\S]*)\}$/.exec(src);
   if (!outer) return { ok: false, record: {}, almanac: null, recipes: null, board: '', unknown: ['no ^save{ … } in it'], at: '' };
   const body = outer[1];
-  const known = new Set(['carries', 'crafts', 'dares', 'almanac', 'recipes', 'met', 'cards', 'parcels', 'folios', 'board']);
+  const known = new Set(['carries', 'crafts', 'dares', 'almanac', 'recipes', 'met', 'cards', 'parcels', 'folios', 'ways', 'clothes', 'board']);
   [...body.matchAll(/\*([a-z_]+)\s*\{/g)].forEach(([, name]) => { if (!known.has(name)) unknown.push(`*${name}: not a part of the game a line carries`); });
   /** @type {Record<string, any>} */
   const record = {};
@@ -172,6 +181,26 @@ export function readSave(text, { total = 26 } = {}) {
     const how = (/** @type {string} */ name) => listOf(pressed, name).map(unword).filter((id) => ID.test(id)).map((id) => [id, name]);
     record.folios = Object.fromEntries([...how('cloudy'), ...how('clear')]);
   }
+  const caught = blockOf(body, 'ways');
+  if (caught != null) {
+    // Which things and ways there are is the grid's to say when it is read (ways.mjs gridOf counts only its own).
+    record.ways = {};
+    listOf(caught, 'kept').forEach((entry) => {
+      const m = /^([a-z]{3,12})_([a-z]{3,12})_(\d{1,7})$/.exec(entry);
+      if (m) record.ways[`${m[1]}:${m[2]}`] = count(m[3]);
+      else unknown.push(`${entry}: not a thing caught in a way`);
+    });
+  }
+  const worn = blockOf(body, 'clothes');
+  if (worn != null) {
+    // Which garments and marks there are is the wardrobe's (clothes.mjs readWardrobe).
+    record.clothes = {};
+    listOf(worn, 'kept').forEach((entry) => {
+      const m = /^([a-z]{3,16})_(\d{1,4})_(\d{1,4})((?:_[a-z]{3,16}){0,9})$/.exec(entry);
+      if (m) record.clothes[m[1]] = { worn: count(m[2]), home: count(m[3]), marks: m[4].split('_').filter(Boolean) };
+      else unknown.push(`${entry}: not a garment`);
+    });
+  }
   const boardBody = blockOf(body, 'board');
   const at = /=at\[([0-9_]+)\]/.exec(body)?.[1]?.replace(/_/g, '-') || '';
   return { ok: true, record, almanac, recipes, board: boardBody != null ? `^board{ ${boardBody.trim()} }` : '', unknown, at };
@@ -192,6 +221,8 @@ export function sayRead(read) {
     r.met ? `${r.met.length} things met` : null,
     r.parcels ? `${n(r.parcels.kept)} parcel${n(r.parcels.kept) === 1 ? '' : 's'} opened, ${r.parcels.tied.length} label${r.parcels.tied.length === 1 ? '' : 's'} tied` : null,
     r.folios ? `${n(r.folios)} folio${n(r.folios) === 1 ? '' : 's'} pressed` : null,
+    r.ways ? `${n(r.ways)} thing${n(r.ways) === 1 ? '' : 's'} caught in a way` : null,
+    r.clothes ? `${n(r.clothes)} garment${n(r.clothes) === 1 ? '' : 's'} lent` : null,
     read.board ? 'the board as it was set' : null
   ].filter(Boolean).join(', ') || 'an empty game';
 }
@@ -204,9 +235,10 @@ export const SCOPES = Object.freeze({
   guide: { name: 'The explanations', says: 'which of the game’s workings it has already explained', record: ['guide'], stores: [] },
   carries: { name: 'Carries', says: 'best, counts, causes, who carried, things met and cards turned', record: [...CARRY_COUNTS, 'causes', 'carriers', 'met', 'cards', 'qa', 'lore', 'bests', 'roomsSeen', 'roomsCast', 'reactions', 'tropeStages'], stores: [] },
   parcels: { name: 'Parcels and folios', says: 'parcels opened, labels tied and folios pressed', record: ['parcels', 'folios', 'folioLast'], stores: [] },
+  ways: { name: 'Ways and clothes', says: 'everything caught in a way, and what the clothes have been through', record: ['ways', 'clothes'], stores: [] },
   almanac: { name: 'The almanac', says: 'every wonder kept, in every chapter', record: [], stores: ['almanac'] },
   recipes: { name: 'Recipes', says: 'the recipe ledger', record: [], stores: ['recipes'] },
-  game: { name: 'The whole game', says: 'all of the above; Setup’s choices stay', record: ['crafts', 'dares', 'parcels', 'folios', 'folioLast', ...CARRY_COUNTS, 'causes', 'carriers', 'met', 'cards', 'qa', 'lore', 'bests', 'roomsSeen', 'roomsCast', 'reactions', 'tropeStages'], stores: ['almanac', 'recipes'] }
+  game: { name: 'The whole game', says: 'all of the above; Setup’s choices stay', record: ['crafts', 'dares', 'parcels', 'folios', 'folioLast', 'ways', 'clothes', ...CARRY_COUNTS, 'causes', 'carriers', 'met', 'cards', 'qa', 'lore', 'bests', 'roomsSeen', 'roomsCast', 'reactions', 'tropeStages'], stores: ['almanac', 'recipes'] }
 });
 
 /** What is set aside now, if anything. @param {Store} ls */

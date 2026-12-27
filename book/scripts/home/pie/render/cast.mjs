@@ -8,10 +8,11 @@
  * two dots. Always ink.").
  */
 
-import { computeCarrierPose, drawVectorPart } from './vector-parts.mjs';
+import { computeCarrierPose, drawVectorPart, gazeOf } from './vector-parts.mjs';
 import { recipeVisualFor } from '../sim/recipes.mjs';
 import { drawParcel, drawSanta } from './parcels.mjs';
 import { parcelById } from '../story/parcels.mjs';
+import { drawFolded, drawWorn } from './wear.mjs';
 
 const CUSTOM_CARRIER_RENDERERS = new Map([['santa', drawSanta]]);
 
@@ -33,6 +34,9 @@ export function unregisterCarrierRenderer(id) {
   CUSTOM_CARRIER_RENDERERS.delete(String(id));
 }
 
+/** What is written under someone waiting to take the pie. @type {Readonly<Record<string, string>>} */
+const WAITS_AS = Object.freeze({ figure: 'PLAIN LINES', porter: 'PORTER', clerk: 'CLERK', genie: 'GENIE', clown: 'CLOWN', washer: 'WASHER-UP', santa: 'SANTA' });
+
 /**
  * Initialize carrier, presence, escort, and flight renderers.
  * @param {object} deps
@@ -45,7 +49,7 @@ export function initCastRenderer({
   getCreatorStyle, domainTune,
   drawFace, moodOf, drawWedge,
   poised, richness, recipeIdNow, throwFrom,
-  getBeatPulse, isShortArm
+  getBeatPulse, isShortArm, tiltShown = () => false, marksOn = () => []
 }) {
   function drawBody(who, x, y, stride, pose) {
     const ctx = getCtx();
@@ -67,7 +71,8 @@ export function initCastRenderer({
       ctx.fillStyle = skin;
       ctx.beginPath(); ctx.arc(x, y - 44, 9, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#1d1d22';
-      ctx.beginPath(); ctx.arc(x - 3, y - 45, 1.2, 0, Math.PI * 2); ctx.arc(x + 3, y - 45, 1.2, 0, Math.PI * 2); ctx.fill();
+      const { x: gx, y: gy } = pose?.gaze || { x: 0, y: 0 };
+      ctx.beginPath(); ctx.arc(x - 3 + gx, y - 45 + gy, 1.2, 0, Math.PI * 2); ctx.arc(x + 3 + gx, y - 45 + gy, 1.2, 0, Math.PI * 2); ctx.fill();
     };
 
     const custom = CUSTOM_CARRIER_RENDERERS.get(who);
@@ -321,7 +326,8 @@ export function initCastRenderer({
         ctx.stroke();
       }
     }
-    if (run && Math.abs(run.tiltDir) > 0.25 && run.wobble > 0.2 && !run.spill) {
+    // The low rim's mark, where the dish (dish.mjs) is not already showing it.
+    if (tiltShown()) { /* the berry says it */ } else if (run && Math.abs(run.tiltDir) > 0.25 && run.wobble > 0.2 && !run.spill) {
       ctx.fillStyle = run.wobble > 0.65 ? colors.berry : '#e2b24a';
       ctx.beginPath(); ctx.ellipse(Math.sign(run.tiltDir) * 16, 1, 2.8, 1.8, 0, 0, Math.PI * 2); ctx.fill();
     } else if (run && run.wobble > 0.7 && !run.spill) {
@@ -330,6 +336,79 @@ export function initCastRenderer({
     }
     ctx.restore();
   };
+
+  /* Canon: the figure in plain lines is always one circle, one rectangle, four lines, two dots. Always ink. */
+  const plainFigure = (ctx, x, y, stride) => {
+    ctx.beginPath(); ctx.arc(x, y - 44, 9, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeRect(x - 8, y - 33, 16, 26);
+    ctx.beginPath();
+    ctx.moveTo(x - 4, y - 7); ctx.lineTo(x - 6 - stride, y + 16);
+    ctx.moveTo(x + 4, y - 7); ctx.lineTo(x + 6 + stride, y + 16);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(x - 3, y - 45, 1.3, 0, Math.PI * 2);
+    ctx.arc(x + 3, y - 45, 1.3, 0, Math.PI * 2);
+    ctx.fill();
+  };
+  const armInk = (who, colors) => (who === 'figure' ? colors.ink : who === 'clown' ? '#d6473e' : '#3a2a20');
+
+  /* Someone beyond the door with their hands out (sim/handoff.mjs): step into their lane and the pie is theirs. The hat
+   * is drawn over their head in dashes, where it would be. */
+  function drawWaiting(ctx, thing) {
+    const run = getRun();
+    const colors = getColors();
+    const who = thing.who?.id;
+    if (!who) return;
+    const { x, y } = thing;
+    const still = reduced?.matches || getState() !== 'running';
+    const t = run?.t || 0;
+    const waits = thing.waits !== false;
+    ctx.save();
+    if (!waits) ctx.globalAlpha *= 0.6;
+    ctx.strokeStyle = colors.gold;
+    ctx.lineWidth = 2;
+    ctx.setLineDash(waits ? [] : [3, 4]);
+    ctx.beginPath(); ctx.ellipse(x, y + 18, 20, 6.5, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = colors.ink;
+    ctx.fillStyle = colors.ink;
+    ctx.lineWidth = 1.9;
+    ctx.lineCap = 'round';
+    if (who === 'figure') plainFigure(ctx, x, y, 0);
+    else {
+      // They watch whoever has the pie, and look up the road again once it has gone by.
+      drawBody(who, x, y, 0, { gaze: waits && run ? { x: clamp((run.x - x) / 60, -1, 1) * 1.6, y: 0.8 } : { x: 0, y: 0 } });
+      drawFace(x, y, waits ? 'glad' : 'calm', who);
+    }
+    // Hands out for it, and down again once someone else has it.
+    const up = waits && !still ? Math.sin(t * 5 + x) * 1.6 : 0;
+    ctx.strokeStyle = armInk(who, colors);
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(x - 8, y - 30); ctx.lineTo(x - (waits ? 17 : 13), y - (waits ? 17 + up : 8));
+    ctx.moveTo(x + 8, y - 30); ctx.lineTo(x + (waits ? 17 : 13), y - (waits ? 17 + up : 8));
+    ctx.stroke();
+    if (waits) {
+      ctx.strokeStyle = mix(colors.ink, colors.paper, 0.2);
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([2.4, 2.4]);
+      ctx.beginPath(); ctx.ellipse(x, y - 58, 13, 3, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(x, y - 64, 8, 7, 0, Math.PI, 0); ctx.stroke();
+      ctx.setLineDash([]);
+      // Who, and what they are good at.
+      const lines = [WAITS_AS[who] || who.toUpperCase(), (thing.who.knack?.name || '').toUpperCase()].filter(Boolean);
+      ctx.textAlign = 'center';
+      const wide = Math.max(...lines.map((line, i) => { ctx.font = `${i ? 700 : 800} ${i ? 8 : 10}px "JetBrainsMono", ui-monospace, monospace`; return ctx.measureText(line).width; })) + 9;
+      const lx = clamp(x, wide / 2 + 2, W - wide / 2 - 2);
+      ctx.fillStyle = mix(colors.paper, 'rgb(255, 255, 255)', 0.3);
+      ctx.strokeStyle = mix(colors.gold, colors.ink, 0.2);
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.roundRect(lx - wide / 2, y + 24, wide, lines.length * 11 + 4, 4); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = colors.ink;
+      lines.forEach((line, i) => { ctx.font = `${i ? 700 : 800} ${i ? 8 : 10}px "JetBrainsMono", ui-monospace, monospace`; ctx.fillText(line, lx, y + 34 + i * 10); });
+    }
+    ctx.restore();
+  }
 
   const drawHat = (hatFloatY = 0) => {
     const ctx = getCtx();
@@ -450,35 +529,41 @@ export function initCastRenderer({
     }
     if (run?.unkept > 0) ctx.globalAlpha = 0.45 + Math.sin(run.t * 14) * 0.1;
     else if (run?.hurtT > 0) ctx.globalAlpha = Math.sin(run.t * 30) > 0 ? 1 : 0.35;
-    // Canon: the figure in plain lines is always one circle, one rectangle, four lines, two dots.
-    const plainLines = (alpha) => {
+    const watching = gazeOf({ carrierId: who, rolled: run?.berry || 0, wobble: run?.wobble || 0 });
+    /** Someone standing dx from the pie: their body, what they have been lent (never on the figure), and where they look. */
+    const bodyOf = (id, alpha, { dx = 0, wear = '', gaze = watching } = {}) => {
       ctx.save();
       ctx.globalAlpha *= alpha;
-      ctx.beginPath(); ctx.arc(x, y - 44, 9, 0, Math.PI * 2); ctx.stroke();
-      ctx.strokeRect(x - 8, y - 33, 16, 26);
-      ctx.beginPath();
-      ctx.moveTo(x - 4, y - 7); ctx.lineTo(x - 6 - stride, y + 16);
-      ctx.moveTo(x + 4, y - 7); ctx.lineTo(x + 6 + stride, y + 16);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(x - 3, y - 45, 1.3, 0, Math.PI * 2);
-      ctx.arc(x + 3, y - 45, 1.3, 0, Math.PI * 2);
-      ctx.fill();
+      if (dx) ctx.translate(dx, 0);
+      if (id === 'figure') plainFigure(ctx, x, y, stride);
+      else {
+        drawBody(id, x, y, stride, { ...pose, gaze });
+        if (wear) {
+          ctx.save();
+          ctx.translate(x, y + pose.bobY);
+          ctx.rotate(pose.torsoLean);
+          drawWorn(ctx, wear, 0, 0, { marks: marksOn(wear), t: run?.t || 0 });
+          ctx.restore();
+        }
+      }
       ctx.restore();
     };
-    const bodyOf = (id, alpha) => {
-      if (id === 'figure') plainLines(alpha);
-      else {
-        ctx.save();
-        ctx.globalAlpha *= alpha;
-        drawBody(id, x, y, stride, pose);
-        ctx.restore();
-      }
-    };
+    // Handed over hand to hand (sim/handoff.mjs): two people and one plate, which never leaves its place.
+    const pass = run?.pass?.at || null;
     const swapping = run?.prevCarrier && run.swapT < 1;
-    if (swapping) bodyOf(run.prevCarrier.id, 1 - run.swapT);
-    bodyOf(who, swapping ? run.swapT : 1);
-    drawFace(x, y + pose.bobY, moodOf(), who, swapping ? run.swapT : 1);
+    if (pass) {
+      const first = run.prevCarrier.id;
+      // One looks at the other, who looks at the plate.
+      const toward = Math.sign(pass.next.dx - pass.first.dx) || run.pass.side;
+      bodyOf(first, pass.first.alpha, { dx: pass.first.dx, wear: run.pass.wore, gaze: { x: toward * 1.7, y: 0 } });
+      drawFace(x + pass.first.dx, y + pose.bobY, 'glad', first, pass.first.alpha);
+      bodyOf(who, pass.next.alpha, { dx: pass.next.dx, wear: pass.hold === 'first' ? '' : run.wear, gaze: pass.hold === 'next' ? watching : { x: -toward * 1.4, y: 1.1 } });
+      drawFace(x + pass.next.dx, y + pose.bobY, pass.hold === 'first' ? 'focused' : moodOf(), who, pass.next.alpha);
+    } else {
+      if (swapping) bodyOf(run.prevCarrier.id, 1 - run.swapT);
+      bodyOf(who, swapping ? run.swapT : 1, { wear: run?.wear || '' });
+      drawFace(x, y + pose.bobY, moodOf(), who, swapping ? run.swapT : 1);
+    }
     if (run?.parcel && !run.spill) {
       // The chapter's parcel, under the arm the pie is not on.
       ctx.save();
@@ -497,11 +582,26 @@ export function initCastRenderer({
     const tilt = run && !spilled ? run.wobble * (Math.tanh(run.tiltDir * 3) * 0.42 + sway) : 0;
     const px = x + pose.plateCounter;
     const py = y - 18 + pose.bobY;
-    const isShort = isShortArm(who);
-    ctx.beginPath();
-    ctx.moveTo(x - 8, y - 30 + pose.bobY); ctx.lineTo(px - 18, py + 2);
-    ctx.moveTo(x + 8, y - 30 + pose.bobY); ctx.lineTo(isShort ? px + 15 : px + 18, isShort ? py - 1 : py + 2);
-    ctx.stroke();
+    const isShort = !pass && isShortArm(who);
+    if (pass) {
+      // Four hands on the plate, for as long as both have hold of it: each person's to their own side of the rim.
+      [[run.prevCarrier.id, pass.first], [who, pass.next]].forEach(([id, at]) => {
+        const s = Math.sign(at.dx) || (at === pass.next ? run.pass.side : -run.pass.side);
+        ctx.save();
+        ctx.globalAlpha *= at.alpha;
+        ctx.strokeStyle = armInk(id, colors);
+        ctx.beginPath();
+        ctx.moveTo(x + at.dx - 8, y - 30 + pose.bobY); ctx.lineTo(at.arm ? px + (s > 0 ? 7 : -18) : x + at.dx - 12, at.arm ? py + (s > 0 ? 6 : 2) : y - 10);
+        ctx.moveTo(x + at.dx + 8, y - 30 + pose.bobY); ctx.lineTo(at.arm ? px + (s > 0 ? 18 : -7) : x + at.dx + 12, at.arm ? py + (s > 0 ? 2 : 6) : y - 10);
+        ctx.stroke();
+        ctx.restore();
+      });
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(x - 8, y - 30 + pose.bobY); ctx.lineTo(px - 18, py + 2);
+      ctx.moveTo(x + 8, y - 30 + pose.bobY); ctx.lineTo(isShort ? px + 15 : px + 18, isShort ? py - 1 : py + 2);
+      ctx.stroke();
+    }
     if (isShort && !spilled) {
       ctx.save();
       ctx.fillStyle = '#f2a950';
@@ -510,6 +610,9 @@ export function initCastRenderer({
     }
     ctx.restore();
     if (!spilled) drawPie(px, py, tilt);
+    // What the figure in plain lines has been lent is carried, folded over the forearm under the plate. Nothing is ever
+    // drawn on them.
+    if (!spilled && who === 'figure' && run?.wear && (!pass || pass.hold === 'next')) drawFolded(ctx, run.wear, px + (pass?.next.dx || 0) - 19, py + 5, { marks: marksOn(run.wear) });
     // Uneven Slice 1π crust glint: marks unclosed remainder notches on crisp recoveries.
     if (!spilled && (run?.piStep || 0) > 0) {
       ctx.save();
@@ -1048,6 +1151,7 @@ export function initCastRenderer({
 
   return {
     drawFigure,
+    drawWaiting,
     drawBody,
     drawPie,
     drawHat,

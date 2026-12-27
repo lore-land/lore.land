@@ -57,7 +57,7 @@ try {
           ...problems.failedRequests.map((text) => `request: ${text}`), ...(widths[0] > widths[1] ? [`overflow: ${widths[0]}px wide in ${widths[1]}px`] : [])
         ].filter((text) => !ignored.some((pattern) => pattern.test(text)));
       } catch (error) { found = [`load: ${error instanceof Error ? error.message : String(error)}`]; }
-      page.close();
+      await page.close();
       out.push({ route, ok: found.length === 0, problems: found });
     }
     return out;

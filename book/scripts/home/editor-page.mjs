@@ -9,7 +9,7 @@
 import { CHARACTERS, MOODS, portraitSVG, figureGroup } from '../modules/characters.mjs?v=2026_12_25.A';
 import { PLACES, COLORS, EMBLEMS, placeSVG, tropeEmblemSVG } from '../modules/panel-art.mjs?v=2026_12_25.A';
 import { loadRegisters } from '../modules/spw-bias.mjs?v=2026_12_25.A';
-import { readBoardLine } from './pie-frame.mjs?v=2026_12_25.A';
+import { readBoardLine } from './pie-frame.mjs?v=2026_12_26.A';
 
 const DRAFT_KEY = 'lore.editor.draft.v1';
 

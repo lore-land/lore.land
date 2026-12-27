@@ -39,7 +39,7 @@ import { spawn } from 'node:child_process';
  * @property {(file: string) => Promise<void>} screenshot write a PNG
  * @property {() => Problems} problems what has gone wrong since the page opened
  * @property {(method: string, params?: object) => Promise<any>} send a raw DevTools protocol call
- * @property {() => void} close
+ * @property {() => Promise<void>} close close the tab, and not only the line to it
  *
  * @typedef {object} Harness
  * @property {string} baseUrl
@@ -292,13 +292,19 @@ async function openPage(devtools, baseUrl, timeoutMs) {
         } catch (error) { lastError = error; }
         await sleep(intervalMs);
       }
-      throw new HarnessError('TIMEOUT', `Still not true after ${limit} ms: ${expression}${lastError instanceof Error ? ` (last error: ${lastError.message})` : ''}`);
+      // A page that stops while nobody can see it (a paused game) reads as a broken one, so say which it was.
+      const hidden = await Promise.race([ev('document.hidden').catch(() => false), sleep(1000)]);
+      throw new HarnessError('TIMEOUT', `Still not true after ${limit} ms: ${expression}${hidden ? ' (the tab was hidden)' : ''}${lastError instanceof Error ? ` (last error: ${lastError.message})` : ''}`);
     },
     beforeLoad: async (source) => { await send('Page.addScriptToEvaluateOnNewDocument', { source }); },
     setViewport: async (width, height, { mobile = false, deviceScaleFactor = 1 } = {}) => { await send('Emulation.setDeviceMetricsOverride', { width, height, mobile, deviceScaleFactor }); },
     screenshot: async (file) => { const { data } = await send('Page.captureScreenshot', { format: 'png' }); fs.writeFileSync(file, Buffer.from(data, 'base64')); },
     problems: () => ({ exceptions: [...problems.exceptions], consoleErrors: [...problems.consoleErrors], failedRequests: [...problems.failedRequests] }),
-    close: () => socket.close()
+    // The tab itself: one left open keeps running, shares the next page's storage, and slows every page after it.
+    close: async () => {
+      try { await fetch(`${devtools}/json/close/${target.id}`); } catch { /* the browser has already gone */ }
+      socket.close();
+    }
   };
 }
 

@@ -6,6 +6,7 @@
 
 import { hourWash } from './hour.mjs';
 import { raised } from '../sim/record.mjs';
+import { waysMarks } from '../sim/ways.mjs';
 import { DENSITY, drawFauna, namedBy, planFauna } from './fauna.mjs';
 
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII'];
@@ -451,14 +452,13 @@ export function initHudRenderer({
     ctx.lineWidth = gold ? 2.4 : 1.5;
     ctx.setLineDash([3, 6]);
     ctx.beginPath();
+    // From over the hat, so no dash of it is ever seen through the figure in plain lines.
+    const clear = 50;
+    ctx.moveTo(from.x + Math.sin(a) * clear, from.y - Math.cos(a) * clear);
     if (pointerActive || trick || trace.hit) {
-      trace.points.forEach((pt, idx) => {
-        if (idx === 0) ctx.moveTo(pt.x + Math.sin(a) * 14, pt.y - Math.cos(a) * 14);
-        else ctx.lineTo(pt.x, pt.y);
-      });
+      trace.points.forEach((pt, idx) => { if (idx && Math.hypot(pt.x - from.x, pt.y - from.y) > clear) ctx.lineTo(pt.x, pt.y); });
     } else {
-      ctx.moveTo(from.x + Math.sin(a) * 14, from.y - Math.cos(a) * 14);
-      const len = hit ? Math.min(hit.along, 150) : 110;
+      const len = hit ? Math.max(clear, Math.min(hit.along, 150)) : 110;
       ctx.lineTo(from.x + Math.sin(a) * len, from.y - Math.cos(a) * len);
     }
     ctx.stroke();
@@ -697,7 +697,7 @@ export function initHudRenderer({
     const activeRecipe = recipeIdNow();
     const gifts = [
       poised() && 'poised',
-      activeRecipe !== 'warm' && activeRecipe !== 'thin' && RECIPES[activeRecipe]?.short?.toLowerCase(),
+      activeRecipe !== 'warm' && activeRecipe !== 'thin' && [RECIPES[activeRecipe]?.short?.toLowerCase(), waysMarks(run.recipe?.ways || [])].filter(Boolean).join(' '),
       (run.piStep || 0) > 0 && `1π≈${['3', '3.1', '3.14', '3.141'][Math.min(3, run.piStep - 1)]}`,
       run.jazzPocketT > 0 && 'pocket',
       run.roomPantryT > 0 && 'pantry',
@@ -726,7 +726,7 @@ export function initHudRenderer({
     ctx.lineWidth = 2.5;
     ctx.beginPath(); ctx.arc(run.x + 30, run.y - 18, 6, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * run.sliceReady); ctx.stroke();
     const tilt = clamp(run.wobble, 0, 1);
-    if (tilt > 0.04) {
+    if (tilt > 0.04 && setting('tilts') !== 'berry') {
       ctx.strokeStyle = mix('rgb(226, 170, 60)', 'rgb(200, 50, 36)', tilt);
       ctx.lineWidth = tilt > 0.75 ? 3.5 : 2.5;
       ctx.beginPath(); ctx.arc(run.x - 30, run.y - 18, 6, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * tilt); ctx.stroke();
@@ -840,14 +840,16 @@ export function initHudRenderer({
     const q = record.sound ? landQuality() : { stage: 0, bed: false };
     const stage = q.stage || (q.bed ? 1 : 0);
     const m = run.motifState;
-    const activeTension = motifMode !== 'off' && m?.tension;
+    // A tilt has its own place to be seen when there is a dish under the pie (dish.mjs); it needs no chord name as well.
+    const activeTension = motifMode !== 'off' && setting('tilts') !== 'berry' && m?.tension;
     const pocketLive = (run.jazzPocketT || 0) > 0 || (m?.resolvedT || 0) > 0;
     const pantryLive = (run.roomPantryT || 0) > 0;
     const glint = pocketLive ? Number(domainTune('unlocks').pocket_sparkle ?? 1) : 1;
     if (!stage && !activeTension && !pocketLive && !pantryLive) return;
     const lift = run.jumpT > 0 ? jumpLift() : 0;
     const x = Math.max(8, run.x - 50);
-    const y = run.y - 24 - lift;
+    // Up beside the hat where the dish is under the pie (dish.mjs).
+    const y = run.y - (setting('tilts') === 'berry' ? 74 : 24) - lift;
     const baseLabel = stage ? (q.bed ? 'ROOM' : stage === 1 ? 'FIFTH' : stage === 2 ? 'THIRD' : 'COLOUR') : '';
     const tensionCue = activeTension
       ? (m.tension === 'b9' ? 'b9 HOP' : m.tension === '#11' ? '#11 STEP' : 'sus4 CATCH')
@@ -1044,7 +1046,8 @@ export function initHudRenderer({
     const run = getRun();
     if (!run || getState() !== 'running') return;
     const ctx = getCtx();
-    drawBalance(ctx, run);
+    // The plate beside the carrier, unless the dish under the pie is saying it (dish.mjs, Setup › The board › A tilt shows).
+    if (setting('tilts') !== 'berry') drawBalance(ctx, run);
     if (run.teeter) return;
     ctx.save();
     if (run.target) {
@@ -1105,6 +1108,12 @@ export function initHudRenderer({
         ctx.beginPath(); ctx.moveTo(0, -5); ctx.lineTo(4, 3); ctx.lineTo(-3, 2); ctx.closePath(); ctx.fill();
       } else if (b.kind === 'juice' || b.kind === 'flour') {
         ctx.beginPath(); ctx.arc(0, 0, b.kind === 'flour' ? 4 + b.t * 6 : 3, 0, Math.PI * 2); ctx.fill();
+      } else if (b.kind === 'chips') {
+        ctx.beginPath(); ctx.moveTo(-4, -1); ctx.lineTo(-1, -3.4); ctx.lineTo(3.6, -1.4); ctx.lineTo(2.4, 2.8); ctx.lineTo(-2.6, 2.4); ctx.closePath(); ctx.fill();
+      } else if (b.kind === 'paper') {
+        // A slip turning over as it falls.
+        ctx.scale(1, 0.25 + 0.75 * Math.abs(Math.cos(b.t * 9 + b.rot)));
+        ctx.fillRect(-4.5, -3, 9, 6);
       } else {
         ctx.fillRect(-3, -2, 6, 4);
       }

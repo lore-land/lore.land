@@ -61,6 +61,7 @@ export const SECTION_NARRATIVE = Object.freeze({
   cast: 'Nobody has said who carries it. Here is everyone the hat may settle on, and how crowded they will find the road.',
   tropes: 'One track winds through the story and the lanes. These are its crossings, as far as you have come along it.',
   trials: 'Things still being tried in the lanes. Each is yours to turn on, and says what it changes before you do.',
+  kept: 'What you have caught and how, square by square, and whose clothes you have carried the pie in.',
   yours: 'Every choice here that is yours and not the book’s, each with its own way back.',
   practice: 'Everyone in the book is good at something. Practise beside them: each craft is theirs, each chapter dares you one thing.',
   music: 'Every sound handle tips one of the five shelves. Play loud, hushed, or swung — the room listens back.',

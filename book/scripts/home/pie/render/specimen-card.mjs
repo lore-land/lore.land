@@ -4,7 +4,7 @@
  * completed here turns the card gold. It slides in, holds, and goes; under reduced motion it only fades.
  */
 import { drawSpecimen } from './fauna.mjs';
-import { medallionPath } from './things.mjs';
+import { medallionPath } from './props.mjs';
 import { raised } from '../sim/record.mjs';
 
 export const SPECIMEN_HOLD = 2.6;

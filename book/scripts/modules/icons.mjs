@@ -30,6 +30,8 @@ export const ICONS = Object.freeze({
   labels: '<path d="M3.6 12.4V4.6h7.8l8.8 8.8-7.8 7.8z"/><circle cx="8.2" cy="9.2" r="1.4"/>',
   show: '<rect x="3.5" y="5" width="17" height="14" rx="1.6"/><path d="M3.8 15.2l4.6-4 3.6 3 3-2.6 5.4 4.2"/><circle cx="15.8" cy="9" r="1.3"/>',
   hands: '<path d="M6.5 8h12.5l-3.2-3.2M17.5 16H5l3.2 3.2"/>',
+  // Squares to fill in, one of them stamped.
+  grid: '<rect x="4" y="4" width="16" height="16" rx="1.4"/><path d="M9.4 4v16M14.7 4v16M4 9.4h16M4 14.7h16"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/>',
   // The day a carry is: a road that climbs, and a pie held level over it.
   day: '<path d="M3 19.5c4.6 0 5.4-6 10-6s4.4 3 8 3"/><path d="M7.5 8.5h9"/><path d="M8.6 8.5a3.4 2.2 0 0 0 6.8 0"/><path d="M12 5v1.4"/>',
   setup: gear,

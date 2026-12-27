@@ -104,6 +104,42 @@ export const GUIDE = Object.freeze({
     plain: 'Share a whole slice with the neighbour carrying bread home and she remembers: her bread turns up in the flour on every road after.',
     wry: 'Share a slice and you have a neighbour for life, or at least for every road after. Her bread turns up in the flour; she likes a savoury slice best.',
     pane: 'neighbour'
+  },
+  tilt: {
+    title: 'The berry in the dish',
+    plain: 'The berry rolls the way the pie leans. Step the way it rolls and the pie comes level. Gold footprints are a quick catch, worth twice as much. The word underfoot says what tipped it.',
+    wry: 'The berry knows first. Step the way it rolls and the pie comes level; gold footprints mean now. The word underfoot says whose fault it was.',
+    pane: 'tilt'
+  },
+  ways: {
+    title: 'How it is caught',
+    plain: 'The road lends you ways of catching: tossed from a hop, on a turn from an arrow, slow from a beaver, held while you stand still with the pie level, in time at the top of a hop. You can hold two, for a few seconds. The next thing you catch is caught that way, and the pie it makes flies that way.',
+    wry: 'Anyone can catch a boonberry. Catching one tossed and on a turn is a style. The road lends the ways, two at a time, and the pie remembers them when it is thrown.',
+    pane: 'ways'
+  },
+  ask: {
+    title: 'A way on the ticket',
+    plain: 'The mark at the end of a ticket is how the clown would like it: = held, ^ tossed, ~ on a turn, … slow, ♪ in time. It lights when your next slice would come that way. Its own kind, its own way, is the whole ticket, and your next slice is ready at once.',
+    wry: 'Some clowns have views on delivery. The mark at the end of the ticket lights when your next slice would suit. The right slice in the right way is the whole ticket, and rarer than you would think.',
+    pane: 'ask'
+  },
+  relief: {
+    title: 'Someone waiting',
+    plain: 'As a room opens, two people wait with their hands out. Step into a lane and the pie is theirs to carry, with what they are good at. Walk by and it stays with you.',
+    wry: 'They have been standing there with their hands out for some time. Step into a lane and the pie is theirs, knack and all. Walk by and they will be perfectly nice about it.',
+    pane: 'relief'
+  },
+  pass: {
+    title: 'Hand to hand',
+    plain: 'For a moment two people hold one pie. Bring it level and the pass is clean: the pie steadies and a slice is ready. Bring it tipping, and they catch it between them.',
+    wry: 'One pie, four hands, and a moment of everybody being very polite. Bring it level and it leaves level, with a slice ready. Bring it sideways and they will sort it out between them.',
+    pane: 'pass'
+  },
+  clothes: {
+    title: 'On loan',
+    plain: 'Whoever hands the pie on lends something they are wearing, and it guards against one kind of tilt. It goes home when the pie comes back to whoever it belongs to, with a mark on it from the road.',
+    wry: 'Nobody hands over a pie and nothing else. What they lend does one useful thing and goes home with a stain. The figure in plain lines carries theirs over an arm, and will not be drawn into it.',
+    pane: 'clothes'
   }
 });
 

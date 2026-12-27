@@ -7,6 +7,7 @@
 import { narrativeBoardSummary, SECTION_NARRATIVE } from '../menu/teach.mjs';
 import { initSetupTabs, LIVE_DIALS } from './setup-tabs.mjs';
 import { NEWCOMER, freezeRecord } from '../sim/record.mjs';
+import { keptBody } from './kept-shelf.mjs';
 import { ledgerIO } from './ledger-io.mjs';
 import { PRESETS, presetOf } from '../sim/challenge.mjs';
 import { DEFAULT_CACHE_RELEASE } from '../../../modules/cache-context.mjs';
@@ -77,6 +78,7 @@ const DRAWN = Object.freeze({
   tuning: ['Game feel', 'setup', 'Feel'],
   tropes: ['Tropes', 'labels', 'Tropes'],
   trials: ['Trials', 'ask', 'Trials'],
+  kept: ['Caught and worn', 'grid', 'Caught'],
   yours: ['What you changed', 'begin', 'Yours'],
   guide: ['Guide', 'book', 'Guide']
 });
@@ -87,6 +89,7 @@ const FIND_WORDS = Object.freeze({
   tuning: 'feel dial contrast squash recovery grace minigame energy tuning desk',
   tropes: 'trope follow track crossing stage seed hint named',
   trials: 'trial switch try places reactions anthills seasons shelves mimes callbacks',
+  kept: 'caught ways grid held tossed turned slow in time five things clothes worn wardrobe garment strap waistcoat collar ruff apron ribbon marks',
   yours: 'changed customised reset default undo board line link',
   guide: 'guide help views matrix pinch'
 });
@@ -310,6 +313,7 @@ export function initPieSetup({
       ambience: setting('ambience'),
       focus: setting('focus'),
       ear: setting('ear'),
+      answers: setting('answers'),
       hopSound: setting('hopSound'),
       styleVoicing: styleNow.voicing,
       styleInterval: styleNow.interval,
@@ -661,12 +665,18 @@ export function initPieSetup({
     lastTerm = key;
     writeRecord(record);
     applySetup();
-    if (record.sound && ['wap', 'steps', 'hopSound', 'cues', 'feel', 'swing', 'voicing', 'motifCues', 'songSpace', 'mix', 'master', 'score', 'effects', 'signals', 'focus'].includes(key)) {
+    if (record.sound && ['wap', 'steps', 'hopSound', 'cues', 'feel', 'swing', 'voicing', 'motifCues', 'songSpace', 'mix', 'master', 'score', 'effects', 'signals', 'focus', 'answers'].includes(key)) {
       try {
         primeAudio();
         if (key === 'score' && value) feelSample(setting('feel'));
         if ((key === 'effects' || key === 'master') && value) playTone('catch');
         if ((key === 'signals' || key === 'focus') && setting('signals') && setting('cues') !== 'off') laneWarning(0, 0.7);
+        if (key === 'answers') {
+          // A jam, on a turn: three catches and the recipe they make, as they sound this way.
+          const who = run?.carrier?.id || 'figure';
+          if (value === 'full') { ['berry', 'berry'].forEach((what, i) => setTimeout(() => playTone('bowl', { what, who }), i * 420)); setTimeout(() => playTone('recipe', { id: 'set_jam', how: ['turn'], order: ['berry', 'berry', 'bane'], who }), 900); }
+          else { playTone('berry', 1); setTimeout(() => playTone('recipe', 'set_jam'), 620); }
+        }
         if (key === 'wap') wapSound(1, 0, 0);
         if (key === 'feel') feelSample(value);
         if (key === 'steps') { playTone('step', -1); setTimeout(() => playTone('step', 1), 180); }
@@ -1158,6 +1168,7 @@ export function initPieSetup({
     const guideBody = () => [viewsMatrix(), nodeOf('p', 'pie-setup-note', 'By hand: pinch the story to size its words; pinch the cabinet’s frame (not the lanes), or drag its corner ◢, to size the cabinet. On a trackpad, ctrl and scroll does the same.')];
     const bodyOf = (section) => ({
       layouts: layoutsBody, tuning: tuningBody, guide: guideBody, yours: yoursBody,
+      kept: () => keptBody({ nodeOf, record, setting, drawSprite, onWear: (id) => setChoice('clothes', id) }),
       tropes: () => tabs.tropesBody(followTrope), trials: () => tabs.trialsBody(),
       music: () => musicBody(section.keys), touch: () => touchBody(section.keys), reading: () => readingBody(section.keys),
       board: () => boardBody(section.keys), cast: () => castBody(section.keys),

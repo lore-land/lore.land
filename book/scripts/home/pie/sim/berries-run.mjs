@@ -15,7 +15,7 @@ export function initBerriesRun(deps) {
     getRecord, getRun, honkClear, jazzOn, KIND_SIGIL, LANE_W, LANES, laneX,
     lean, loadAlmanacData, makeThing, markWonder, panOf, pick, playTone, powerFor,
     powerMoments, progress, quiet, react, reduced, say, setAfterKeep, setting,
-    sfx, showToast, spawnRing, TUNE, turnCard, voiceOn, warmthMark, whosePower,
+    sfx, showToast, spawnRing, tipPie, TUNE, turnCard, voiceOn, warmthMark, whosePower,
     writeRecord
   } = deps;
 
@@ -67,7 +67,7 @@ export function initBerriesRun(deps) {
       if (p.what === 'flinch') {
         // Self-fulfilling: whoever waits for it in that lane flinches, because they were waiting.
         if (laneAt(getRun().x) === p.lane) {
-          getRun().wobble = Math.min(1.2, getRun().wobble + TUNE.flinch_tilt);
+          tipPie(TUNE.flinch_tilt, 'flinch');
           getRun().foretold.came += 1;
           lean('flinched');
           sfx('fulfil', 0, x);
@@ -221,7 +221,7 @@ export function initBerriesRun(deps) {
       if (jazzOn()) getRun().jazzPocketT = Math.max(getRun().jazzPocketT || 0, 1.1 + chainN * 0.25);
       // Re-up auto-hop charges on chained wonders, at odds with pie poise (wobble).
       getRun().autoHopCharges = Math.min(3, (getRun().autoHopCharges || 0) + 1);
-      getRun().wobble = Math.min(1.2, getRun().wobble + 0.07);
+      tipPie(0.07, 'wonder');
     }
     const chainLabel = chainN >= 2 ? ` · ♪×${chainN}${chainN >= 4 ? ' UPPER' : chainN >= 3 ? ' #11' : ' +9'}` : '';
     getRun().tags.push({ x: thing.x, y: thing.y - 30, t: 0, text: `${sigil} ${w.name.toUpperCase()} · ${syntaxAtom}${chainLabel}` });

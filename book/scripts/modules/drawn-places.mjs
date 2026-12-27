@@ -6,7 +6,7 @@
  */
 import { readSwitches } from './reading-switches.mjs?v=2026_12_25.A';
 import { placeSVG, PLACES } from './panel-art.mjs?v=2026_12_25.A';
-import { CHAPTER_SCENE } from '../home/pie-world.mjs?v=2026_12_25.A';
+import { CHAPTER_SCENE } from '../home/pie-world.mjs?v=2026_12_26.A';
 
 export function initDrawnPlaces({ chapterData } = {}) {
   const n = Number(chapterData?.chapterNumber);

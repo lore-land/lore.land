@@ -14,6 +14,9 @@ import { drawBrush, drawParcel, drawPressedPage } from './parcels.mjs';
 import { parcelById } from '../story/parcels.mjs';
 import { INGREDIENTS } from '../sim/sequences.mjs';
 import { tasteOfRecipe } from '../sim/tastes.mjs';
+import { WAYS } from '../sim/ways.mjs';
+import { rolledTo } from '../sim/tilt.mjs';
+import { PROPS, dressMedallion, drawTable, medallionPath, seatOf } from './props.mjs';
 
 const MARKS = Object.fromEntries(Object.entries(INGREDIENTS).map(([id, it]) => [id, it.mark]));
 
@@ -42,32 +45,6 @@ export function unregisterThingRenderer(kind) {
 }
 
 /**
- * Trace a wonder medallion frame onto `ctx`.
- * @param {CanvasRenderingContext2D} ctx
- * @param {string} kind
- * @param {number} x
- * @param {number} y
- */
-export function medallionPath(ctx, kind, x, y) {
-  ctx.beginPath();
-  switch (kind) {
-    case 'antique': ctx.roundRect(x - 15, y - 11, 30, 22, 3); break;
-    case 'artifact': ctx.moveTo(x - 14, y - 10); ctx.lineTo(x + 8, y - 10); ctx.lineTo(x + 16, y); ctx.lineTo(x + 8, y + 10); ctx.lineTo(x - 14, y + 10); ctx.closePath(); break;
-    case 'contrivance':
-      for (let i = 0; i < 20; i += 1) {
-        const a = (i / 20) * Math.PI * 2;
-        const r = i % 2 ? 11.5 : 15;
-        if (i) ctx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); else ctx.moveTo(x + Math.cos(a) * r, y + Math.sin(a) * r);
-      }
-      ctx.closePath();
-      break;
-    case 'bracework': ctx.roundRect(x - 12, y - 14, 24, 28, 7); break;
-    case 'saying': ctx.moveTo(x - 17, y - 8); ctx.lineTo(x + 17, y - 8); ctx.lineTo(x + 13, y); ctx.lineTo(x + 17, y + 8); ctx.lineTo(x - 17, y + 8); ctx.lineTo(x - 13, y); ctx.closePath(); break;
-    default: ctx.arc(x, y, 13, 0, Math.PI * 2);
-  }
-}
-
-/**
  * Initialize thing/entity canvas renderers bound to the live game state getters.
  * @param {object} deps
  */
@@ -75,7 +52,8 @@ export function initThingsRenderer({
   getCtx, getRun, getState, getColors, record, reduced,
   W, LANES, LANE_W, laneX, clamp, mix,
   WIDE, SLIPS, KIND_SIGIL, GIFT_ART,
-  domainTune, getTuningDomains, cadenceLift, mawAhead, heightMark
+  domainTune, getTuningDomains, cadenceLift, mawAhead, heightMark,
+  recipeIdNow = () => 'warm', waysNext = () => [], tiltShown = () => false
 }) {
   const seals = { mod: null, images: new Map() };
   const setLikenessMod = (mod) => { seals.mod = mod; };
@@ -148,7 +126,7 @@ export function initThingsRenderer({
     ctx.restore();
   }
 
-  function drawClown(x, y, pied, bounce = 0, missing = null) {
+  function drawClown(x, y, pied, bounce = 0, missing = null, gasp = false) {
     const ctx = getCtx();
     const colors = getColors();
     ctx.save();
@@ -182,10 +160,13 @@ export function initThingsRenderer({
       ctx.fillStyle = '#d6473e';
       ctx.beginPath(); ctx.arc(0, -8, 2.6, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#1d1d22';
-      ctx.beginPath(); ctx.arc(-3, -12, 1.1, 0, Math.PI * 2); ctx.arc(3, -12, 1.1, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(-3, -12, gasp ? 1.7 : 1.1, 0, Math.PI * 2); ctx.arc(3, -12, gasp ? 1.7 : 1.1, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#d6473e';
       ctx.lineWidth = 1.4;
-      ctx.beginPath(); ctx.arc(0, -6, 3.5, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
+      ctx.beginPath();
+      if (gasp) ctx.ellipse(0, -3.6, 1.9, 2.5, 0, 0, Math.PI * 2);   // holding its breath: the pie is near the edge
+      else ctx.arc(0, -6, 3.5, 0.1 * Math.PI, 0.9 * Math.PI);
+      ctx.stroke();
     }
     ctx.restore();
   }
@@ -212,6 +193,7 @@ export function initThingsRenderer({
 
   /** Declarative per-kind render table (extended dynamically via `registerThingRenderer`). */
   const BUILTIN_THING_RENDERERS = {
+    ...PROPS,
     stone(ctx, thing) {
       const { x, y } = thing;
       const rock = [[-15, 9], [-16, 0], [-10, -9], [-3, -14], [5, -12], [12, -7], [16, 2], [13, 10]];
@@ -355,7 +337,12 @@ export function initThingsRenderer({
         ctx.restore();
       }
       const nodShift = thing.nodT > 0 && !reduced?.matches ? Math.sin(thing.nodT * 7) * 2.2 : 0;
+      // A mime is a mirror: it leans the way the pie leans, so a tilt can be read up the road as well as underfoot.
+      const mirror = tiltShown() && !thing.wapped ? rolledTo(run.wobble, run.tiltDir) * 0.2 : 0;
+      ctx.save();
+      if (mirror) { ctx.translate(x, y + 18); ctx.rotate(mirror); ctx.translate(-x, -(y + 18)); }
       drawMime(x, y - cadenceLift('mime', run.t + thing.born) * 2 + nodShift, thing.facing || 1, run.t + thing.born);
+      ctx.restore();
       if (thing.nodT > 0) {
         ctx.save();
         ctx.fillStyle = '#fbfbfd';
@@ -603,11 +590,13 @@ export function initThingsRenderer({
         ctx.fill();
         ctx.stroke();
       }
+      const seat = seatOf(wk);
       const seal = body ? null : sealImage(thing.wonder);
       if (seal) {
         const d = SEAL_SIZE[wk];
-        ctx.drawImage(seal, x - d / 2, y + bob - d / 2, d, d);
+        ctx.drawImage(seal, x + (seat.dx || 0) - d / 2, y + bob + seat.seal - d / 2, d, d);
       }
+      if (!body) dressMedallion(ctx, wk, x, y + bob, colors);
       if (motion === 'burrows') {
         ctx.fillStyle = mix(colors.paper, colors.ink, 0.25);
         ctx.fillRect(x - 16, y + bob + 3, 32, 12);
@@ -637,7 +626,7 @@ export function initThingsRenderer({
         const label = thing.wonder.name.toUpperCase();
         const wide = ctx.measureText(label).width + 8;
         const lx = clamp(x, wide / 2 + 2, W - wide / 2 - 2);
-        const ly = y + bob - 23;
+        const ly = y + bob + seat.label;
         ctx.save();
         ctx.globalAlpha *= 0.9;
         ctx.fillStyle = raised(colors, 0.25);
@@ -646,31 +635,6 @@ export function initThingsRenderer({
         ctx.fillStyle = colors.ink;
         ctx.fillText(label, lx, ly + 1);
       }
-    },
-    throne(ctx, thing) {
-      const { x, y } = thing;
-      ctx.fillStyle = '#c9a23a';
-      ctx.strokeStyle = '#6a4e14';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.roundRect(x - 14, y - 18, 28, 14, 4);
-      ctx.rect(x - 15, y - 4, 30, 9);
-      ctx.fill();
-      ctx.stroke();
-      ctx.strokeStyle = '#8a5a34';
-      ctx.lineWidth = 1.3;
-      ctx.beginPath(); ctx.moveTo(x - 8, y - 16); ctx.lineTo(x - 3, y - 6); ctx.lineTo(x + 1, y + 1); ctx.stroke();
-      ctx.fillStyle = '#8a3a3a';
-      ctx.fillRect(x - 11, y - 3, 22, 5);
-      ctx.fillStyle = '#3a2a14';
-      ctx.fillRect(x - 8, y + 5, 16, 3);
-      ctx.fillStyle = '#b8935a';
-      ctx.fillRect(x - 13, y + 8, 4, 8);
-      ctx.fillRect(x + 9, y + 8, 4, 8);
-      ctx.fillStyle = '#6a4e14';
-      ctx.font = '600 6px Georgia, serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('RENTED', x, y - 9);
     },
     bread_neighbor(ctx, thing, { run }) {
       const { x, y } = thing;
@@ -769,31 +733,6 @@ export function initThingsRenderer({
           ctx.fillRect(x + dx + 2.4, y + dy - 4.4 - up, 1.2, 2.8);
         }
       });
-    },
-    place(ctx, thing, { run }) {
-      const { x, y } = thing;
-      if (thing.faint) ctx.globalAlpha *= 0.62;
-      ctx.fillStyle = '#f3ead6';
-      ctx.strokeStyle = 'rgba(122, 79, 46, 0.55)';
-      ctx.lineWidth = 0.8;
-      ctx.beginPath(); ctx.roundRect(x - 17, y - 3, 34, 13, 3); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#fffdf6';
-      ctx.strokeStyle = 'rgba(60, 50, 44, 0.6)';
-      ctx.beginPath(); ctx.ellipse(x - 4, y + 3, 8, 4.2, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.ellipse(x - 4, y + 3, 4.6, 2.3, 0, 0, Math.PI * 2); ctx.stroke();
-      ctx.fillStyle = '#c4922e';
-      ctx.fillRect(x + 7, y - 1, 5, 6);
-      ctx.strokeRect(x + 7, y - 1, 5, 6);
-      if (!thing.faint && !reduced?.matches) {
-        const drift = Math.sin(run.t * 2.2 + x) * 1.6;
-        ctx.strokeStyle = 'rgba(255, 253, 246, 0.7)';
-        ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(x + 9.5, y - 3); ctx.quadraticCurveTo(x + 9.5 + drift, y - 8, x + 9.5 - drift, y - 12); ctx.stroke();
-      }
-      if (thing.met) {
-        ctx.fillStyle = 'rgba(196, 146, 46, 0.3)';
-        ctx.beginPath(); ctx.ellipse(x, y + 3, 21, 9.5, 0, 0, Math.PI * 2); ctx.fill();
-      }
     },
     dolphin(ctx, thing, { run }) {
       const { x, y } = thing;
@@ -957,22 +896,6 @@ export function initThingsRenderer({
       const drift = reduced?.matches ? 0 : Math.sin((run?.t || 0) * 3 + x) * 1.5;
       ctx.beginPath(); ctx.moveTo(x + 1, y - 11); ctx.bezierCurveTo(x + 4 + drift, y - 15, x - 3 + drift, y - 18, x + 1, y - 22); ctx.stroke();
     },
-    switch(ctx, thing) {
-      const { x, y } = thing;
-      if (thing.wapped) ctx.globalAlpha = Math.max(0, 1 - thing.wapT * 1.5);
-      ctx.fillStyle = '#2b2b30';
-      ctx.beginPath(); ctx.roundRect(x - 13, y - 6, 26, 18, 4); ctx.fill();
-      ctx.strokeStyle = '#d6473e';
-      ctx.lineWidth = 3;
-      ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(x, y + 2); ctx.lineTo(x + (thing.wapped ? -9 : 9), y - 14); ctx.stroke();
-      ctx.fillStyle = '#d6473e';
-      ctx.beginPath(); ctx.arc(x + (thing.wapped ? -9 : 9), y - 14, 4, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#f3ead6';
-      ctx.font = '700 6px "JetBrainsMono", ui-monospace, monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText(thing.wapped ? 'OFF' : 'ON', x, y + 7);
-    },
     post(ctx, thing) {
       const { x, y } = thing;
       ctx.fillStyle = '#4a3010';
@@ -1000,31 +923,6 @@ export function initThingsRenderer({
       ctx.beginPath(); ctx.arc(x, y - 16, 7.5, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#ffe59c';
       ctx.beginPath(); ctx.arc(x, y - 16, 2.2, 0, Math.PI * 2); ctx.fill();
-    },
-    sack(ctx, thing) {
-      const { x, y } = thing;
-      if (thing.floured) ctx.globalAlpha = 0.45;
-      ctx.fillStyle = '#e8dcc0';
-      ctx.strokeStyle = '#a89870';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.roundRect(x - 22, y - 16, 44, 32, 8); ctx.fill(); ctx.stroke();
-      ctx.strokeStyle = 'rgba(138, 122, 88, 0.55)';
-      ctx.lineWidth = 1;
-      ctx.setLineDash([2.5, 2]);
-      ctx.beginPath(); ctx.roundRect(x - 19, y - 13, 38, 26, 6); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillStyle = '#a89870';
-      [[-22, -16], [22, -16]].forEach(([ex, ey]) => {
-        ctx.beginPath(); ctx.arc(x + ex * 0.88, y + ey * 0.92, 2.5, 0, Math.PI * 2); ctx.fill();
-      });
-      ctx.fillStyle = 'rgba(255, 252, 245, 0.82)';
-      [[-11, -7], [13, 7], [-14, 6]].forEach(([fx, fy]) => {
-        ctx.beginPath(); ctx.arc(x + fx, y + fy, 1.3, 0, Math.PI * 2); ctx.fill();
-      });
-      ctx.fillStyle = '#8a7a58';
-      ctx.font = '600 8px Georgia, serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('FLOUR', x, y + 3);
     },
     puddle(ctx, thing, { run }) {
       const { x, y } = thing;
@@ -1154,32 +1052,6 @@ export function initThingsRenderer({
         ctx.beginPath(); ctx.arc(x + 4, y + 4.5, 2, 0, Math.PI * 2); ctx.fill();
       }
     },
-    wasps(ctx, thing, { run }) {
-      const { x, y } = thing;
-      ctx.fillStyle = '#b8b2a0';
-      ctx.beginPath();
-      ctx.moveTo(x - 12, y + 8); ctx.lineTo(x - 12, y - 4); ctx.lineTo(x - 6, y - 10); ctx.lineTo(x, y - 4);
-      ctx.lineTo(x + 6, y - 10); ctx.lineTo(x + 12, y - 4); ctx.lineTo(x + 12, y + 8);
-      ctx.closePath();
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(90, 70, 30, 0.65)';
-      ctx.lineWidth = 1;
-      ctx.stroke();
-      for (let i = 0; i < 3; i += 1) {
-        const wx = x - 10 + i * 10 + (reduced?.matches ? 0 : Math.sin(run.t * 9 + i) * 3);
-        const wy = y - 16 + (reduced?.matches ? 0 : Math.cos(run.t * 7 + i) * 3);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
-        ctx.beginPath();
-        ctx.ellipse(wx - 3.2, wy, 3.4, 1.3, -0.5, 0, Math.PI * 2);
-        ctx.ellipse(wx + 3.2, wy, 3.4, 1.3, 0.5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = i === 1 ? '#2a261c' : '#e6d36a';
-        ctx.beginPath(); ctx.ellipse(wx, wy, 1.5, 3.1, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#2a261c';
-        ctx.fillRect(wx - 1.15, wy - 1.3, 2.3, 1);
-        ctx.fillRect(wx - 1.15, wy + 1.1, 2.3, 1);
-      }
-    },
     clown(ctx, thing, { run, colors }) {
       const { x, y } = thing;
       if (thing.wapped) {
@@ -1203,15 +1075,18 @@ export function initThingsRenderer({
           ctx.beginPath(); ctx.arc(tilt > 0 ? 4 : -4, -9, 2.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
           ctx.restore();
         } else {
-          drawClown(x, y - lift * 3, Boolean(thing.pied), lift ? lift * 2 - 1 : Math.sin((run.t + thing.honk) * 6), thing.missing);
+          const gasp = tiltShown() && run.wobble > 0.7 && !thing.pied && run.y - y < 300;
+          drawClown(x, y - lift * 3, Boolean(thing.pied), lift ? lift * 2 - 1 : Math.sin((run.t + thing.honk) * 6), thing.missing, gasp);
         }
         const want = thing.want || 1;
         // Its order, on a ticket that reads on any board: how many slices (the pips), and with tastes on, what kind
         // (a berry for sweet, a sprig for savoury, a fluted crust for crisp: told apart by shape, not only colour).
         // When the pie currently carried matches this clown's taste, the ticket rim warms in gold.
-        const tasteMatch = Boolean(thing.taste && run?.recipe && tasteOfRecipe(run.recipe) === thing.taste);
+        const tasteMatch = Boolean(thing.taste && run && tasteOfRecipe(recipeIdNow()) === thing.taste);
         const glyph = thing.taste ? 13 : 0;
-        const tw = want * 12 + glyph + 6;
+        // And now and then a way as well (sim/ways.mjs), its mark at the end: lit when the next slice would come that way.
+        const asks = thing.ask ? 14 : 0;
+        const tw = want * 12 + glyph + asks + 6;
         const tx = x - tw / 2;
         ctx.save();
         ctx.fillStyle = raised(colors, tasteMatch ? 0.28 : 0.2);
@@ -1224,6 +1099,19 @@ export function initThingsRenderer({
         }
         ctx.restore();
         if (thing.taste) drawTaste(ctx, thing.taste, tx + 9, y - 30, colors);
+        if (thing.ask) {
+          const ready = waysNext().includes(thing.ask);
+          const ax = tx + tw - 10;
+          ctx.save();
+          ctx.fillStyle = ready ? colors.gold : mix(colors.ink, colors.paper, 0.86);
+          ctx.beginPath(); ctx.roundRect(ax - 6, y - 36.4, 13, 12.8, 3.4); ctx.fill();
+          ctx.fillStyle = ready ? '#2a1a08' : colors.ink;
+          ctx.font = '800 11px "JetBrainsMono", ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(WAYS[thing.ask].mark, ax + 0.5, y - 29.4);
+          ctx.restore();
+        }
         for (let i = 0; i < want; i += 1) {
           const px = tx + glyph + 9 + i * 12;
           const py = y - 30;
@@ -1320,7 +1208,7 @@ export function initThingsRenderer({
       });
     },
     banner(ctx, thing, helpers) { drawWideSurface(ctx, thing, helpers); },
-    table(ctx, thing, helpers) { drawWideSurface(ctx, thing, helpers); }
+    table(ctx, thing, { colors }) { drawTable(ctx, thing, { colors, LANES, LANE_W, laneX }); }
   };
 
   /* A taste, small enough for a ticket: sweet a berry, savoury a sprig, crisp a fluted crust. */
@@ -1353,51 +1241,21 @@ export function initThingsRenderer({
     ctx.restore();
   }
 
+  /* A banner across the lanes, each lane its own colour, with a gap to go through. */
   function drawWideSurface(ctx, thing, { colors }) {
-    const { y } = thing;
-    const top = y - thing.h / 2;
+    const top = thing.y - thing.h / 2;
     for (let lane = 0; lane < LANES; lane += 1) {
       if (lane === thing.gap) continue;
       const lx = lane * LANE_W;
-      if (thing.kind === 'banner') {
-        ctx.fillStyle = [colors.berry, colors.gold, colors.accent, colors.hearth][lane % 4];
-        ctx.fillRect(lx, top, LANE_W, thing.h);
-        ctx.fillStyle = 'rgba(255,255,255,0.22)';
-        ctx.fillRect(lx, top + thing.h - 4, LANE_W, 4);
-        ctx.strokeStyle = '#f2c14e';
-        ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.moveTo(lx, top + 1.5); ctx.lineTo(lx + LANE_W, top + 1.5); ctx.stroke();
-        ctx.fillStyle = 'rgba(255, 250, 232, 0.65)';
-        ctx.beginPath(); ctx.arc(lx + LANE_W / 2, top + thing.h / 2, 2.6, 0, Math.PI * 2); ctx.fill();
-      } else {
-        ctx.fillStyle = '#6a4022';
-        ctx.fillRect(lx, top, LANE_W, thing.h);
-        ctx.fillStyle = '#f6efe2';
-        ctx.fillRect(lx + 2, top + 2, LANE_W - 4, thing.h - 9);
-        ctx.strokeStyle = 'rgba(184, 134, 11, 0.45)';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(lx + 4, top + 4, LANE_W - 8, thing.h - 13);
-        ctx.fillStyle = colors.gold;
-        ctx.beginPath(); ctx.arc(lx + LANE_W / 2, top + 12, 5.5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#fffaf0';
-        ctx.beginPath(); ctx.arc(lx + LANE_W / 2, top + 12, 3.2, 0, Math.PI * 2); ctx.fill();
-      }
-    }
-    if (thing.kind === 'table') {
-      const gx = laneX(thing.gap);
-      ctx.strokeStyle = colors.gold;
-      ctx.setLineDash([3, 3]);
-      ctx.strokeRect(gx - LANE_W / 2 + 4, top + 2, LANE_W - 8, thing.h - 4);
-      ctx.setLineDash([]);
-      // The second place set in the open gap: a pale stoneware plate and folded cloth.
-      ctx.save();
-      ctx.globalAlpha *= 0.52;
-      ctx.strokeStyle = colors.gold;
-      ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.arc(gx, top + thing.h * 0.5, 6, 0, Math.PI * 2); ctx.stroke();
-      ctx.beginPath(); ctx.arc(gx, top + thing.h * 0.5, 3.2, 0, Math.PI * 2); ctx.stroke();
-      ctx.strokeRect(gx + 8, top + thing.h * 0.5 - 4, 4, 8);
-      ctx.restore();
+      ctx.fillStyle = [colors.berry, colors.gold, colors.accent, colors.hearth][lane % 4];
+      ctx.fillRect(lx, top, LANE_W, thing.h);
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      ctx.fillRect(lx, top + thing.h - 4, LANE_W, 4);
+      ctx.strokeStyle = '#f2c14e';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(lx, top + 1.5); ctx.lineTo(lx + LANE_W, top + 1.5); ctx.stroke();
+      ctx.fillStyle = 'rgba(255, 250, 232, 0.65)';
+      ctx.beginPath(); ctx.arc(lx + LANE_W / 2, top + thing.h / 2, 2.6, 0, Math.PI * 2); ctx.fill();
     }
   }
 
@@ -1410,7 +1268,7 @@ export function initThingsRenderer({
     const { contrast } = thingLook();
     const life = lifeOf(thing);
     ctx.save();
-    if (!WIDE.has(thing.kind) && !['puddle', 'frost', 'furrow', 'hole'].includes(thing.kind) && !thing.wapped) {
+    if (!WIDE.has(thing.kind) && !['puddle', 'frost', 'furrow', 'grate', 'hole', 'place'].includes(thing.kind) && !thing.wapped) {
       const lift = life?.lift || 0;
       const rx = thing.w * 0.58 * (1 - lift * 0.03);
       const ry = 4 + Math.min(3, thing.h * 0.05);
@@ -1530,7 +1388,8 @@ export function initThingsRenderer({
       ctx.fillText('↑ GAP', gx, y);
       ctx.restore();
     }
-    if (thing.isNew && !thing.wapped && !thing.knocked && !thing.cleared && run && thing.y < run.y - 20) {
+    // Someone waiting to take the pie has their name on a slip already.
+    if (thing.isNew && thing.kind !== 'relief' && !thing.wapped && !thing.knocked && !thing.cleared && run && thing.y < run.y - 20) {
       const tx = WIDE.has(thing.kind) ? W / 2 : thing.x;
       // A wonder wears its name on a slip above it: the badge sits above the name.
       const ty = thing.y - thing.h / 2 - (WIDE.has(thing.kind) ? 18 : thing.kind === 'wonder' ? 30 : 14);

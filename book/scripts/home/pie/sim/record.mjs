@@ -3,6 +3,8 @@
  * persistence, discovery aggregation, and CSS-to-canvas palette utilities
  * for Exactly One Pie.
  */
+import { PAIRS } from './ways.mjs';
+import { readWardrobe } from './clothes.mjs';
 import { readShelf } from '../story/parcels.mjs';
 import { readFolios } from '../../../modules/folio-reasons.mjs';
 
@@ -43,7 +45,8 @@ export const readStore = (key) => {
 export const NEWCOMER = Object.freeze({
   swipeUp: 'hop', panels: 'auto', cardPace: 'breath', music: 'groove', themes: 'themes', cues: 'shaped',
   boardEdge: 'dressed', boardTrack: 'ring', boardSill: 'named', wildlife: 'about',
-  garden: 'on', dares: 'on', practice: 'grows', sideways: 'full', tastes: 'own', recipes: 'order', sill: 'ask', bubbles: 'few', parcels: 'carry', folios: 'press', boardGround: 'place', footing: 'felt', explains: 'along', voice: 'wry', menuSounds: 'soft'
+  garden: 'on', dares: 'on', practice: 'grows', sideways: 'full', tastes: 'own', recipes: 'order', sill: 'ask', bubbles: 'few', parcels: 'carry', folios: 'press', boardGround: 'place', footing: 'felt', explains: 'along', voice: 'wry', menuSounds: 'soft',
+  hat: 'ask', laid: 'arranged', caught: 'ways', tilts: 'berry', pass: 'walked', clothes: 'lent', answers: 'full'
 });
 /* Kept by their own rules below, not by the table: a size may be any pinch, the story's place is two keys. */
 const BY_HAND = new Set(['size', 'flowSize', 'storyAt', 'hand']);
@@ -136,6 +139,9 @@ export function readRecord({ TEXTURES, ALLOWED }) {
       folioLast: typeof parsed.folioLast === 'string' && readFolios(parsed.folios)[parsed.folioLast] ? parsed.folioLast : '',
       // What the guide has explained, and how often (pie/tune/guide.mjs); Ledger › Yours can begin it again.
       guide: counts(parsed.guide),
+      // The grid of five things caught five ways (pie/sim/ways.mjs), and the clothes lent on, with their marks (clothes.mjs).
+      ways: Object.fromEntries(Object.entries(counts(parsed.ways)).filter(([id]) => PAIRS.includes(id))),
+      clothes: readWardrobe(parsed.clothes),
       dares: Object.fromEntries(Object.entries(obj(parsed.dares)).filter(([n, id]) => /^\d{1,2}$/.test(n) && typeof id === 'string' && /^[a-z_]{1,40}$/.test(id))),
       view: readView(parsed.view, { newcomer: !Number(parsed.runs), ALLOWED }),
       sound: parsed.sound !== false
@@ -144,7 +150,7 @@ export function readRecord({ TEXTURES, ALLOWED }) {
     return {
       best: 0, runs: 0, waps: 0, bestWaps: 0, causes: {}, carriers: {},
       perfects: 0, satisfied: 0, shared: 0, sweetened: 0, foils: 0, reached: 0, wasted: 0, eggs: 0, kept: 0,
-      lore: [], met: [], cards: [], qa: [], crafts: {}, dares: {}, parcels: readShelf(null), folios: {}, folioLast: '',
+      lore: [], met: [], cards: [], qa: [], crafts: {}, dares: {}, parcels: readShelf(null), folios: {}, folioLast: '', ways: {}, clothes: {},
       view: { seat: 'new', story: true, zen: false, hand: 'right', show: 'off', swipeUp: 'hop', panels: 'auto', wide: 'window', cardPace: 'breath', cues: 'shaped' },
       sound: true
     };

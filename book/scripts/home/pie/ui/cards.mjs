@@ -11,7 +11,7 @@ export const SPRITES = Object.freeze({
   puddle: { scale: 1 }, pile: { scale: 1.2 }, beaver: { scale: 1.4 }, baneberry: { scale: 1.9 }, berry: { scale: 2 },
   clown: { scale: 1.4 }, switch: { scale: 1.5 }, dividers: { scale: 0.42 }, table: { scale: 0.18 }, banner: { scale: 0.18 },
   stone: { scale: 1.5 }, hole: { scale: 1.4 }, mime: { scale: 1.4 }, mimewall: { scale: 1.1 }, march: { scale: 0.18 },
-  ditch: { scale: 0.18 }, pane: { scale: 1.4 }, frost: { scale: 1.1 }, furrow: { scale: 1 }, egg: { scale: 1.3 }, wonder: { scale: 1.6 }
+  ditch: { scale: 0.18 }, pane: { scale: 1.4 }, frost: { scale: 1.1 }, furrow: { scale: 1 }, grate: { scale: 1.1 }, relief: { scale: 0.72 }, egg: { scale: 1.3 }, wonder: { scale: 1.6 }
 });
 
 const CARD_SECTIONS = Object.freeze([
@@ -24,7 +24,7 @@ const CARD_POWER = Object.freeze({ berry: 'boonberry', boneberry: 'boneberry', b
 
 const WORTH = Object.freeze({
   clown: ['satisfied', 'perfect', 'wap:satisfied'], wonder: ['kept'], egg: ['egg'], boof: ['boof'], berry: ['boonberry'],
-  boneberry: ['boneberry'], furrow: ['furrow'], baneberry: ['sweetened', 'wap:sweetened', 'bane_fed', 'let_past'],
+  boneberry: ['boneberry'], furrow: ['furrow'], grate: ['furrow'], baneberry: ['sweetened', 'wap:sweetened', 'bane_fed', 'let_past'],
   boon: ['boonwap'], bane: ['foiled', 'wap:foiled', 'scheme_ran'], arrow: ['aimed'], vane: ['aimed'], horn: ['alley', 'parade', 'long_view'],
   mime: ['knocked', 'maw:mime_knock', 'boxed', 'maw:boxed', 'over_mimes', 'wap:over_mimes'],
   mimewall: ['knocked', 'maw:mime_knock', 'boxed', 'maw:boxed', 'over_mimes', 'wap:over_mimes'],
@@ -92,6 +92,7 @@ export function initPieCards({
         const thing = makeThing(kind, 2);
         thing.y = 300;
         if (kind === 'wonder') thing.wonder = { kind: 'creature', name: '' };
+        if (kind === 'relief') { thing.who = carrierById('porter'); thing.y = 318; }
         if (kind === 'dividers') {
           thing.lanes = [1, 2];
           thing.x = (laneX(1) + laneX(2)) / 2;

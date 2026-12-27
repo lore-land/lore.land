@@ -8,11 +8,13 @@
  *   - `./pie/audio/story-plans.mjs`  TEXTURES, boardStepPlan, trickPlan, powerStoryPlan, obstacleStoryPlan, wonderSyntaxPlan, easterEggPlan, themeFlourishPlan, composePhraseVariation
  *   - `./pie/audio/scored-plans.mjs` roomPlan, shelfColorParams, stingPlan, admitSting, motifPlan, cadencePlan, ambiencePlan, placePlan, materialPlan
  *   - `./pie/audio/synth-kit.mjs`    Web Audio impulse generator, shared noise/pluck bank, voice kit, and ambience beds
+ *   - `./pie/audio/answers.mjs`      what a catch, a way, a carrier and a tilt each sound as (Setup's Answers)
  */
 
 import { createSoundtrack } from './pie/audio/soundtrack.mjs';
 import { balanceCue } from './pie/audio/balance.mjs';
 import { createMixer, STEMS } from './pie/audio/mixer.mjs';
+import { catchNotes, leanOf, ornamented, passNotes, playsOf, recipeNotes, rollTicks, semiOf, struckOf, wayNotes } from './pie/audio/answers.mjs';
 import { acousticEffectPlan, acousticPositionPlan, motifMemoryPlan } from '../modules/audio-model.mjs';
 import { soften, takeSense } from './pie/tune/personality.mjs';
 import {
@@ -60,7 +62,7 @@ let audio = null;
 let bus = null;
 const sound = { root: 293.66, writtenRoot: 293.66, minor: false, open: false, ground: 'field', muffled: false, thin: false, pulse: 96, swing: 0.5, written: 0.5, jazz: false, field: false, endsOnRest: false, motif: null, writtenMotif: null, development: null, carrier: '', rest: 0, harmonicTension: 0, styleInterval: 0, lane: 2, row: 0, prevLane: 2, prevRow: 0, chapter: 1, room: null, dry: 0, padTone: 1 };
 const levels = { master: 1, score: 1, effects: 1, signals: 1, ambience: 1, focus: 'gentle' };
-const musical = { swing: 'chapter', voicing: 'folk', motifCues: 'room', songSpace: 'natural', mix: 'balanced', ear: 'open', patternMode: 'chapter', styleVoicing: '', jazzLean: 1, roomAir: 1, layers: { carrier: 1, clowns: 1, mimes: 1, bees: 1, crickets: 1, land: 1 } };
+const musical = { swing: 'chapter', voicing: 'folk', motifCues: 'room', songSpace: 'natural', mix: 'balanced', ear: 'open', answers: 'plain', patternMode: 'chapter', styleVoicing: '', jazzLean: 1, roomAir: 1, layers: { carrier: 1, clowns: 1, mimes: 1, bees: 1, crickets: 1, land: 1 } };
 
 const swingTarget = () => {
   if (musical.swing === 'straight') return 0.5;
@@ -351,9 +353,11 @@ function ensureBus() {
   darkB.connect(sideOf(0.55));
   darkB.connect(again).connect(songA);
   songOut.connect(muffle);
-  const mixer = createMixer(audio, { input, air, song, master }, levels);
+  const score = audio.createGain();
+  score.connect(input);
+  const mixer = createMixer(audio, { input, air, song, master, score }, levels);
   const soundtrack = createSoundtrack(audio, mixer.channels.score);
-  bus = { mixer, soundtrack, input, muffle, thin, air, room, roomOut, song, songA, songB, soft, feedback, wet, ground: roomKey(), door: null };
+  bus = { mixer, soundtrack, score, input, muffle, thin, air, room, roomOut, song, songA, songB, soft, feedback, wet, ground: roomKey(), door: null };
   return bus;
 }
 
@@ -455,7 +459,7 @@ export function setSoundMood({ muffled = false, thin = false } = {}) {
 /* ─── Ear fatigue, spatial outlets & synth kit ───────────────────────── */
 
 const HALF_LIFE = 1.2;
-const TIRES = Object.freeze({ step: 1.3, land: 1, flour: 1, throw: 0.9, hop: 0.7, knock: 0.7, catch: 0.6, deft: 0.6, glass: 0.5, post: 0.5, ramp: 0.5, wap: 0.45, 'land-pulse': 0.35, 'near:berry': 1.6, 'near:boneberry': 1.6, trick: 0.45, power_story: 0.5, story_pass: 1.2, furrow: 0.65, splash: 0.7, easter_egg: 0.3, theme_flourish: 0.4, callback: 0.35, response: 0.45 });
+const TIRES = Object.freeze({ step: 1.3, land: 1, flour: 1, throw: 0.9, hop: 0.7, knock: 0.7, catch: 0.6, deft: 0.6, glass: 0.5, post: 0.5, ramp: 0.5, wap: 0.45, 'land-pulse': 0.35, 'near:berry': 1.6, 'near:boneberry': 1.6, trick: 0.45, power_story: 0.5, story_pass: 1.2, furrow: 0.65, splash: 0.7, easter_egg: 0.3, theme_flourish: 0.4, callback: 0.35, response: 0.45, bowl: 0.5, way: 0.8, tip: 1.4, steady: 1.2, pass: 0.3, order: 0.4 });
 const heard = new Map();
 
 function hear(kind, now) {
@@ -473,9 +477,10 @@ const AIR = Object.freeze({
   haggle: 0.22, coin: 0.35, pocket: 0.14, poise: 0.32, pantry: 0.38, recipe: 0.4,
   rose: 0.45, gift: 0.4, anthill: 0.08, brush: 0.15,
   trick: 0.28, power_story: 0.36, story_pass: 0.24, furrow: 0.22, splash: 0.14,
-  easter_egg: 0.52, theme_flourish: 0.38, callback: 0.34, response: 0.24
+  easter_egg: 0.52, theme_flourish: 0.38, callback: 0.34, response: 0.24,
+  bowl: 0.26, way: 0.24, tip: 0.06, steady: 0.1, pass: 0.34, order: 0.3
 });
-const SONG = Object.freeze({ catch: 0.2, deft: 0.14, glass: 0.3, post: 0.2, berry: 0.26, sweet: 0.28, share: 0.2, wonder: 0.34, poise: 0.22, pantry: 0.28, recipe: 0.26, trick: 0.22, power_story: 0.28, story_pass: 0.16, furrow: 0.14, easter_egg: 0.32, theme_flourish: 0.22, callback: 0.2, response: 0.14 });
+const SONG = Object.freeze({ catch: 0.2, deft: 0.14, glass: 0.3, post: 0.2, berry: 0.26, sweet: 0.28, share: 0.2, wonder: 0.34, poise: 0.22, pantry: 0.28, recipe: 0.26, trick: 0.22, power_story: 0.28, story_pass: 0.16, furrow: 0.14, easter_egg: 0.32, theme_flourish: 0.22, callback: 0.2, response: 0.14, bowl: 0.2, pass: 0.2, order: 0.2 });
 
 const outletAcoustics = new WeakMap();
 const buffers = createBufferBank(() => audio);
@@ -511,7 +516,7 @@ const kit = (out, t, pan = 0) => createSynthKit({
 
 const pad = { voices: null, bass: null, out: null, tone: null, momentum: 0, at: 0, timer: 0, shown: 0, semis: null, root: 0 };
 const PAD_VOICES = 4;
-const WORTH = Object.freeze({ catch: 1, deft: 1, glass: 0.8, post: 0.8, ramp: 0.8, berry: 1, sweet: 1.2, share: 1.2, wonder: 1.5, bone: 0.8, wap: 1.4, pantry: 1.4, recipe: 1.6, pocket: 0.4, trick: 0.85, power_story: 1.0, furrow: 0.4 });
+const WORTH = Object.freeze({ catch: 1, deft: 1, glass: 0.8, post: 0.8, ramp: 0.8, berry: 1, sweet: 1.2, share: 1.2, wonder: 1.5, bone: 0.8, wap: 1.4, pantry: 1.4, recipe: 1.6, pocket: 0.4, trick: 0.85, power_story: 1.0, furrow: 0.4, bowl: 0.8, pass: 1, order: 1.2 });
 const padTones = () => Array.from({ length: PAD_VOICES }, (_, i) => harmony.pcs[i % harmony.pcs.length] + 12 * Math.floor(i / harmony.pcs.length) - 12);
 const pcOf = (semi) => ((Math.round(semi) % 12) + 12) % 12;
 const padNow = () => pad.semis || padTones();
@@ -745,9 +750,41 @@ function stopTilt() {
   tilt.out = null;
 }
 
+/* With the answers on, the music goes with the pie: toward the side it leans to, and closing in as the edge comes near
+ * (answers.mjs leanOf). Level, it is whole again. Off, the music goes straight through, as it always has. */
+const leaning = { tone: null, pan: null, at: { pan: 0, cutoff: 15000 } };
+function leanMusic(wobble, dir) {
+  if (!bus) return;
+  if (musical.answers !== 'full') {
+    if (!leaning.tone) return;
+    bus.score.disconnect();
+    bus.score.connect(bus.input);
+    leaning.tone = leaning.pan = null;
+    return;
+  }
+  const now = audio.currentTime;
+  if (!leaning.tone) {
+    leaning.tone = audio.createBiquadFilter();
+    leaning.tone.type = 'lowpass';
+    leaning.tone.Q.value = 0;
+    leaning.tone.frequency.value = 15000;
+    leaning.pan = audio.createStereoPanner ? audio.createStereoPanner() : null;
+    bus.score.disconnect();
+    const last = bus.score.connect(leaning.tone);
+    (leaning.pan ? last.connect(leaning.pan) : last).connect(bus.input);
+    leaning.at = { pan: 0, cutoff: 15000 };
+  }
+  const to = leanOf(wobble, dir);
+  if (Math.abs(to.pan - leaning.at.pan) < 0.02 && Math.abs(to.cutoff - leaning.at.cutoff) < 250) return;
+  leaning.at = to;
+  leaning.tone.frequency.setTargetAtTime(to.cutoff, now, 0.14);
+  leaning.pan?.pan.setTargetAtTime(to.pan, now, 0.14);
+}
+
 export function setSoundTilt(wobble = 0, dir = 0, edge = false) {
   try {
     if (!audio || audio.state !== 'running') return;
+    leanMusic(wobble, dir);
     const cue = balanceCue(wobble, dir, edge);
     const w = cue.pressure;
     if (!w && !tilt.level) return;
@@ -1342,7 +1379,7 @@ export function setSoundFeel(feel = 'written') {
   try { setHarmony(harmony.sigil); } catch { /* room keeps chord */ }
 }
 
-const SOUND_CONFIG_KEYS = new Set(['master', 'focus', ...STEMS, 'swing', 'voicing', 'motifCues', 'songSpace', 'mix', 'ear', 'hopSound', 'styleVoicing', 'styleInterval', 'patternMode', 'jazzLean', 'roomAir', 'layers']);
+const SOUND_CONFIG_KEYS = new Set(['master', 'focus', ...STEMS, 'swing', 'voicing', 'motifCues', 'songSpace', 'mix', 'ear', 'answers', 'hopSound', 'styleVoicing', 'styleInterval', 'patternMode', 'jazzLean', 'roomAir', 'layers']);
 const LAYER_NAMES = ['carrier', 'clowns', 'mimes', 'bees', 'crickets', 'land'];
 
 export function setSoundConfig(opts = {}) {
@@ -1365,6 +1402,7 @@ export function setSoundConfig(opts = {}) {
   accept('songSpace', songSpace, ['natural', 'close', 'hall'], (v) => { musical.songSpace = v; });
   accept('mix', mix, ['balanced', 'music', 'ear'], (v) => { musical.mix = v; });
   accept('ear', ear, ['open', 'bright', 'warm', 'near', 'hush'], (v) => { musical.ear = v; });
+  accept('answers', input.answers, ['plain', 'full'], (v) => { musical.answers = v; });
   accept('hopSound', hopSound, ['adaptive', 'trope', 'felt', 'off'], (v) => { musical.hopSound = v; });
   accept('styleVoicing', styleVoicing, ['folk', 'warm', 'bright', 'velvet', ''], (v) => { musical.styleVoicing = v; });
   if (patternMode !== undefined) {
@@ -1625,10 +1663,10 @@ export function playTone(kind, param = 1, pan = 0, depth = 0) {
     if (heat === null) return;
     const role = ['step', 'climb', 'bump', 'slide'].includes(kind)
       ? 'step'
-      : ['catch', 'deft', 'berry', 'sweet', 'pantry', 'recipe', 'poise', 'aim', 'story_word', 'story_mark', 'story_feed', 'story_ask', 'room_cast', 'trick', 'power_story', 'story_pass', 'furrow', 'easter_egg', 'theme_flourish', 'callback', 'response'].includes(kind)
+      : ['catch', 'deft', 'berry', 'sweet', 'pantry', 'recipe', 'poise', 'aim', 'story_word', 'story_mark', 'story_feed', 'story_ask', 'room_cast', 'trick', 'power_story', 'story_pass', 'furrow', 'easter_egg', 'theme_flourish', 'callback', 'response', 'bowl', 'way', 'pass', 'order'].includes(kind)
         ? 'music'
-        : 'fx';
-    const kitMap = kit(outlet(heat, { depth, air: AIR[kind] ?? 0.2, song: SONG[kind] || 0, role, stem: kind === 'theme_flourish' ? 'score' : 'effects' }), t, pan + jitter(0.04));
+        : ['tip', 'steady'].includes(kind) ? 'cue' : 'fx';
+    const kitMap = kit(outlet(heat, { depth, air: AIR[kind] ?? 0.2, song: SONG[kind] || 0, role, stem: kind === 'theme_flourish' ? 'score' : role === 'cue' ? 'signals' : 'effects' }), t, pan + jitter(0.04));
     const { tone, hiss, pluck, swell, celesta, marimba, vibes, kalimba, musicBox, tock, sample } = kitMap;
     const activeVoicing = musical.styleVoicing || musical.voicing;
     const voiceLead = activeVoicing === 'warm' ? vibes : activeVoicing === 'bright' ? musicBox : activeVoicing === 'velvet' ? kalimba : celesta;
@@ -1639,7 +1677,75 @@ export function playTone(kind, param = 1, pan = 0, depth = 0) {
     });
     const answer = toPulse(t);
     const s32 = sixteenth() / 2;
+    /* Answers (answers.mjs): a phrase in the five-note scale, on the chapter's pulse, on the instrument of whoever has the
+     * pie. The first of it comes in on the next sixteenth, so what is caught is in time with the music. */
+    const full = musical.answers === 'full';
+    const pulse = pulseFrom(t, 0.02);
+    const onPulse = (n) => pulse(Math.floor(n)) + (n % 1) * (pulse(Math.floor(n) + 1) - pulse(Math.floor(n)));
+    const phrase = (notes, who, vol = 0.044, side = 0) => {
+      const [name, up] = playsOf(who);
+      const mode = sound.minor ? 'minor' : sound.open ? 'open' : 'major';
+      notes.forEach((n) => {
+        const f = hz(semiOf(n.deg, mode) + up);
+        if (name === 'pluck') pluck(f, vol * 1.15 * n.vol, onPulse(n.at));
+        else (kitMap[name] || voiceLead)(f, n.dur, vol * n.vol, onPulse(n.at), side);
+      });
+    };
     switch (kind) {
+      case 'bowl': {
+        // Something in the bowl: what it is made of, at once; then its note, caught the way it was. The last catch of a
+        // recipe leaves its note to the recipe.
+        const info = param || {};
+        if (info.what === 'flour') { if (!sample('flour')) hiss(640, 170, 0.2, 0.07, 0.8, 0, 'bandpass', 0.28); }
+        else if (info.what === 'bone') { marimba(hz(bassLow()), 0.26, 0.07); hiss(2600, 1800, 0.02, 0.03, 3); }
+        else if (info.what === 'bane') { tone('sine', 150, 62, 0.09, 0.07, 0, { cents: 40 }); hiss(420, 150, 0.08, 0.03, 0.8, 0, 'lowpass'); }
+        else if (info.what === 'furrow') swell('sine', hz(bassLow() + 12), 0.4, 0.034);
+        else { tone('sine', 620, 880, 0.05, 0.02, 0, { cents: 30 }); hiss(5200, 7800, 0.14, 0.014, 4, 0, 'bandpass', 0.3); }
+        if (!info.made) phrase(catchNotes(info.what, info.how), info.who);
+        break;
+      }
+      case 'way': {
+        const info = param || {};
+        if (info.taken) { if (full) phrase(wayNotes(info.how), info.who, 0.034); else tock(880, 640, 0.012); }
+        else if (info.slice) { if (full) phrase(ornamented([{ deg: 3, at: 0, dur: 0.18, vol: 0.6 }], info.how), info.who, 0.034); }
+        else if (!full) celesta(hz(sungTone(4) + 12), 0.24, 0.02, answer);
+        if (info.fresh) [5, 7, 8].forEach((deg, i) => celesta(hz(semiOf(deg) + 12), 0.3, 0.014, onPulse(2) + i * s32 * 0.7, (i - 1) * 0.2));
+        break;
+      }
+      case 'order': {
+        // A whole ticket: up to the octave, with the way that was asked for on the last of it.
+        const how = param?.how ? [param.how] : [];
+        phrase([{ deg: 0, at: 0, dur: 0.14, vol: 0.7 }, { deg: 2, at: 1, dur: 0.14, vol: 0.8 }, ...ornamented([{ deg: 5, at: 2, dur: 0.4, vol: 1 }], full ? how : [])], 'clown', 0.036);
+        break;
+      }
+      case 'pass': {
+        const info = param || {};
+        const notes = passNotes(info.from, info.to, info.clean !== false);
+        if (info.at === 'comes') {
+          // Two steps to the plate, and the one who has it says who they are.
+          [0, 1.5].forEach((n) => { tone('sine', 104, 64, 0.06, 0.04, n * s32 * 2, { attack: 0.004, cents: 20, side: pan * 0.4 }); });
+          if (full) phrase(notes.first, info.from, 0.044, -0.2);
+        } else if (full) {
+          const over = (list) => list.map((n) => ({ ...n, at: n.at - 2 }));
+          phrase(over(notes.both.slice(0, 1)), info.from, 0.05, -0.25);
+          phrase(over(notes.both.slice(1)), info.to, 0.05, 0.25);
+          phrase(over(notes.next), info.to, 0.046, 0.1);
+          marimba(hz(bassLow()), 0.4, 0.05, onPulse(0));
+        } else { kalimba(hz(sungTone(2)), 0.3, 0.045, 0, -0.25); kalimba(hz(sungTone(4)), 0.34, 0.045, answer, 0.25); }
+        break;
+      }
+      case 'tip':
+      case 'steady': {
+        const info = param || {};
+        const { ticks, rest } = rollTicks(info.from || 0, info.to || 0, info.dir || 0);
+        ticks.forEach((r) => {
+          tone('sine', r.f, r.f * 0.95, 0.045, 0.017 * r.vol, r.at, { attack: 0.002, cents: 25, side: r.side });
+          tone('sine', r.f * 2.62, 0, 0.016, 0.005 * r.vol, r.at, { attack: 0.001, cents: 25, side: r.side });
+        });
+        // At rest in the middle: the key's own note.
+        if (rest) phrase([{ deg: 0, at: 1, dur: 0.4, vol: 0.7 }], info.who, 0.03);
+        break;
+      }
       case 'step': {
         const dir = typeof param === 'object' && param ? (Number(param.dir) || 1) : (Number(param) || 1);
         const lane = typeof param === 'object' && param && param.lane != null ? clamp(Number(param.lane), 0, 4) : sound.lane;
@@ -1734,9 +1840,14 @@ export function playTone(kind, param = 1, pan = 0, depth = 0) {
         marimba(hz(bassLow()), 0.28, 0.05);
         break;
       case 'recipe': {
-        const chord = param === 'set_jam' ? [0, 4, 7, 11] : param === 'tempered' ? [0, 2, 7, 14] : param === 'savoury' ? [0, 5, 7, 9] : param === 'blistered' ? [0, 4, 9, 14] : [0, 4, 7, 11, 14];
-        marimba(hz(bassLow()), 0.42, 0.075);
-        chord.forEach((semi, idx) => (idx % 2 ? celesta : vibes)(hz(semi + 12), 0.45 + idx * 0.06, 0.028, idx * s32, (idx - 1.5) * 0.14));
+        const info = typeof param === 'object' && param ? param : { id: param };
+        const chord = info.id === 'set_jam' ? [0, 4, 7, 11] : info.id === 'tempered' ? [0, 2, 7, 14] : info.id === 'savoury' ? [0, 5, 7, 9] : info.id === 'blistered' ? [0, 4, 9, 14] : [0, 4, 7, 11, 14];
+        // Made in order, its catches are said again as the tune they are, and the chord comes in under the last of it.
+        const tune = full && info.order?.length ? recipeNotes(info.order, info.how) : null;
+        if (tune) phrase(tune.notes, info.who, 0.05);
+        const lands = tune ? onPulse(tune.lands) : 0;
+        marimba(hz(bassLow()), 0.42, 0.075, lands);
+        chord.forEach((semi, idx) => (idx % 2 ? celesta : vibes)(hz(semi + 12), 0.45 + idx * 0.06, 0.028, lands + idx * s32, (idx - 1.5) * 0.14));
         break;
       }
       case 'hop': {
@@ -1866,10 +1977,14 @@ export function playTone(kind, param = 1, pan = 0, depth = 0) {
         break;
       case 'wonder': { const plan = wonderSyntaxPlan(param); renderNotes(plan.notes, 0, plan.lean); break; }
       case 'knock': {
-        const k = designOn() ? clamp((Number(param) || 0.4) - 0.4, -0.3, 0.4) : 0;
+        // With the answers on it says what was struck as well (answers.mjs STRUCK); the thud is the pie's own.
+        const struck = typeof param === 'object' && param ? struckOf(param.made) : null;
+        const k = designOn() ? clamp((Number(struck ? param.tilt : param) || 0.4) - 0.4, -0.3, 0.4) : 0;
         const f = 2 ** (-k * 1.2);
         const dur = 1 + k;
-        const vol = 1 + k * 0.6;
+        const vol = (1 + k * 0.6) * (struck ? struck.thud : 1);
+        struck?.ring?.forEach(([ratio, secs, share], i) => tone('sine', struck.at * ratio, 0, secs, 0.055 * share, 0, { attack: 0.002, cents: 14, side: (i % 2 ? 0.12 : -0.12) }));
+        if (struck?.puff) hiss(struck.puff[0], struck.puff[1], struck.puff[2], 0.06 * struck.puff[3], 1.2, 0, 'bandpass', 0.22);
         tone('sine', 108 * f, 50 * f, 0.24 * dur, 0.16 * vol, 0, { attack: 0.003, cents: 12 });
         tone('sine', 114.5 * f, 53 * f, 0.2 * dur, 0.12 * vol, 0.012, { attack: 0.004, cents: 8 });
         hiss(460 * f, 120, 0.16 * dur, 0.07 * vol, 1);
