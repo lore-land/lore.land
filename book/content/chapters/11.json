@@ -412,6 +412,18 @@
         },
         {
           "type": "paragraph",
+          "text": "A hand came back under the banner. It set the heel of the loaf on the dry side of a cobble, close to Boof’s paws."
+        },
+        {
+          "type": "paragraph",
+          "text": "“For the walk,” said the woman, already some way down the road."
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof put a paw on the heel. The emperor looked down at the place where a whole subject had been and found he had been left out of a very small transaction."
+        },
+        {
+          "type": "paragraph",
           "text": "His crimped hands softened. The egg slipped, tipped, rolled down the rise, past a banner dragging in the dust, through quince petals that had opened too soon. Boof stepped forward. It came to rest against her paws, warm as ever. The crack had widened enough to show gold within. She checked the shell with her nose: hot iron, sap, a little sweetened crust. Still humming. Still waiting. She left the crack alone. She had watched a whole garden opened early that morning."
         },
         {
@@ -503,6 +515,23 @@
       },
       {
         "description": "Open nothing before it has filled: the beekeepers’ rule, learned the morning every bud in the garden opened on demand and held nothing. The beekeeper stopped her skep doors with grass so her bees stayed home until the flowers had something to give; Boof, with the egg back at her paws, left the crack alone."
+      }
+    ]
+  },
+  "crossroads": {
+    "question": "A banner lifts. The woman with the loaf can see the gate.",
+    "choices": [
+      {
+        "act": "Hold the corner for her",
+        "scene": "The man with the pen comes running. By the time he reaches the gate he too is outside the empire. He looks at his own rule. Only subjects need permission to leave.",
+        "thread": "The off switch",
+        "chapter": 20
+      },
+      {
+        "act": "Ask the stage-keeper for rain",
+        "scene": "He shakes the rain sheet. Six courtiers open umbrellas. The wasps move into the only dry crown and the emperor gets the weather he ordered.",
+        "thread": "Said, and so",
+        "chapter": 25
       }
     ]
   },

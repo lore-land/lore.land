@@ -193,7 +193,7 @@
 
 ^"canon_boundary"{
   .durable: ["WAPboy's visual grammar", "the three questions of the lands", "the serious treatment of absurd premises", "Boof's animal sincerity", "the media surfaces remain independently legible"]
-  .revisable: ["the engineer's name", "the rocket's exact destination", "the portal's origin", "the timing of the explicit WAPboy reveal", "whether the moon story enters the main serial", "the public name of the lift"]
+  .revisable: ["the engineer's name", "the rocket's exact destination", "the portal's origin", "the timing of the explicit WAPboy reveal", "how often the garage touches the main serial", "the public name of the lift"]
 }
 
 #>boonhonk_reading_grammar
@@ -362,7 +362,7 @@
 ^"trilogy"{
   #status: "working reading of the moon_engineer seed"
   .lane: "The Boof serial stays the active adventure in its own register. This trilogy is how the moon-engineer seed reads as three books. The hall, the egg, and the dog guide may rhyme with it and do not have to appear in it."
-  dog_identity: "The engineer's dog stays distinct from Boof until an author chooses otherwise."
+  dog_identity: "Boof and her roommate, the engineer, are building the rocket. The engineer brings home parts. Boof seats them by scent."
 
   ^"the_lift"{
     .name: "the lift"
@@ -458,7 +458,7 @@
   choice: "Limited fuel makes learning where they have arrived consequential; blame cannot refuel the rocket."
   cost: "Time spent exploring may close a return window."
   remainder: "A route annotated by two incompatible but useful readers."
-  uncertainty: "Keep the engineer's dog distinct from Boof until their identity or relationship is chosen. WAPboy's presence here is optional."
+  uncertainty: "The garage enters the serial through trades, borrowed tools and favours. Keep the launch beyond these glimpses."
 }
 
 #>boonhonk_anchor_borrowed_bone

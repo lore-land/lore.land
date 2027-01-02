@@ -99,6 +99,12 @@ export const GUIDE = Object.freeze({
     wry: 'The pane is imaginary, the page is not, and glass wants warmth to set. You happen to be carrying a pie. Go by close, touch nothing, and accept the nod.',
     pane: 'folio'
   },
+  heel: {
+    title: 'For the walk',
+    plain: 'Step onto the golden heel beside the neighbour. It gives flour, steadies the pie and readies your next slice at once.',
+    wry: 'She left you the good end. Step on the golden heel for flour, a steadier pie and a slice ready to throw. Mind the crumbs.',
+    pane: 'neighbour'
+  },
   neighbour: {
     title: 'A neighbour',
     plain: 'Share a whole slice with the neighbour carrying bread home and she remembers: her bread turns up in the flour on every road after.',

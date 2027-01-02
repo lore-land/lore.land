@@ -485,6 +485,23 @@
       }
     ]
   },
+  "crossroads": {
+    "question": "The Genie has put up the CLOSED sign. What can you ask him?",
+    "choices": [
+      {
+        "act": "Ask the way home",
+        "scene": "“Which day?” he asks, reaching for his price book. Then he sees the salt on Boof’s feet. He draws a way round the works on the back of his own Thursday.",
+        "thread": "The Thursday nobody kept",
+        "chapter": 14
+      },
+      {
+        "act": "Ask him to turn the sign",
+        "scene": "He turns it edge on. Seen from the salt pans there is a line where a whole decision used to be. Someone passes it sideways. The Genie gets to finish his tea.",
+        "thread": "The figure in plain lines",
+        "chapter": 15
+      }
+    ]
+  },
   "table": {
     "place": "The salt flats past the last split tree: a wind-scoured plain of dry salt and baked earth, rime-white where the crust is thin, with two old gold roads glowing under it that fork and rejoin like a sentence being remembered. This is the roof of the salt-whales' road, and on the roof nobody stamps. In the middle, a signpost half-swallowed by drift-sand, its paint and its reason long gone, and round its foot a ring of flat black signal stones where salt-pale skinks bask and flick. At the far edge, saltbush, rising stone, and a hill under its own storm.",
     "light": "A harsh amber that breaks out of the grove's shade like a door opening, then a long level dusk in which every ridge throws a teal shadow and the roads under the grains glow brighter. All session the signpost's shadow swings across the flats like a black needle, and the skinks point down it.",

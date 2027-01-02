@@ -410,6 +410,29 @@
       }
     ]
   },
+  "crossroads": {
+    "question": "Ida’s string falls just short again.",
+    "choices": [
+      {
+        "act": "Give her time to measure it twice",
+        "scene": "At the second attempt Noor holds one end. At the third they trade places. The sliver stays exactly where it was. Ida stops rubbing at the chalk.",
+        "thread": "Slowness, given",
+        "chapter": 8
+      },
+      {
+        "act": "Pass her a second tin",
+        "scene": "The sliver is bigger. Ida writes ONE beside each tin and draws the two gaps underneath. Clem puts down his pie to look.",
+        "thread": "Exactly one",
+        "chapter": 26
+      }
+    ],
+    "workings": {
+      "subject": "The unrounded rim",
+      "detail": "Ida lends Boof the string. In the garage the engineer’s drawing allows three widths of cord for the round hatch. The two ends wave at each other.",
+      "test": "Wrap the actual rim, then lay the cord straight across three widths. Keep the extra length. Boof seats the seal without stretching it. For the first time the cabin keeps the smell of supper overnight.",
+      "chapter": 26
+    }
+  },
   "table": {
     "place": "A warm lantern-lit adult classroom after hours: one long oak bench dusted in chalk and rosin, a dark slate board, tallow lamps, waxed twine, wooden geometry dividers, and a tin pie.",
     "light": "Soft amber tallow smoke over deep slate blue, with remainder-moths circling the lamp rims in unclosing loops.",

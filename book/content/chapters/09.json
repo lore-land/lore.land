@@ -479,6 +479,23 @@
       }
     ]
   },
+  "crossroads": {
+    "question": "One space in the rack of honks stays empty.",
+    "choices": [
+      {
+        "act": "Give the shutter-closer her note back",
+        "scene": "She hums it into the gap. A latch lifts three houses away. She goes home delighted to know where her tune lives. The space is still there.",
+        "thread": "The warm question",
+        "chapter": 13
+      },
+      {
+        "act": "Follow the roofer’s ladder",
+        "scene": "It goes up at quite the wrong angle for a roof. Halfway up, two dots pass between the rungs. The roofer holds the foot steady until they are clear.",
+        "thread": "The figure in plain lines",
+        "chapter": 24
+      }
+    ]
+  },
   "table": {
     "place": "A high slate roof-ridge above the town at dusk: cold chimney stones, slates still warm from noon and crusted with slate-cake crumbs, signal-skinks basking where the heat lingers. Below, the town is closing up for the night, shutter by shutter; far off, Bonk City's dent-lanterns are coming on, and farther still the salt flats glow along their whale-roads. The Fool's shard-rack of smoked ash lies open on the slates: nine felt-lined slots, the ninth egg-shaped.",
     "light": "Violet dusk, gold shard-glow on the slate and lamps coming on in the valley below. Full night brings starlight and wind; the town's lamps go out one clap of a shutter at a time, until the shards are the warmest light left on the roof.",

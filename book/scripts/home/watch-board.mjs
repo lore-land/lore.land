@@ -1,4 +1,5 @@
-import { CREW, CHALLENGE, TURN_MS, clause, readWatch, validPlan, watchAt } from './night-watch.mjs';
+import { bindWorkings } from '../modules/workings.mjs';
+import { CREW, CHALLENGE, TURN_MS, clause, readWatch, validPlan, watchAt, pipeReading } from './night-watch.mjs';
 import { bindPicture } from './drip-picture.mjs';
 
 const keys = Object.keys(CREW);
@@ -22,6 +23,7 @@ function outcome(result) {
 }
 
 export function bindWatch(panel) {
+  bindWorkings(panel.querySelector('#workings'));
   const tools = panel.querySelector('[data-watch]');
   const orders = tools.querySelector('.watch-orders');
   const status = tools.querySelector('[role=status]');
@@ -97,6 +99,9 @@ export function bindWatch(panel) {
     tools.querySelector('[data-selected]').textContent = 'Turn ' + (turn + 1) + ' · ' + name +
       (turn % 2 ? ' · dragon breath' : '') + (running ? '' : ' · Pick a replacement');
     tools.querySelector('[data-worker-note]').textContent = action + ' · ' + story;
+    const trace = pipeReading(result, turn);
+    tools.querySelector('[data-pipe-path]').textContent = trace.path;
+    tools.querySelector('[data-pipe-fork]').textContent = trace.fork;
     ledger.replaceChildren(...result.receipts.map(({worker, effect, before, after}) => {
       const row = document.createElement('li');
       const who = document.createElement('strong');
@@ -118,7 +123,7 @@ export function bindWatch(panel) {
     link.searchParams.set(watch ? 'watch' : 'plan', watch ? plan + '.' + watch.start : plan);
     link.hash = 'night-watch';
     share.value = link.href;
-    if (watch || initial) panel.querySelector('.watch-plan').open = true;
+    if (watch || initial) panel.querySelector('[data-schedule]').open = true;
     paint();
   }
   function save(watch) {

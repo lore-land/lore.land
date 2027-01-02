@@ -20,7 +20,7 @@
 ]
 
 %"books"{
-  b1: { %words: 19311 %pages: 70.2 %minutes: 84 %title_words: 4.8 shape: "█▇▇▇▆▇▆▆▅▆▆▇▇" lean: "boon 31, bone 18, bane 11" material: "glass 11, ink 10, brass 9, flour 9, oak 9, berry 7, steam 7" container: "passage 28, room 20, gathering 10, window 9" }
+  b1: { %words: 19380 %pages: 70.5 %minutes: 84.3 %title_words: 4.8 shape: "█▇▇▇▆▇▆▆▅▆▆▇▇" lean: "boon 31, bone 18, bane 11" material: "glass 11, ink 10, brass 9, flour 9, oak 9, berry 7, steam 7" container: "passage 28, room 20, gathering 10, window 9" }
   b2: { %words: 20263 %pages: 73.7 %minutes: 88.1 %title_words: 4.5 shape: "█▇█▄▄▅▄▃▄▃▃▄▄" lean: "boon 37, bone 26, bane 16" material: "ink 20, flour 16, brass 11, glass 11, steam 8, oak 7, frost 3, berry 2" container: "room 27, passage 19, window 19, gathering 14" }
 }
 
@@ -35,7 +35,7 @@
   c08: { title: "The Well That Brings Up Faces" ring: 8 construct: "@" %words: 1442 %sentences: 107 %paragraphs: 25 %rooms: 5 %pages: 5.2 %minutes: 6.3 %words_per_sentence: 13.5 %sentences_per_paragraph: 4.3 shape: "▆█▂▇▃" %spoken: 0.04 lane_pace: "3 5 4 3 4" %leg_cobbles: 339 %caption_strain: 0.03 lean: "boon 2, bane 1, bone 1" material: "ink 2, brass 1, glass 1, oak 1" sigils_absent: "? ! * & @ ^ $" tropes: "slow-gift missing-day" %title_on_page: 0.75 &ecology: ~"../ecologies/08/ecology.spw" }
   c09: { title: "Eight Honks and a Turnip" ring: 9 construct: "<>" %words: 1154 %sentences: 92 %paragraphs: 28 %rooms: 5 %pages: 4.2 %minutes: 5 %words_per_sentence: 12.5 %sentences_per_paragraph: 3.3 shape: "▇▃▂█▃" %spoken: 0.04 lane_pace: "5 4 7 4 4" %leg_cobbles: 274 %caption_strain: 0.64 lean: "bone 2, bane 1, boon 1" material: "glass 4, steam 1" sigils_absent: ". ? ! * @ % $" tropes: "plain-lines warm-question" %title_on_page: 0.67 &ecology: ~"../ecologies/09/ecology.spw" }
   c10: { title: "Nothing Painted, Nothing Glued" ring: 10 construct: "()" %words: 1458 %sentences: 107 %paragraphs: 31 %rooms: 5 %pages: 5.3 %minutes: 6.3 %words_per_sentence: 13.6 %sentences_per_paragraph: 3.5 shape: "█▄▁▇▃" %spoken: 0.03 lane_pace: "3 4 6 4 8" %leg_cobbles: 349 %caption_strain: 0.27 lean: "bone 4, bane 1" material: "oak 5" sigils_absent: "# * & @ = % $" tropes: "never-smaller warm-question records missing-day right-angle-companion" %title_on_page: 1 &ecology: ~"../ecologies/10/ecology.spw" }
-  c11: { title: "The Crown Was Wasps" ring: 11 construct: "[]" %words: 1414 %sentences: 116 %paragraphs: 31 %rooms: 5 %pages: 5.1 %minutes: 6.1 %words_per_sentence: 12.2 %sentences_per_paragraph: 3.7 shape: "█▂▂▅▁" %spoken: 0.04 lane_pace: "9 6 4 3 2" %leg_cobbles: 327 %caption_strain: 0.64 lean: "bane 2, boon 2" material: "flour 3, oak 1" sigils_absent: "# . ? & @ ^ %" tropes: "silent-protest off-switch said-so plain-lines warm-question" %title_on_page: 1 &ecology: ~"../ecologies/11/ecology.spw" }
+  c11: { title: "The Crown Was Wasps" ring: 11 construct: "[]" %words: 1483 %sentences: 121 %paragraphs: 34 %rooms: 5 %pages: 5.4 %minutes: 6.4 %words_per_sentence: 12.3 %sentences_per_paragraph: 3.6 shape: "█▂▂▆▁" %spoken: 0.04 lane_pace: "9 6 4 3 2" %leg_cobbles: 342 %caption_strain: 0.75 lean: "bane 2, boon 2" material: "flour 3, oak 1" sigils_absent: "# . ? & @ ^ %" tropes: "silent-protest off-switch said-so plain-lines warm-question" %title_on_page: 1 &ecology: ~"../ecologies/11/ecology.spw" }
   c12: { title: "One Furrow Kept Open" ring: 12 construct: "{}" %words: 1530 %sentences: 111 %paragraphs: 32 %rooms: 5 %pages: 5.6 %minutes: 6.7 %words_per_sentence: 13.8 %sentences_per_paragraph: 3.5 shape: "▆▃▂█▂" %spoken: 0.02 lane_pace: "3 4 3 4 2" %leg_cobbles: 369 %caption_strain: 0 lean: "boon 2, bane 1, bone 1" material: "flour 2, brass 1, ink 1, steam 1" sigils_absent: "# . ? ! @ = % $" tropes: "never-smaller off-switch plain-lines missing-day right-angle-companion" %title_on_page: 1 &ecology: ~"../ecologies/12/ecology.spw" }
   c13: { title: "The Blank Last Line" ring: 13 construct: "^" %words: 1573 %sentences: 134 %paragraphs: 40 %rooms: 5 %pages: 5.7 %minutes: 6.8 %words_per_sentence: 11.7 %sentences_per_paragraph: 3.4 shape: "█▂▂▄▃" %spoken: 0 lane_pace: "6 1 2 3 4" %leg_cobbles: 365 %caption_strain: 0.06 lean: "bone 3, boon 2" material: "ink 3, glass 1, steam 1" sigils_absent: "? * & @ ^ = % $" tropes: "floating-title plain-lines warm-question missing-day beyond-the-frame" %title_on_page: 1 &ecology: ~"../ecologies/13/ecology.spw" }
   c14: { title: "The Thursday Nobody Kept" ring: 1 construct: "~" %words: 2828 %sentences: 212 %paragraphs: 69 %rooms: 8 %pages: 10.3 %minutes: 12.3 %words_per_sentence: 13.3 %sentences_per_paragraph: 3.1 shape: "▃▄▂▄▃█▅▂" %spoken: 0.01 lane_pace: "2 4 4 3 6" %leg_cobbles: 480 %caption_strain: 0.06 lean: "boon 7, bane 1" material: "steam 3, frost 2, ink 2, berry 1" sigils_absent: "~ # ^ % $" tropes: "floating-title plain-lines missing-day right-angle-companion torch-arm" %title_on_page: 1 &ecology: ~"../ecologies/14/ecology.spw" }
@@ -64,7 +64,7 @@
   t08_21: { construct: "@" a: "The Well That Brings Up Faces" b: "Fourteen Inches Off the Cobbles" %weight_ratio: 0.7 shared_material: "ink" shared_cast: "boof" }
   t09_22: { construct: "<>" a: "Eight Honks and a Turnip" b: "The Chute That Delivers Descriptions" %weight_ratio: 0.96 shared_material: "steam" shared_cast: "" }
   t10_23: { construct: "()" a: "Nothing Painted, Nothing Glued" b: "Pi at the Night School" %weight_ratio: 0.72 shared_material: "" shared_cast: "boof" }
-  t11_24: { construct: "[]" a: "The Crown Was Wasps" b: "Four Windows in One Wall" %weight_ratio: 0.48 shared_material: "flour" shared_cast: "boof" }
+  t11_24: { construct: "[]" a: "The Crown Was Wasps" b: "Four Windows in One Wall" %weight_ratio: 0.46 shared_material: "flour" shared_cast: "boof" }
   t12_25: { construct: "{}" a: "One Furrow Kept Open" b: "The Clowns Wait Politely" %weight_ratio: 0.75 shared_material: "brass flour" shared_cast: "boof" }
   t13_26: { construct: "^" a: "The Blank Last Line" b: "The Feast of the Uneven Slice" %weight_ratio: 0.73 shared_material: "ink glass steam" shared_cast: "boof" }
 ]
@@ -72,7 +72,7 @@
 ?probes[
   c04_lane: "long paragraphs are captioned where the leg is taut (caption strain 0.42); ease ~pace there, or let the paragraph be read off the road"
   c09_lane: "long paragraphs are captioned where the leg is taut (caption strain 0.64); ease ~pace there, or let the paragraph be read off the road"
-  c11_lane: "long paragraphs are captioned where the leg is taut (caption strain 0.64); ease ~pace there, or let the paragraph be read off the road"
+  c11_lane: "long paragraphs are captioned where the leg is taut (caption strain 0.75); ease ~pace there, or let the paragraph be read off the road"
   c14_cap: "the leg is held at 480 cobbles, so its captions run at 30 characters a cobble against 22"
   c15_lane: "long paragraphs are captioned where the leg is taut (caption strain 0.44); ease ~pace there, or let the paragraph be read off the road"
   c15_cap: "the leg is held at 480 cobbles, so its captions run at 27.8 characters a cobble against 22"
@@ -84,7 +84,7 @@
   c24_lane: "long paragraphs are captioned where the leg is taut (caption strain 0.38); ease ~pace there, or let the paragraph be read off the road"
   c25_lane: "long paragraphs are captioned where the leg is taut (caption strain 0.97); ease ~pace there, or let the paragraph be read off the road"
   c26_lane: "long paragraphs are captioned where the leg is taut (caption strain 0.68); ease ~pace there, or let the paragraph be read off the road"
-  twins_weight: "2 of 13 octave twins differ in weight by more than half: 16 at 2.01 of 3, 24 at 0.48 of 11"
+  twins_weight: "2 of 13 octave twins differ in weight by more than half: 16 at 2.01 of 3, 24 at 0.46 of 11"
 ]
 
 ^"prints"{

@@ -455,6 +455,29 @@
       }
     ]
   },
+  "crossroads": {
+    "question": "Mara needs another hour of light to finish the seam.",
+    "choices": [
+      {
+        "act": "Lend Toma a clean rag",
+        "scene": "He wipes a thumb-wide lane through the tariff. A thread of sunset lands on Mara’s needle. She threads it before the clerk can price the view.",
+        "thread": "Glass made of old impacts",
+        "chapter": 15
+      },
+      {
+        "act": "Let the snails finish",
+        "scene": "The clerk records a total loss of chalk. Mara records one finished sleeve. On the glass a silver record of the journey dries clear.",
+        "thread": "Three correct records",
+        "chapter": 5
+      }
+    ],
+    "workings": {
+      "subject": "A window low enough",
+      "detail": "A glazier sends home the offcut, still cloudy along one edge. Boof fits it low in the cabin wall. From the engineer’s seat it frames the garage step.",
+      "test": "Lie down beside Boof. Is the bright crescent at the edge of the pane a reflection? Cover the step with a coat. The crescent stays. Her roommate takes the coat off and sits down beside her.",
+      "chapter": 23
+    }
+  },
   "table": {
     "place": "The glaziers' alley between the lantern market and the old brick kiln: crooked pine easels lined with framed panes smelling of linseed putty, damp chalk, kiln smoke, and rain-slick stone.",
     "light": "Amber dent-lantern glow broken into crooked prisms along chalked corners, running clean and silver-clear toward the winter moon wherever pane-snails have grazed.",

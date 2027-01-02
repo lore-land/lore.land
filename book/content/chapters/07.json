@@ -457,6 +457,23 @@
       }
     ]
   },
+  "crossroads": {
+    "question": "The drover has promised to stand the milestone up by market-day.",
+    "choices": [
+      {
+        "act": "Tell him it will fall",
+        "scene": "He braces his back against it all night. At sunrise he steps aside to show how well it stands. His coat button goes with it.",
+        "thread": "Said, and so",
+        "chapter": 4
+      },
+      {
+        "act": "Ask where the ford used to be",
+        "scene": "Boof has already crossed. On the far bank a line of wet pawprints bends round a flat stone. The drover finds the old socket under it.",
+        "thread": "The kindly glimpse",
+        "chapter": 21
+      }
+    ]
+  },
   "table": {
     "place": "The market square on an oath day: a great granite stone at the centre, its top dished smooth by centuries of palms, a groove worn into it and stained blue-black with sworn juice. Around it, stalls of cut cress, warm tallow, cheeses in dock leaves and muslin, last autumn's apples wrinkling in a cart; over the bell-arch, an iron weathercock bought down from Council Hill. When someone is about to swear, every stall-holder lifts the weights off their scale, and the square goes quiet enough to hear a sparrow land.",
     "light": "Hard, honest noon that throws each oath's shadow long and cold across the grooves; by teal dusk the awnings are rolled up with the moths still inside, the close bell rings, and the stone gives the day's heat back to whoever stays to lean on it.",

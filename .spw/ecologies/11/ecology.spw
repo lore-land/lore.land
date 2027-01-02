@@ -55,33 +55,33 @@
   s01: { title: "The bloom garden" .spw: "!(bloom_garden)@banewap" container: "gathering" $material: "flour" =lean: "bane" %words: 728 %sentences: 61 %paragraphs: 15 }
   s02: { title: "The split crust" .spw: "*[split_crust]@banewap" container: "window" $material: "flour" =lean: "boon" %words: 145 %sentences: 15 %paragraphs: 3 }
   s03: { title: "The throne step" .spw: "$<throne_step>@the_fool" container: "passage" $material: "oak" =lean: "bane" %words: 53 %sentences: 4 %paragraphs: 2 }
-  s04: { title: "The Wish That Would Not Finish" .spw: "~{quince_rise}@boof" container: "room" $material: "flour" =lean: "boon" %words: 441 %sentences: 32 %paragraphs: 9 }
+  s04: { title: "The Wish That Would Not Finish" .spw: "~{quince_rise}@boof" container: "room" $material: "flour" =lean: "boon" %words: 510 %sentences: 37 %paragraphs: 12 }
   s05: { title: "The blackthorn gap" .spw: "=<blackthorn_gap>@boof" container: "passage" $material: "" =lean: "" %words: 47 %sentences: 4 %paragraphs: 2 }
 ]
 
 %"scale"{
-  %words: 1414
-  %sentences: 116
-  %paragraphs: 31
+  %words: 1483
+  %sentences: 121
+  %paragraphs: 34
   %rooms: 5
-  %pages: 5.1
-  %reading_minutes: 6.1
-  %words_per_sentence: 12.2
-  %sentences_per_paragraph: 3.7
-  %paragraphs_per_minute: 5
+  %pages: 5.4
+  %reading_minutes: 6.4
+  %words_per_sentence: 12.3
+  %sentences_per_paragraph: 3.6
+  %paragraphs_per_minute: 5.3
 }
 
 ~"flow"{
-  room_words: "728 145 53 441 47"
-  room_shape: "█▂▂▅▁"
+  room_words: "728 145 53 510 47"
+  room_shape: "█▂▂▆▁"
   %sentence_spread: 9.1
   %longest_sentence: 47
   %spoken_share: 0.04
   lane_pace: "9 6 4 3 2"
-  %leg_cobbles: 327
+  %leg_cobbles: 342
   %chars_per_cobble: 22
-  caption_load: "28 18 20 18 27"
-  %caption_strain: 0.64
+  caption_load: "31 13 24 18 22"
+  %caption_strain: 0.75
 }
 
 ^"dimensions"{

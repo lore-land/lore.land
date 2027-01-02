@@ -498,6 +498,29 @@
       }
     ]
   },
+  "crossroads": {
+    "question": "The peg-boy wants to raise the frame before the chalk arrives.",
+    "choices": [
+      {
+        "act": "Give him one end",
+        "scene": "He lifts. Mx. BoneWAP hangs the lunch pail from the middle. The boy’s account says HEAVY. The pail’s mark says LEVEL. Both go in the book.",
+        "thread": "Three correct records",
+        "chapter": 15
+      },
+      {
+        "act": "Call the floor-joiner",
+        "scene": "She lays a shaving under the short foot. Boof carries the rest of the curl away in her teeth. It still holds the shape of the beam.",
+        "thread": "The companion at a right angle",
+        "chapter": 16
+      }
+    ],
+    "workings": {
+      "subject": "The rib that remembers",
+      "detail": "The engineer brings home a parcel of curved ribs. One is missing. Boof has already fitted it, to judge by the tooth marks and the smell of last Sunday’s stew.",
+      "test": "Lay the curl against each rib. Where the curl lifts away, a load will rock the joint. Boof turns the rib over. The curl lies down. Her roommate crosses a second brace off the shopping list.",
+      "chapter": 15
+    }
+  },
   "table": {
     "place": "Bone.land's great frame: a timber hall like the ribcage of a sleeping leviathan, every mortise and peg left bare to the weather, carets and dots cut beside the joints. The floor is sawdust over oak boards chalked with tomorrow's frames; the air is cut white oak, quarry chalk and tallow on the hoist ropes; small brass load-bells hang under the joists and ring wherever weight goes. Between two limestone anchor stones, on a scrubbed trestle, a plain pie with its ingredients pricked into its crust listens to what things will bear.",
     "light": "Clean white-gold morning through the trusses, sawdust coming off the high beams in backlit sheets — the joiners call it sawdust weather. By afternoon the light lies along the load paths in gold seams, and fresh black ink dries on whatever has been posted to the anchor stones.",

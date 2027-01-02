@@ -31,7 +31,7 @@
   c08: { title: "The Well That Brings Up Faces" book: 1 ring: 8 construct: "@" %words: 1442 %minutes: 6.3 shape: "▆█▂▇▃" status: "live" &ecology: ~"./08/ecology.spw" }
   c09: { title: "Eight Honks and a Turnip" book: 1 ring: 9 construct: "<>" %words: 1154 %minutes: 5 shape: "▇▃▂█▃" status: "live" &ecology: ~"./09/ecology.spw" }
   c10: { title: "Nothing Painted, Nothing Glued" book: 1 ring: 10 construct: "()" %words: 1458 %minutes: 6.3 shape: "█▄▁▇▃" status: "live" &ecology: ~"./10/ecology.spw" }
-  c11: { title: "The Crown Was Wasps" book: 1 ring: 11 construct: "[]" %words: 1414 %minutes: 6.1 shape: "█▂▂▅▁" status: "live" &ecology: ~"./11/ecology.spw" }
+  c11: { title: "The Crown Was Wasps" book: 1 ring: 11 construct: "[]" %words: 1483 %minutes: 6.4 shape: "█▂▂▆▁" status: "live" &ecology: ~"./11/ecology.spw" }
   c12: { title: "One Furrow Kept Open" book: 1 ring: 12 construct: "{}" %words: 1530 %minutes: 6.7 shape: "▆▃▂█▂" status: "live" &ecology: ~"./12/ecology.spw" }
   c13: { title: "The Blank Last Line" book: 1 ring: 13 construct: "^" %words: 1573 %minutes: 6.8 shape: "█▂▂▄▃" status: "live" &ecology: ~"./13/ecology.spw" }
   c14: { title: "The Thursday Nobody Kept" book: 2 ring: 1 construct: "~" %words: 2828 %minutes: 12.3 shape: "▃▄▂▄▃█▅▂" status: "live" &ecology: ~"./14/ecology.spw" }

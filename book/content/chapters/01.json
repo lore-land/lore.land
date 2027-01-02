@@ -666,6 +666,23 @@
       }
     ]
   },
+  "crossroads": {
+    "question": "Who needs the hole Boof dug?",
+    "choices": [
+      {
+        "act": "Leave the earth loose",
+        "scene": "The warden taps the bank. Six ants widen the cut into a ramp. By breakfast the smallest lamps are coming up it, two abreast. Boof has dug a street.",
+        "thread": "The companion at a right angle",
+        "chapter": 14
+      },
+      {
+        "act": "Fetch the archivist",
+        "scene": "He brings a ruler and keeps his thumb over the first inch. “For what’s still growing,” he says. It is the only bit of the measurement the map accepts.",
+        "thread": "The warm question",
+        "chapter": 2
+      }
+    ]
+  },
   "table": {
     "place": "The dawnward field at first light: frost-skinned berry rows, a fence leaning into last year's weeds, the miller's scraping-post, and one furrow steaming where it ought to be iron-hard. Lie with an ear to the rime and you can hear the torch-ants keeping their corners underneath, a dry ticking like seeds in a gourd. Uphill, the map-house: oak-gall ink and cold slate, new maps pegged on the drying-line like washing, a rack of press-stones cut for seven that holds six, and a young owl shelved in the rafters. Downhill, past the sloe hedge, the grove nobody names after dark.",
     "light": "Grey dawn over white frost, the only warm light leaking up out of the ground; high, dusty window-light in the map-house by mid-morning; and by evening a long amber that leaves the berry rows glowing under their leaves like banked coals, every one of them leaning the same way.",

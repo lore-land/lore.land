@@ -133,7 +133,7 @@ export const HANDLES = Object.freeze({
     hush: { shelf: 'bane', teach: 'That triad, shorter, the quietest take, and nothing above the room.', joke: 'hush', nudge: 'a hush' }
   },
   kineticFollow: {
-    play: { shelf: 'bone', teach: 'Let speed, turns, jumps and balance shape each beat.' },
+    play: { shelf: 'bone', teach: 'Turn or jump to shape the beat. Boof bounds and you answer. Share a slice for a clerk’s crisp stamps or the bread neighbour’s softer bow.' },
     freeze: { shelf: 'bone', teach: 'Hold the last movement while the chapter clock keeps running.' }
   },
   kineticResponse: {
@@ -141,6 +141,7 @@ export const HANDLES = Object.freeze({
     0.5: { shelf: 'bone', teach: 'Let movement gently colour the arrangement.' },
     1: { shelf: 'bone', teach: 'Hear the full effect of movement.' }
   },
+  kineticFoley: volumeHandles('Road percussion · boots, flour, wood and drum in character replies'),
   kineticBand: volumeHandles('Live ensemble'),
   kineticSolo: {
     all: { shelf: 'bone', teach: 'Hear the four voices with the live ensemble.' },

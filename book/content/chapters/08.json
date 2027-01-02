@@ -478,6 +478,29 @@
       }
     ]
   },
+  "crossroads": {
+    "question": "The bucket is nearly up. The potboy wants his supper.",
+    "choices": [
+      {
+        "act": "Let the beaver wind",
+        "scene": "Halfway through the slowest turn, the potboy sees the rope fraying. He slips his apron under it. The bucket comes up wearing a skirt and carrying every drop.",
+        "thread": "Slowness, given",
+        "chapter": 20
+      },
+      {
+        "act": "Let the Genie pay",
+        "scene": "He buys the boy a whole evening. The boy sits with his bread, watching the winch turn by itself. On the rota the space beside Thursday has gone thin.",
+        "thread": "The Thursday nobody kept",
+        "chapter": 3
+      }
+    ],
+    "workings": {
+      "subject": "Green’s bucket test",
+      "detail": "Green Gwobbles, plumber, writes “not the best, not the worst” under Qualifications. He holds the bucket under the leak until a voice downstairs asks why the radiator has gone out.",
+      "test": "Move the bucket aside for one dragon breath. Steam wets the towel below. Seal the joint and the drop stays upstairs. Grey can fit a return pipe to carry warmth down while the saucer keeps the drop.",
+      "chapter": 20
+    }
+  },
   "table": {
     "place": "The Watering Eye: a tavern built leaning over an ancient well like a drinker over a confession. Down under the sagging floorboards, mossy coping rings black water that shows not your face but older ones, folded like pressed linen into the dark, with chalk-pale fish moving among them. Up in the taproom: pewter tankards, a crock of pickled walnuts going round, a long table where an out-of-season genie prices wants, and a well-winch whose slow four-beat song is under every tune anyone sings.",
     "light": "Amber lamplight leaking down through gaps in the floor onto still water that reflects earlier lamps than tonight's. Toward closing the lamps go out one by one, until the folded faces in the well are the brightest thing in the building.",

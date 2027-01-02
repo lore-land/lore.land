@@ -365,6 +365,23 @@
       }
     ]
   },
+  "crossroads": {
+    "question": "The clerk has four fines and only one stamp.",
+    "choices": [
+      {
+        "act": "Open a second shutter",
+        "scene": "A broom sweeps into the first view. In the second, the hand holding it belongs to the person charged with idleness. The clerk turns the stamp upside down.",
+        "thread": "Three correct records",
+        "chapter": 4
+      },
+      {
+        "act": "Read the rule on the handle",
+        "scene": "“Void while the court is divided.” The clerk lays it across the join between the shutters. For the rest of the hearing it makes an excellent prop.",
+        "thread": "The off switch",
+        "chapter": 11
+      }
+    ]
+  },
   "table": {
     "place": "A partitioned pine judging booth smelling of paint thinner and red wax, with four hinged masking shutters cut into one wall overlooking the sunlit feast courtyard.",
     "light": "Four bright separate window-squares of winter sun that cross into crisp woven shadows the moment two shutters stand open together.",

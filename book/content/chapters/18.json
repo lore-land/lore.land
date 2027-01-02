@@ -411,6 +411,23 @@
       }
     ]
   },
+  "crossroads": {
+    "question": "The bell is quiet. Where does the apprentice look first?",
+    "choices": [
+      {
+        "act": "Watch the mime",
+        "scene": "The mime hauls on an empty handful of air. At the bottom of the stroke both heels lift. The apprentice looks up. There is flour in the pulley too.",
+        "thread": "Mimes Against WAP",
+        "chapter": 25
+      },
+      {
+        "act": "Watch Boof",
+        "scene": "She sneezes once for each stair until the third from the top. There she steps round a clean rectangle. Under the loose plank the apprentice finds his own broom.",
+        "thread": "The companion at a right angle",
+        "chapter": 5
+      }
+    ]
+  },
   "table": {
     "place": "The timber belfry loft high above Bonk City square: ninety oak treads dusted in flour, slatted louvres letting in low sun, brass load-bells on twine, and a massive bronze hour bell.",
     "light": "Solid golden shafts cutting across drifting white flour haze; crisp ink shadows where light refuses to scatter.",

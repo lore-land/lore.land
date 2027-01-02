@@ -432,6 +432,29 @@
       }
     ]
   },
+  "crossroads": {
+    "question": "The third chime is due and both barges want the lock.",
+    "choices": [
+      {
+        "act": "Give the lockkeeper an extra beat",
+        "scene": "A wet line climbs the stone. The two boats rise to the same height and their crews can pass a pot of preserve across without spilling it.",
+        "thread": "Slowness, given",
+        "chapter": 23
+      },
+      {
+        "act": "Ask the mime whose turn it is",
+        "scene": "One flat palm. Two fingers walking across it. Mr. BaneWAP takes his foot off the plank and a family of mice completes the crossing.",
+        "thread": "Mimes Against WAP",
+        "chapter": 18
+      }
+    ],
+    "workings": {
+      "subject": "Green’s missing heat",
+      "detail": "Green signs the lock repair twice. The first signature certifies a dry floor. The second, in pencil, is an apology to the cellar.",
+      "test": "Trace a breath from the dragon. With an open leak it warms the cellar. With a seal it fills the saucer. With a seal and a return pipe it does both. A plug stops all three arrangements.",
+      "chapter": 21
+    }
+  },
   "table": {
     "place": "A stone canal lock chamber between the old kiln and the river meadows, where berry-sweet brine and bitter orchard runoff press against swollen oak gates pinned with brass rail-pins.",
     "light": "Low winter amber shining across two unblended water colours under a close winter moon, with matte-black heron reflections dried onto the clay banks.",

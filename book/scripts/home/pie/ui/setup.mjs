@@ -9,10 +9,12 @@ import { initSetupTabs, LIVE_DIALS } from './setup-tabs.mjs';
 import { NEWCOMER, freezeRecord } from '../sim/record.mjs';
 import { keptBody } from './kept-shelf.mjs';
 import { ledgerIO } from './ledger-io.mjs';
+import { TASTES } from '../sim/tastes.mjs';
+import { workshop } from '../story/meetings.mjs';
 import { PRESETS, presetOf } from '../sim/challenge.mjs';
 import { DEFAULT_CACHE_RELEASE } from '../../../modules/cache-context.mjs';
 
-const KINETIC = ['kineticSolo', 'kineticFollow', 'kineticResponse', 'lattice', 'viscosity', 'refraction', 'suspension', 'kineticBand'];
+const KINETIC = ['kineticSolo', 'kineticFollow', 'kineticResponse', 'kineticFoley', 'lattice', 'viscosity', 'refraction', 'suspension', 'kineticBand'];
 
 const LAYOUTS = Object.freeze([
   ['lanes', 'Lanes first', 'The screen as large as the window allows; the story as a caption in the lanes; nothing else in the way.'],
@@ -54,6 +56,8 @@ const MAP_PARTS = Object.freeze([
 ]);
 
 const SOUND_CLUSTERS = Object.freeze([
+  ['company', 'In step', 'Kinetic Grammar · full replies', { music: 'kinetic', kineticFollow: 'play', kineticSolo: 'all', kineticResponse: 1, glow: 'beat', answers: 'full' }],
+  ['after_hours', 'After hours', 'Kinetic Grammar · gentle swing', { music: 'kinetic', kineticFollow: 'play', kineticSolo: 'all', kineticResponse: 0.5, feel: 'jazz', swing: 'lilt', glow: 'bar', ear: 'warm' }],
   ['storybook', 'Storybook', 'Even & folk-scored', { music: 'full', themes: 'themes', glow: 'bar', cues: 'shaped', feel: 'written', swing: 'chapter', voicing: 'folk', motifCues: 'room', songSpace: 'natural', mix: 'balanced', ear: 'open' }],
   ['hearth_jazz', 'Hearth jazz', 'Deep pocket, vibes & cues', { music: 'full', themes: 'themes', glow: 'beat', cues: 'shaped', feel: 'jazz', swing: 'deep', voicing: 'warm', motifCues: 'board', songSpace: 'hall', mix: 'music', ear: 'warm' }],
   ['gravy_hallway', 'Gravy hallway', 'Swung late-hour brass & pocket', { music: 'full', themes: 'themes', glow: 'beat', cues: 'shaped', feel: 'jazz', swing: 'deep', voicing: 'velvet', motifCues: 'board', songSpace: 'hall', mix: 'music', ear: 'warm' }],
@@ -76,6 +80,8 @@ const MOTIF_FORMS = Object.freeze({
 /* Setup's sections that are drawn rather than listed: [title, icon, the word on its tab]. The listed ones take theirs
  * from SETUP_GROUPS. SETUP_CHAPTERS (pie-frame.mjs) says which chapter each belongs to, and the order they are walked. */
 const DRAWN = Object.freeze({
+  listen: ['Listen to character replies', 'sound', 'Listen'],
+  workshop: ['How things work', 'setup', 'World'],
   layouts: ['Layouts and holds', 'screen', 'Layouts'],
   tuning: ['Game feel', 'setup', 'Feel'],
   tropes: ['Tropes', 'labels', 'Tropes'],
@@ -84,9 +90,13 @@ const DRAWN = Object.freeze({
   yours: ['What you changed', 'begin', 'Yours'],
   guide: ['Guide', 'book', 'Guide']
 });
-const TAB_WORDS = Object.freeze({ practice: 'Practice', screen: 'Screen', controls: 'Buttons', touch: 'Touch', story: 'Story', reading: 'Reading', cards: 'Cards', board: 'Board', music: 'Sound', cast: 'Cast', challenge: 'The day' });
+const TAB_WORDS = Object.freeze({ practice: 'Practice', screen: 'Screen', controls: 'Buttons', touch: 'Touch', story: 'Story', reading: 'Reading', cards: 'Cards', board: 'Board', music: 'Mix', kitchen: 'Tastes', cast: 'Cast', challenge: 'Day' });
 /* Words a drawn section answers to in the find field, beside its own title. */
 const FIND_WORDS = Object.freeze({
+  listen: 'preview audition kinetic grammar boof clown clerk bread neighbour samples percussion',
+  music: 'music sound presets mix jazz kinetic grammar foley live ensemble volume',
+  kitchen: 'food baking sweet savoury crisp clown appetite garden ingredients',
+  workshop: 'story branch plumbing pipes green gwobbles rocket moon garage boof roommate engineer detail',
   layouts: 'layout hold thumb desk tablet phone reader comic tactician arranged large print book first board line link share',
   tuning: 'feel dial contrast squash recovery grace minigame energy tuning desk',
   tropes: 'trope follow track crossing stage seed hint named',
@@ -132,7 +142,7 @@ export function initPieSetup({
   const filling = () => fillingNow();
   let activeGroup = record.view?.setupTab || 'layouts';
   let boardExchangeOpen = false;
-  let soundPresetsOpen = true;
+  const openFolds = new Set();
   let findQuery = '';
   let inkShown = 'cover';
   let pastedSave = '';   // a ^save{ … } pasted on the page, waiting for Ledger › Yours to read it
@@ -710,7 +720,12 @@ export function initPieSetup({
     const savedSetupScroll = setupOut.scrollTop;
     const savedPanelScroll = setupOut.querySelector('.pie-setup-panel')?.scrollTop ?? 0;
     const focused = document.activeElement && setupOut.contains(document.activeElement) ? document.activeElement : null;
-    const refocus = focused?.dataset?.key ? `[data-key="${focused.dataset.key}"][data-value="${focused.dataset.value}"]`
+    for (const fold of setupOut.querySelectorAll('.pie-mix-group')) {
+      if (fold.open) openFolds.add(fold.dataset.group); else openFolds.delete(fold.dataset.group);
+    }
+    const refocus = focused?.dataset?.cluster ? `[data-cluster="${focused.dataset.cluster}"]`
+      : focused?.hasAttribute('data-mix-sound') ? '[data-mix-sound]'
+      : focused?.dataset?.key ? `[data-key="${focused.dataset.key}"][data-value="${focused.dataset.value}"]`
       : focused?.dataset?.tab ? `[data-tab="${focused.dataset.tab}"]`
         : focused?.dataset?.chapter ? `[data-chapter="${focused.dataset.chapter}"]`
           : focused?.dataset?.switch ? `[data-switch="${focused.dataset.switch}"]`
@@ -800,6 +815,24 @@ export function initPieSetup({
     });
     const rowOf = new Map(SETUP.map(([key], i) => [key, rows[i]]));
     const activeLayout = record.view.layoutId || (setting('panels') === 'auto' ? 'arranged' : '');
+    const shortcut = (id, title, note) => {
+      const button = nodeOf('button', 'pie-setup-shortcut');
+      button.type = 'button';
+      button.dataset.shortcut = id;
+      button.append(nodeOf('strong', '', title), nodeOf('small', '', note));
+      button.addEventListener('click', () => choose(id, { focus: true }));
+      return button;
+    };
+    const highlights = () => {
+      const grid = nodeOf('nav', 'pie-setup-highlights');
+      grid.setAttribute('aria-label', 'Popular choices');
+      grid.append(
+        shortcut('music', 'Music & movement', wordsOf('music', currentOf('music'))),
+        shortcut('kitchen', 'Tastes & recipes', wordsOf('tastes', currentOf('tastes'))),
+        shortcut('cast', 'Cast & handoffs', wordsOf('carrier', currentOf('carrier'))),
+        shortcut('challenge', 'Pace & challenge', wordsOf('pace', currentOf('pace'))));
+      return grid;
+    };
     const layoutsBody = () => {
       const list = nodeOf('div', 'pie-setup-layouts');
       list.setAttribute('role', 'group');
@@ -824,13 +857,13 @@ export function initPieSetup({
       exchange.append(nodeOf('summary', '', 'Share or read a board line · Spw'), boardBlock());
       const map = nodeOf('div', 'pie-setup-map');
       map.dataset.pieSetupMap = '';
-      return [nodeOf('p', 'pie-setup-subhead', 'What you see'), list, map, ...(plan ? [nodeOf('p', 'pie-setup-plan', `${plan.arrangement === 'fill' ? '' : 'Arranged for this screen. '}${plan.why}`)] : []), holdsList(), exchange];
+      return [highlights(), nodeOf('p', 'pie-setup-subhead', 'What you see'), list, map, ...(plan ? [nodeOf('p', 'pie-setup-plan', `${plan.arrangement === 'fill' ? '' : 'Arranged for this screen. '}${plan.why}`)] : []), holdsList(), exchange];
     };
     const applyCluster = (values, label) => {
       applyBoardView(values);
       const vb = getVisitBoard();
       if (vb) Object.keys(values).forEach((k) => delete vb.before[k]);
-      lastTerm = 'feel';
+      lastTerm = 'music';
       writeRecord(record);
       applyView();
       applySetup();
@@ -839,7 +872,7 @@ export function initPieSetup({
       }
       paintSetup();
       requestAnimationFrame(placeSetup);
-      say(`${label}: sound cluster set.`);
+      say(`${label} preset applied.`);
     };
     /* Dials: only the ones something in the game reads (setup-tabs.mjs LIVE_DIALS). */
     const tuningGrid = (kind, onChange) => {
@@ -907,6 +940,58 @@ export function initPieSetup({
       }
       return parts;
     };
+    // Keep an expanded group open through a choice and the repaint it triggers.
+    const group = (title, summary, ...content) => {
+      const fold = nodeOf('details', 'pie-mix-group');
+      const head = nodeOf('summary', '', title);
+      if (summary) head.append(nodeOf('small', '', summary));
+      fold.append(head, ...content);
+      fold.dataset.group = title;
+      fold.open = openFolds.has(title);
+      fold.addEventListener('toggle', () => {
+        if (!fold.isConnected) return;
+        if (fold.open) openFolds.add(title); else openFolds.delete(title);
+      });
+      return fold;
+    };
+    const listenButton = (title, status, scene) => {
+      const btn = nodeOf('button', 'pie-setup-audition-btn', title);
+      btn.type = 'button';
+      btn.disabled = getState() === 'running' || !setting('master') || !setting('score');
+      btn.addEventListener('click', async () => {
+        audition?.abort();
+        audition = new AbortController();
+        const { signal } = audition;
+        const lv = levelData.levels[run?.chapter || getChosenStartChapter()] || {};
+        const bpm = (lv.tempo || conductor.tempo) * Number(setting('pace'));
+        status.textContent = 'Loading takes…';
+        try {
+          const missing = await previewKinetic(record.view, bpm, lv.root || 293.66, signal, scene);
+          if (signal.aborted) return;
+          status.textContent = !missing ? 'Pause the carry to preview.' : missing.length
+            ? 'Unavailable takes · ' + missing.join(', ')
+            : scene ? scene.note : 'Two bars with turns and a jump. Boof, then the bread neighbour.';
+        } catch { if (!signal.aborted) status.textContent = 'Could not play the preview.'; }
+      });
+      return btn;
+    };
+    const listening = () => {
+      const status = nodeOf('p', 'pie-setup-note', 'Listen for the footfall on one side and the answer on the other.');
+      status.setAttribute('role', 'status');
+      const grid = nodeOf('div', 'pie-setup-highlights');
+      for (const scene of [
+        { who: 'boof', title: 'Boof · in step', note: 'A guiro brushes the grass. A hollow log drum answers across the road.' },
+        { who: 'boof', intent: 'brace', title: 'Boof · near a spill', note: 'She cuts her stride short. One soft frame drum waits for the last beat.' },
+        { who: 'clerk', title: 'Clerk · a receipt', note: 'Two clipped clave strokes, then time for the ink to dry.' },
+        { who: 'bread_neighbor', title: 'Neighbour · a gift', note: 'A slowed cabasa scatters flour. The return step brushes it away.' },
+        { who: 'clown', title: 'Clown · just right', note: 'A high wooden knock, a rest, then the weight of the plate coming home.' }
+      ]) grid.append(listenButton(scene.title, status, scene));
+      const note = getState() === 'running' ? 'Pause to listen.' : !setting('master') || !setting('score') ? 'Raise overall and music volume in Mix to listen.'
+        : setting('kineticFollow') === 'freeze' || !setting('kineticResponse') ? 'Choose Follow play and Subtle or Full in Mix for character replies.'
+        : setting('kineticSolo') !== 'all' || !setting('kineticFoley') ? 'Road percussion is silent. Choose Mix and raise Road percussion to hear it.'
+        : 'Four beats each, using your Kinetic levels. Listening leaves the current score unchanged.';
+      return [nodeOf('p', 'pie-setup-note', note), grid, status, shortcut('music', 'Back to the mix', wordsOf('music', currentOf('music')))];
+    };
     const musicBody = (keys) => {
       const live = keys.filter((key) => !notInUse(key));
       const parts = [];
@@ -925,10 +1010,7 @@ export function initPieSetup({
         btn.addEventListener('click', () => applyCluster(vals, label));
         bar.append(btn);
       });
-      const presets = nodeOf('details', 'pie-setup-exchange');
-      presets.open = soundPresetsOpen;
-      presets.addEventListener('toggle', () => { soundPresetsOpen = presets.open; });
-      presets.append(nodeOf('summary', '', 'Sound presets'), bar);
+      const presets = group('Sound presets', 'In step, jazz, storybook…', bar);
       const snap = conductor.beatState();
       const tempo = (lv.tempo || snap.tempo) * Number(setting('pace') || 1);
       const swing = configuredSwing(ch) ?? clamp((lv.swing || 50) / 100, 0.5, 0.67);
@@ -997,49 +1079,38 @@ export function initPieSetup({
         try { genre = JSON.parse(localStorage.getItem('lore.nook.v1') || 'null')?.genre || {}; } catch { genre = {}; }
         parts.push(nodeOf('p', 'pie-setup-teach', leanSentence(record.view || {}, genre)));
       }
-      [
-        ['Volume', ['master', 'score', 'effects', 'signals', 'ambience', 'focus']],
-        ['Timing & lane light', ['feel', 'swing', 'glow']],
-        ['Harmony & space', ['music', 'playlist', 'themes', 'voicing', 'songSpace']],
-        ['Kinetic Grammar', KINETIC],
-        ['Signals & touch', ['motifCues', 'cues', 'wap', 'steps', 'hopSound', 'mix', 'ear', 'menuSounds']]
-      ].forEach(([label, members]) => {
-        const found = members.filter((key) => live.includes(key)).map((key) => rowOf.get(key));
-        if (found.length) parts.push(nodeOf('p', 'pie-setup-subhead', label), ...found);
-        if (members === KINETIC && found.length) {
-          if (getState() !== 'running') {
-            const preview = nodeOf('button', 'pie-setup-audition-btn', '▶ Preview takes · 8 beats');
-            preview.type = 'button';
-            const status = nodeOf('p', 'pie-setup-note');
-            status.setAttribute('role', 'status');
-            preview.addEventListener('click', async () => {
-              audition?.abort();
-              audition = new AbortController();
-              const { signal } = audition;
-              status.textContent = 'Loading takes…';
-              try {
-                const missing = await previewKinetic(record.view, tempo, lv.root || 293.66, signal);
-                if (signal.aborted) return;
-                status.textContent = !missing ? 'Audio unavailable.' : missing.length
-                  ? 'Unavailable takes · ' + missing.join(', ')
-                  : 'Two bars with turns and a jump. Uses your voice levels and response.';
-              } catch { status.textContent = 'Could not play the preview.'; }
-            });
-            parts.push(preview, status);
-          }
-          parts.push(nodeOf('p', 'pie-setup-note', 'Lattice marks the beat. Speed opens the bass, turns answer in the glass and jumps lift the air. Refraction also answers every eighth beat. Mute Live ensemble to hear just the takes. Choose Groove for the live score alone.'));
-        }
-        if (members.includes('playlist') && live.includes('playlist')) {
-          parts.push(nodeOf('p', 'pie-setup-note', 'Choose a song to repeat it across chapters and retries, or cycle through all three.'));
-        }
-        if (label === 'Volume' && found.length) {
-          const note = !record.sound ? 'Sound is off. Your levels will apply when you turn it on.'
-            : !setting('master') ? 'Overall volume is muted. Raise it to hear the other channels.'
-            : 'Lane signals include approaching objects, tilt and warnings. Sound presets keep your volumes.';
-          parts.push(nodeOf('p', 'pie-setup-note', note));
-        }
+      const rhythmNotes = parts.splice(0);
+      const rowsFor = (...ids) => ids.filter((id) => live.includes(id)).map((id) => rowOf.get(id));
+      const summary = (...ids) => ids.map((id) => wordsOf(id, currentOf(id))).join(' · ');
+      const sound = nodeOf('button', 'pie-setup-audition-btn', record.sound ? '♪ Sound on' : '♪ Turn sound on');
+      sound.type = 'button';
+      sound.dataset.mixSound = '';
+      sound.setAttribute('aria-pressed', String(record.sound));
+      sound.addEventListener('click', () => {
+        root.querySelector('[data-pie-sound]')?.click();
+        paintSetup();
       });
-      parts.push(dialFold('Fine-tune sound and lane light', 'music', updateRhythm), presets);
+      const header = nodeOf('div', 'pie-mix-head');
+      const muted = !setting('master') || !setting('score');
+      header.append(sound, nodeOf('small', '', muted ? 'Muted in Volume' : record.sound ? 'During play' : 'Previews still play'));
+      parts.push(header, ...rowsFor('music', 'playlist'));
+      if (setting('music') === 'kinetic') {
+        const status = nodeOf('p', 'pie-setup-note', muted ? 'Raise Overall and Music in Volume.' : getState() === 'running' ? 'Pause to preview.' : '');
+        status.setAttribute('role', 'status');
+        const preview = nodeOf('div', 'pie-mix-head');
+        preview.append(listenButton('▶ Preview takes · 8 beats', status), shortcut('listen', 'Listen by character', 'Compare replies'));
+        parts.push(preview, status,
+          group('Movement & replies', summary('kineticFollow', 'kineticResponse'), ...rowsFor('kineticFollow', 'kineticResponse', 'answers')),
+          group('Kinetic voices', summary('kineticSolo'), ...rowsFor(...KINETIC.filter(k => !['kineticFollow', 'kineticResponse'].includes(k))),
+            nodeOf('p', 'pie-setup-note', 'Lattice keeps time. Viscosity follows speed, Refraction turns and Suspension lifts. Road percussion and the live ensemble rest during a solo.')));
+      }
+      parts.push(presets,
+        group('Volume', 'Overall ' + summary('master') + ' · Music ' + summary('score'), ...rowsFor('master', 'score', 'effects', 'signals', 'ambience', 'focus')),
+        group('Timing & lane light', summary('feel', 'swing'), ...rowsFor('feel', 'swing', 'glow'), ...rhythmNotes),
+        group('Tone & space', summary('voicing', 'ear'), ...rowsFor('themes', 'voicing', 'songSpace', 'mix', 'ear')),
+        group('Signals & actions', summary('cues', 'steps'), ...rowsFor('motifCues', 'cues', ...(setting('music') === 'kinetic' ? [] : ['answers']), 'wap', 'steps', 'hopSound', 'menuSounds')),
+        dialFold('Fine-tune sound and lane light', 'music', updateRhythm));
+      const discovery = parts.length;
       const found = Object.keys(foundRhythms()).map((rid) => levelData.rhythms[rid]?.name).filter(Boolean);
       const total = Object.keys(levelData.rhythms).length;
       parts.push(nodeOf('p', 'pie-setup-rhythms', found.length
@@ -1056,6 +1127,7 @@ export function initPieSetup({
         });
         parts.push(line);
       }
+      parts.push(group('Rhythms found', String(found.length) + ' of ' + total, ...parts.splice(discovery)));
       return parts;
     };
     const touchBody = (keys) => [
@@ -1078,6 +1150,25 @@ export function initPieSetup({
       ...listed(keys.filter((key) => !['boardInk', 'boardGround'].includes(key))),
       dialFold('Fine-tune the board’s drawing', 'board')
     ];
+    const kitchenBody = () => {
+      const family = Object.values(TASTES).map(({ name, recipes }) =>
+        nodeOf('p', 'pie-setup-note', name + ' · ' + recipes.map(id => RECIPES[id]?.name).filter(Boolean).join(', ')));
+      return [...listed(['tastes', 'recipes', 'caught', 'garden']),
+        nodeOf('p', 'pie-setup-subhead', 'What goes on a ticket'),
+        nodeOf('p', 'pie-setup-note', setting('tastes') === 'own' ? 'Any slice counts. A match fills half again as much. The road only asks for recipes you can make here.' : 'Clowns accept every flavour equally. Choose Each its own for individual orders.'),
+        ...family, tabs.recipeBody(), shortcut('challenge', 'How many clowns?', wordsOf('clowns', currentOf('clowns')))];
+    };
+    const workshopBody = () => {
+      const job = workshop(record);
+      const ch = run?.chapter || getChosenStartChapter();
+      const link = (title, href) => Object.assign(nodeOf('a', 'pie-setup-desk-link', title + ' ↗'), { href, target: '_blank', rel: 'noopener' });
+      return [link('Choose a side scene in ' + chapterWords(ch), '/book/chapter/' + String(ch).padStart(2, '0') + '/#another-turn'),
+        group('What Boof carried home', job.title,
+          nodeOf('p', 'pie-setup-note', job.line), link('Look in the garage', job.href),
+          nodeOf('p', 'pie-setup-note', job.next.length ? 'For another glimpse, ' + job.next.join(' or ') + '.' : 'Two seats. The moon can wait.')),
+        group('Green’s plumbing', 'RPG Wednesday', nodeOf('p', 'pie-setup-note', 'One warm towel below a leaking joint. Would you still mend it?'), link('Trace a breath', '/#workings')),
+        nodeOf('p', 'pie-setup-note', 'Inside How it works, choose how much detail opens on later visits. Side scenes stay folded until you choose one.')];
+    };
     const castBody = (keys) => [
       nodeOf('p', 'pie-setup-subhead', 'Under the hat'),
       tabs.castBody((id) => setChoice('carrier', id)),
@@ -1196,7 +1287,7 @@ export function initPieSetup({
     };
     const guideBody = () => [viewsMatrix(), nodeOf('p', 'pie-setup-note', 'By hand: pinch the story to size its words; pinch the cabinet’s frame (not the lanes), or drag its corner ◢, to size the cabinet. On a trackpad, ctrl and scroll does the same.')];
     const bodyOf = (section) => ({
-      layouts: layoutsBody, tuning: tuningBody, guide: guideBody, yours: yoursBody,
+      layouts: layoutsBody, kitchen: kitchenBody, workshop: workshopBody, listen: listening, tuning: tuningBody, guide: guideBody, yours: yoursBody,
       kept: () => keptBody({ nodeOf, record, setting, drawSprite, onWear: (id) => setChoice('clothes', id) }),
       tropes: () => tabs.tropesBody(followTrope), trials: () => tabs.trialsBody(),
       music: () => musicBody(section.keys), touch: () => touchBody(section.keys), reading: () => readingBody(section.keys),
@@ -1332,6 +1423,8 @@ export function initPieSetup({
     /* What the find field found: rows from every section under their section's name, and the drawn sections that
      * answer to the words. Rows are the sheet's own, moved here while the field has words in it. */
     const paintFound = () => {
+      audition?.abort();
+      panel.removeAttribute('aria-labelledby');
       const words = findQuery.toLowerCase().split(/\s+/).filter(Boolean);
       const has = (text) => words.every((word) => text.includes(word));
       const out = [];
@@ -1350,6 +1443,8 @@ export function initPieSetup({
     };
     function choose(id, { focus = false, keepScroll = false } = {}) {
       const section = SECTIONS.find((entry) => entry.id === id) || SECTIONS[0];
+      if (section.id !== activeGroup) audition?.abort();
+      if (!keepScroll && findQuery) { findQuery = ''; find.value = ''; }
       activeGroup = section.id;
       paintTabs(section.chapter);
       tabsRow.querySelectorAll('[role="tab"]').forEach((t) => {
@@ -1361,7 +1456,9 @@ export function initPieSetup({
       });
       panel.removeAttribute('aria-label');
       const epigraph = SECTION_NARRATIVE[section.id] ? [nodeOf('p', 'pie-setup-epigraph', SECTION_NARRATIVE[section.id])] : [];
-      panel.replaceChildren(...epigraph, ...bodyOf(section), stepper(section.id));
+      const about = nodeOf('details', 'pie-setup-exchange');
+      about.append(nodeOf('summary', '', 'About this setup'), ...epigraph, narrativeCard);
+      panel.replaceChildren(...bodyOf(section), about, stepper(section.id));
       panel.scrollTop = keepScroll ? savedPanelScroll : 0;
       if (record.view.setupTab !== section.id) { record.view.setupTab = section.id; writeRecord(record); }
       paintSetupMap();
@@ -1431,9 +1528,8 @@ export function initPieSetup({
     });
     const narrativeCard = nodeOf('div', 'pie-setup-narrative');
     narrativeCard.append(nodeOf('strong', '', narrative.headline), nodeOf('p', '', narrative.detail));
-    // On a sheet it is shown only as an answer: once a choice has been made, saying what that choice does.
-    if (lastTerm) narrativeCard.dataset.fresh = '';
-    setupOut.replaceChildren(handle, head, narrativeCard, nav, panel);
+    narrativeCard.dataset.fresh = '';
+    setupOut.replaceChildren(handle, head, nav, panel);
     choose(activeGroup, { keepScroll: true });
     if (findQuery) paintFound();
     setupOut.scrollTop = savedSetupScroll;
@@ -1602,7 +1698,7 @@ export function initPieSetup({
     if (setupOut && !setupOut.hidden && !setupOut.contains(event.target) && !setupBtn?.contains(event.target)) closeSetup();
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && setupOut && !setupOut.hidden) { event.stopImmediatePropagation(); closeSetup(); setupBtn?.focus({ preventScroll: true }); }
+    if (event.key === 'Escape' && !(findQuery && event.target === setupOut?.querySelector('.pie-setup-find')) && setupOut && !setupOut.hidden) { event.stopImmediatePropagation(); closeSetup(); setupBtn?.focus({ preventScroll: true }); }
   }, true);
 
   const pinchKeyFor = (target) => {

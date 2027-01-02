@@ -574,6 +574,23 @@
       }
     ]
   },
+  "crossroads": {
+    "question": "The server has time for one slice. Who takes the tray?",
+    "choices": [
+      {
+        "act": "Hand it to Mr. BoonWAP",
+        "scene": "He serves a second slice with his free hand. The pie is whole. The server points at the two dirty plates. He begins to see why she wanted to sit down.",
+        "thread": "Never smaller",
+        "chapter": 16
+      },
+      {
+        "act": "Leave it with the kiln-keeper",
+        "scene": "She runs a finger round a chipped plate. “This one again.” She can tell by the light through the glaze which table has been laughing.",
+        "thread": "Glass made of old impacts",
+        "chapter": 19
+      }
+    ]
+  },
   "table": {
     "place": "Bonk City at lamp-lighting: a labyrinth of crooked, rain-slick lanes where every pane was melted down from something struck and every lantern post is warm where it was once dented. Put a palm to a pane and you can feel, faintly, the blow it forgave; follow the bright crease a dent-lantern throws on the cobbles and you may walk a street that has since moved. The air is hot crust, kiln-iron, lamp oil and wet brass, and every lane winds, eventually, to a round plaza where a pie holds court and is never smaller.",
     "light": "Deep blue dusk, then lantern-gold pooling in every dent and crease; rain turns the cobbles to long gold mirrors and sets the chime-gutters ringing. In the small hours the lamps burn low, pane-snails come out to graze the soot, and the one clear pane in a backward-hung alley is the only honest window in it.",

@@ -106,7 +106,7 @@
   <script defer type="module" src="/book/scripts/home/readable.mjs?v=2026_09_27.C"></script>
   <script defer type="module" src="/book/scripts/modules/featured.mjs?v=2026_11_09.I"></script>
   <script defer type="module" src="/book/scripts/modules/panel-art.mjs?v=2026_12_25.A"></script>
-  <link rel="stylesheet" href="/book/styles/home/solstice.css?v=2026_12_25.B">
+  <link rel="stylesheet" href="/book/styles/home/solstice.css?v=2026_12_26.A">
   <script type="module" src="/book/scripts/home/solstice.mjs?v=2026_12_25.A"></script>
 </head>
 
@@ -311,10 +311,19 @@
               <p role="status"></p>
             </div>
           </details>
-          <p>Green Gwobbles came to fix the leak. Eight feet below it, somebody had hung a towel.</p>
+          <p>Green Gwobbles, plumber, had a little brass plate on his bag. <em>“Not the best, not the worst.”</em> He’d come to fix the leak. Eight feet below it, somebody had hung a towel.</p>
           <p>“That’s our radiator,” said a voice under the grate.</p>
           <p>Grey held a saucer to the pipe. The dragon let out a long breath and the saucer misted over. A bead of gold rolled down to the rim. A root came out of the wall to drink it.</p>
-          <details class="watch-plan">
+          <details class="watch-plan" id="workings">
+            <summary>How it works · Green’s plumbing</summary>
+            <p>Green puts his ear to the pipe. One knock for the saucer upstairs. A second, fainter knock for the towel below. “If I stop the drip,” he says, “who’s going to tell me about the second knock?”</p>
+            <details>
+              <summary>Try it at the table</summary>
+              <p>Give the dragon a breath every two turns. Leave the joint open and the cellar gets heat. Seal it and the saucer catches a drop instead. Fit Grey’s return pipe and a sealed joint can do both. A blockage stops the breath entirely.</p>
+              <p><a href="/?plan=gnobogbg#night-watch">Try Green’s rota</a> · <a href="/book/chapter/08/#workings">Follow the bucket to the well →</a></p>
+            </details>
+          </details>
+          <details class="watch-plan" data-schedule>
             <summary>Take the night shift</summary>
             <p>Is Gwobbles a surname, a species, a trade, or what happens after enough time underground? Eight people signed the work order. Nobody filled in that box.</p>
             <p>Start with three golden drops. Warm five homes upstairs, keep the cellar warm through all four dragon breaths and leave one drop for the morning.</p>
@@ -330,6 +339,11 @@
               <div class="watch-score"></div>
               <p role="status"></p>
               <p data-worker-note></p>
+              <details class="watch-trace">
+                <summary>Trace this turn through the pipes</summary>
+                <p data-pipe-path></p>
+                <p data-pipe-fork></p>
+              </details>
               <button type="button" data-retry>Restore the first schedule</button>
               <details><summary>Follow the drops, turn by turn</summary><ol></ol></details>
               <p>Run one turn every 30 seconds. Keep the link to return later. Reopening it counts the turns that passed while you were away.</p>

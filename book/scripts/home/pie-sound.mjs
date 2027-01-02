@@ -232,13 +232,12 @@ export function primeAudio() {
 }
 
 let sampleGroups = null;
-let samplesAsked = false;
+let samplesReady;
 const lastSample = new Map();
 
 function ensureSamples() {
-  if (samplesAsked || !audio) return;
-  samplesAsked = true;
-  fetch('/book/content/sounds.json')
+  if (samplesReady || !audio) return;
+  samplesReady = fetch('/book/content/sounds.json')
     .then((res) => (res.ok ? res.json() : null))
     .then(async (doc) => {
       if (!doc?.sounds?.length || !audio) return;
@@ -357,7 +356,7 @@ function ensureBus() {
   const score = audio.createGain();
   score.connect(input);
   const mixer = createMixer(audio, { input, air, song, master, score }, levels);
-  const kinetic = createKinetic(audio, mixer.channels.score.input);
+  const kinetic = createKinetic(audio, mixer.channels.score.input, pickSample);
   const soundtrack = createSoundtrack(audio, mixer.channels.score);
   bus = { mixer, soundtrack, kinetic, score, input, muffle, thin, air, room, roomOut, song, songA, songB, soft, feedback, wet, ground: roomKey(), door: null };
   return bus;
@@ -664,15 +663,16 @@ export function syncSoundtrack(choice, playing, view = {}) {
   bus?.soundtrack(choice, Boolean(choice && audible), kinetic ? (solo === 'all' ? view.kineticBand ?? 0.5 : 0) : 1);
 }
 
-export function previewKinetic(view, bpm, root, signal) {
+export async function previewKinetic(view, bpm, root, signal, scene) {
   primeAudio();
-  return bus?.kinetic.preview(view, bpm, root, signal);
+  await Promise.all([bus?.kinetic.prepare(), samplesReady]);
+  if (!signal.aborted) return bus?.kinetic.preview(view, bpm, root, signal, scene);
 }
 
 export function kineticPulse(ahead, run, view, bpm) {
   bus?.kinetic.pulse(ahead, {
     speed: run.speed, wobble: run.wobble, jumping: run.jumpT > 0,
-    lane: run.lane, combo: run.combo || 0
+    lane: run.lane, combo: run.combo || 0, exchange: run.exchange
   }, view, bpm, sound.root);
 }
 

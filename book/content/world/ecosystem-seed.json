@@ -6,7 +6,7 @@
   "summary": {
     "books": 2,
     "chapters": 26,
-    "totalWords": 39108,
+    "totalWords": 39177,
     "cast": 17,
     "playableCarriers": 6,
     "wonders": 98,
@@ -4816,7 +4816,7 @@
       "epigraph": "A grand wish grants easily. It is the finishing that never comes.",
       "mood": "awakening",
       "period": "spring",
-      "wordCount": 1345,
+      "wordCount": 1414,
       "href": "/book/chapter/11/",
       "pieScene": "court",
       "pieDoor": "/pie/?scene=court&chapter=11",

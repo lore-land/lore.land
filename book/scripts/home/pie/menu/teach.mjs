@@ -64,7 +64,7 @@ export const SECTION_NARRATIVE = Object.freeze({
   kept: 'What you have caught and how, square by square, and whose clothes you have carried the pie in.',
   yours: 'Every choice here that is yours and not the book’s, each with its own way back.',
   practice: 'Everyone in the book is good at something. Practise beside them: each craft is theirs, each chapter dares you one thing.',
-  music: 'Every sound handle tips one of the five shelves. Play loud, hushed, or swung — the room listens back.',
+  music: 'Choose a score or try a preset. Your channel volumes stay put.',
   screen: 'Frame the glass for this window so nothing crowds the carrier or hides an incoming sill.',
   controls: 'Place the keys where your hands rest naturally; poise is easier when the reach is honest.',
   touch: 'Each tap and flick answers a different habit on the road: step, hop, or send a slice ahead.',
@@ -91,7 +91,9 @@ export function narrativeBoardSummary({ view = {}, chapter = 1, layoutLabel = ''
   const best = Math.max(...SHELVES.map((shelf) => v[shelf]));
   const tops = SHELVES.filter((shelf) => v[shelf] === best);
   const seat = layoutLabel ? `${layoutLabel} seat` : 'Open bench';
-  const voice = view.music === 'off'
+  const voice = view.music === 'kinetic' ? 'Kinetic Grammar'
+    : view.music === 'songs' ? 'Songs'
+    : view.music === 'quiet' || view.music === 'off'
     ? 'silent room'
     : view.feel === 'jazz'
       ? (view.swing === 'deep' ? 'deep-pocket brass' : 'swung jazz')

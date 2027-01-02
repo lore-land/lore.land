@@ -671,6 +671,32 @@ export function initThingsRenderer({
     },
     pile(ctx, thing) {
       const { x, y } = thing;
+      if (thing.heel && !thing.trodden) {
+        // A cut face, a dark bottom crust and two scores across the crown.
+        ctx.fillStyle = '#d98932';
+        ctx.strokeStyle = '#592f1b';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(x - 15, y + 6);
+        ctx.bezierCurveTo(x - 28, y - 18, x + 22, y - 23, x + 17, y + 3);
+        ctx.lineTo(x + 11, y + 6);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#ffe4a1';
+        ctx.beginPath();
+        ctx.ellipse(x - 7, y - 2, 9, 7, -0.25, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.strokeStyle = '#fff0bb';
+        ctx.beginPath();
+        for (const dx of [4, 10]) {
+          ctx.moveTo(x + dx, y - 10);
+          ctx.lineTo(x + dx + 3, y - 5);
+        }
+        ctx.stroke();
+        return;
+      }
       const flat = thing.trodden ? 0.6 : 1;
       ctx.fillStyle = '#f2ead8';
       ctx.strokeStyle = 'rgba(150, 130, 95, 0.7)';

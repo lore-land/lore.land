@@ -407,6 +407,23 @@
       }
     ]
   },
+  "crossroads": {
+    "question": "The chute delivers a perfect description of a warm tin.",
+    "choices": [
+      {
+        "act": "Send the description back",
+        "scene": "The cellar gets a description of a description. The mice use it for bedding. The porter puts the real tin under his coat and starts up the stairs.",
+        "thread": "Three correct records",
+        "chapter": 17
+      },
+      {
+        "act": "Give the porter a light",
+        "scene": "A short warm tip touches the landing lamp. The porter looks back from the next flight. Somebody is still there, holding the door with a shoulder.",
+        "thread": "A torch from a line",
+        "chapter": 14
+      }
+    ]
+  },
   "table": {
     "place": "A low vaulted guild cellar behind Bonk City's kitchens, crossed by a gleaming sloped copper parcel chute and a whistling parallel brass return duct.",
     "light": "Warm copper reflections from a single tallow lantern, punctured by tiny static sparks whenever twine slides past the bend.",

@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ORIGINAL, readCopies, telling, turnPhrase } from './fire-bill.mjs';
-import { watchAt, TURN_MS, SAMPLE, CHALLENGE, clause, readWatch } from './night-watch.mjs';
+import { watchAt, TURN_MS, SAMPLE, CHALLENGE, clause, pipeReading, readWatch } from './night-watch.mjs';
 import { BOONS, boonFor } from './hearth.mjs';
 import { nestReading } from './nursery.mjs';
 import { balanceCue } from './pie/audio/balance.mjs';
@@ -96,4 +96,12 @@ test('only a reachable catch has a side and the last chance is distinct in mono'
   }
   assert.deepEqual(cue(2, 1, true).notes, [7, 9]);
   assert.deepEqual(cue(2, -1, true).notes, [7, 6]);
+});
+
+test('tracing the pipes respects the clock, a blockage and the return path', () => {
+  const trace = (plan, index, elapsed = 8) => pipeReading(watchAt({ plan, start: 0 }, elapsed * TURN_MS), index);
+  assert.match(trace(CHALLENGE, 1, 1).path, /still ahead/);
+  assert.match(trace(CHALLENGE, 1).path, /saucer only/);
+  assert.match(trace('rnobogbg', 1).path, /return pipe/);
+  assert.match(trace('llobogbg', 1).path, /Blocked/);
 });

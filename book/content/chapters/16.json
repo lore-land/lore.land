@@ -721,6 +721,23 @@
       }
     ]
   },
+  "crossroads": {
+    "question": "The second toast is beginning. Who gets Boof’s stool?",
+    "choices": [
+      {
+        "act": "Take it behind the curtain",
+        "scene": "The washer-up sits. A tray comes through at elbow height. This time the steward has to hold it while she dries her hands, one finger at a time.",
+        "thread": "Beyond the frame",
+        "chapter": 26
+      },
+      {
+        "act": "Leave the place card on it",
+        "scene": "The guests stand to salute the title. Under the table Boof and the washer-up divide a hot potato. The steward conducts a very successful toast to a stool.",
+        "thread": "The floating title",
+        "chapter": 13
+      }
+    ]
+  },
   "table": {
     "place": "The plaza supper hall split by a heavy green baize curtain. On the streetward side stand coarse linen, brass place markers, and warm boonberry steam; on the brickward side run cold spring water, lye soap, damp towels, and stoneware stacks taller than a doorway.",
     "light": "Lantern gold at the long trestle; a single tallow lamp reflected in dark teal rinse water behind the curtain.",

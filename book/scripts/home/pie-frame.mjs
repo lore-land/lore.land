@@ -145,6 +145,7 @@ export const SETUP = Object.freeze([
   ['viscosity', 'Viscosity', VOLUME, 1],
   ['refraction', 'Refraction', VOLUME, 1],
   ['suspension', 'Suspension', VOLUME, 1],
+  ['kineticFoley', 'Road percussion', VOLUME, 0.5],
   ['kineticBand', 'Live ensemble', VOLUME, 0.5],
   ['playlist', 'Play', [['all', 'Cycle all'], ['furrow', 'Furrow Swing'], ['ninth', 'A Warm Place for the Ninth'], ['thursday', 'The Field Keeps Thursday']], 'all'],
   ['themes', 'Characters', [['calls', 'Short calls'], ['themes', 'Full themes']], 'calls'],
@@ -251,8 +252,9 @@ export const SETUP_GROUPS = Object.freeze([
   ['reading', 'How it reads', 'story', ['flowSize', 'flowFace', 'flowLead', 'flowMeasure', 'flowInk', 'flowMark', 'captionSize', 'captionHold']],
   ['cards', 'Cards and captions', 'cards', ['cardPace', 'caption', 'narration', 'explains', 'voice']],
   ['board', 'The board', 'panels', ['boardInk', 'boardHour', 'boardGround', 'groundShow', 'boardEdge', 'wildlife', 'boardTrack', 'boardSill', 'tilts', 'motion']],
-  ['music', 'Music and rhythm', 'sound', ['music', 'playlist', 'kineticSolo', 'kineticFollow', 'kineticResponse', 'lattice', 'viscosity', 'refraction', 'suspension', 'kineticBand', 'themes', 'glow', 'feel', 'swing', 'voicing', 'motifCues', 'songSpace', 'master', 'score', 'effects', 'signals', 'ambience', 'focus', 'mix', 'ear', 'cues', 'wap', 'answers', 'steps', 'hopSound', 'menuSounds']],
-  ['cast', 'The company', 'hands', ['carrier', 'hat', 'pass', 'clothes', 'garden', 'tastes', 'recipes', 'caught', 'sill', 'bubbles', 'parcels', 'folios']],
+  ['music', 'Music and rhythm', 'sound', ['music', 'playlist', 'kineticSolo', 'kineticFollow', 'kineticResponse', 'lattice', 'viscosity', 'refraction', 'suspension', 'kineticFoley', 'kineticBand', 'themes', 'glow', 'feel', 'swing', 'voicing', 'motifCues', 'songSpace', 'master', 'score', 'effects', 'signals', 'ambience', 'focus', 'mix', 'ear', 'cues', 'wap', 'answers', 'steps', 'hopSound', 'menuSounds']],
+  ['cast', 'The company', 'hands', ['carrier', 'hat', 'pass', 'clothes', 'bubbles', 'sill', 'parcels', 'folios']],
+  ['kitchen', 'Tastes and recipes', 'cards', ['tastes', 'recipes', 'caught', 'garden']],
   ['challenge', 'The day', 'day', ['pace', 'road', 'laid', 'clowns', 'knocks', 'settling', 'edge', 'footing', 'motive']],
   ['practice', 'Practice', 'play', ['dares', 'drill', 'practice']]
 ]);
@@ -261,11 +263,11 @@ export const SETUP_GROUPS = Object.freeze([
  * order a hand walks them. A chapter is what a section is for; the sheet shows one chapter's sections at a time. */
 /** @type {ReadonlyArray<[string, string, string, string[]]>} */
 export const SETUP_CHAPTERS = Object.freeze([
-  ['seat', 'Seat', 'How you sit at it', ['layouts', 'screen', 'controls', 'touch']],
-  ['telling', 'Telling', 'How the book reads', ['story', 'reading', 'cards']],
-  ['room', 'Room', 'How the board looks and sounds', ['board', 'music', 'tuning']],
-  ['company', 'Company', 'Who and what is on the road, and what kind of day it is', ['cast', 'challenge', 'tropes', 'trials']],
-  ['ledger', 'Ledger', 'What you practise, what you have caught and worn, what you changed, and the guide', ['practice', 'kept', 'yours', 'guide']]
+  ['seat', 'Layout', 'How you sit, see the board and reach the controls', ['layouts', 'board', 'screen', 'controls', 'touch']],
+  ['telling', 'Story', 'Reading, voices and the workings of the world', ['story', 'reading', 'cards', 'tropes', 'workshop']],
+  ['room', 'Sound', 'How the board looks and sounds on the beat', ['music', 'listen']],
+  ['company', 'Play', 'Choose the cast, their tastes and the challenge', ['cast', 'kitchen', 'challenge', 'tuning', 'trials']],
+  ['ledger', 'Ledger', 'Practice, discoveries, saved choices and help', ['practice', 'kept', 'yours', 'guide']]
 ]);
 
 /* ─── How a screen is held: each a set of choices made at once, drawn, and said as Spw ───

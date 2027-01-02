@@ -102,3 +102,22 @@ export function watchAt({ plan, start }, now) {
   const sustained = complete && state.homes >= 5 && state.below === 4 && state.drops >= 1;
   return { plan, start, receipts, state, complete, sustained, next: complete ? null : start + (due + 1) * TURN_MS };
 }
+
+/** The trace reads only receipts already visible in this watch. A planner
+ * can inspect a whole shift, a running watch cannot see into the future.
+ * @param {ReturnType<typeof watchAt>} watch @param {number} index */
+export function pipeReading(watch, index) {
+  const receipt = watch.receipts[index];
+  if (!receipt) return { path: 'This turn is still ahead.', fork: 'Choose an earlier turn to trace a breath already taken.' };
+  const { before, after, worker, effect, turn } = receipt;
+  const route = after.blocked ? 'Blocked at the bend'
+    : !after.sealed ? 'Open joint → cellar towel'
+    : after.bypass ? 'Sealed joint → saucer + return pipe → cellar towel'
+    : 'Sealed joint → saucer only';
+  const path = `${worker} · ${effect} Drops ${before.drops} → ${after.drops}. ${route}.`;
+  const fork = after.blocked ? 'Green holds a saucer under a perfectly dry pipe. Grey counts the crew. One short.'
+    : after.sealed && !after.bypass ? 'Upstairs the job looks finished. Green goes back for his wrench when he feels the cold towel.'
+    : after.bypass ? 'Grey asks Green to listen below the grate. The second knock can travel home even after the joint is sealed.'
+    : 'Green could seal this leak. The towel is the reason he waits for Grey.';
+  return { path, fork: turn % 2 ? 'No breath yet. ' + fork : fork };
+}

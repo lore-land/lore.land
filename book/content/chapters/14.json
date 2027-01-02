@@ -716,6 +716,23 @@
       }
     ]
   },
+  "crossroads": {
+    "question": "The ant has a dead torch and a long street to light.",
+    "choices": [
+      {
+        "act": "Go with the ant",
+        "scene": "At the first corner the ant touches wick to wick. By the third, a dozen lights are moving. Far behind, one warm tip falls a little short of where it used to reach.",
+        "thread": "A torch from a line",
+        "chapter": 23
+      },
+      {
+        "act": "Keep Boof’s rounds",
+        "scene": "On Friday the crier wants a list of Thursday’s arrivals. Boof leads her to a fence post. The crier takes off her glove. The wood is warm on the other side.",
+        "thread": "The Thursday nobody kept",
+        "chapter": 8
+      }
+    ]
+  },
   "table": {
     "place": "Boon.land on the day nobody kept. Farm kitchens with the latch down and no smoke, a mill wheel standing still with water running under it, a boot-scraper still wearing last night’s mud; in the field the warm furrow steams in a margin of hearth-drift, and near it the ant-streets run ruled and straight and meet at right angles. Hob-deer no taller than a boot crop rime between the frost-ruts, a hedge shows a neat rectangular gap with green cut edges, and the lane bends round a frozen pond and an old stone with an iron ring. To be here at all, a character must have lost count of the week: animals, wanderers, anyone who has stopped counting.",
     "light": "Flat blue before dawn, with no lamp in any window; then low winter gold moving sideways all day over frost and stubble, until at the top of the rise it goes out all at once, the way a lamp is put out by someone with somewhere to be — and it is Friday.",

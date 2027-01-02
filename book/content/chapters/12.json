@@ -500,6 +500,23 @@
       }
     ]
   },
+  "crossroads": {
+    "question": "The ferryman has one dry seat left.",
+    "choices": [
+      {
+        "act": "Offer it to the tinker",
+        "scene": "He sits down with an enormous sigh. The handcart rolls aboard after him. Under a blanket six small passengers sigh too. The ferryman adds a little ramp for next time.",
+        "thread": "Never smaller",
+        "chapter": 25
+      },
+      {
+        "act": "Ring the bell and wait",
+        "scene": "A chalk otter puts a stone on the clapper. For a moment the crossing is quiet enough to hear the tinker admit he is afraid. The ferryman brings the boat right up the bank.",
+        "thread": "The companion at a right angle",
+        "chapter": 1
+      }
+    ]
+  },
   "table": {
     "place": "A wide, low-planked timber bridge where two mountain rivers meet and share one bed without blending: berry-dark water sweet with far orchards on one side, chalk-pale water quarry-cold on the other, and between them a seam that shines like spun gold. Brass rail-pins along the rail hold the bridge’s small news; a cracked ferry-bell hangs at the landing beside a slate where the ferrymen chalk the moonrun at dusk; under the deck, small load-bells ring for every weight that crosses. It smells of river tar, wet hemp, crushed mint and pipe smoke, and a gravel path runs on downstream to an archive with its door open.",
     "light": "Late-afternoon gold skimming two colours of water. At dusk the moon lays a lane of light along the seam — a passage you can go through and nobody can stay in — and lamplight spills from the archive door across the lawn downstream.",

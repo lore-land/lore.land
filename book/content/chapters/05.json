@@ -459,6 +459,29 @@
       }
     ]
   },
+  "crossroads": {
+    "question": "The youngest clerk wants to mend the singing floor.",
+    "choices": [
+      {
+        "act": "Pass him a wedge",
+        "scene": "The note goes up a little. The oldest clerk copies it down. The youngest takes the wedge out again. For the first time in his career he has been asked for an encore.",
+        "thread": "Three correct records",
+        "chapter": 10
+      },
+      {
+        "act": "Give him the morning off",
+        "scene": "He sits beside the crack until the hum-crickets start up. By lunch he knows which plank lies about its weight. He marks it with his heel.",
+        "thread": "The companion at a right angle",
+        "chapter": 18
+      }
+    ],
+    "workings": {
+      "subject": "A joint by ear",
+      "detail": "At home Boof noses a short rib under a long one. Her roommate, an engineer, has been putting spare pay into a rocket to the moon. The garage floor sings in exactly the key of the hall.",
+      "test": "Tap the two ends in turn. A loose rib answers twice, once in the wood and once against its neighbour. Boof shifts it a tooth’s width until the two knocks arrive together.",
+      "chapter": 10
+    }
+  },
   "table": {
     "place": "The hall of arches below Council Hill: cedar shelves, a long desk worn pale by elbows, clean arched windows, and across the slate floor a hairline crack that hums. Clerks cross it in felt hush-slippers; two claim-slips hang over the desk on silver bodkins, both pulling; brass calipers straddle the crack with a small bell at the hinge, and the ledger margin keeps a column of notes. It smells of ink dust, linseed wax, cold tea gone glassy and seed-cake crumbs, and through the door comes the evening trade of the avenue to Bonk City.",
     "light": "Wide, calm afternoon light that will not cross one dark hairline on the floor, with a faint gold down inside the crack. By lamplight the two pinned slips throw doubled shadows across the desk, and the gold in the crack is the brightest thing in the room.",

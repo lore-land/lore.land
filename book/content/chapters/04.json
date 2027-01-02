@@ -513,6 +513,23 @@
       }
     ]
   },
+  "crossroads": {
+    "question": "Two clerks reach for the same piece of chalk.",
+    "choices": [
+      {
+        "act": "Let the youngest predict the vote",
+        "scene": "He writes TIE in a confident hand. Three councillors change sides for the pleasure of proving him wrong. There is now a tie.",
+        "thread": "Said, and so",
+        "chapter": 11
+      },
+      {
+        "act": "Give the oldest the edge of the slate",
+        "scene": "She records the count along the top, the price along the side and the weight on the back. Mr. BaneWAP buys the slate. He has bought precisely one slate.",
+        "thread": "Three correct records",
+        "chapter": 17
+      }
+    ]
+  },
   "table": {
     "place": "The top of Council Hill in crosswind weather: seven posts in a ring, an iron weathercock on each, and inside it a great slab of split pine with the hill's first law cut at nose height and worn smooth by thumbs. At the slab's head the crosswind loom weaves the tablecloth with no weaver; to one side stand the key-file bench, its vise, and an honest jar of grey filings that has never been emptied. Rain on one cheek, dust on the other, wet wool, resin — and a sourness like burnt sugar whenever the bitter pie is in session.",
     "light": "A split sky, warm gold sunbreak on the dawnward side and cold teal squall off the far ridge, with the table straddling the seam. The seam moves whenever the weathercocks do; if all seven ever agree, the light goes so still that papers stay where they are put.",

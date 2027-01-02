@@ -413,6 +413,23 @@
       }
     ]
   },
+  "crossroads": {
+    "question": "The clowns are waiting outside. Who hears the first fork?",
+    "choices": [
+      {
+        "act": "Let the captain listen",
+        "scene": "He raises one finger. Every clown holds a plate very still. In the hush a small clink comes from behind the curtain. The washer-up has finished her cider.",
+        "thread": "Mimes Against WAP",
+        "chapter": 20
+      },
+      {
+        "act": "Let the baker listen",
+        "scene": "The sound is coming from the last oven. The baker pulls a tray just in time. For once the first WAP of the evening is a mitt hitting the counter in relief.",
+        "thread": "WAP",
+        "chapter": 6
+      }
+    ]
+  },
   "table": {
     "place": "The crowded brick bakehouse vault on Feast Eve: twin oak-fired hearths glowing red-gold, billowing berry steam, rising yeast tubs, stacked peels, and an open archway onto the twilight plaza.",
     "light": "Deep ember orange reflected off vaulted brick, catching warm hearth-drift and golden crust steam.",

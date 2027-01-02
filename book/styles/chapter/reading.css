@@ -5476,3 +5476,57 @@ html:is([data-nook-light="lamp"], [data-binding-tone="dark"]) :is(.margin-slip-c
   background: #1a1e28;
   border-color: rgba(255, 245, 225, 0.2);
 }
+
+/* Optional scenes at the turn. The ordinary page turn stays in reach. */
+main.chapter > .crossroads {
+  margin-block: 1.6em;
+  padding-inline: var(--flow-pad);
+  scroll-margin-top: 6rem;
+  color: var(--color-text-main);
+}
+.crossroads .fork-label {
+  color: var(--color-accent-main);
+  font: 600 .72em/1.4 var(--font-family-heading);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+main.chapter .crossroads h2 {
+  margin: .35em 0 .7em;
+  text-align: start;
+  font-size: 1.25em;
+  line-height: 1.28;
+}
+.crossroads details {
+  border-top: 1px solid var(--border-color-main);
+  scroll-margin-top: 6rem;
+}
+.crossroads summary {
+  cursor: pointer;
+  padding-block: .65em;
+  color: var(--color-accent-main);
+}
+.crossroads summary::marker { color: var(--color-gold, #ac7429); }
+.crossroads details[open] > summary { font-weight: bold; }
+main.chapter .crossroads p {
+  margin: 0 0 .45em;
+  text-indent: 0;
+  line-height: 1.55;
+}
+.crossroads a {
+  display: block;
+  padding-block: .35em .85em;
+  font-size: .91em;
+  text-underline-offset: .2em;
+}
+.crossroads .fork-work {
+  font-size: .92em;
+  color: var(--color-text-alt);
+  border-top-style: dashed;
+}
+.crossroads details details { margin-inline-start: 1em; }
+.crossroads :target, .crossroads:target {
+  border-inline-start: 2px solid var(--color-gold, #ac7429);
+  padding-inline-start: .8em;
+}
+.crossroads .workings-depth { display: block; padding-block: .6em; font-size: .9em; }
+.crossroads select { color: inherit; background: var(--theme-paper); padding: .4em; border: 1px solid var(--border-color-main); }

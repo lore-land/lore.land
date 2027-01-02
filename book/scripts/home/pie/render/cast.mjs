@@ -465,6 +465,10 @@ export function initCastRenderer({
       moveProgress: run?.moveT ?? 1,
       moveDir: run ? Math.sign(x - run.from) : 0
     });
+    if (run?.exchangePose && !reduced?.matches && state === 'running' && !run.spill) {
+      pose.bobY += run.exchangePose.bob;
+      if (who !== 'figure') pose.torsoLean += run.exchangePose.lean;
+    }
     const stride = pose.strideLeft;
     let sx = 1;
     let sy = 1;
@@ -529,13 +533,16 @@ export function initCastRenderer({
     }
     if (run?.unkept > 0) ctx.globalAlpha = 0.45 + Math.sin(run.t * 14) * 0.1;
     else if (run?.hurtT > 0) ctx.globalAlpha = Math.sin(run.t * 30) > 0 ? 1 : 0.35;
-    const watching = gazeOf({ carrierId: who, rolled: run?.berry || 0, wobble: run?.wobble || 0 });
+    // A tipping pie or a poised throw takes precedence over a passing friend.
+    const watching = who !== 'figure' && run?.attention && run.wobble < 0.1 && !run.spill && !(run.aimFocusT > 0)
+      ? { x: run.attention.side * 1.55, y: -0.65 }
+      : gazeOf({ carrierId: who, rolled: run?.berry || 0, wobble: run?.wobble || 0 });
     /** Someone standing dx from the pie: their body, what they have been lent (never on the figure), and where they look. */
     const bodyOf = (id, alpha, { dx = 0, wear = '', gaze = watching } = {}) => {
       ctx.save();
       ctx.globalAlpha *= alpha;
       if (dx) ctx.translate(dx, 0);
-      if (id === 'figure') plainFigure(ctx, x, y, stride);
+      if (id === 'figure') plainFigure(ctx, x, y + pose.bobY, stride);
       else {
         drawBody(id, x, y, stride, { ...pose, gaze });
         if (wear) {
@@ -711,7 +718,9 @@ export function initCastRenderer({
     const trot = reduced?.matches ? 0 : Math.sin(run.t * (bonePerk ? 15 : 12)) * 2;
     const wag = reduced?.matches ? 0 : Math.sin(run.t * (bonePerk ? 22 : 12)) * (bonePerk ? 4.5 : 2);
     ctx.save();
-    ctx.translate(b.x, b.y);
+    const bound = reduced?.matches ? 0 : run.exchangePose?.bound || 0;
+    ctx.translate(b.x, b.y - bound * 5);
+    ctx.rotate(-facing * bound * 0.11);
     ctx.scale(facing, 1);
     ctx.fillStyle = '#c98a4a';
     ctx.beginPath(); ctx.ellipse(0, 0, 18, 9, 0, 0, Math.PI * 2); ctx.fill();

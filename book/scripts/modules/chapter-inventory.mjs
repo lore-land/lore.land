@@ -28,7 +28,7 @@ import { roomsRead } from './rooms.mjs?v=2026_12_25.A';
 import { readAlmanac } from './almanac.mjs?v=2026_12_25.A';
 import { CHARACTERS, portraitSVG } from './characters.mjs?v=2026_12_25.A';
 import { cardsTurned, readPaletteState, layersOf, LAYERS, LAYER_WAYS } from './collection.mjs?v=2026_12_26.A';
-import { spellText, glossFor } from './chapter-spell.mjs?v=2026_12_25.A';
+import { spellText, glossFor } from './chapter-spell.mjs?v=2026_12_26.A';
 
 const PROGRESS_KEY = 'lore.chapter.progress.v1';
 

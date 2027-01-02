@@ -392,6 +392,29 @@
       }
     ]
   },
+  "crossroads": {
+    "question": "Something is knocking under the steward’s heel.",
+    "choices": [
+      {
+        "act": "Follow the steam",
+        "scene": "A torch-ant is tapping out the limits of its street. The porter shifts his wheel three inches. From that morning the street has a roof of warm iron and no traffic.",
+        "thread": "The companion at a right angle",
+        "chapter": 2
+      },
+      {
+        "act": "Look through the wheel",
+        "scene": "For one turn the spokes frame the steward’s tally exactly. Boof waits for the next turn. This time he sees what she sees and picks the paper up.",
+        "thread": "The kindly glimpse",
+        "chapter": 6
+      }
+    ],
+    "workings": {
+      "subject": "A pipe with two addresses",
+      "detail": "Green writes UPSTAIRS on one end of the pipe and DOWNSTAIRS on the other. Grey turns it round. Green sighs and draws the houses instead.",
+      "test": "The Little Gwobbles can free two drops on a first visit. On a second, the pipe plugs. Try sending Night before the next breath and check which of Green’s houses still has heat.",
+      "chapter": 8
+    }
+  },
   "table": {
     "place": "Bonk City's cobblestone guild lanes seen strictly from fourteen inches up: wet granite setts, warm kitchen grates, boot heels, barrow rims, ant detours, and sky-mirror puddles.",
     "light": "Low raking sun across glistening stones, reflected upside down in puddles and softened by white steam rising through iron grates.",

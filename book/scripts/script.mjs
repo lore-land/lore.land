@@ -1,8 +1,9 @@
+import { bindWorkings, followInitialTurn } from './modules/workings.mjs';
 // scripts/script.mjs
 import { initRoomHost } from './modules/room-host.mjs';
 import { withCacheContext } from './modules/cache-context.mjs?v=2026_12_26.A';
 import { createLoadLifecycle } from './modules/load-lifecycle.mjs?v=2026_12_04.I';
-import { renderChapterBody, renderChapterCoda, padChapterNumber } from './modules/chapter-render.mjs?v=2026_12_25.A';
+import { renderChapterBody, renderChapterCoda, padChapterNumber } from './modules/chapter-render.mjs?v=2026_12_26.A';
 import { TOTAL_CHAPTERS } from './modules/book-extent.mjs';
 import {
   bootstrapExperience,
@@ -141,6 +142,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     initializeStyles(chapterData);
     populateMetadata(chapterData);
     populateContent(chapterData);
+    const destroyWorkings = bindWorkings(document.querySelector('.fork-work'));
     renderChamberSeals(document);
 
     // Book experience: grammar roles, scroll reveal, glyph discovery, print context
@@ -321,7 +323,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     const acoustics = lifecycle.bonk('acoustics + spacing check', chapterContent);
     lifecycle.honk(`resolution + harmony (${acoustics.label})`);
 
+    const releaseTurn = followInitialTurn(chapterContent);
     window.__loreCleanup = () => {
+      releaseTurn?.();
+      destroyWorkings?.();
       isDisposed = true;
       cancelIdle();
       destroyBootstrap();

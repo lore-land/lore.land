@@ -191,6 +191,8 @@ import { placeSVG, tropeEmblemSVG, PLACES, COLORS as PLACE_COLORS } from '../mod
 import { renderSpell } from '../modules/spw-spell.mjs?v=2026_12_25.A';
 import { createShow, LEGEND } from './pie-show.mjs?v=2026_12_26.A';
 import { createHeights, clearance, HEIGHTS_DEFAULTS } from './pie-heights.mjs?v=2026_12_26.A';
+import { meeting, workshop } from './pie/story/meetings.mjs';
+import { beginExchange, exchangePose } from './pie/audio/kinetic.mjs';
 import { primeAudio, syncSoundtrack, kineticPulse, uiSound, wapSound, playTone, setSoundPlace, setSoundMood, setSoundRoom, setSoundTilt, markBeat, rhythmHit, rhythmFound, chapterIncipit, chapterCadence, leitmotif, setMusicBed, landQuality, landPulse, approachCue, characterMotif, dimensionFanfare, characterTheme, mimeRest, curtainCall, setThemes, setSoundCarrier, setSoundConfig, setBoardHarmonicState, playBoardMotifCue, setBoardPosition } from './pie-sound.mjs?v=2026_12_26.A';
 import { shelfColor, chainSting, tropeMotif, cadenceVoice, foreshadowHear, setSoundScene, setAmbience, sceneMaterial, laneWarning, powerEnding, TEXTURES, setSoundTextures, setSoundFeel, feelSample, previewKinetic, auditionChapterProgression } from './pie-sound.mjs?v=2026_12_26.A';
 import { TUNING_DOMAINS, DOMAIN_ORDER, patternStep, loadAudioTropes, parseAudioTropes, TROPES_URL as AUDIO_TROPES_URL, parseTuningDomains, writeTuningDomains, effectiveDomain } from '../modules/pie-tuning.mjs';
@@ -225,7 +227,7 @@ import { orderAsRead } from '../modules/wish-kitchen.mjs?v=2026_12_03.A';
 import { registerRoomGame } from '../modules/room-host.mjs';
 import { initLive, giftOf, GIFT_ART, BOON_ROSE, liveFound, markLiveFound } from './pie-live.mjs?v=2026_11_13.A';
 import { initStoryLane } from './pie-story-lane.mjs?v=2026_12_25.A';
-import { initPieDraw } from './pie-draw.mjs?v=2026_12_25.A';
+import { initPieDraw } from './pie-draw.mjs?v=2026_12_26.A';
 import { initPieSetupUI } from './pie-setup-ui.mjs?v=2026_12_25.A';
 import { FINDS, HAGGLE_BEATS, readFind, deedOf, opens as findOpens, take as takeFind } from './pie-finds.mjs?v=2026_11_13.B';
 import { icon, iconForGlyph } from '../modules/icons.mjs?v=2026_12_26.A';
@@ -709,6 +711,18 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
   const sfx = (kind, param, x, y) => { if (record.sound) playTone(kind, param, panOf(x), depthOf(y)); };
   /* The level sheet binds the road and score to the same chapter key. The conductor keeps their time. */
   const levelData = { levels: {}, rhythms: {} };
+  const answerPartner = (who, side, event = {}) => {
+    const reply = meeting(who, run, event);
+    const exchange = beginExchange(who, conductor.said, side, reply.id);
+    run.encounter = { ...reply, ...exchange };
+    if (record.view.music === 'kinetic' && record.view.kineticFollow !== 'freeze') run.exchange = exchange;
+    // Once per turn of the story, even when the narrator only speaks on pause.
+    run.encountersSeen ??= new Set();
+    if (reply.line && !run.encountersSeen.has(reply.id)) {
+      run.encountersSeen.add(reply.id);
+      showToast(CARDS[who]?.name || (who === 'boof' ? 'Boof' : 'On the road'), reply.line, 3600, '', 1, 'note');
+    }
+  };
   const conductor = createConductor({ onFound: (r) => foundRhythm(r) });
   let wayTracker = createWayTracker(null);
   let meetsAt = null;
@@ -2721,6 +2735,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
         run.shared += 1;
         lean('shared');
         shot.done = true;
+        answerPartner(thing.kind, thing.x - run.x, { knows: knowsYou(record.neighbourly) });
         const slip = levelData.raincheck?.[thing.kind] && shareSlip(run.slip, thing.kind);
         sfx('share', slip ? { who: thing.kind, stage: slip.stage } : 0, thing.x, thing.y);
         spawnRing(thing.x, thing.y, 26, colors.gold, 0.5);
@@ -2910,7 +2925,8 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
         }
       }
       // Its word, said once satisfied (the book's own three), in its speech bubble too.
-      thing.said = pick(['WAP!', 'Again!', 'Ha!']);
+      if (own || run.combo === 2 && run.comboT > 0) answerPartner('clown', thing.x - run.x, { own, asked });
+      thing.said = own ? 'Again!' : pick(['WAP!', 'Again!', 'Ha!']);
       meanwhile('clown', 'glad', thing.said);
       lean('satisfied');
       tally('wap', 0.5, 'satisfied');
@@ -4441,6 +4457,10 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
           run.rowIn = gap / Math.max(run.speed, 90);
         }
       }
+      const visit = run.encounter;
+      run.attention = visit && conductor.pos >= visit.start && conductor.pos < visit.start + 16 ? visit : null;
+      run.exchangePose = record.view.music === 'kinetic' && !reduced?.matches && !record.view.zen
+        ? exchangePose(conductor.pos, run.exchange, record.view) : undefined;
       if (record.sound && record.view.music === 'kinetic' && !document.hidden) {
         kineticPulse(music.ahead, run, record.view, conductor.tempo * rate);
       }
@@ -5361,7 +5381,15 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
             run.aura = Math.min(1, run.aura + 0.18);
             creditIngredient(thing, 'flour');
             catchInto('flour');
-            run.tags.push({ x: thing.x, y: thing.y - 20, t: 0, text: '+ CRUST' });
+            if (thing.heel) {
+              steadyPie(0.25, 'share');
+              run.sliceReady = 1;
+              run.heelScent = true;
+              answerPartner('bread_neighbor', thing.x - run.x, { heel: true });
+              guide('heel');
+              say('For the walk. The neighbour’s bread steadies the pie and readies a slice.');
+            }
+            run.tags.push({ x: thing.x, y: thing.y - 20, t: 0, text: thing.heel ? 'FOR THE WALK' : '+ CRUST' });
           }
           continue;
         }
@@ -5371,10 +5399,19 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
       if (run.boof) {
         run.boof.y += run.speed * dt * 0.55;
         run.boof.x += run.boof.vx * dt;
+        if (!run.boof.entered && run.boof.x >= 0 && run.boof.x <= W) {
+          run.boof.entered = true;
+          answerPartner('boof', -run.boof.vx);
+          if (run.encounter.id === 'scent') run.heelScent = false;
+        }
         if (!run.boof.touched && Math.abs(run.boof.x - run.x) < 32 && Math.abs(run.boof.y - (run.y - 10)) < 36) {
           run.boof.touched = true;
           sfx('brush', 0, run.boof.x, run.boof.y);
           lean('boof');
+          if (!run.homeNote) {
+            run.homeNote = workshop(record);
+            rememberLine(run.events, { chapter: run.chapter, title: 'What Boof carried home', text: run.homeNote.line, href: run.homeNote.href });
+          }
           const beat = boofInteractionFor(run.chapter, { hasBoneberry: (run.berriesEaten?.bone || 0) > 0 });
           const episode = wonderEpisodeFor(run.chapter);
           if (episode) keepWonderEpisode(episode);
@@ -5520,7 +5557,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
         : run?.wobble >= 0.34 ? 'hold still to settle' : null,
       movement: run?.hopWant ? 'hop queued' : run?.jumpT > 0 ? (run.highHop ? 'high hop' : 'hopping')
         : run?.lastHopGood && hopTiming().left > 0 ? (run.hopChain >= 1 ? 'high hop ready' : 'chain ready') : null,
-      aheadFriend: labelFor(friend),
+      aheadFriend: friend?.heel && !friend.trodden ? 'bread heel, steadies the pie and readies a slice' : labelFor(friend),
       caption
     };
   };
@@ -5640,6 +5677,9 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     shown.forEach(({ thing, kind, glyph, text }) => drawBubble(ctx, { x: thing.x + 10, y: thing.y - (thing.h || 24) / 2 - 4, kind, glyph, text, colors, alpha: thing.wapped ? Math.max(0, 1 - (thing.wapT || 0)) : 1 }));
     // The carrier's own thought: the sill's question while it waits, or, just after a catch made in order, the bowl.
     const head = { x: run.x + 16, y: run.y - 52 };
+    if (run.boof?.entered && run.attention?.who === 'boof' && !run.teeter) {
+      drawBubble(ctx, { x: clamp(run.boof.x, 16, W - 16), y: run.boof.y - 20, kind: 'thought', glyph: run.attention.glyph, colors });
+    }
     if (run.sill) drawBubble(ctx, { ...head, kind: 'thought', text: `${run.sill.short}?`, colors });
     else if (run.bowlShownT > 0 && !byMoments() && run.bowl.length) drawBubble(ctx, { ...head, kind: 'thought', text: marksOf(run.bowl), colors, alpha: Math.min(1, run.bowlShownT / 0.5) });
   }
@@ -5840,7 +5880,11 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     setAmbience(null);
     showCard('A pause.', 'The pie is held very still. The city waits, politely.', '▶ Keep playing');
     const home = returnAnchor();
-    if (home) cardLinks?.replaceChildren(home);
+    const branch = nodeOf('a', 'pie-card-link', 'Another turn in this chapter ↗');
+    branch.href = `/book/chapter/${pad2(run.chapter)}/#another-turn`;
+    branch.target = '_blank';
+    branch.rel = 'noopener';
+    cardLinks?.replaceChildren(...(home ? [home] : []), branch);
     const reader = reread(run.passages, run.events, setting('narration') === 'pause');
     if (reader) {
       reader.style.fontSize = `${setting('flowSize')}rem`;

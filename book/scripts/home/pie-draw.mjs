@@ -487,6 +487,7 @@ export function initPieDraw({
     if (run.spill || run.hurtT > 0) return 'ouch';
     if (run.teeter) return 'worried';
     if (run.wobble > 0.62) return 'worried';
+    if (run.attention && !(run.aimFocusT > 0)) return run.attention.mood;
     if (run.gladT > 0 || (run.combo >= 2 && run.comboT > 0)) return 'glad';
     if (run.aimFocusT > 0) return 'focused';
     // Left to itself, the face is the heart's (heart.mjs): content, middling, or low.

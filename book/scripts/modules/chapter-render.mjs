@@ -264,6 +264,7 @@ export function renderChapterBody(container, data, options = {}) {
 
   container.append(h('p', { className: 'chapter-end-mark', 'aria-hidden': 'true' }, '❦'));
 
+  if (data.crossroads) container.append(renderCrossroads(h, data.crossroads, withBase));
   if (options.next?.href) {
     container.append(renderTurn(h, options.next, withBase));
   }
@@ -836,6 +837,31 @@ const MOOD_BRANCHES = Object.freeze([
   { id: 'bane', sigil: '~bane', title: 'Salt & sharp edge', gloss: 'Read the ledgers and the irony underneath.' },
   { id: 'bone', sigil: '~bone', title: 'Craft & bare joints', gloss: 'Bring forward Spw notation and low magic.' }
 ]);
+
+// Each side scene is speculative. A disclosure leaves the reader on the page,
+// while its link follows the same trope to a chapter where it plays differently.
+function renderCrossroads(h, fork, withBase) {
+  const href = (n) => withBase(`/book/chapter/${padChapterNumber(n)}/`);
+  const work = fork.workings;
+  return h('div', { role: 'region', className: 'crossroads', id: 'another-turn', 'aria-labelledby': 'fork-question' },
+    h('span', { className: 'fork-label' }, 'Another turn · Choose a possibility'),
+    h('h2', { id: 'fork-question' }, fork.question),
+    ...fork.choices.map(({ act, scene, thread, chapter }) =>
+      h('details', { className: 'fork-choice' },
+        h('summary', {}, act),
+        h('p', {}, scene),
+        h('a', { href: href(chapter) }, `${thread} · Chapter ${padChapterNumber(chapter)} →`))),
+    work ? h('details', { className: 'fork-work', id: 'workings' },
+      h('summary', {}, `How it works · ${work.subject}`),
+      h('p', {}, work.detail),
+      h('details', {},
+        h('summary', {}, 'Try it at the table'),
+        h('p', {}, work.test),
+        h('a', { href: href(work.chapter) + '#workings' }, `Follow the work · Chapter ${padChapterNumber(work.chapter)} →`),
+        [8, 20, 21].includes(work.chapter)
+          ? h('a', { href: withBase('/#night-watch') }, 'Take the night shift with Green →') : null
+      )) : null);
+}
 
 function renderTurn(h, next, withBase) {
   // The newest chapter turns toward the next stone, then back to the first page.

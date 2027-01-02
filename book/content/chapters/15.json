@@ -626,6 +626,29 @@
       }
     ]
   },
+  "crossroads": {
+    "question": "A storm is coming through the gate with the last traveller.",
+    "choices": [
+      {
+        "act": "Help the porter count",
+        "scene": "One through, says the book. One held open, says the carpenter. One more chair, says the mistress. The porter goes to find a chair.",
+        "thread": "Three correct records",
+        "chapter": 24
+      },
+      {
+        "act": "Hold the pane to the light",
+        "scene": "A pale arc in the glass fits the porter’s shoulder. He has been taking the weight of the gate there every winter. Nobody had thought to measure him for a pad.",
+        "thread": "Glass made of old impacts",
+        "chapter": 6
+      }
+    ],
+    "workings": {
+      "subject": "A hinge for two",
+      "detail": "The porter saves a strip of leather for Boof. Her roommate comes home with a hinge and a promotion. The gold bands at their wrists have closed another notch.",
+      "test": "The hatch ought to open from either seat. Boof loops the leather through the inside catch and leaves the end within reach of a cuff or a jaw. Her first test lets in the rain.",
+      "chapter": 19
+    }
+  },
   "table": {
     "place": "Bonk City’s back wall at storm dusk, where a straight line across the land comes out at the low parcel gate. There are no straight streets: lanes curl like the inside of a shell, bronze posts lean together to talk, and one stands bolt upright. The gate was hung for three porters and is kept by one, thanks to the storm-weight — an iron counterweight the size of a bread-oven riding in a slot in the wall, pigeons asleep on top — and its lintel is low, built for boxes. Inside lie the gate-book, the records hall’s board of brass pins and the night school’s paper pies; it smells of wet flour, lamp-oil, cold bronze, hot brass and pigeon-down, and every pane in the lane is humming.",
     "light": "Green-black storm dusk, a porter’s belt-lantern swinging, dent-lanterns lit one dent-bright corner at a time. By morning the light comes clean through glass that remembers being struck, and falls across three receipts pinned side by side.",

@@ -91,6 +91,7 @@ import { tropeCut } from '../../../modules/chapter-cuts.mjs';
  *   groundCards: (onPick: (id: string) => void) => HTMLElement,
  *   castBody: (onGive: (id: string) => void) => HTMLElement,
  *   othersBody: () => HTMLElement,
+ *   recipeBody: () => HTMLElement,
  *   tropesBody: (onFollow: (id: string, name: string) => void) => HTMLElement[],
  *   trialsBody: () => HTMLElement[],
  *   applyLook: () => void,
@@ -319,6 +320,12 @@ export function initSetupTabs({
       } else li.append(face, nodeOf('b', '', met ? c.name : 'Not met yet'), nodeOf('small', '', `first in ${where}`));
       list.append(li);
     });
+    const body = nodeOf('div', 'pie-setup-others-body');
+    body.append(list, recipeBody());
+    return body;
+  };
+
+  const recipeBody = () => {
     const ledger = recipeLedger();
     const discoveries = readRecipeDiscoveries();
     const currentChapter = getRecipeChapter();
@@ -357,9 +364,7 @@ export function initSetupTabs({
     book.append(summary, note, recipeList);
     const section = nodeOf('section', 'pie-setup-recipe-ledger');
     section.append(nodeOf('h3', '', 'Recipes on the road'), book);
-    const body = nodeOf('div', 'pie-setup-others-body');
-    body.append(list, section);
-    return body;
+    return section;
   };
 
   /* ─── Tropes: the track, as far as this reader has come along it ─── */
@@ -620,5 +625,5 @@ export function initSetupTabs({
     cabinetVoyage.style.setProperty('--caption-scale', String(setting('captionSize')));
   };
 
-  return { specimen, inkCards, groundCards, hourLine, castBody, othersBody, tropesBody, trialsBody, applyLook, canonFor, practiceBody };
+  return { specimen, inkCards, groundCards, hourLine, castBody, othersBody, recipeBody, tropesBody, trialsBody, applyLook, canonFor, practiceBody };
 }

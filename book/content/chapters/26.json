@@ -465,6 +465,29 @@
       }
     ]
   },
+  "crossroads": {
+    "question": "The table is clearing. Who carries the last plate?",
+    "choices": [
+      {
+        "act": "Leave it to the host",
+        "scene": "Mr. BoonWAP takes the wet stack in both hands. The guest of honour watches him hunt for a dry patch of apron. She has a second helping while he looks.",
+        "thread": "Beyond the frame",
+        "chapter": 25
+      },
+      {
+        "act": "Wait at the empty place",
+        "scene": "The plate tips. A crumb rolls the length of the cloth and stops in a small pawprint. There is just enough room beside it for the next one.",
+        "thread": "Exactly one",
+        "chapter": 15
+      }
+    ],
+    "workings": {
+      "subject": "The second seat",
+      "detail": "Her roommate brings home the last seat for the rocket. By morning Boof has fitted it facing the first. Their knees and her nose will have to negotiate.",
+      "test": "Pull the hatch shut. Each can reach the strap. A loose brass washer rolls across the cabin floor and comes to rest between them. The engineer had drawn an arrow there, pointing at the moon.",
+      "chapter": 5
+    }
+  },
   "table": {
     "place": "Bonk City's Great Table at the Turning of the Year: endless linen trestles stretching from the lantern-lit plaza through the open parcel gate down to the misty riverbank.",
     "light": "Warm golden lantern chains swaying through deep winter teal dusk, catching falling confetti cut from voided calendar slips.",

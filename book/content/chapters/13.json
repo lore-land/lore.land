@@ -575,6 +575,23 @@
       }
     ]
   },
+  "crossroads": {
+    "question": "Who gets the blank last line?",
+    "choices": [
+      {
+        "act": "Lend it to the shelf-owl",
+        "scene": "The owl folds it over the edge of the shelf. In the morning there is a nest on the underside and not a mark on top.",
+        "thread": "Beyond the frame",
+        "chapter": 16
+      },
+      {
+        "act": "Leave the Fool a pencil",
+        "scene": "He sharpens it over his palm and puts the shavings in his pocket. “That bit’s mine.” He leaves the point ready for the next hand.",
+        "thread": "The warm question",
+        "chapter": 26
+      }
+    ]
+  },
   "table": {
     "place": "The Round Archive at the end of the river path, by night: rings of curved cedar shelves packed tight around one clear aisle, each ring ending in a gap where a grey shelf-owl sits and keeps it empty. At the centre a white oak desk holds the great book open on a cloth that changes colour in the draught; behind it the glassing press stands wound high, and along the back wall maps hang on the drying-line, no longer dripping. Rules are cut over the shelves, a jar of moths shows tomorrow’s frost, a drawer of brace-boxes has gone cold, and the shell-shaped door leaks gold. It smells of cedar, beeswax, iron-gall ink, cold spring water and owl-down.",
     "light": "One lane of starlight falls through the oculus onto the desk, kept clean by a pane-snail grazing the high window. Toward dawn the shell-shaped door outshines it, and morning comes in over a threshold worn smooth by journeys nobody has taken yet.",

@@ -329,3 +329,6 @@ body[data-surface='monument'] #books .hub-hero-media img { height: auto; aspect-
 .nest-care input { display: block; width: 100%; font: inherit; padding: .5em; color: inherit; background: var(--hub-panel); border: 1px solid var(--hub-line); }
 .nest-care canvas { display: block; width: min(100%,24rem); height: auto; margin: 1em auto; }
 .nest-care [data-print] { display: block; margin: auto; }
+.night-watch .workings-depth, .watch-trace { display: block; margin-block: .9rem; font-size: .94rem; }
+.night-watch .workings-depth select { color: inherit; background: var(--hub-panel); padding: .4em; border: 1px solid var(--hub-line); }
+.watch-trace[open] { border-inline-start: 2px solid var(--hub-accent-deep); padding-inline-start: 1em; }

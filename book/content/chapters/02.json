@@ -537,6 +537,23 @@
       }
     ]
   },
+  "crossroads": {
+    "question": "The cedar gives back a footfall. Whose turn is it?",
+    "choices": [
+      {
+        "act": "Walk after the echo",
+        "scene": "At the far side of the trunk Boof stops. One last footfall comes round to meet her. She puts her paw in the print. It fits tomorrow’s mud.",
+        "thread": "The kindly glimpse",
+        "chapter": 7
+      },
+      {
+        "act": "Wait with the sawyer",
+        "scene": "He raises the saw. The echo of a great crash scatters the birds. He lowers the saw. All afternoon the birds come back to a tree he nearly felled.",
+        "thread": "The warm question",
+        "chapter": 9
+      }
+    ]
+  },
   "table": {
     "place": "The grove downhill of the field: birch, fern and hazel-switch, hollow cedars loud with wrens, and rings of gold pollen hanging between the trunks round a mossy stone. Everything said here comes back a beat late and a little changed. Past the inner ring lies the listening thicket, where every step presses an unfinished thing out of the leaf-mold — half a lullaby, the first word of a prayer — and wild boonberries hook your sleeve from thorned runners over roots cold all the way down. At the far edge stands a lightning-split dead tree, and beyond it, salt-glare.",
     "light": "Green noon strained through the canopy, brightest in the pollen rings where the air is rehearsing; it goes moth-soft toward evening, and the wild berries flicker brighter whenever an echo tries out a future they remember the taste of.",

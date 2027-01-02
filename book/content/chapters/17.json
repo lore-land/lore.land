@@ -444,6 +444,23 @@
       }
     ]
   },
+  "crossroads": {
+    "question": "The miller’s petition fits neither tray.",
+    "choices": [
+      {
+        "act": "Give it to the blotter keeper",
+        "scene": "He folds the blotter into a shallow boat. YES and NO come through backwards on the hull. Between them the question stays dry.",
+        "thread": "Three correct records",
+        "chapter": 22
+      },
+      {
+        "act": "Put it by the door",
+        "scene": "A draught moves the paper six inches. An ant gets out from under it, dragging a grain of flour. The clerk follows the trail all the way to the stopped mill.",
+        "thread": "The companion at a right angle",
+        "chapter": 21
+      }
+    ]
+  },
   "table": {
     "place": "An open-sided checkered stone pavilion near the crest of Council Hill. Wind off the weathercocks lifts blotter dust across cedar filing walls packed with pre-stamped replies.",
     "light": "Cool crisp hill daylight sliced into stripes by sixteen timber pillars, with one amber lamp-oil eye glowing in the highest empty pigeonhole.",
