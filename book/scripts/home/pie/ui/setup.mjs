@@ -12,6 +12,8 @@ import { ledgerIO } from './ledger-io.mjs';
 import { PRESETS, presetOf } from '../sim/challenge.mjs';
 import { DEFAULT_CACHE_RELEASE } from '../../../modules/cache-context.mjs';
 
+const KINETIC = ['kineticSolo', 'kineticFollow', 'kineticResponse', 'lattice', 'viscosity', 'refraction', 'suspension', 'kineticBand'];
+
 const LAYOUTS = Object.freeze([
   ['lanes', 'Lanes first', 'The screen as large as the window allows; the story as a caption in the lanes; nothing else in the way.'],
   ['story_focus', 'Story & lanes', 'Generous, high-contrast prose beside the lanes (or a roomy reading strip under on phones), with narrator captions and zero side clutter.'],
@@ -111,7 +113,7 @@ export function initPieSetup({
   planPanels, settlePlan, suggestHold, holdMini, boardLine, readBoardLine,
   icon, iconForGlyph, teachLine, handsLine, leanSentence, jokeOf,
   loadParser, foundRhythms, unlockMechanics, standing, parseTuningDomains, effectiveDomain, visitSpells,
-  primeAudio, wapSound, feelSample, playTone, laneWarning, playBoardMotifCue, auditionChapterProgression,
+  primeAudio, wapSound, feelSample, playTone, laneWarning, playBoardMotifCue, previewKinetic, auditionChapterProgression,
   setMusicBed, setSoundTextures, setSoundFeel, setSoundConfig, setSoundCarrier,
   conductor, levelData, heightsPanel,
   getRun, getChosenStartChapter, getBoard, getFullOn, getPanelPlan, setPanelPlan, setGlassFoot,
@@ -506,6 +508,7 @@ export function initPieSetup({
     if (key === 'panelsAt' && setting('panels') === 'auto') return 'The panels are arranged for this screen.';
     if (key === 'panelsAt' && !wideEnough) return 'Only on a wide window.';
     if (key === 'wide' && !wideEnough) return 'Only on a wide window.';
+    if (KINETIC.includes(key) && setting('music') !== 'kinetic') return 'Choose Kinetic Grammar under Music.';
     if (key === 'playlist' && setting('music') !== 'songs') return 'Choose Songs under Music.';
     if (key === 'swipeUp' && !coarseQuery.matches) return 'Only on a touch screen.';
     if (key === 'share' && !filling()) return 'Only when the lanes fill a full screen (⛶, with Fill chosen above).';
@@ -699,7 +702,9 @@ export function initPieSetup({
     }
   }
 
+  let audition;
   function paintSetup() {
+    audition?.abort();
     if (!setupOut) return;
     const run = getRun();
     const savedSetupScroll = setupOut.scrollTop;
@@ -996,10 +1001,34 @@ export function initPieSetup({
         ['Volume', ['master', 'score', 'effects', 'signals', 'ambience', 'focus']],
         ['Timing & lane light', ['feel', 'swing', 'glow']],
         ['Harmony & space', ['music', 'playlist', 'themes', 'voicing', 'songSpace']],
+        ['Kinetic Grammar', KINETIC],
         ['Signals & touch', ['motifCues', 'cues', 'wap', 'steps', 'hopSound', 'mix', 'ear', 'menuSounds']]
       ].forEach(([label, members]) => {
         const found = members.filter((key) => live.includes(key)).map((key) => rowOf.get(key));
         if (found.length) parts.push(nodeOf('p', 'pie-setup-subhead', label), ...found);
+        if (members === KINETIC && found.length) {
+          if (getState() !== 'running') {
+            const preview = nodeOf('button', 'pie-setup-audition-btn', '▶ Preview takes · 8 beats');
+            preview.type = 'button';
+            const status = nodeOf('p', 'pie-setup-note');
+            status.setAttribute('role', 'status');
+            preview.addEventListener('click', async () => {
+              audition?.abort();
+              audition = new AbortController();
+              const { signal } = audition;
+              status.textContent = 'Loading takes…';
+              try {
+                const missing = await previewKinetic(record.view, tempo, lv.root || 293.66, signal);
+                if (signal.aborted) return;
+                status.textContent = !missing ? 'Audio unavailable.' : missing.length
+                  ? 'Unavailable takes · ' + missing.join(', ')
+                  : 'Two bars with turns and a jump. Uses your voice levels and response.';
+              } catch { status.textContent = 'Could not play the preview.'; }
+            });
+            parts.push(preview, status);
+          }
+          parts.push(nodeOf('p', 'pie-setup-note', 'Lattice marks the beat. Speed opens the bass, turns answer in the glass and jumps lift the air. Refraction also answers every eighth beat. Mute Live ensemble to hear just the takes. Choose Groove for the live score alone.'));
+        }
         if (members.includes('playlist') && live.includes('playlist')) {
           parts.push(nodeOf('p', 'pie-setup-note', 'Choose a song to repeat it across chapters and retries, or cycle through all three.'));
         }
@@ -1553,6 +1582,7 @@ export function initPieSetup({
   };
   const closeSetup = () => {
     if (!setupOut || setupOut.hidden) return;
+    audition?.abort();
     if (setupOut.matches(':popover-open')) setupOut.hidePopover();
     setupOut.hidden = true;
     delete setupOut.dataset.customHeight;

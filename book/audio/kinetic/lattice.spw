@@ -1,0 +1,11 @@
+#>kinetic_lattice
+!take{
+  *1{
+    .file["lattice.mp3"]
+    #says["Kinetic Grammar / Lattice"]
+    &source[~"https://suno.com/song/7bb85ae6-262c-40d2-8272-e7a4ab98b73d"]
+    #author["Generated with Suno"]
+    #retrieved["2027-01-01"]
+    =@metadata{ @strip_id3 }
+  }
+}

@@ -191,8 +191,8 @@ import { placeSVG, tropeEmblemSVG, PLACES, COLORS as PLACE_COLORS } from '../mod
 import { renderSpell } from '../modules/spw-spell.mjs?v=2026_12_25.A';
 import { createShow, LEGEND } from './pie-show.mjs?v=2026_12_26.A';
 import { createHeights, clearance, HEIGHTS_DEFAULTS } from './pie-heights.mjs?v=2026_12_26.A';
-import { primeAudio, syncSoundtrack, uiSound, wapSound, playTone, setSoundPlace, setSoundMood, setSoundRoom, setSoundTilt, markBeat, rhythmHit, rhythmFound, chapterIncipit, chapterCadence, leitmotif, setMusicBed, landQuality, landPulse, approachCue, characterMotif, dimensionFanfare, characterTheme, mimeRest, curtainCall, setThemes, setSoundCarrier, setSoundConfig, setBoardHarmonicState, playBoardMotifCue, setBoardPosition } from './pie-sound.mjs?v=2026_12_26.A';
-import { shelfColor, chainSting, tropeMotif, cadenceVoice, foreshadowHear, setSoundScene, setAmbience, sceneMaterial, laneWarning, powerEnding, TEXTURES, setSoundTextures, setSoundFeel, feelSample, auditionChapterProgression } from './pie-sound.mjs?v=2026_12_26.A';
+import { primeAudio, syncSoundtrack, kineticPulse, uiSound, wapSound, playTone, setSoundPlace, setSoundMood, setSoundRoom, setSoundTilt, markBeat, rhythmHit, rhythmFound, chapterIncipit, chapterCadence, leitmotif, setMusicBed, landQuality, landPulse, approachCue, characterMotif, dimensionFanfare, characterTheme, mimeRest, curtainCall, setThemes, setSoundCarrier, setSoundConfig, setBoardHarmonicState, playBoardMotifCue, setBoardPosition } from './pie-sound.mjs?v=2026_12_26.A';
+import { shelfColor, chainSting, tropeMotif, cadenceVoice, foreshadowHear, setSoundScene, setAmbience, sceneMaterial, laneWarning, powerEnding, TEXTURES, setSoundTextures, setSoundFeel, feelSample, previewKinetic, auditionChapterProgression } from './pie-sound.mjs?v=2026_12_26.A';
 import { TUNING_DOMAINS, DOMAIN_ORDER, patternStep, loadAudioTropes, parseAudioTropes, TROPES_URL as AUDIO_TROPES_URL, parseTuningDomains, writeTuningDomains, effectiveDomain } from '../modules/pie-tuning.mjs';
 import { VALUE_DEFS, VALUE_IDS, newValueState, noteValueEvent, rankValues, valueBlessing, parallelReflection, recordChapterParallel, readChapterParallels } from '../modules/pie-values.mjs';
 import { BUILTIN_STYLES, parseCreatorStyle, formatCreatorStyle, allCreatorStyles, saveCreatorStyle, activeCreatorStyle, setActiveCreatorStyle, styleLineForProvenance } from '../modules/creator-styles.mjs';
@@ -4441,6 +4441,9 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
           run.rowIn = gap / Math.max(run.speed, 90);
         }
       }
+      if (record.sound && record.view.music === 'kinetic' && !document.hidden) {
+        kineticPulse(music.ahead, run, record.view, conductor.tempo * rate);
+      }
       if (music.beat) markBeat(music.late);
       if (music.ahead.length && record.sound) {
         // The land's bass keeps the bar, develops through the chapter's four movements, and turns every fourth;
@@ -5808,7 +5811,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
   let paintPadHook = () => {};   // the thumbs' pad (set once the pad is built, further down)
   function syncMusic() {
     const choice = record.view.music === 'songs' ? record.view.playlist || 'all' : '';
-    syncSoundtrack(choice, Boolean(choice && record.sound && state === 'running' && !document.hidden));
+    syncSoundtrack(choice, Boolean(record.sound && state === 'running' && !document.hidden), record.view);
   }
 
   function loop() {
@@ -6010,7 +6013,7 @@ export function initPieGame(root = document.querySelector('[data-pie-game]')) {
     planPanels, settlePlan, suggestHold, holdMini, boardLine, readBoardLine,
     icon, iconForGlyph, teachLine, handsLine, leanSentence, jokeOf,
     loadParser, foundRhythms, unlockMechanics, standing, parseTuningDomains, effectiveDomain, visitSpells,
-    primeAudio, wapSound, feelSample, playTone, laneWarning, playBoardMotifCue, auditionChapterProgression,
+    primeAudio, wapSound, feelSample, playTone, laneWarning, playBoardMotifCue, previewKinetic, auditionChapterProgression,
     setMusicBed, setSoundTextures, setSoundFeel, setSoundConfig, setSoundCarrier,
     conductor, levelData, heightsPanel,
     getRun: () => run,

@@ -1,0 +1,11 @@
+#>kinetic_viscosity
+!take{
+  *1{
+    .file["viscosity.mp3"]
+    #says["Kinetic Grammar / Viscosity"]
+    &source[~"https://suno.com/song/d25a1ff4-fb77-44da-bc9f-bf6aac15cee6"]
+    #author["Generated with Suno"]
+    #retrieved["2027-01-01"]
+    =@metadata{ @strip_id3 }
+  }
+}

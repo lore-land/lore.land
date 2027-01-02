@@ -964,6 +964,34 @@ const SCENARIOS = [
     const ledger = await page.ev(`(() => { const shelf = document.querySelector('.pie-setup-recipe-ledger'); return { text: shelf?.textContent || '', open: shelf?.querySelector('details')?.open, found: shelf?.textContent.includes('Found in Chapter 20'), recipe: [...(shelf?.querySelectorAll('li') || [])].some((li) => li.textContent.includes('Third-Chime Brine Tart') && li.textContent.includes('canal tide')) }; })()`);
     if (!ledger.open || !ledger.found || !ledger.recipe) throw new Error(`the unlocked chapter ledger is incomplete: ${JSON.stringify(ledger)}`);
   }],
+  ['Kinetic Grammar persists and renders each solo on the lane clock', async (page) => {
+    await seed(page, { 'lore.pie.v1': PLAYER });
+    await page.goto('/pie/');
+    await setupAt(page, 'music');
+    await page.ev(`document.querySelector('[data-key=music][data-value=kinetic]').click()`);
+    await page.ev(`document.querySelector('[data-key=kineticSolo][data-value=lattice]').click()`);
+    await page.goto('/pie/');
+    await setupAt(page, 'music');
+    await page.waitFor(`document.querySelector('[data-key=kineticSolo][data-value=lattice][aria-pressed=true]')`);
+    await page.ev(`Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Preview takes')).click()`);
+    await page.waitFor(`document.body.textContent.includes('Two bars with turns')`);
+    const peaks = await page.ev(`(async () => {
+      const { createKinetic } = await import('/book/scripts/home/pie/audio/kinetic.mjs');
+      const ctx = new OfflineAudioContext(2, 5 * 48000, 48000);
+      const desk = createKinetic(ctx, ctx.destination);
+      await desk.prepare();
+      desk.sync(true);
+      const motion = { speed: 200, lane: 1, wobble: 0, jumping: false, combo: 2 };
+      desk.pulse([{ k: 0, in: 0 }], motion, {}, 100, 293.66);
+      desk.sync(false);
+      desk.sync(true);
+      const voices = ['lattice', 'viscosity', 'refraction', 'suspension'];
+      voices.forEach((kineticSolo, i) => desk.pulse([{ k: 28, in: 1 + i }], motion, { kineticSolo }, 100, 293.66));
+      const samples = (await ctx.startRendering()).getChannelData(0);
+      return [0,1,2,3,4].map(i => samples.slice(48000*i,48000*(i+1)).reduce((m,x) => Math.max(m,Math.abs(x)),0));
+    })()`);
+    if (peaks[0] || peaks.slice(1).some((/** @type {number} */ p) => !(p > 0.0001))) throw new Error(JSON.stringify(peaks));
+  }],
   ['offline mix keeps signals clear, ducks repeated warnings and mutes every send', async (page) => {
     await page.goto('/pie/');
     const result = await page.ev(`(async () => {

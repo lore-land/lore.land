@@ -132,7 +132,29 @@ export const HANDLES = Object.freeze({
     near: { shelf: 'bone', teach: 'A triad, short, close. The middle take again, and the egg’s beating tones stay out.', joke: 'triad', nudge: 'a near triad' },
     hush: { shelf: 'bane', teach: 'That triad, shorter, the quietest take, and nothing above the room.', joke: 'hush', nudge: 'a hush' }
   },
+  kineticFollow: {
+    play: { shelf: 'bone', teach: 'Let speed, turns, jumps and balance shape each beat.' },
+    freeze: { shelf: 'bone', teach: 'Hold the last movement while the chapter clock keeps running.' }
+  },
+  kineticResponse: {
+    0: { shelf: 'bone', teach: 'Keep a steady arrangement.' },
+    0.5: { shelf: 'bone', teach: 'Let movement gently colour the arrangement.' },
+    1: { shelf: 'bone', teach: 'Hear the full effect of movement.' }
+  },
+  kineticBand: volumeHandles('Live ensemble'),
+  kineticSolo: {
+    all: { shelf: 'bone', teach: 'Hear the four voices with the live ensemble.' },
+    lattice: { shelf: 'bone', teach: 'Isolate Lattice and keep lane signals audible.' },
+    viscosity: { shelf: 'bone', teach: 'Isolate Viscosity and keep lane signals audible.' },
+    refraction: { shelf: 'bone', teach: 'Isolate Refraction and keep lane signals audible.' },
+    suspension: { shelf: 'bone', teach: 'Isolate Suspension and keep lane signals audible.' },
+  },
+  lattice: volumeHandles('Lattice'),
+  viscosity: volumeHandles('Viscosity'),
+  refraction: volumeHandles('Refraction'),
+  suspension: volumeHandles('Suspension'),
   music: {
+    kinetic: { shelf: 'bone', teach: 'Four recorded voices follow the lane beat and your movement.' },
     quiet: { shelf: 'bone', teach: 'Only what happens. The room does not accompany you.' },
     groove: { shelf: 'honk', teach: 'Rhythms you have found, still under the carry, the way a chorus sticks after you leave.' },
     songs: { shelf: 'boon', teach: 'The soundtrack keeps your place across chapters and retries.' },
@@ -428,7 +450,7 @@ export function handleVector(view = {}) {
   const v = { boon: 0, bane: 0, bone: 0, bonk: 0, honk: 0 };
   Object.entries(view).forEach(([key, value]) => {
     // Listening and reading preferences must not change the odds in the lanes.
-    if (['master', 'score', 'effects', 'signals', 'ambience', 'focus', 'narration'].includes(key)) return;
+    if (key.startsWith('kinetic') || ['lattice', 'viscosity', 'refraction', 'suspension', 'master', 'score', 'effects', 'signals', 'ambience', 'focus', 'narration'].includes(key)) return;
     const handle = handleOf(key, value);
     if (handle) v[handle.shelf] += 1;
   });

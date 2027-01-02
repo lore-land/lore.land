@@ -25,6 +25,7 @@ export function createSoundtrack(ctx, score) {
     for (const node of live) node.gain.setTargetAtTime(level, ctx.currentTime, 0.065);
   }
 
+  let liveLevel = 1;
   let choice = '';
   let index = 0;
   let playing = false;
@@ -68,7 +69,7 @@ export function createSoundtrack(ctx, score) {
     const limit = choice === 'all' ? tracks.length : 1;
     // Leave room for a normal pause between songs before fading the band back in.
     const fallback = setTimeout(() => {
-      if (request === controller) fadeLive(1);
+      if (request === controller) fadeLive(liveLevel);
     }, 2000);
     try {
       for (let attempt = 0; attempt < limit; attempt++) {
@@ -85,7 +86,7 @@ export function createSoundtrack(ctx, score) {
           if (choice === 'all') index = (index + 1) % tracks.length;
         }
       }
-      fadeLive(1);
+      fadeLive(liveLevel);
     } finally {
       clearTimeout(fallback);
       if (request === controller) request = null;
@@ -93,8 +94,9 @@ export function createSoundtrack(ctx, score) {
   }
 
   /** @param {string} next @param {boolean} active */
-  return function sync(next, active) {
-    if (choice === next && playing === active) return;
+  return function sync(next, active, level = 1) {
+    if (choice === next && playing === active && liveLevel === level) return;
+    liveLevel = level;
     playing = active;
     if (source) {
       const now = ctx.currentTime;
@@ -103,7 +105,7 @@ export function createSoundtrack(ctx, score) {
       volume.gain.setTargetAtTime(0, now, 0.015);
       node.stop(now + 0.08);
       source = null;
-      fadeLive(1);
+      fadeLive(liveLevel);
     }
     if (choice !== next) {
       request?.abort();
@@ -114,7 +116,7 @@ export function createSoundtrack(ctx, score) {
       buffer = null;
     }
     if (!playing || !choice) {
-      fadeLive(1);
+      fadeLive(liveLevel);
       return;
     }
     if (buffer) play();

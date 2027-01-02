@@ -1,0 +1,11 @@
+#>kinetic_refraction
+!take{
+  *1{
+    .file["refraction.mp3"]
+    #says["Kinetic Grammar / Refraction"]
+    &source[~"https://suno.com/song/02036ca3-42cf-4772-9132-cee502498899"]
+    #author["Generated with Suno"]
+    #retrieved["2027-01-01"]
+    =@metadata{ @strip_id3 }
+  }
+}

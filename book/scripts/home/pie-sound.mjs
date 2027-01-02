@@ -11,6 +11,7 @@
  *   - `./pie/audio/answers.mjs`      what a catch, a way, a carrier and a tilt each sound as (Setup's Answers)
  */
 
+import { createKinetic } from './pie/audio/kinetic.mjs';
 import { createSoundtrack } from './pie/audio/soundtrack.mjs';
 import { balanceCue } from './pie/audio/balance.mjs';
 import { createMixer, STEMS } from './pie/audio/mixer.mjs';
@@ -356,8 +357,9 @@ function ensureBus() {
   const score = audio.createGain();
   score.connect(input);
   const mixer = createMixer(audio, { input, air, song, master, score }, levels);
+  const kinetic = createKinetic(audio, mixer.channels.score.input);
   const soundtrack = createSoundtrack(audio, mixer.channels.score);
-  bus = { mixer, soundtrack, score, input, muffle, thin, air, room, roomOut, song, songA, songB, soft, feedback, wet, ground: roomKey(), door: null };
+  bus = { mixer, soundtrack, kinetic, score, input, muffle, thin, air, room, roomOut, song, songA, songB, soft, feedback, wet, ground: roomKey(), door: null };
   return bus;
 }
 
@@ -654,8 +656,24 @@ function bloomStage(now, stage) {
   } catch { /* pad still rises */ }
 }
 
-export function syncSoundtrack(choice, playing) {
-  bus?.soundtrack(choice, playing && levels.master > 0 && levels.score > 0);
+export function syncSoundtrack(choice, playing, view = {}) {
+  const audible = playing && levels.master > 0 && levels.score > 0;
+  const kinetic = audible && view.music === 'kinetic';
+  const solo = view.kineticSolo || 'all';
+  bus?.kinetic.sync(kinetic);
+  bus?.soundtrack(choice, Boolean(choice && audible), kinetic ? (solo === 'all' ? view.kineticBand ?? 0.5 : 0) : 1);
+}
+
+export function previewKinetic(view, bpm, root, signal) {
+  primeAudio();
+  return bus?.kinetic.preview(view, bpm, root, signal);
+}
+
+export function kineticPulse(ahead, run, view, bpm) {
+  bus?.kinetic.pulse(ahead, {
+    speed: run.speed, wobble: run.wobble, jumping: run.jumpT > 0,
+    lane: run.lane, combo: run.combo || 0
+  }, view, bpm, sound.root);
 }
 
 export function setMusicBed(on) {
